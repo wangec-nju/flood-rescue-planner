@@ -1,0 +1,43 @@
+{
+  "folds": {
+    "0": 168,
+    "1": 162,
+    "2": 161,
+    "3": 162,
+    "4": 163
+  },
+  "members": [
+    "rf",
+    "gbdt",
+    "unet"
+  ],
+  "folds_run": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "unet_epochs": 50,
+  "unet_base": 48,
+  "unet_lr": 0.001,
+  "gbdt": "hand-written histogram Newton boosting, 150 rounds, depth 8, lr 0.1",
+  "rf": "hand-written histogram CART forest, 40 trees, depth 12",
+  "timing_sec": {
+    "rf_fold0": 118.1,
+    "rf_fold1": 117.5,
+    "rf_fold2": 111.4,
+    "rf_fold3": 108.0,
+    "rf_fold4": 115.8,
+    "gbdt_fold0": 281.2,
+    "gbdt_fold1": 280.6,
+    "gbdt_fold2": 273.5,
+    "gbdt_fold3": 264.8,
+    "gbdt_fold4": 285.0,
+    "unet_fold0": 786.1,
+    "unet_fold1": 825.3,
+    "unet_fold2": 828.7,
+    "unet_fold3": 826.9,
+    "unet_fold4": 826.3
+  }
+}
