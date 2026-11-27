@@ -1,5 +1,10 @@
 # Problem 1 · 五折交叉验证：折外校准、集成与方差
 
+> ⚠️ **本节（P21 / §5.8 / results/cv5）的集成数字无效。** 集成指标曾用"各模型直方图加权相加"计算，得到的不是逐像元混合后的分布。
+> 单模型折外数字（RF 0.710 / GBDT 0.747 / U-Net 0.751 ± 0.088）仍然有效。
+> 修法与参考实现见根目录 [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) ISSUE-1。
+
+
 脚本：[`cv5_run.py`](../../cv5_run.py)（折内训练，产出折外概率）、
 [`cv5_calibrate.py`](../../cv5_calibrate.py)（嵌套评估）。
 产物：`oof_{rf,gbdt,unet}.npy`（816×256×256 float32）、`run.json`、`cv_results.json`。
