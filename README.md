@@ -2,6 +2,8 @@
 
 2026 APMCM A 题第一问：附件影像检查与预处理。
 
+最新版数据处理见 `problem1/README_v2.md`、`problem1/dataset_v2/`。按官方 APMCM LaTeX 模板编写的英文论文初稿见 `problem1/paper/main.tex`；模型实验与问题 2--5 尚未完成，初稿未生成可提交的 PDF。
+
 ## 文件
 
 - `problem1/preprocessed_dataset/0001` 至 `1000`：每组包含灾前四波段光学影像、滤波后的灾后单波段 SAR，以及未修改的 label。

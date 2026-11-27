@@ -1,0 +1,199 @@
+{
+  "images_with_zeros": 74,
+  "images_where_zeros_are_exactly_full_cols_or_rows": 9,
+  "total_zero_pixels": 30210,
+  "label_positives_inside_any_zero_pixel": 332,
+  "example": [
+    {
+      "id": "0001",
+      "zeros": 3,
+      "full_zero_cols": [],
+      "full_zero_rows": [],
+      "explained_by_full_cols_rows": 0,
+      "label_value_in_zeros": 1.0,
+      "label_positives_in_zeros": 3
+    },
+    {
+      "id": "0004",
+      "zeros": 2,
+      "full_zero_cols": [],
+      "full_zero_rows": [],
+      "explained_by_full_cols_rows": 0,
+      "label_value_in_zeros": 0.0,
+      "label_positives_in_zeros": 0
+    }
+  ],
+  "offset_optical_to_label_px": {
+    "x": {
+      "min": -0.0,
+      "p50": -0.0,
+      "max": 0.467,
+      "std": 0.219
+    },
+    "y": {
+      "min": -0.036,
+      "p50": 0.0,
+      "max": 0.022,
+      "std": 0.02
+    }
+  },
+  "offset_sar_to_label_px": {
+    "x": {
+      "min": -0.088,
+      "p50": 0.257,
+      "max": 0.257,
+      "std": 0.147
+    },
+    "y": {
+      "min": -0.094,
+      "p50": -0.094,
+      "max": -0.007,
+      "std": 0.035
+    }
+  },
+  "bad_batch_geometry": {
+    "0250": {
+      "label_scale": [
+        7.911911715891007e-05,
+        8.334887425760772e-05,
+        0.0
+      ],
+      "image_scale": [
+        8.333000000000514e-05,
+        8.332999999999258e-05,
+        0.0
+      ],
+      "source_index_at_col0_col255": [
+        -0.09,
+        242.03
+      ],
+      "columns_outside_image": 0
+    },
+    "0455": {
+      "label_scale": [
+        7.911911715891007e-05,
+        8.334887425760772e-05,
+        0.0
+      ],
+      "image_scale": [
+        8.333000000000514e-05,
+        8.332999999999258e-05,
+        0.0
+      ],
+      "source_index_at_col0_col255": [
+        -0.09,
+        242.03
+      ],
+      "columns_outside_image": 0
+    }
+  },
+  "lee_effect_on_class_contrast": [
+    {
+      "id": "0001",
+      "raw_mean_water": 51.1,
+      "raw_mean_land": 165.7,
+      "fil_mean_water": 56.4,
+      "fil_mean_land": 164.7,
+      "raw_contrast": 114.6,
+      "fil_contrast": 108.3,
+      "raw_sep_dprime": 2.38,
+      "fil_sep_dprime": 2.43
+    },
+    {
+      "id": "0100",
+      "raw_mean_water": 87.6,
+      "raw_mean_land": 184.4,
+      "fil_mean_water": 100.0,
+      "fil_mean_land": 184.1,
+      "raw_contrast": 96.8,
+      "fil_contrast": 84.1,
+      "raw_sep_dprime": 1.77,
+      "fil_sep_dprime": 1.71
+    },
+    {
+      "id": "0500",
+      "raw_mean_water": 26.4,
+      "raw_mean_land": 78.4,
+      "fil_mean_water": 33.1,
+      "fil_mean_land": 78.4,
+      "raw_contrast": 52.0,
+      "fil_contrast": 45.4,
+      "raw_sep_dprime": 1.6,
+      "fil_sep_dprime": 1.65
+    },
+    {
+      "id": "0900",
+      "raw_mean_water": 22.8,
+      "raw_mean_land": 76.1,
+      "fil_mean_water": 29.2,
+      "fil_mean_land": 76.4,
+      "raw_contrast": 53.2,
+      "fil_contrast": 47.2,
+      "raw_sep_dprime": 1.89,
+      "fil_sep_dprime": 2.1
+    },
+    {
+      "id": "1000",
+      "raw_mean_water": 41.3,
+      "raw_mean_land": 83.8,
+      "fil_mean_water": 46.9,
+      "fil_mean_land": 84.0,
+      "raw_contrast": 42.5,
+      "fil_contrast": 37.1,
+      "raw_sep_dprime": 1.26,
+      "fil_sep_dprime": 1.33
+    }
+  ],
+  "rewritten_optical_tags": {
+    "256": [
+      "ImageWidth",
+      4,
+      1
+    ],
+    "257": [
+      "ImageLength",
+      4,
+      1
+    ],
+    "258": [
+      "BitsPerSample",
+      3,
+      4
+    ],
+    "259": [
+      "Compression",
+      3,
+      1
+    ],
+    "262": [
+      "PhotometricInterpretation",
+      3,
+      1
+    ],
+    "277": [
+      "SamplesPerPixel",
+      3,
+      1
+    ],
+    "284": [
+      "PlanarConfiguration",
+      3,
+      1
+    ],
+    "338": [
+      "ExtraSamples",
+      3,
+      3
+    ],
+    "339": [
+      "SampleFormat",
+      3,
+      4
+    ],
+    "42113": [
+      "GDAL_NODATA",
+      2,
+      4
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "P_prewater_given_label": 0.005104283739775141,
+  "P_label_given_prewater": 0.014845273609168487,
+  "preexisting_water_share": 0.06529243469238281,
+  "computed_over": "all 1000 tiles",
+  "definition": "pre-existing water = (green-nir)/(green+nir) > 0.1 on the pre-disaster optical, masked by valid"
+}

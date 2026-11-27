@@ -1,0 +1,94 @@
+{
+  "n_tiles": 1000,
+  "common_grid": "pre-disaster optical grid; optical stored bit-exact as uint8",
+  "sar": "float32 raw stored-value resample, NoData = NaN, no speckle filter",
+  "label": "uint8 0/1 on the common grid, nearest-neighbour resample",
+  "georef_checks": {
+    "per_raster": 3000,
+    "n_problems": 0,
+    "problems": []
+  },
+  "label_mapping_unresolved": [],
+  "pixel_area_m2": {
+    "min": 74.79,
+    "mean": 75.02,
+    "max": 75.4
+  },
+  "tile_area_km2_mean": 4.9167,
+  "valid_fraction": {
+    "min": 0.9453,
+    "mean": 0.9995
+  },
+  "label_frac_of_valid_mean": 0.1899,
+  "empty_label_tiles": 15,
+  "tiles_with_fill": 9,
+  "fill_pixels_total": 29952,
+  "label_repaired_tiles": 9,
+  "repair_evidence": {
+    "tiles_with_labels": 5,
+    "mean_iou_as_shipped": 0.1103,
+    "mean_iou_repaired": 0.2755,
+    "per_tile": [
+      {
+        "id": "0038",
+        "label_pixels": 984,
+        "iou_label_vs_dark_sar_repaired": 0.4443,
+        "iou_label_vs_dark_sar_as_shipped": 0.0873
+      },
+      {
+        "id": "0093",
+        "label_pixels": 204,
+        "iou_label_vs_dark_sar_repaired": 0.1283,
+        "iou_label_vs_dark_sar_as_shipped": 0.0259
+      },
+      {
+        "id": "0148",
+        "label_pixels": 13,
+        "iou_label_vs_dark_sar_repaired": 0.0029,
+        "iou_label_vs_dark_sar_as_shipped": 0.0
+      },
+      {
+        "id": "0200",
+        "label_pixels": 1786,
+        "iou_label_vs_dark_sar_repaired": 0.5396,
+        "iou_label_vs_dark_sar_as_shipped": 0.229
+      },
+      {
+        "id": "0250",
+        "label_pixels": 0,
+        "iou_label_vs_dark_sar_repaired": 0.0,
+        "iou_label_vs_dark_sar_as_shipped": 0.0
+      },
+      {
+        "id": "0301",
+        "label_pixels": 0,
+        "iou_label_vs_dark_sar_repaired": 0.0,
+        "iou_label_vs_dark_sar_as_shipped": 0.0
+      },
+      {
+        "id": "0352",
+        "label_pixels": 0,
+        "iou_label_vs_dark_sar_repaired": 0.0,
+        "iou_label_vs_dark_sar_as_shipped": 0.0
+      },
+      {
+        "id": "0404",
+        "label_pixels": 282,
+        "iou_label_vs_dark_sar_repaired": 0.2622,
+        "iou_label_vs_dark_sar_as_shipped": 0.2092
+      },
+      {
+        "id": "0455",
+        "label_pixels": 0,
+        "iou_label_vs_dark_sar_repaired": null,
+        "iou_label_vs_dark_sar_as_shipped": null
+      }
+    ]
+  },
+  "split": {
+    "train": 623,
+    "val": 129,
+    "test": 181
+  },
+  "split_buffer_excluded": 67
+}

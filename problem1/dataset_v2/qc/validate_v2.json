@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "check": "one npz per source tile",
+      "pass": true,
+      "detail": "1000 tiles vs 1000 sources"
+    },
+    {
+      "check": "index covers every tile",
+      "pass": true,
+      "detail": "1000 rows"
+    },
+    {
+      "check": "optical is bit-exact against the source",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "label is strictly 0/1",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no label value outside the valid mask",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "SAR is NaN exactly where invalid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no NaN inside the valid mask",
+      "pass": true,
+      "detail": "0 pixels"
+    },
+    {
+      "check": "valid fraction >= 0.90 in every tile",
+      "pass": true,
+      "detail": "0 tiles below"
+    },
+    {
+      "check": "pixel area in index matches the tile metadata",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "all shapes/dtypes as documented",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "splits are disjoint",
+      "pass": true,
+      "detail": "933 assigned, 933 unique"
+    },
+    {
+      "check": "buffer tiles are excluded from every split",
+      "pass": true,
+      "detail": "67 buffer tiles"
+    },
+    {
+      "check": "lattice-index adjacency diagnostic only",
+      "pass": true,
+      "detail": "0 of 1545 index-adjacent pairs; geographic contacts checked separately"
+    },
+    {
+      "check": "no area overlap between splits",
+      "pass": true,
+      "detail": "0 overlapping pairs; 86 shared edges and 169 corner contacts retained"
+    },
+    {
+      "check": "optical water proxy overlaps few labelled pixels (semantic clue only)",
+      "pass": true,
+      "detail": "band order and proxy threshold unverified; P(proxy|label)=0.0051, P(label|pre-water)=0.0148, pre-water share=0.0653"
+    },
+    {
+      "check": "the builder reports georeference checks on every raster",
+      "pass": true,
+      "detail": "3000 rasters, 0 problems"
+    },
+    {
+      "check": "source rasters really are pixel-is-area WGS84 north-up (re-read here)",
+      "pass": true,
+      "detail": "0 defects, e.g. []"
+    },
+    {
+      "check": "every label mapping resolved inside the raster or inside a fill strip",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "the repaired tiles overlap the SAR water better after repair",
+      "pass": true,
+      "detail": "[('0038', 0.087, 0.444), ('0093', 0.026, 0.128), ('0148', 0.0, 0.003), ('0200', 0.229, 0.54), ('0404', 0.209, 0.262)]"
+    }
+  ],
+  "label_semantics": {
+    "P_prewater_given_label": 0.005104283739775141,
+    "P_label_given_prewater": 0.014845273609168487,
+    "preexisting_water_share": 0.06529243469238281,
+    "computed_over": "all 1000 tiles",
+    "definition": "pre-existing water = (green-nir)/(green+nir) > 0.1 on the pre-disaster optical, masked by valid"
+  },
+  "split_sizes": {
+    "train": 623,
+    "val": 129,
+    "test": 181
+  },
+  "failed": []
+}

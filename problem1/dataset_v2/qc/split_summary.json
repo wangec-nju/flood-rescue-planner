@@ -1,0 +1,26 @@
+{
+  "train": {
+    "tiles": 623,
+    "label_frac_mean": 0.2137,
+    "empty": 14,
+    "area_km2": 3062.3
+  },
+  "val": {
+    "tiles": 129,
+    "label_frac_mean": 0.1029,
+    "empty": 0,
+    "area_km2": 634.5
+  },
+  "test": {
+    "tiles": 181,
+    "label_frac_mean": 0.1827,
+    "empty": 1,
+    "area_km2": 890.8
+  },
+  "buffer": {
+    "tiles": 67,
+    "label_frac_mean": 0.1558,
+    "empty": 0,
+    "area_km2": 329.1
+  }
+}

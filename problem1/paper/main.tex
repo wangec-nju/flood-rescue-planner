@@ -1,0 +1,89 @@
+% Draft based on the official 2026 APMCM LaTeX template.
+% Replace the registration number before submission. Results not yet produced are labelled pending.
+\documentclass{apmcmthesis}
+\usepackage{url}
+\usepackage{graphicx}
+\tihao{A}
+\baominghao{apmcm263XXXXX}
+\begin{document}
+\pagestyle{frontmatterstyle}
+\begin{abstract}
+This draft addresses Problem A, with the completed work currently confined to the preparation and audit of the supplied training data for Problem 1. We paired 1,000 pre-disaster four-channel optical tiles, post-disaster single-channel SAR tiles, and binary labels. Each tile contains $256\times256$ pixels. We mapped SAR measurements and labels to the pre-disaster optical grid, retained the original optical values, masked the zero-filled SAR borders of nine exceptional tiles, and recorded the ground area of each tile from its geographic coordinates. The corrected SAR is stored without mandatory speckle filtering; smoothing remains an optional experiment. Fifteen tiles have empty target masks and are retained as negative examples. The data have been partitioned into 623 training, 129 validation, and 181 test tiles, with 67 buffer tiles excluded. Separate audit confirmed the numerical resampling, masks, and file integrity. The partition contains 86 cross-split shared-edge pairs and 169 corner contacts; test results will therefore be described as held-out-tile results rather than strict spatially independent generalization. Cloud fraction, the exact optical band identities, and the semantic definition of label class 1 remain unverified. Classification scores, inundated-area errors, and the models for Problems 2--5 are pending and are not claimed here.
+\keywords{flood mapping\quad optical--SAR fusion\quad raster alignment\quad data quality}
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+\section{Introduction}
+Flood recognition must connect image evidence to estimates of newly inundated area and subsequent rescue decisions. The contest provides paired optical, SAR, and label tiles for the first task [1]. This manuscript records the completed data preparation and specifies the evaluation that will be carried out after the recognition models have been trained. No performance result is inferred from preprocessing alone.
+
+\section{Problem and Data}
+Problem 1 asks for recognition of flood-inundated areas from the supplied pre-disaster optical imagery, post-disaster SAR imagery, and corresponding labels, evaluated on independent samples. It specifically emphasizes newly inundated area, relative area error, and spatial overlap [1]. Problems 2--5 extend recognition to improved fusion, a Hengzhou case, regional assessment, and rescue optimization. The latter tasks require further data and modelling and are outside the completed results of this draft.
+
+The attachment contains 1,000 triplets identified by source numbers 1001--2000. Optical arrays have shape $256\times256\times4$; SAR and label arrays have shape $256\times256$. Original image values are unsigned 8-bit numbers, and labels contain 0 and 1. The spectral identities of the four optical channels and the SAR radiometric processing history are not supplied. Consequently, stored values are not treated as physical reflectance or calibrated backscatter, and no fixed dB conversion or physical spectral-index threshold is applied. We use ``target class'' for label 1 until its semantic definition is independently established.
+
+\section{Preprocessing and Quality Control}
+\subsection{Common grid and valid area}
+The optical grid is the reference. Its original pixel values are preserved exactly. For each destination pixel centre, the geographic tie point and pixel scale determine the corresponding source position. SAR values are interpolated bilinearly using only valid source samples, and labels are resampled with nearest-neighbour selection. Invalid SAR positions are stored as NaN; a separate Boolean mask defines pixels on which both the SAR and label are usable. NoData is excluded from training loss and evaluation. This geometric operation makes the declared grids consistent; it does not by itself establish perfect visual registration.
+
+Nine SAR tiles contain six zero-filled columns on the left and seven on the right, totalling 29,952 pixels. Whole zero border columns are excluded, whereas isolated zero values are retained because they can represent genuine dark observations. The nine corresponding label grids have an anomalous horizontal scale. Their labels were remapped using the observed SAR data strip, and every such tile is marked \texttt{label\_repaired=1}. Improved overlap with dark SAR regions supports this repair hypothesis, but is not independent proof of the original label geometry. Results will be compared with these nine tiles excluded.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\textwidth]{qc_geometry.png}
+\caption{Examples of the common-grid mapping. Red outlines show labels as supplied; green outlines show the mapped labels. The nine exceptional tiles require a separate mapping hypothesis.}
+\end{figure}
+
+\subsection{Speckle, cloud, and numeric scaling}
+The released modelling dataset retains the SAR's stored numeric scale and does not apply mandatory speckle filtering. A Lee-type smoother is available for a controlled comparison, but its equivalent number of looks must first be estimated in suitable homogeneous areas. Optical channels and SAR can be converted to the interval $[0,1]$ by dividing stored values by 255 for model input; this is a numeric scaling, not radiometric calibration. The dataset does not contain the Sentinel-2 Scene Classification Layer or other verified cloud flags. Cloud coverage is therefore recorded as unverified, and no cloud mask or $20\%$ cloud-clearance claim is made.
+
+\subsection{Ground area}
+The files use geographic coordinates. At tile latitude $\varphi$, ground pixel area is calculated from the ellipsoidal meridional and prime-vertical curvature radii $M(\varphi)$ and $N(\varphi)$:
+\begin{equation}
+ a(\varphi)=M(\varphi)N(\varphi)\cos\varphi\,\Delta\lambda\,\Delta\varphi ,
+\end{equation}
+where angular increments are in radians. The calculated area is 74.79--75.40~m$^2$ per pixel across the supplied tiles. Validity masks must also be applied when an observed area is accumulated. A fixed 100~m$^2$ multiplier would be inappropriate for these data.
+
+\section{Dataset Partition and Audit}
+Fifteen all-zero target tiles are retained as negative examples. The fixed partition contains 623 training, 129 validation, 181 test, and 67 excluded buffer tiles. The partition lists are stored with the data so that every candidate model uses the same holdout. At the actual optical footprints, different splits have no positive-area overlap, but 86 tile pairs share an edge and 169 meet at a corner. Adjacent tiles may be correlated; the test set is therefore a held-out-tile comparison and does not establish transfer to a new region.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\textwidth]{qc_splits.png}
+\caption{The fixed tile partition. The diagram shows assignment; geographical contacts across split boundaries are disclosed in the text.}
+\end{figure}
+
+An independent audit reread the original TIFFs and recomputed the output arrays rather than trusting build-time assertions. All 1,000 optical arrays match their sources exactly. SAR interpolation differs from an independent weighted-sum calculation by at most $7.7\times10^{-6}$ stored-value units, and invalid pixels agree with the saved mask. Two label pixels in one exceptional tile lie exactly at a nearest-neighbour half-pixel decision boundary and differ between floating-point implementations; this tie is recorded rather than treated as evidence of a substantive mapping error. The largest relative difference between recorded pixel area and a separate ellipsoidal midpoint calculation is below $5\times10^{-7}$.
+
+\section{Problem 1: Recognition Plan and Evaluation}
+\subsection{Candidate models}
+The first comparison will use an unfiltered SAR intensity baseline, a supervised model using the four optical channels and SAR, and a spatial segmentation model if resources permit. The exact model definitions and tuned parameters will be added after implementation. Filtering will be assessed as an optional ablation on the same partition. The nine repaired tiles will be retained in the principal dataset and excluded in a sensitivity comparison. No model score is available at the time of this draft.
+
+\subsection{Evaluation protocol}
+All pixel metrics are computed only where the validity mask is true. We will report precision, recall, Dice/F1, and intersection-over-union for the target class. For each nonempty tile, the predicted and reference target areas are
+\begin{equation}
+ \widehat A=\sum_i a_i v_i\widehat y_i,\qquad A=\sum_i a_i v_i y_i,
+\end{equation}
+where $a_i$ is ground pixel area, $v_i$ the valid mask, and $y_i$ the binary label. Absolute area error is $|\widehat A-A|$; relative area error is $|\widehat A-A|/A$ only when $A>0$. Empty-label tiles contribute to false-positive and aggregate area statistics, but have no per-tile relative area error. Spatial overlap and area error will be reported together because false positives and false negatives can cancel in an area sum.
+
+\subsection{Results pending}
+The following results will be inserted only after the models have been run on the fixed holdout: model-wise pixel metrics, per-tile and aggregate area errors, examples of false positives and false negatives, an ablation for optical information and optional filtering, and a sensitivity comparison excluding repaired tiles. If independent land-cover information becomes available, errors will also be stratified by land-cover type. The meaning of label 1 must be resolved before the estimated target area is described as \emph{newly inundated area}.
+
+\section{Problems 2--5: Work Remaining}
+Problem 2 will be designed from the measured error modes of Problem 1, then tested for incremental improvement in area and spatial metrics. Its intensity thresholds and uncertainty analysis will be specified separately from the pixel classification threshold. Problem 3 requires target-region imagery and an explicit assessment of transfer from the supplied GF-3-style SAR values to any different sensor or polarization. Problems 4 and 5 require population, facilities, roads, resources, and decision-time assumptions. These parts are not yet solved and are not presented as results.
+
+\section{Conclusions at the Current Stage}
+The supplied triplets have been converted into a common-grid modelling dataset with explicit validity masks and documented exceptional tiles. A numeric audit supports the reproducibility of this preparation. Recognition accuracy, newly inundated area, disaster intensity, and rescue allocations remain unknown pending model runs and independent evidence. The retained tile partition supports a consistent held-out-tile comparison while preserving the disclosed spatial-contact limitation.
+
+\begin{thebibliography}{9}
+\bibitem{problem} Organizing Committee of the APMCM, ``2026 APMCM Problem A: Flood Disaster Assessment and Emergency Rescue Optimization Based on Image Recognition,'' contest problem statement, 2026.
+\bibitem{rules} Organizing Committee of the APMCM, ``2026 APMCM Essay format and submission specifications,'' 2026.
+\end{thebibliography}
+
+\appendix
+\section{Reproducibility Files}
+The preprocessing program is \texttt{problem1/pipeline\_v2.py}; the modelling loader is \texttt{problem1/dataset.py}; the original audit is \texttt{problem1/validate\_dataset\_v2.py}; and the independent acceptance record is \texttt{problem1/acceptance\_review\_v2.json}. The principal data are stored in \texttt{problem1/dataset\_v2/tiles}. Python, NumPy, SciPy, and tifffile were used. The final submission appendix should include the names and source code of all software actually used for completed model experiments, as required by the contest format [2].
+\end{document}

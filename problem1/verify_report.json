@@ -1,0 +1,218 @@
+{
+  "n_groups": 1000,
+  "all_label_bytes_identical": true,
+  "all_shape_ok": true,
+  "all_geotiff_metadata_equal": true,
+  "all_optical_values_unchanged": true,
+  "all_sar_actually_filtered": true,
+  "nan_counts_unique": [
+    0
+  ],
+  "src_raster_type_values": [
+    1
+  ],
+  "sar_zero_pixels_total": 30210,
+  "sar_images_with_zero_pixels": 74,
+  "worst_zero_sample": {
+    "zeros": 3328,
+    "id": "0455"
+  },
+  "resolution_worst5": [
+    {
+      "id": "0455",
+      "rel_diff": 0.05322206556776347
+    },
+    {
+      "id": "0404",
+      "rel_diff": 0.05322206556776347
+    },
+    {
+      "id": "0352",
+      "rel_diff": 0.05322206556776347
+    },
+    {
+      "id": "0301",
+      "rel_diff": 0.05322206556776347
+    },
+    {
+      "id": "0250",
+      "rel_diff": 0.05322206556776347
+    }
+  ],
+  "unique_pixel_scales": [
+    [
+      8.3e-05,
+      8.3e-05,
+      0.0
+    ]
+  ],
+  "n_unique_pixel_scales": 1,
+  "sample0001_georef": {
+    "before*": {
+      "pixel_scale": [
+        8.332999999999258e-05,
+        8.333000000000645e-05,
+        0.0
+      ],
+      "tiepoint": [
+        0.0,
+        0.0,
+        0.0,
+        116.14498148999999,
+        28.64418995,
+        0.0
+      ],
+      "raster_type": 1,
+      "shape": [
+        256,
+        256,
+        4
+      ],
+      "crs_keys": {
+        "GTModelTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "ProjectedCSTypeGeoKey": null,
+        "GTRasterTypeGeoKey": 1
+      }
+    },
+    "after*": {
+      "pixel_scale": [
+        8.332999999999258e-05,
+        8.332999999999258e-05,
+        0.0
+      ],
+      "tiepoint": [
+        0.0,
+        0.0,
+        0.0,
+        116.14502068,
+        28.644187520000006,
+        0.0
+      ],
+      "raster_type": 1,
+      "shape": [
+        256,
+        256
+      ],
+      "crs_keys": {
+        "GTModelTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "ProjectedCSTypeGeoKey": null,
+        "GTRasterTypeGeoKey": 1
+      }
+    },
+    "label*": {
+      "pixel_scale": [
+        8.334887425759385e-05,
+        8.334887425760772e-05,
+        0.0
+      ],
+      "tiepoint": [
+        0.0,
+        0.0,
+        0.0,
+        116.14501552839118,
+        28.644192950982994,
+        0.0
+      ],
+      "raster_type": 1,
+      "shape": [
+        256,
+        256
+      ],
+      "crs_keys": {
+        "GTModelTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 32767,
+        "ProjectedCSTypeGeoKey": null,
+        "GTRasterTypeGeoKey": 1
+      }
+    }
+  },
+  "label_grid_offsets": {
+    "before*": {
+      "index_of_label_px0": [
+        0.40859028344843906,
+        -0.035899986378201354
+      ],
+      "index_of_label_px255": [
+        255.46634782203188,
+        255.0218575522054
+      ]
+    },
+    "after*": {
+      "index_of_label_px0": [
+        -0.061708528619593916,
+        -0.06506115276480262
+      ],
+      "index_of_label_px255": [
+        254.99604900996385,
+        254.99269638586128
+      ]
+    }
+  },
+  "npz": {
+    "keys": [
+      "before",
+      "after",
+      "label",
+      "valid_mask"
+    ],
+    "valid_fraction": 0.98443603515625,
+    "invalid_total": 1020,
+    "invalid_on_1px_border": 0,
+    "invalid_by_edge": {
+      "top": 256,
+      "bottom": 256,
+      "left": 256,
+      "right": 256
+    },
+    "nan_in_aligned_sar": 511,
+    "nan_in_aligned_optical": 3064,
+    "label_pixels_lost": 156
+  },
+  "lee_filter": {
+    "0001": {
+      "enl_src": 4.31,
+      "enl_after_current_filter": 5.08,
+      "mean_k_current": 0.13,
+      "mean_k_enl_based": 0.037,
+      "rmse_current_vs_enlB": 3.92,
+      "std_src": 70.56,
+      "std_current": 65.01,
+      "std_enlB": 64.3,
+      "p99_shift": 35.3
+    },
+    "0500": {
+      "enl_src": 3.14,
+      "enl_after_current_filter": 4.37,
+      "mean_k_current": 0.219,
+      "mean_k_enl_based": 0.099,
+      "rmse_current_vs_enlB": 5.7,
+      "std_src": 43.5,
+      "std_current": 36.97,
+      "std_enlB": 34.83,
+      "p99_shift": 24.69
+    },
+    "0900": {
+      "enl_src": 4.17,
+      "enl_after_current_filter": 6.79,
+      "mean_k_current": 0.299,
+      "mean_k_enl_based": 0.109,
+      "rmse_current_vs_enlB": 6.61,
+      "std_src": 37.14,
+      "std_current": 29.22,
+      "std_enlB": 25.87,
+      "p99_shift": 21.23
+    }
+  },
+  "label_semantics": {
+    "pixels": 3932160,
+    "label_fraction": 0.1619,
+    "preexisting_water_fraction": 0.0729,
+    "P(prewater|label)": 0.0277,
+    "P(label|prewater)": 0.0614,
+    "P(darkSAR|label)": 0.6926,
+    "P(label|darkSAR)": 0.4445,
+    "iou_label_darkSAR": 0.3712
+  }
+}
