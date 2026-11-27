@@ -1,0 +1,135 @@
+{
+  "protocol": {
+    "features": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "rel_water",
+      "rel_veg",
+      "B3-B4",
+      "sar",
+      "sar_mean3",
+      "sar_std3",
+      "sar_mean7",
+      "sar_std7",
+      "sar_minus_mean7",
+      "B4_mean5",
+      "B4_std5",
+      "B2_mean5"
+    ],
+    "fit_on": "train",
+    "threshold_on": "val (pooled pixel F1)",
+    "test_used_for_selection": false,
+    "boosting": "150 Newton rounds, depth 8, lr 0.1, row 0.8 / col 0.6, L2 on leaves"
+  },
+  "model": {
+    "training_pixels": 193800,
+    "positive_rate": 0.2271
+  },
+  "feature_importance": {
+    "B1": 0.0329,
+    "B2": 0.0213,
+    "B3": 0.0793,
+    "B4": 0.0193,
+    "rel_water": 0.0841,
+    "rel_veg": 0.0205,
+    "B3-B4": 0.0173,
+    "sar": 0.0413,
+    "sar_mean3": 0.0802,
+    "sar_std3": 0.0167,
+    "sar_mean7": 0.3156,
+    "sar_std7": 0.1242,
+    "sar_minus_mean7": 0.0075,
+    "B4_mean5": 0.0641,
+    "B4_std5": 0.0183,
+    "B2_mean5": 0.0573
+  },
+  "val": {
+    "selected": {
+      "p": 0.88,
+      "f1": 0.8873367791077258,
+      "precision": 0.9303802432815401,
+      "recall": 0.8480999610919873
+    }
+  },
+  "test": {
+    "pixel": {
+      "tp": 722742,
+      "fp": 39965,
+      "fn": 208410,
+      "tn": 7548563,
+      "precision": 0.9476011102559698,
+      "recall": 0.7761804732202691,
+      "f1": 0.8533673700113173,
+      "iou": 0.7442378209834655,
+      "dice": 0.8533673700113173
+    },
+    "area": {
+      "sum_true_km2": 70.0626954972186,
+      "sum_pred_km2": 57.38643006376947,
+      "sum_signed_error_km2": -12.676265433449133,
+      "sum_absolute_error_km2": 14.165366606808645,
+      "mean_relative_error": 0.07343619061228243,
+      "median_absolute_relative_error": 0.4051907267543812,
+      "n_tiles_scored_for_relative": 128,
+      "n_empty_truth_tiles": 2,
+      "empty_tile_predicted_area_km2": 0.048834958815296696,
+      "empty_tiles_with_any_false_positive": 2,
+      "sum_pred_soft_km2": 57.38643006376947,
+      "sum_signed_error_soft_km2": -12.676265433449133,
+      "pooled_relative_error_soft": -0.18092745852109507,
+      "median_absolute_relative_error_soft": 0.4051907267543812,
+      "empty_tile_predicted_soft_km2": 0.048834958815296696,
+      "pooled_relative_error": -0.18092745852109507
+    },
+    "lines": [
+      "all               n= 130 (empty  2, repaired 1)  IoU=0.7442 F1=0.8534 P=0.9476 R=0.7762  dA=-12.676 km2 (|dA|=14.165)  rel_pooled=-0.1809 (soft -0.1809) rel_median_abs=0.4052",
+      "exclude_repaired  n= 129 (empty  2, repaired 0)  IoU=0.7449 F1=0.8538 P=0.9476 R=0.7769  dA=-12.613 km2 (|dA|=14.102)  rel_pooled=-0.1802 (soft -0.1802) rel_median_abs=0.4037",
+      "repaired_only     n=   1 (empty  0, repaired 1)  IoU=0.1157 F1=0.2074 P=0.8125 R=0.1189  dA=-0.063 km2 (|dA|=0.063)  rel_pooled=-0.8537 (soft -0.8537) rel_median_abs=0.8537",
+      "sensitivity flagged=True  deltas_excl={iou: +0.0007, f1: +0.0004, precision: +0.0000, recall: +0.0007, relative_area_error_abs: +0.0073}",
+      "  repaired-vs-rest (tiles with truth only, n=1) deltas=iou: -0.6297, f1: -0.6467, precision: -0.1359, recall: -0.6580",
+      "  excluding the repaired tiles also drops 0 empty-label tile(s): quote both sets"
+    ],
+    "sensitivity_flagged": true
+  },
+  "val_in_sample": {
+    "pixel": {
+      "tp": 913318,
+      "fp": 68343,
+      "fn": 163581,
+      "tn": 7505510,
+      "precision": 0.9303802432815401,
+      "recall": 0.8480999610919873,
+      "f1": 0.8873367791077258,
+      "iou": 0.7974890896421891,
+      "dice": 0.8873367791077258
+    },
+    "area": {
+      "sum_true_km2": 80.59896852283232,
+      "sum_pred_km2": 73.47036346187569,
+      "sum_signed_error_km2": -7.128605060956629,
+      "sum_absolute_error_km2": 10.257432126456134,
+      "mean_relative_error": -0.012986034275443878,
+      "median_absolute_relative_error": 0.33045737331710956,
+      "n_tiles_scored_for_relative": 130,
+      "n_empty_truth_tiles": 2,
+      "empty_tile_predicted_area_km2": 0.02044374122408087,
+      "empty_tiles_with_any_false_positive": 1,
+      "sum_pred_soft_km2": 73.47036346187569,
+      "sum_signed_error_soft_km2": -7.128605060956629,
+      "pooled_relative_error_soft": -0.08844536340359266,
+      "median_absolute_relative_error_soft": 0.33045737331710956,
+      "empty_tile_predicted_soft_km2": 0.02044374122408087,
+      "pooled_relative_error": -0.08844536340359266
+    }
+  },
+  "vs_random_forest": {
+    "rf_iou": 0.6852109454695879,
+    "gbdt_iou": 0.7442378209834655,
+    "rf_f1": 0.8132049549187474,
+    "gbdt_f1": 0.8533673700113173,
+    "rf_area": -0.2631313478425978,
+    "gbdt_area": -0.18092745852109507
+  }
+}
