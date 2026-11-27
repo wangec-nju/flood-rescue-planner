@@ -1,4 +1,16 @@
+# Python
 __pycache__/
 *.py[cod]
 .venv/
+.ipynb_checkpoints/
+
+# 竞赛原始附件（团队自备，不入库）
 paired_dataset/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# 打包产物与临时日志：影像本体走 scripts/export_tiles.ps1 + Release/网盘，不进 git
+*.zip
+*.log

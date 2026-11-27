@@ -86,9 +86,9 @@
     ]
   },
   "split": {
-    "train": 623,
-    "val": 129,
-    "test": 181
+    "train": 646,
+    "val": 132,
+    "test": 130
   },
-  "split_buffer_excluded": 67
+  "split_buffer_excluded": 92
 }

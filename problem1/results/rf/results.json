@@ -1,0 +1,436 @@
+{
+  "protocol": {
+    "features": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "rel_water",
+      "rel_veg",
+      "B3-B4",
+      "sar",
+      "sar_mean3",
+      "sar_std3",
+      "sar_mean7",
+      "sar_std7",
+      "sar_minus_mean7",
+      "B4_mean5",
+      "B4_std5",
+      "B2_mean5"
+    ],
+    "inputs": "optical bands + SAR + local statistics",
+    "fit_on": "train",
+    "threshold_on": "val (pooled pixel F1)",
+    "test_used_for_selection": false
+  },
+  "forest": {
+    "n_trees": 40,
+    "max_depth": 12,
+    "min_samples_leaf": 25,
+    "n_bins": 64,
+    "feature_fraction": 0.6,
+    "training_pixels": 193800,
+    "positive_rate": 0.2271
+  },
+  "feature_importance": {
+    "B1": 0.0184,
+    "B2": 0.0262,
+    "B3": 0.0597,
+    "B4": 0.0267,
+    "rel_water": 0.081,
+    "rel_veg": 0.0151,
+    "B3-B4": 0.0125,
+    "sar": 0.0537,
+    "sar_mean3": 0.0764,
+    "sar_std3": 0.0165,
+    "sar_mean7": 0.3228,
+    "sar_std7": 0.135,
+    "sar_minus_mean7": 0.0036,
+    "B4_mean5": 0.0643,
+    "B4_std5": 0.0106,
+    "B2_mean5": 0.0776
+  },
+  "val": {
+    "selected": {
+      "p": 0.8,
+      "f1": 0.8659424402186806,
+      "precision": 0.9107236172048387,
+      "recall": 0.8253587383775081
+    },
+    "sweep": {
+      "0.1": {
+        "tp": 1070907,
+        "fp": 2839559,
+        "fn": 5992
+      },
+      "0.12": {
+        "tp": 1068874,
+        "fp": 2498562,
+        "fn": 8025
+      },
+      "0.14": {
+        "tp": 1066539,
+        "fp": 2211384,
+        "fn": 10360
+      },
+      "0.16": {
+        "tp": 1063854,
+        "fp": 1963935,
+        "fn": 13045
+      },
+      "0.18": {
+        "tp": 1060696,
+        "fp": 1747235,
+        "fn": 16203
+      },
+      "0.2": {
+        "tp": 1057317,
+        "fp": 1559889,
+        "fn": 19582
+      },
+      "0.22": {
+        "tp": 1053552,
+        "fp": 1397764,
+        "fn": 23347
+      },
+      "0.24": {
+        "tp": 1049690,
+        "fp": 1259503,
+        "fn": 27209
+      },
+      "0.26": {
+        "tp": 1045620,
+        "fp": 1139867,
+        "fn": 31279
+      },
+      "0.28": {
+        "tp": 1041305,
+        "fp": 1035387,
+        "fn": 35594
+      },
+      "0.3": {
+        "tp": 1036952,
+        "fp": 942291,
+        "fn": 39947
+      },
+      "0.32": {
+        "tp": 1032405,
+        "fp": 859090,
+        "fn": 44494
+      },
+      "0.34": {
+        "tp": 1027917,
+        "fp": 785919,
+        "fn": 48982
+      },
+      "0.36": {
+        "tp": 1023408,
+        "fp": 720904,
+        "fn": 53491
+      },
+      "0.38": {
+        "tp": 1018853,
+        "fp": 662970,
+        "fn": 58046
+      },
+      "0.4": {
+        "tp": 1014278,
+        "fp": 610683,
+        "fn": 62621
+      },
+      "0.42": {
+        "tp": 1009636,
+        "fp": 562822,
+        "fn": 67263
+      },
+      "0.44": {
+        "tp": 1004596,
+        "fp": 519134,
+        "fn": 72303
+      },
+      "0.46": {
+        "tp": 999495,
+        "fp": 479026,
+        "fn": 77404
+      },
+      "0.48": {
+        "tp": 994023,
+        "fp": 441857,
+        "fn": 82876
+      },
+      "0.5": {
+        "tp": 988323,
+        "fp": 408135,
+        "fn": 88576
+      },
+      "0.52": {
+        "tp": 982910,
+        "fp": 377120,
+        "fn": 93989
+      },
+      "0.54": {
+        "tp": 977263,
+        "fp": 348463,
+        "fn": 99636
+      },
+      "0.56": {
+        "tp": 971541,
+        "fp": 321678,
+        "fn": 105358
+      },
+      "0.58": {
+        "tp": 965730,
+        "fp": 296665,
+        "fn": 111169
+      },
+      "0.6": {
+        "tp": 959977,
+        "fp": 273128,
+        "fn": 116922
+      },
+      "0.62": {
+        "tp": 954043,
+        "fp": 250893,
+        "fn": 122856
+      },
+      "0.64": {
+        "tp": 947927,
+        "fp": 229477,
+        "fn": 128972
+      },
+      "0.66": {
+        "tp": 941693,
+        "fp": 209074,
+        "fn": 135206
+      },
+      "0.68": {
+        "tp": 935292,
+        "fp": 188929,
+        "fn": 141607
+      },
+      "0.7": {
+        "tp": 928519,
+        "fp": 168671,
+        "fn": 148380
+      },
+      "0.72": {
+        "tp": 921470,
+        "fp": 150018,
+        "fn": 155429
+      },
+      "0.74": {
+        "tp": 914054,
+        "fp": 132510,
+        "fn": 162845
+      },
+      "0.76": {
+        "tp": 906395,
+        "fp": 116469,
+        "fn": 170504
+      },
+      "0.78": {
+        "tp": 897702,
+        "fp": 101374,
+        "fn": 179197
+      },
+      "0.8": {
+        "tp": 888828,
+        "fp": 87130,
+        "fn": 188071
+      },
+      "0.82": {
+        "tp": 878379,
+        "fp": 73469,
+        "fn": 198520
+      },
+      "0.84": {
+        "tp": 866373,
+        "fp": 59855,
+        "fn": 210526
+      },
+      "0.86": {
+        "tp": 853209,
+        "fp": 47121,
+        "fn": 223690
+      },
+      "0.88": {
+        "tp": 837867,
+        "fp": 36504,
+        "fn": 239032
+      },
+      "0.9": {
+        "tp": 819279,
+        "fp": 27717,
+        "fn": 257620
+      }
+    }
+  },
+  "test": {
+    "pixel": {
+      "tp": 657599,
+      "fp": 28551,
+      "fn": 273553,
+      "tn": 7559977,
+      "precision": 0.9583895649639291,
+      "recall": 0.7062208962661306,
+      "f1": 0.8132049549187474,
+      "iou": 0.6852109454695879,
+      "dice": 0.8132049549187474
+    },
+    "area": {
+      "sum_true_km2": 70.0626954972186,
+      "sum_pred_km2": 51.62700399754996,
+      "sum_signed_error_km2": -18.43569149966864,
+      "sum_absolute_error_km2": 19.259925812464317,
+      "mean_relative_error": -0.20002065593113183,
+      "median_absolute_relative_error": 0.548056319280789,
+      "n_tiles_scored_for_relative": 128,
+      "n_empty_truth_tiles": 2,
+      "empty_tile_predicted_area_km2": 0.03591247740571049,
+      "empty_tiles_with_any_false_positive": 2,
+      "pooled_relative_error": -0.2631313478425978
+    },
+    "boundary_note": "computed in the comparison below via metrics.py only",
+    "lines": [
+      "all               n= 130 (empty  2, repaired 1)  IoU=0.6852 F1=0.8132 P=0.9584 R=0.7062  dA=-18.436 km2 (|dA|=19.260)  rel_pooled=-0.2631 rel_median_abs=0.5481",
+      "exclude_repaired  n= 129 (empty  2, repaired 0)  IoU=0.6859 F1=0.8137 P=0.9584 R=0.7069  dA=-18.365 km2 (|dA|=19.189)  rel_pooled=-0.2624 rel_median_abs=0.5476",
+      "repaired_only     n=   1 (empty  0, repaired 1)  IoU=0.0342 F1=0.0662 P=0.7907 R=0.0346  dA=-0.071 km2 (|dA|=0.071)  rel_pooled=-0.9563 rel_median_abs=0.9563",
+      "sensitivity flagged=True  deltas_excl={iou: +0.0007, f1: +0.0005, precision: +0.0000, recall: +0.0007, relative_area_error_abs: -0.0060}",
+      "  repaired-vs-rest (tiles with truth only, n=1) deltas=iou: -0.6520, f1: -0.7477, precision: -0.1684, recall: -0.6724",
+      "  excluding the repaired tiles also drops 0 empty-label tile(s): quote both sets"
+    ],
+    "sensitivity_flagged": true
+  },
+  "comparison_test": {
+    "step1_sar_threshold": {
+      "pixel": {
+        "tp": 603606,
+        "fp": 595981,
+        "fn": 327546,
+        "precision": 0.5031781771559711,
+        "recall": 0.6482357338007114,
+        "f1": 0.5665696267820695,
+        "iou": 0.3952543753556501
+      },
+      "area": {
+        "sum_true_km2": 70.0626954972186,
+        "sum_pred_km2": 90.22354406500263,
+        "pooled_relative_error": 0.2877543951843016,
+        "median_absolute_relative_error": 0.6977477921806,
+        "empty_tile_predicted_area_km2": 5.036311737268614,
+        "empty_tiles_with_any_false_positive": 2
+      },
+      "sensitivity": {
+        "delta_excluding_repaired": {
+          "iou": 0.00023177375056310234,
+          "f1": 0.00023807583757440298,
+          "precision": -1.4071312858465745e-05,
+          "recall": 0.0006470486643916917,
+          "relative_area_error_abs": 0.1203943374419314
+        },
+        "flagged": true,
+        "thresholds": {
+          "iou": 0.02,
+          "f1": 0.02,
+          "precision": 0.02,
+          "recall": 0.02,
+          "relative_area_error_abs": 0.05
+        },
+        "n_empty_lost_by_excluding": 0,
+        "delta_repaired_vs_rest": {
+          "iou": -0.37714426323600925,
+          "f1": -0.514777976461685,
+          "precision": 0.4144218375636711,
+          "recall": -0.6122974166114445
+        },
+        "n_repaired_with_truth": 1,
+        "note": "flagged means the headline conclusion moves when the repaired tiles are isolated or removed, so the repair assumption must be discussed separately instead of reporting only the better subset"
+      }
+    },
+    "step2_minus_prewater": {
+      "pixel": {
+        "tp": 582955,
+        "fp": 62746,
+        "fn": 348197,
+        "precision": 0.9028249917531489,
+        "recall": 0.6260578294413801,
+        "f1": 0.7393904187644631,
+        "iou": 0.5865340306550572
+      },
+      "area": {
+        "sum_true_km2": 70.0626954972186,
+        "sum_pred_km2": 48.579282636611836,
+        "pooled_relative_error": -0.3066312637294925,
+        "median_absolute_relative_error": 0.7667192999373222,
+        "empty_tile_predicted_area_km2": 0.04079597328724016,
+        "empty_tiles_with_any_false_positive": 2
+      },
+      "sensitivity": {
+        "delta_excluding_repaired": {
+          "iou": 0.0005476169817448806,
+          "f1": 0.00043496893500272193,
+          "precision": -3.7188349527594866e-06,
+          "recall": 0.0006257373981585213,
+          "relative_area_error_abs": 0.008747448862407803
+        },
+        "flagged": true,
+        "thresholds": {
+          "iou": 0.02,
+          "f1": 0.02,
+          "precision": 0.02,
+          "recall": 0.02,
+          "relative_area_error_abs": 0.05
+        },
+        "n_empty_lost_by_excluding": 0,
+        "delta_repaired_vs_rest": {
+          "iou": -0.5528851175074959,
+          "f1": -0.6733483139073947,
+          "precision": 0.06784739388568428,
+          "recall": -0.5921307213110834
+        },
+        "n_repaired_with_truth": 1,
+        "note": "flagged means the headline conclusion moves when the repaired tiles are isolated or removed, so the repair assumption must be discussed separately instead of reporting only the better subset"
+      }
+    },
+    "step3_random_forest": {
+      "pixel": {
+        "tp": 657599,
+        "fp": 28551,
+        "fn": 273553,
+        "precision": 0.9583895649639291,
+        "recall": 0.7062208962661306,
+        "f1": 0.8132049549187474,
+        "iou": 0.6852109454695879
+      },
+      "area": {
+        "sum_true_km2": 70.0626954972186,
+        "sum_pred_km2": 51.62700399754996,
+        "sum_signed_error_km2": -18.43569149966864,
+        "pooled_relative_error": -0.2631313478425978,
+        "median_absolute_relative_error": 0.548056319280789,
+        "empty_tile_predicted_area_km2": 0.03591247740571049
+      },
+      "sensitivity_flagged": true
+    }
+  },
+  "val_in_sample": {
+    "pixel": {
+      "tp": 888828,
+      "fp": 87130,
+      "fn": 188071,
+      "precision": 0.9107236172048387,
+      "recall": 0.8253587383775081,
+      "f1": 0.8659424402186806,
+      "iou": 0.7635789142710362
+    },
+    "area": {
+      "sum_true_km2": 80.59896852283232,
+      "sum_pred_km2": 73.04075719648371,
+      "sum_signed_error_km2": -7.558211326348613,
+      "pooled_relative_error": -0.09377553416465248,
+      "median_absolute_relative_error": 0.33319169011598054,
+      "empty_tile_predicted_area_km2": 0.018038595197718416
+    },
+    "sensitivity_flagged": true
+  }
+}

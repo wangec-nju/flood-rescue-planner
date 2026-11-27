@@ -53,22 +53,27 @@
     {
       "check": "splits are disjoint",
       "pass": true,
-      "detail": "933 assigned, 933 unique"
+      "detail": "908 assigned, 908 unique"
     },
     {
       "check": "buffer tiles are excluded from every split",
       "pass": true,
-      "detail": "67 buffer tiles"
+      "detail": "92 buffer tiles"
     },
     {
-      "check": "lattice-index adjacency diagnostic only",
+      "check": "no shared edge between tiles of different splits",
       "pass": true,
-      "detail": "0 of 1545 index-adjacent pairs; geographic contacts checked separately"
+      "detail": "0 edge contacts; 1586 within-split edges, 1 corner contacts (not leakage), 0 overlaps"
     },
     {
-      "check": "no area overlap between splits",
+      "check": "no area overlap between tiles of different splits",
       "pass": true,
-      "detail": "0 overlapping pairs; 86 shared edges and 169 corner contacts retained"
+      "detail": "0 overlapping pairs"
+    },
+    {
+      "check": "cross-split tiles with no boundary contact keep a positive gap",
+      "pass": true,
+      "detail": "minimum cross-split gap 2088.4 m, closest pair ('0238', '0186', 'train', 'test')"
     },
     {
       "check": "optical water proxy overlaps few labelled pixels (semantic clue only)",
@@ -104,9 +109,9 @@
     "definition": "pre-existing water = (green-nir)/(green+nir) > 0.1 on the pre-disaster optical, masked by valid"
   },
   "split_sizes": {
-    "train": 623,
-    "val": 129,
-    "test": 181
+    "train": 646,
+    "val": 132,
+    "test": 130
   },
   "failed": []
 }

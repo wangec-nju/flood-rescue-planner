@@ -14,8 +14,9 @@ import pipeline_v2 as P
 rows = []
 with (P.OUT / 'index.csv').open(encoding='utf-8', newline='') as f:
     for r in csv.DictReader(f):
-        for k in ('lon_center', 'lat_center', 'label_frac_of_valid',
-                  'tile_area_km2', 'valid_fraction', 'pixel_area_m2'):
+        for k in ('lon_center', 'lat_center', 'label_frac_of_valid', 'tile_area_km2',
+                  'valid_fraction', 'pixel_area_m2', 'lon_min', 'lon_max',
+                  'lat_min', 'lat_max'):
             r[k] = float(r[k])
         rows.append(dict(r))
 

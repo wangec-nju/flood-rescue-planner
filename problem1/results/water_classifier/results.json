@@ -1,0 +1,320 @@
+{
+  "feature_effect_sizes": {
+    "B1": -0.194,
+    "B2 (green)": -0.167,
+    "B3 (red)": -0.522,
+    "B4 (nir)": -0.919,
+    "rel. water index": 1.0,
+    "rel. veg. index": -0.829,
+    "B4 local mean": -0.902,
+    "B4 local std": -0.14,
+    "B2 local mean": -0.152,
+    "B4 minus local mean": -0.309,
+    "B3 minus B4": 0.838
+  },
+  "protocol": {
+    "inputs": "pre-disaster optical only (no SAR, no label at inference)",
+    "training_target": "sar<50.0 positive, sar>80.0 negative, both >2px from labelled inundation",
+    "fit_on": "train",
+    "p_threshold_on": "val (agreement with the proxy)",
+    "sar_threshold_for_step2": 36.0,
+    "test_used_for_selection": false,
+    "features": [
+      "B1",
+      "B2 (green)",
+      "B3 (red)",
+      "B4 (nir)",
+      "rel. water index",
+      "rel. veg. index",
+      "B4 local mean",
+      "B4 local std",
+      "B2 local mean",
+      "B4 minus local mean",
+      "B3 minus B4"
+    ]
+  },
+  "model": {
+    "coefficients_standardised": {
+      "B1": 0.0759,
+      "B2 (green)": 0.995,
+      "B3 (red)": -0.7866,
+      "B4 (nir)": -0.3477,
+      "rel. water index": 3.7898,
+      "rel. veg. index": 2.9088,
+      "B4 local mean": -0.3411,
+      "B4 local std": 0.194,
+      "B2 local mean": 0.029,
+      "B4 minus local mean": -0.1159,
+      "B3 minus B4": -0.1677
+    },
+    "intercept": 0.045675281307625715,
+    "l2": 1.0,
+    "loss": 83591.44721277336,
+    "converged": true,
+    "iterations": 54,
+    "n_training_pixels": 171029,
+    "positives": 81212,
+    "negatives": 89817
+  },
+  "val_agreement_with_proxy": {
+    "auc": 0.8732493472897821,
+    "selected": {
+      "p": 0.66,
+      "f1": 0.7440225353491174,
+      "precision": 0.8887964912947339,
+      "recall": 0.6398060438242485
+    }
+  },
+  "predicted_prewater": {
+    "val": {
+      "pre_water_km2": 67.58015826656069,
+      "label_km2": 80.59896852283231,
+      "mean_fraction_of_label_flagged_prewater": 0.1849233680064418,
+      "mean_b4_predicted_water": 70.9446060616623,
+      "mean_b4_land": 121.1357974463793
+    },
+    "test": {
+      "pre_water_km2": 88.37938466162889,
+      "label_km2": 70.06269549721863,
+      "mean_fraction_of_label_flagged_prewater": 0.05322688187781505,
+      "mean_b4_predicted_water": 46.961348453048416,
+      "mean_b4_land": 119.27439825312851
+    }
+  },
+  "step2_preview": {
+    "val": {
+      "step1": {
+        "pixel": {
+          "tp": 837588,
+          "fp": 688958,
+          "fn": 239311,
+          "precision": 0.548681795373346,
+          "recall": 0.7777776746008679,
+          "f1": 0.6434458957266238,
+          "iou": 0.47432379858618223
+        },
+        "area": {
+          "sum_true_km2": 80.59896852283232,
+          "sum_pred_km2": 114.25042012597066,
+          "pooled_relative_error": 0.4175171496593713,
+          "median_absolute_relative_error": 1.471284115508955,
+          "empty_tile_predicted_area_km2": 0.0,
+          "empty_tiles_with_any_false_positive": 0
+        },
+        "sensitivity": {
+          "delta_excluding_repaired": {
+            "iou": 7.376277346626825e-05,
+            "f1": 6.786717213225213e-05,
+            "precision": -8.231623147558764e-07,
+            "recall": 0.00020000919940654782,
+            "relative_area_error_abs": 0.0257706226559149
+          },
+          "flagged": true,
+          "thresholds": {
+            "iou": 0.02,
+            "f1": 0.02,
+            "precision": 0.02,
+            "recall": 0.02,
+            "relative_area_error_abs": 0.05
+          },
+          "n_empty_lost_by_excluding": 2,
+          "delta_repaired_vs_rest": {
+            "iou": -0.46026328574127395,
+            "f1": -0.6156391984388258,
+            "precision": 0.25131902778896875,
+            "recall": -0.7637932866371538
+          },
+          "n_repaired_with_truth": 1,
+          "note": "flagged means the headline conclusion moves when the repaired tiles are isolated or removed, so the repair assumption must be discussed separately instead of reporting only the better subset"
+        }
+      },
+      "step2": {
+        "pixel": {
+          "tp": 792187,
+          "fp": 97772,
+          "fn": 284712,
+          "precision": 0.8901387592012666,
+          "recall": 0.735618660617198,
+          "f1": 0.8055355292552894,
+          "iou": 0.674390531476473
+        },
+        "area": {
+          "sum_true_km2": 80.59896852283232,
+          "sum_pred_km2": 66.60229719192415,
+          "pooled_relative_error": -0.17365819423536608,
+          "median_absolute_relative_error": 0.3838728712588465,
+          "empty_tile_predicted_area_km2": 0.0,
+          "empty_tiles_with_any_false_positive": 0
+        },
+        "sensitivity": {
+          "delta_excluding_repaired": {
+            "iou": 0.00015938341544097234,
+            "f1": 0.00011368895323882189,
+            "precision": -3.7033709809897175e-07,
+            "recall": 0.00018989525736090584,
+            "relative_area_error_abs": 0.0094208401610332
+          },
+          "flagged": true,
+          "thresholds": {
+            "iou": 0.02,
+            "f1": 0.02,
+            "precision": 0.02,
+            "recall": 0.02,
+            "relative_area_error_abs": 0.05
+          },
+          "n_empty_lost_by_excluding": 2,
+          "delta_repaired_vs_rest": {
+            "iou": -0.6639116170195736,
+            "f1": -0.7845965866295809,
+            "precision": 0.10986161113583148,
+            "recall": -0.7251702580022186
+          },
+          "n_repaired_with_truth": 1,
+          "note": "flagged means the headline conclusion moves when the repaired tiles are isolated or removed, so the repair assumption must be discussed separately instead of reporting only the better subset"
+        }
+      },
+      "delta": {
+        "iou": 0.20006673289029075,
+        "f1": 0.16208963352866557,
+        "precision": 0.34145696382792057,
+        "recall": -0.042159013983669835,
+        "pooled_relative_error": -0.5911753438947374
+      },
+      "lines": {
+        "step1": [
+          "all               n= 132 (empty  2, repaired 3)  IoU=0.4743 F1=0.6434 P=0.5487 R=0.7778  dA=+33.651 km2 (|dA|=61.528)  rel_pooled=0.4175 rel_median_abs=1.4713",
+          "exclude_repaired  n= 129 (empty  0, repaired 0)  IoU=0.4744 F1=0.6435 P=0.5487 R=0.7780  dA=+33.672 km2 (|dA|=61.507)  rel_pooled=0.4179 rel_median_abs=1.4790",
+          "repaired_only     n=   3 (empty  2, repaired 3)  IoU=0.0141 F1=0.0279 P=0.8000 R=0.0142  dA=-0.021 km2 (|dA|=0.021)  rel_pooled=-0.9823 rel_median_abs=0.9823",
+          "sensitivity flagged=True  deltas_excl={iou: +0.0001, f1: +0.0001, precision: -0.0000, recall: +0.0002, relative_area_error_abs: +0.0258}",
+          "  repaired-vs-rest (tiles with truth only, n=1) deltas=iou: -0.4603, f1: -0.6156, precision: +0.2513, recall: -0.7638",
+          "  excluding the repaired tiles also drops 2 empty-label tile(s): quote both sets"
+        ],
+        "step2": [
+          "all               n= 132 (empty  2, repaired 3)  IoU=0.6744 F1=0.8055 P=0.8901 R=0.7356  dA=-13.997 km2 (|dA|=19.900)  rel_pooled=-0.1737 rel_median_abs=0.3839",
+          "exclude_repaired  n= 129 (empty  0, repaired 0)  IoU=0.6745 F1=0.8056 P=0.8901 R=0.7358  dA=-13.976 km2 (|dA|=19.879)  rel_pooled=-0.1734 rel_median_abs=0.3832",
+          "repaired_only     n=   3 (empty  2, repaired 3)  IoU=0.0106 F1=0.0211 P=1.0000 R=0.0106  dA=-0.021 km2 (|dA|=0.021)  rel_pooled=-0.9894 rel_median_abs=0.9894",
+          "sensitivity flagged=True  deltas_excl={iou: +0.0002, f1: +0.0001, precision: -0.0000, recall: +0.0002, relative_area_error_abs: +0.0094}",
+          "  repaired-vs-rest (tiles with truth only, n=1) deltas=iou: -0.6639, f1: -0.7846, precision: +0.1099, recall: -0.7252",
+          "  excluding the repaired tiles also drops 2 empty-label tile(s): quote both sets"
+        ]
+      }
+    },
+    "test": {
+      "step1": {
+        "pixel": {
+          "tp": 603606,
+          "fp": 595981,
+          "fn": 327546,
+          "precision": 0.5031781771559711,
+          "recall": 0.6482357338007114,
+          "f1": 0.5665696267820695,
+          "iou": 0.3952543753556501
+        },
+        "area": {
+          "sum_true_km2": 70.0626954972186,
+          "sum_pred_km2": 90.22354406500263,
+          "pooled_relative_error": 0.2877543951843016,
+          "median_absolute_relative_error": 0.6977477921806,
+          "empty_tile_predicted_area_km2": 5.036311737268614,
+          "empty_tiles_with_any_false_positive": 2
+        },
+        "sensitivity": {
+          "delta_excluding_repaired": {
+            "iou": 0.00023177375056310234,
+            "f1": 0.00023807583757440298,
+            "precision": -1.4071312858465745e-05,
+            "recall": 0.0006470486643916917,
+            "relative_area_error_abs": 0.1203943374419314
+          },
+          "flagged": true,
+          "thresholds": {
+            "iou": 0.02,
+            "f1": 0.02,
+            "precision": 0.02,
+            "recall": 0.02,
+            "relative_area_error_abs": 0.05
+          },
+          "n_empty_lost_by_excluding": 0,
+          "delta_repaired_vs_rest": {
+            "iou": -0.37714426323600925,
+            "f1": -0.514777976461685,
+            "precision": 0.4144218375636711,
+            "recall": -0.6122974166114445
+          },
+          "n_repaired_with_truth": 1,
+          "note": "flagged means the headline conclusion moves when the repaired tiles are isolated or removed, so the repair assumption must be discussed separately instead of reporting only the better subset"
+        }
+      },
+      "step2": {
+        "pixel": {
+          "tp": 582955,
+          "fp": 62746,
+          "fn": 348197,
+          "precision": 0.9028249917531489,
+          "recall": 0.6260578294413801,
+          "f1": 0.7393904187644631,
+          "iou": 0.5865340306550572
+        },
+        "area": {
+          "sum_true_km2": 70.0626954972186,
+          "sum_pred_km2": 48.579282636611836,
+          "pooled_relative_error": -0.3066312637294925,
+          "median_absolute_relative_error": 0.7667192999373222,
+          "empty_tile_predicted_area_km2": 0.04079597328724016,
+          "empty_tiles_with_any_false_positive": 2
+        },
+        "sensitivity": {
+          "delta_excluding_repaired": {
+            "iou": 0.0005476169817448806,
+            "f1": 0.00043496893500272193,
+            "precision": -3.7188349527594866e-06,
+            "recall": 0.0006257373981585213,
+            "relative_area_error_abs": 0.008747448862407803
+          },
+          "flagged": true,
+          "thresholds": {
+            "iou": 0.02,
+            "f1": 0.02,
+            "precision": 0.02,
+            "recall": 0.02,
+            "relative_area_error_abs": 0.05
+          },
+          "n_empty_lost_by_excluding": 0,
+          "delta_repaired_vs_rest": {
+            "iou": -0.5528851175074959,
+            "f1": -0.6733483139073947,
+            "precision": 0.06784739388568428,
+            "recall": -0.5921307213110834
+          },
+          "n_repaired_with_truth": 1,
+          "note": "flagged means the headline conclusion moves when the repaired tiles are isolated or removed, so the repair assumption must be discussed separately instead of reporting only the better subset"
+        }
+      },
+      "delta": {
+        "iou": 0.19127965529940705,
+        "f1": 0.17282079198239364,
+        "precision": 0.39964681459717777,
+        "recall": -0.022177904359331313,
+        "pooled_relative_error": -0.5943856589137941
+      },
+      "lines": {
+        "step1": [
+          "all               n= 130 (empty  2, repaired 1)  IoU=0.3953 F1=0.5666 P=0.5032 R=0.6482  dA=+20.161 km2 (|dA|=47.469)  rel_pooled=0.2878 rel_median_abs=0.6977",
+          "exclude_repaired  n= 129 (empty  2, repaired 0)  IoU=0.3955 F1=0.5668 P=0.5032 R=0.6489  dA=+20.232 km2 (|dA|=47.398)  rel_pooled=0.2891 rel_median_abs=0.6850",
+          "repaired_only     n=   1 (empty  0, repaired 1)  IoU=0.0365 F1=0.0705 P=0.9474 R=0.0366  dA=-0.071 km2 (|dA|=0.071)  rel_pooled=-0.9614 rel_median_abs=0.9614",
+          "sensitivity flagged=True  deltas_excl={iou: +0.0002, f1: +0.0002, precision: -0.0000, recall: +0.0006, relative_area_error_abs: +0.1204}",
+          "  repaired-vs-rest (tiles with truth only, n=1) deltas=iou: -0.3771, f1: -0.5148, precision: +0.4144, recall: -0.6123",
+          "  excluding the repaired tiles also drops 0 empty-label tile(s): quote both sets"
+        ],
+        "step2": [
+          "all               n= 130 (empty  2, repaired 1)  IoU=0.5865 F1=0.7394 P=0.9028 R=0.6261  dA=-21.483 km2 (|dA|=27.993)  rel_pooled=-0.3066 rel_median_abs=0.7667",
+          "exclude_repaired  n= 129 (empty  2, repaired 0)  IoU=0.5871 F1=0.7398 P=0.9028 R=0.6267  dA=-21.412 km2 (|dA|=27.921)  rel_pooled=-0.3059 rel_median_abs=0.7643",
+          "repaired_only     n=   1 (empty  0, repaired 1)  IoU=0.0345 F1=0.0667 P=0.9714 R=0.0346  dA=-0.071 km2 (|dA|=0.071)  rel_pooled=-0.9644 rel_median_abs=0.9644",
+          "sensitivity flagged=True  deltas_excl={iou: +0.0005, f1: +0.0004, precision: -0.0000, recall: +0.0006, relative_area_error_abs: +0.0087}",
+          "  repaired-vs-rest (tiles with truth only, n=1) deltas=iou: -0.5529, f1: -0.6733, precision: +0.0678, recall: -0.5921",
+          "  excluding the repaired tiles also drops 0 empty-label tile(s): quote both sets"
+        ]
+      }
+    }
+  }
+}

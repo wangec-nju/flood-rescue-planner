@@ -125,33 +125,11 @@ def main():
           not (set(splits['buffer_excluded']) & set(allids)),
           f'{len(splits["buffer_excluded"])} buffer tiles')
 
-    # Legacy lattice-index diagnostic; it does not establish geographic separation.
-    xs = sorted({round(float(r['lon_center']), 6) for r in index.values()})
-    ys = sorted({round(float(r['lat_center']), 6) for r in index.values()})
-    xi = {v: i for i, v in enumerate(xs)}
-    yi = {v: i for i, v in enumerate(ys)}
-
-    def cellidx(tid):
-        r = index[tid]
-        return (xi[round(float(r['lon_center']), 6)], yi[round(float(r['lat_center']), 6)])
-
-    owner = {}
-    for s in ('train', 'val', 'test'):
-        for t in ids[s]:
-            owner[cellidx(t)] = s
-    leaks, adjacent = 0, 0
-    for (cx, cy), s in owner.items():
-        for dx, dy in ((1, 0), (0, 1)):
-            other = owner.get((cx + dx, cy + dy))
-            if other is None:
-                continue
-            adjacent += 1
-            if other != s:
-                leaks += 1
-    check('lattice-index adjacency diagnostic only', leaks == 0,
-          f'{leaks} of {adjacent} index-adjacent pairs; geographic contacts checked separately')
-
-    # Read actual optical footprints to disclose contacts across split boundaries.
+    # ---- spatial separation, measured on the real footprints -----------------
+    # A lattice-index test is not enough: the tile centres sit on two sub-grids offset by
+    # half a tile, so index distance does not reflect geographic distance and an
+    # index-based buffer leaves real contacts. Everything below works in map units.
+    owner = {t: s for s in ('train', 'val', 'test') for t in ids[s]}
     bounds = {}
     for tid in allids:
         m = georef(next((SRC / tid).glob('before*')))
@@ -159,25 +137,44 @@ def main():
         x0 = tie[3] - tie[0] * scale[0]
         y0 = tie[4] + tie[1] * scale[1]
         bounds[tid] = (x0, y0 - 256 * scale[1], x0 + 256 * scale[0], y0)
-    shared_edge = corner = overlap = 0
+
+    TOL = 1e-9          # degrees; ~0.1 mm
+    overlap = shared_edge = corner = same_split_edges = 0
+    gap_min = float('inf')
+    worst = None
     for n, a in enumerate(allids):
         ax0, ay0, ax1, ay1 = bounds[a]
         for b in allids[n + 1:]:
-            if owner.get(cellidx(a)) == owner.get(cellidx(b)):
-                continue
             bx0, by0, bx1, by1 = bounds[b]
             ox = min(ax1, bx1) - max(ax0, bx0)
             oy = min(ay1, by1) - max(ay0, by0)
-            if ox > 1e-7 and oy > 1e-7:
+            if ox > TOL and oy > TOL:
                 overlap += 1
-            elif ox >= -1e-6 and oy >= -1e-6:
-                if max(ox, oy) > 1e-5:
-                    shared_edge += 1
-                else:
+                continue
+            if ox >= -TOL and oy >= -TOL:
+                if max(ox, oy) > TOL:
+                    if owner[a] == owner[b]:
+                        same_split_edges += 1
+                    else:
+                        shared_edge += 1
+                elif owner[a] != owner[b]:
                     corner += 1
-    check('no area overlap between splits', overlap == 0,
-          f'{overlap} overlapping pairs; {shared_edge} shared edges and {corner} corner contacts retained')
-    print(f'DISCLOSURE  cross-split contacts: {shared_edge} shared edges, {corner} corners')
+            if owner[a] != owner[b] and not (ox >= -TOL and oy >= -TOL):
+                # Corner-only contacts are disclosed separately: two tiles meeting at a
+                # point share no boundary, so they are not a leakage path.
+                gx = max(bx0 - ax1, ax0 - bx1, 0.0)
+                gy = max(by0 - ay1, ay0 - by1, 0.0)
+                gap = float(np.hypot(gx * 97900, gy * 110900))
+                if gap < gap_min:
+                    gap_min, worst = gap, (a, b, owner[a], owner[b])
+    check('no shared edge between tiles of different splits', shared_edge == 0,
+          f'{shared_edge} edge contacts; {same_split_edges} within-split edges, '
+          f'{corner} corner contacts (not leakage), {overlap} overlaps')
+    check('no area overlap between tiles of different splits', overlap == 0,
+          f'{overlap} overlapping pairs')
+    check('cross-split tiles with no boundary contact keep a positive gap', gap_min > 1.0,
+          f'minimum cross-split gap {gap_min:.1f} m'
+          + (f', closest pair {worst}' if worst else ''))
 
     # ---- label semantics, re-measured on the common grid (all tiles) --------
     p_pre_given_lab = sem['both'] / max(sem['label'], 1)

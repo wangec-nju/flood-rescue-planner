@@ -20,7 +20,7 @@ import json
 import sys
 import numpy as np
 import tifffile as tf
-from scipy.ndimage import map_coordinates, label as cclabel
+from scipy.ndimage import map_coordinates
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT.parent / 'paired_dataset'
@@ -32,7 +32,7 @@ FILL_VALUE = 0
 SCALE_TOL = 0.01
 WATER_THRESHOLD = 50          # stored value below which the SAR is dark, for QC only
 SPLIT_TARGET = (0.70, 0.15, 0.15)
-MAX_GROUP = 120
+MAX_GROUP = 150
 
 
 # ------------------------------------------------------------------ georeference
@@ -236,10 +236,14 @@ def build(force=False):
         sar_w = np.where(valid, sar < WATER_THRESHOLD, False)
 
         area_m2, lat = ground_pixel_area(opt_m, h, w)
+        _x0, _y0, _sx, _sy, _i0, _j0 = xy(opt_m)
+        _west, _north = _x0 - _i0 * _sx, _y0 + _j0 * _sy
         row = {
             'id': d.name, 'source_id': int(d.name) + 1000, 'height': h, 'width': w,
             'lat_center': round(lat, 6),
-            'lon_center': round(float(xy(opt_m)[0] + w / 2 * xy(opt_m)[2]), 6),
+            'lon_center': round(float(_west + w / 2 * _sx), 6),
+            'lon_min': round(float(_west), 9), 'lon_max': round(float(_west + w * _sx), 9),
+            'lat_min': round(float(_north - h * _sy), 9), 'lat_max': round(float(_north), 9),
             'pixel_area_m2': round(area_m2, 3),
             'tile_area_km2': round(area_m2 * h * w / 1e6, 4),
             'fill_pixels': int((~sar_valid).sum()),
@@ -306,64 +310,271 @@ def build(force=False):
 
 
 # ------------------------------------------------------------------------ split
+MAX_EMPTY_PER_GROUP = 4      # keep the all-zero-label tiles spread over the splits
+MAX_REPAIRED_PER_GROUP = 3   # so the 'exclude the repaired tiles' check has held-out data
+MAX_LABELLED_REPAIRED_PER_GROUP = 2   # only 5 repaired tiles carry any label; don't bury them
+SPLIT_WEIGHTS = {'tiles': 3.0, 'empty': 2.0, 'repaired': 2.0,
+                 'repaired_label': 3.0, 'label_frac': 1.0}
+CONTACT_TOL = 1e-9           # degrees; below this two footprints are treated as touching
+
+
+def _flag(value):
+    """Accept either 0/1 ints (build) or '0'/'1' strings (resplit from CSV)."""
+    return str(value).strip() in ('1', 'True', 'true')
+
+
+def footprint(r):
+    return (float(r['lon_min']), float(r['lat_min']),
+            float(r['lon_max']), float(r['lat_max']))
+
+
 def make_splits(rows, max_group=MAX_GROUP, target=SPLIT_TARGET):
-    xs = sorted({round(r['lon_center'], 6) for r in rows})
-    ys = sorted({round(r['lat_center'], 6) for r in rows})
-    xi = {v: i for i, v in enumerate(xs)}
-    yi = {v: i for i, v in enumerate(ys)}
-    gridc = np.zeros((len(ys), len(xs)), dtype=np.int16)
-    at = {}
-    for i, r in enumerate(rows):
-        gx, gy = xi[round(r['lon_center'], 6)], yi[round(r['lat_center'], 6)]
-        gridc[gy, gx] = i + 1
-        at[(gx, gy)] = r['id']
+    """Leakage-free spatial split built from real footprints.
 
-    comp, n = cclabel(gridc > 0, structure=np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]]))
-    dropped, groups = [], []
-    for k in range(1, n + 1):
-        cells = [(int(x), int(y)) for y, x in zip(*np.where(comp == k))]
-        groups.extend(bisect(cells, max_group, dropped))
-    groups = [g for g in groups if g]
-
-    counts = {0: 0, 1: 0, 2: 0}
+    Three things have to hold at once:
+      * no two tiles in different splits may share an edge (spatial leakage);
+      * each split needs empty-label tiles to measure false alarms on bare ground, and
+        repaired tiles so the 'exclude the repaired tiles' comparison has held-out data;
+      * the splits should carry a comparable labelled fraction, otherwise the area-error
+        metric depends on which region happened to land where.
+    Components are formed from footprint adjacency, cut along their longer axis with the
+    boundary band dropped as a buffer, and the assignment is then refined by local
+    search over the tile, empty, repaired and labelled-fraction targets.
+    """
+    ids = [r['id'] for r in rows]
+    box = {r['id']: footprint(r) for r in rows}
+    cx = {r['id']: 0.5 * (box[r['id']][0] + box[r['id']][2]) for r in rows}
+    cy = {r['id']: 0.5 * (box[r['id']][1] + box[r['id']][3]) for r in rows}
     lab_frac = {r['id']: float(r['label_frac_of_valid']) for r in rows}
-    info = [(g, len(g), float(np.mean([lab_frac[at[c]] for c in g]))) for g in groups]
+    is_empty = {r['id']: _flag(r['empty_label']) for r in rows}
+    is_rep = {r['id']: _flag(r['label_repaired']) for r in rows}
+    # Of the nine repaired tiles only five carry any label; those five are the only ones
+    # that can show whether the repair assumption matters, so they get their own cap.
+    is_lab_rep = {r['id']: (is_rep[r['id']] and not _flag(r['empty_label'])) for r in rows}
+    # Target ratios apply to the tiles that survive the buffer, not to all 1000: with
+    # 12% dropped, using the full count would cap train at ~0.6 and look unbalanced.
+    _assignable = None  # filled after the groups are known
+    n_tot = n_e = n_r = 0
+    mean_f = 0.0
 
-    # Two constraints at once: the tile count has to follow the target ratio, and the
-    # three splits must see a comparable mix of flood sizes (balancing on count alone
-    # left the test split with a wildly different labelled fraction, so the area-error
-    # metric would depend on which region happened to land there). Walking the groups
-    # in ascending labelled-fraction order and always filling the split furthest below
-    # target satisfies both: consecutive similar groups go to different splits while
-    # the global counts stay on target.
-    want = [t * sum(i[1] for i in info) for t in target]
+    # ---- components over footprint adjacency --------------------------------
+    parent = {i: i for i in ids}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    boxes = [box[i] for i in ids]
+    arr = np.array(boxes, dtype=np.float64)
+    dx = np.maximum(arr[:, None, 0] - arr[None, :, 2], arr[None, :, 0] - arr[:, None, 2])
+    dz = np.maximum(arr[:, None, 1] - arr[None, :, 3], arr[None, :, 1] - arr[:, None, 3])
+    adj = ((dx <= CONTACT_TOL) & (dz < -CONTACT_TOL)) | \
+          ((dz <= CONTACT_TOL) & (dx < -CONTACT_TOL))
+    iu, ju = np.where(np.triu(adj, 1))
+    for i, j in zip(iu, ju):
+        union(ids[i], ids[j])
+    comps = {}
+    for i in ids:
+        comps.setdefault(find(i), []).append(i)
+
+    # ---- bisect until the group is small and poor in specials ----------------
+    dropped = set()
+    groups = []
+    for cells in comps.values():
+        groups.extend(bisect_cells(cells, dropped, box, cx, cy,
+                                   is_empty, is_rep, max_group, is_lab_rep))
+
+    # ---- assignment ---------------------------------------------------------
+    assignable = [c for g in groups for c in g]
+    n_tot = len(assignable)
+    n_e = sum(1 for c in assignable if is_empty[c])
+    n_r = sum(1 for c in assignable if is_rep[c])
+    n_lr = sum(1 for c in assignable if is_lab_rep[c])
+    mean_f = float(np.mean([lab_frac[c] for c in assignable])) if assignable else 0.0
+
+    def tally(assign):
+        st = {}
+        for s in ('train', 'val', 'test'):
+            sel = [i for i, v in assign.items() if v == s]
+            st[s] = {'n': len(sel), 'e': sum(is_empty[i] for i in sel),
+                     'r': sum(is_rep[i] for i in sel),
+                     'lr': sum(is_lab_rep[i] for i in sel),
+                     'f': float(np.mean([lab_frac[i] for i in sel])) if sel else 0.0}
+        return st
+
+    def cost(st):
+        c = 0.0
+        for k, s in enumerate(('train', 'val', 'test')):
+            c += SPLIT_WEIGHTS['tiles'] * abs(st[s]['n'] - target[k] * n_tot) / max(target[k] * n_tot, 1)
+            c += SPLIT_WEIGHTS['empty'] * abs(st[s]['e'] - target[k] * n_e) / max(target[k] * n_e, 1)
+            c += SPLIT_WEIGHTS['repaired'] * abs(st[s]['r'] - target[k] * n_r) / max(target[k] * n_r, 1)
+            c += SPLIT_WEIGHTS['repaired_label'] * abs(st[s]['lr'] - desired_lr[k])
+            c += SPLIT_WEIGHTS['label_frac'] * abs(st[s]['f'] - mean_f) / max(mean_f, 1e-9)
+        return c
+
+    want = [t * n_tot for t in target]
+    # At least one labelled repaired tile in each held-out split: that is the only
+    # way the 'exclude the repaired tiles' comparison can be judged out of sample.
+    _per = max(1, int(round(target[1] * n_lr))) if n_lr >= 2 else 0
+    desired_lr = [max(0, n_lr - 2 * _per), _per, _per]
+    cnt = [0, 0, 0]
+    emp = [0, 0, 0]
+    rpr = [0, 0, 0]
+    g_lr = [0, 0, 0]
     assign = {}
-    for g, n, _ in sorted(info, key=lambda x: x[2]):
-        pick = max(range(3), key=lambda s: (want[s] - counts[s]) / max(want[s], 1.0))
-        for cell in g:
-            assign[at[cell]] = ('train', 'val', 'test')[pick]
-        counts[pick] += n
-    ids = {s: sorted(i for i, v in assign.items() if v == s) for s in ('train', 'val', 'test')}
-    return {'assign': assign, 'sizes': {s: len(v) for s, v in ids.items()},
-            'ids': ids, 'buffer_excluded': sorted(at[c] for c in dropped if c in at),
-            'n_groups': len(groups),
-            'max_group': max_group,
-            'rule': 'whole 4-connected components of the tile lattice; components larger '
-                    'than max_group are bisected along their longer axis and the cut '
-                    'line is excluded as a buffer'}
+    for g in sorted(groups, key=len, reverse=True):
+        ge = sum(is_empty[c] for c in g)
+        gr = sum(is_rep[c] for c in g)
+        glr = sum(is_lab_rep[c] for c in g)
+        best, bestdev = 0, None
+        for s in range(3):
+            dev = (abs(cnt[s] + len(g) - want[s]) / max(want[s], 1.0)
+                   + 2 * abs(emp[s] + ge - target[s] * n_e) / max(target[s] * n_e, 1)
+                   + 2 * abs(rpr[s] + gr - target[s] * n_r) / max(target[s] * n_r, 1)
+                   + 3 * abs(g_lr[s] + glr - desired_lr[s]))
+            if bestdev is None or dev < bestdev:
+                best, bestdev = s, dev
+        cnt[best] += len(g)
+        emp[best] += ge
+        rpr[best] += gr
+        g_lr[best] += glr
+        for c in g:
+            assign[c] = ('train', 'val', 'test')[best]
+
+    best, best_cost = dict(assign), cost(tally(assign))
+    improved = True
+    while improved:
+        improved = False
+        for g in groups:
+            cur = best[g[0]]
+            for s in ('train', 'val', 'test'):
+                if s == cur:
+                    continue
+                trial = dict(best)
+                for c in g:
+                    trial[c] = s
+                v = cost(tally(trial))
+                if v < best_cost - 1e-9:
+                    best, best_cost, improved = trial, v, True
+                    break
+            if improved:
+                break
+        if improved:
+            continue
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                si, sj = best[groups[i][0]], best[groups[j][0]]
+                if si == sj:
+                    continue
+                trial = dict(best)
+                for c in groups[i]:
+                    trial[c] = sj
+                for c in groups[j]:
+                    trial[c] = si
+                v = cost(tally(trial))
+                if v < best_cost - 1e-9:
+                    best, best_cost, improved = trial, v, True
+
+    assign = best
+    ids_by_split = {s: sorted(i for i, v in assign.items() if v == s)
+                    for s in ('train', 'val', 'test')}
+    st = tally(assign)
+    return {'assign': assign, 'sizes': {s: len(v) for s, v in ids_by_split.items()},
+            'ids': ids_by_split, 'buffer_excluded': sorted(dropped),
+            'n_groups': len(groups), 'max_group': max_group,
+            'per_split_specials': {s: {'empty_label': st[s]['e'],
+                                       'repaired': st[s]['r'],
+                                       'repaired_with_label': sum(
+                                           is_lab_rep[i] for i in ids_by_split[s]),
+                                       'label_frac_mean': round(st[s]['f'], 4)}
+                                   for s in ('train', 'val', 'test')},
+            'objective': round(best_cost, 4),
+            'rule': 'connected components of the real tile footprints (edge contact, not '
+                    'lattice index); a component is bisected along its longer axis and the '
+                    f'boundary band is dropped as a buffer while it is larger than {max_group} '
+                    f'or holds more than {MAX_EMPTY_PER_GROUP} empty-label or '
+                    f'{MAX_REPAIRED_PER_GROUP} repaired tiles; the assignment is then '
+                    'improved by local search over the tile, empty, repaired and '
+                    'labelled-fraction targets'}
 
 
-def bisect(cells, max_group, dropped):
-    if len(cells) <= max_group:
+def bisect_cells(cells, dropped, box, cx, cy, is_empty, is_rep, max_group, is_lab_rep=None):
+    """Recursive geometric bisection that guarantees a positive gap between children.
+
+    Which side of the boundary band gets dropped is decided by rarity-weighted cost, not
+    by tile count: an all-zero-label tile costs 2 and a repaired tile costs 5, so the
+    buffer preferentially eats ordinary tiles instead of the handful of tiles the
+    evaluation depends on. An earlier version compared counts and swallowed the two
+    repaired tiles that carried the most labels.
+    """
+    is_lab_rep = is_lab_rep or {}
+    n_e = sum(is_empty[c] for c in cells)
+    n_r = sum(is_rep[c] for c in cells)
+    n_lr = sum(is_lab_rep.get(c, False) for c in cells)
+    if (len(cells) <= max_group and n_e <= MAX_EMPTY_PER_GROUP
+            and n_r <= MAX_REPAIRED_PER_GROUP
+            and n_lr <= MAX_LABELLED_REPAIRED_PER_GROUP):
         return [cells]
-    xs = [c[0] for c in cells]
-    ys = [c[1] for c in cells]
-    axis = 0 if (max(xs) - min(xs)) >= (max(ys) - min(ys)) else 1
-    vals = sorted({c[axis] for c in cells})
-    cut = vals[len(vals) // 2]
-    dropped.extend(c for c in cells if c[axis] == cut)
-    return (bisect([c for c in cells if c[axis] < cut], max_group, dropped) +
-            bisect([c for c in cells if c[axis] > cut], max_group, dropped))
+
+    def cost(c):
+        # A labelled repaired tile is nearly priceless: only five exist and they are the
+        # only ones that can show whether the repair assumption matters. Weight 5 still
+        # let the two most-labelled ones be dropped, so this re-routes the cut instead.
+        if is_lab_rep.get(c):
+            return 200.0
+        return 1.0 + (5.0 if is_rep[c] else 0.0) + (2.0 if is_empty[c] else 0.0)
+
+    ext_x = max(box[c][2] for c in cells) - min(box[c][0] for c in cells)
+    ext_y = max(box[c][3] for c in cells) - min(box[c][1] for c in cells)
+    axis = 0 if ext_x >= ext_y else 1
+    key = cx if axis == 0 else cy
+    order = sorted(cells, key=lambda c: key[c])
+    mid = len(order) // 2
+    left, right = list(order[:mid]), list(order[mid:])
+
+    for _ in range(len(cells) + 5):
+        if not left or not right:
+            break
+        if axis == 0:
+            max_l = max(box[c][2] for c in left)
+            min_r = min(box[c][0] for c in right)
+            if max_l < min_r - CONTACT_TOL:
+                break
+            cand_l = [c for c in left if box[c][2] > min_r - CONTACT_TOL]
+            cand_r = [c for c in right if box[c][0] < max_l + CONTACT_TOL]
+        else:
+            max_l = max(box[c][3] for c in left)
+            min_r = min(box[c][1] for c in right)
+            if max_l < min_r - CONTACT_TOL:
+                break
+            cand_l = [c for c in left if box[c][3] > min_r - CONTACT_TOL]
+            cand_r = [c for c in right if box[c][1] < max_l + CONTACT_TOL]
+        # Drop the cheaper side only: dropping both leaves a two-tile-wide hole.
+        cl = sum(cost(c) for c in cand_l)
+        cr = sum(cost(c) for c in cand_r)
+        move = cand_l if (cand_l and (not cand_r or cl <= cr)) else cand_r
+        if not move:
+            break
+        for c in move:
+            dropped.add(c)
+        left = [c for c in left if c not in dropped]
+        right = [c for c in right if c not in dropped]
+
+    out = []
+    if left:
+        out.extend(bisect_cells(left, dropped, box, cx, cy, is_empty, is_rep,
+                                max_group, is_lab_rep))
+    if right:
+        out.extend(bisect_cells(right, dropped, box, cx, cy, is_empty, is_rep,
+                                max_group, is_lab_rep))
+    return out
 
 
 def split_summary(rows, split):

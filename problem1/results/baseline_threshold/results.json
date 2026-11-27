@@ -1,0 +1,216 @@
+{
+  "protocol": {
+    "model": "SAR-only threshold: predict inundation where sar < t",
+    "threshold_selected_on": "validation split",
+    "metric_for_selection": "pooled pixel F1",
+    "test_used_for_selection": false,
+    "filtering": "none (dataset_v2 stores unfiltered values)",
+    "known_bias": "marks all water, the label is only newly inundated water"
+  },
+  "thresholds": {
+    "f1_optimal_on_val": 36.0,
+    "area_optimal_on_val": 19.0,
+    "val_rel_pooled_at_f1_threshold": 0.41751860545692027,
+    "val_rel_pooled_at_area_threshold": -0.008601850792227405,
+    "val_f1_at_area_threshold": 0.5549027022717025,
+    "note": "the F1-optimal and area-optimal thresholds differ; that gap is the pixel-accuracy versus area-accuracy trade-off, not a bug"
+  },
+  "val_in_sample": {
+    "pixel": {
+      "tp": 837588,
+      "fp": 688958,
+      "fn": 239311,
+      "tn": 6884895,
+      "precision": 0.548681795373346,
+      "recall": 0.7777776746008679,
+      "f1": 0.6434458957266238,
+      "iou": 0.47432379858618223,
+      "dice": 0.6434458957266238
+    },
+    "area": {
+      "sum_true_km2": 80.59896852283232,
+      "sum_pred_km2": 114.25042012597066,
+      "sum_signed_error_km2": 33.65145160313834,
+      "sum_absolute_error_km2": 61.528158909695506,
+      "mean_relative_error": 2.342140819066965,
+      "median_absolute_relative_error": 1.471284115508955,
+      "n_tiles_scored_for_relative": 130,
+      "n_empty_truth_tiles": 2,
+      "empty_tile_predicted_area_km2": 0.0,
+      "empty_tiles_with_any_false_positive": 0,
+      "pooled_relative_error": 0.4175171496593713
+    },
+    "boundary": {
+      "precision": 0.39387022088051743,
+      "recall": 0.7323775051353074,
+      "f1": 0.46462524982827963,
+      "tiles": 128,
+      "tolerance_px": 2
+    }
+  },
+  "test": {
+    "all": {
+      "n_tiles": 130,
+      "n_empty_label": 2,
+      "n_repaired": 1,
+      "pixel": {
+        "tp": 603606,
+        "fp": 595981,
+        "fn": 327546,
+        "tn": 6992547,
+        "precision": 0.5031781771559711,
+        "recall": 0.6482357338007114,
+        "f1": 0.5665696267820695,
+        "iou": 0.3952543753556501,
+        "dice": 0.5665696267820695
+      },
+      "area": {
+        "sum_true_km2": 70.0626954972186,
+        "sum_pred_km2": 90.22354406500263,
+        "sum_signed_error_km2": 20.160848567784022,
+        "sum_absolute_error_km2": 47.46888651073356,
+        "mean_relative_error": 14.328698741304008,
+        "median_absolute_relative_error": 0.6977477921806,
+        "n_tiles_scored_for_relative": 128,
+        "n_empty_truth_tiles": 2,
+        "empty_tile_predicted_area_km2": 5.036311737268614,
+        "empty_tiles_with_any_false_positive": 2,
+        "pooled_relative_error": 0.2877543951843016
+      }
+    },
+    "exclude_repaired": {
+      "n_tiles": 129,
+      "pixel": {
+        "tp": 603570,
+        "fp": 595979,
+        "fn": 326598,
+        "tn": 6927997,
+        "precision": 0.5031641058431127,
+        "recall": 0.6488827824651031,
+        "f1": 0.5668077026196439,
+        "iou": 0.3954861491062132,
+        "dice": 0.5668077026196439
+      },
+      "area": {
+        "sum_true_km2": 69.98864862527951,
+        "sum_pred_km2": 90.22068453133018,
+        "sum_signed_error_km2": 20.23203590605067,
+        "sum_absolute_error_km2": 47.397699172466915,
+        "mean_relative_error": 14.449093078745939,
+        "median_absolute_relative_error": 0.6850157492125394,
+        "n_tiles_scored_for_relative": 127,
+        "n_empty_truth_tiles": 2,
+        "empty_tile_predicted_area_km2": 5.036311737268614,
+        "empty_tiles_with_any_false_positive": 2,
+        "pooled_relative_error": 0.28907596165162946
+      }
+    },
+    "repaired_only": {
+      "n_tiles": 1,
+      "pixel": {
+        "tp": 36,
+        "fp": 2,
+        "fn": 948,
+        "tn": 64550,
+        "precision": 0.9473684210526315,
+        "recall": 0.036585365853658534,
+        "f1": 0.07045009784735812,
+        "iou": 0.036511156186612576,
+        "dice": 0.07045009784735812
+      },
+      "area": {
+        "sum_true_km2": 0.07404687193909415,
+        "sum_pred_km2": 0.002859533672444693,
+        "sum_signed_error_km2": -0.07118733826664946,
+        "sum_absolute_error_km2": 0.07118733826664946,
+        "mean_relative_error": -0.9613821138211381,
+        "median_absolute_relative_error": 0.9613821138211381,
+        "n_tiles_scored_for_relative": 1,
+        "n_empty_truth_tiles": 0,
+        "empty_tile_predicted_area_km2": 0.0,
+        "empty_tiles_with_any_false_positive": 0,
+        "pooled_relative_error": -0.9613821138211381
+      }
+    },
+    "boundary": {
+      "precision": 0.38005985957067834,
+      "recall": 0.36489459616658193,
+      "f1": 0.3130745817392586,
+      "tiles": 115,
+      "tolerance_px": 2
+    },
+    "strata": {
+      "empty (0%)": {
+        "tiles": 2,
+        "tp": 0,
+        "fp": 67034,
+        "fn": 0,
+        "tn": 64038,
+        "area_true": 0.0,
+        "area_pred": 5.036311737268614
+      },
+      "(0, 2%]": {
+        "tiles": 40,
+        "tp": 3319,
+        "fp": 261384,
+        "fn": 16552,
+        "tn": 2340185,
+        "area_true": 1.493852829844817,
+        "area_pred": 19.891717812416026
+      },
+      "(2, 10%]": {
+        "tiles": 51,
+        "tp": 51570,
+        "fp": 117941,
+        "fn": 119108,
+        "tn": 3053717,
+        "area_true": 12.840801073887562,
+        "area_pred": 12.748556183659568
+      },
+      "(10, 50%]": {
+        "tiles": 30,
+        "tp": 259469,
+        "fp": 117258,
+        "fn": 161417,
+        "tn": 1427936,
+        "area_true": 31.67447551100254,
+        "area_pred": 28.351023484405758
+      },
+      "(50, 100%]": {
+        "tiles": 7,
+        "tp": 289248,
+        "fp": 32364,
+        "fn": 30469,
+        "tn": 106671,
+        "area_true": 24.053566082483684,
+        "area_pred": 24.195934847252666
+      }
+    },
+    "sensitivity": {
+      "delta_excluding_repaired": {
+        "iou": 0.00023177375056310234,
+        "f1": 0.00023807583757440298,
+        "precision": -1.4071312858465745e-05,
+        "recall": 0.0006470486643916917,
+        "relative_area_error_abs": 0.1203943374419314
+      },
+      "flagged": true,
+      "thresholds": {
+        "iou": 0.02,
+        "f1": 0.02,
+        "precision": 0.02,
+        "recall": 0.02,
+        "relative_area_error_abs": 0.05
+      },
+      "n_empty_lost_by_excluding": 0,
+      "delta_repaired_vs_rest": {
+        "iou": -0.37714426323600925,
+        "f1": -0.514777976461685,
+        "precision": 0.4144218375636711,
+        "recall": -0.6122974166114445
+      },
+      "n_repaired_with_truth": 1,
+      "note": "flagged means the headline conclusion moves when the repaired tiles are isolated or removed, so the repair assumption must be discussed separately instead of reporting only the better subset"
+    }
+  }
+}

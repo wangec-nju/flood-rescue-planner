@@ -1,0 +1,104 @@
+{
+  "channels": [
+    "B2",
+    "B3",
+    "B4",
+    "B8",
+    "NDVI",
+    "NDWI",
+    "SAR_norm",
+    "SAR_Lee"
+  ],
+  "contrast_census": {
+    "n_tiles": 908,
+    "modes": {
+      "linear": 882,
+      "offset": 22,
+      "constant": 4,
+      "empty": 0
+    },
+    "span_median": 93.52244567871094,
+    "span_p05": 9.485936737060547,
+    "offset_tiles": [
+      "0094",
+      "0222",
+      "0302",
+      "0491",
+      "0496",
+      "0541",
+      "0594",
+      "0607",
+      "0709",
+      "0803",
+      "0815",
+      "0855",
+      "0893",
+      "0904",
+      "0915",
+      "0455",
+      "0767",
+      "0768",
+      "0869",
+      "0925",
+      "0926",
+      "0927",
+      "0983",
+      "0984",
+      "0985",
+      "0151"
+    ],
+    "note": "a tile whose p90-p10 span is below 8 stored values carries too little contrast for the linear anchor map; those tiles are shifted only. A global threshold applied to them will fire on the whole tile."
+  },
+  "ndmi_note": "NDMI needs SWIR (B11); the attachment has B2/B3/B4/B8 only, so the six-band optical part is B2,B3,B4,B8,NDVI,NDWI with NDWI=(B3-B8)/(B3+B8)",
+  "order": "normalise -> Lee filter",
+  "enl": {
+    "window": 31,
+    "tiles_measured": 162,
+    "enl_median": 83.42434697300628,
+    "enl_p25": 28.400731529720698,
+    "enl_p75": 122.80223636112126,
+    "caveat": "estimated on 8-bit display values, not calibrated intensity, and biased high by selecting the quietest windows; fix the value and state both facts"
+  },
+  "anchors": {
+    "D_ref": 40.32138252258301,
+    "B_ref": 125.79355239868164,
+    "M_ref": 75.85613250732422,
+    "n_tiles": 162,
+    "anchor_spread_before": {
+      "dark_std": 39.06727288985066,
+      "bright_std": 75.34230701549555,
+      "span_median": 88.63624715805054,
+      "span_min": 0.0
+    }
+  },
+  "normalisation_effect": {
+    "n_tiles": 132,
+    "modes": {
+      "linear": 122,
+      "offset": 9,
+      "constant": 1
+    },
+    "p10_spread_before": 29.575670295844628,
+    "p10_spread_after": 1.5421470205915806e-06,
+    "p90_spread_before": 48.45822432600878,
+    "p90_spread_after": 4.817810916950491e-06,
+    "p75_spread_before": 45.776137230873765,
+    "p75_spread_after": 9.841184568549043,
+    "note": "p10 and p90 collapse by construction; the residual spread of p25/p75 is the evidence that only offset and scale were removed",
+    "d_prime_before_mean": 1.9304298329665217,
+    "d_prime_after_mean": 1.9115180235442728
+  },
+  "optical_indices": {
+    "n_tiles": 58,
+    "ndvi_median_water": 0.13487843424081802,
+    "ndvi_median_land": 0.21429471671581268,
+    "ndwi_median_water": -0.2066226452589035,
+    "ndwi_median_land": -0.2526046484708786
+  },
+  "params_for_models": {
+    "D_ref": 40.32138252258301,
+    "B_ref": 125.79355239868164,
+    "enl": 83.42434697300628,
+    "lee_size": 5
+  }
+}
