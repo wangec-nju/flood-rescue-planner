@@ -1,0 +1,12 @@
+{
+  "sample": "0001",
+  "reference": "label grid; label unchanged",
+  "valid_pixels": 64516,
+  "total_pixels": 65536,
+  "valid_fraction": 0.98443603515625,
+  "label_values": [
+    0,
+    1
+  ],
+  "note": "Bilinear interpolation of stored image values; no dB conversion. Outside support is NaN. Band names and label meaning unconfirmed."
+}
