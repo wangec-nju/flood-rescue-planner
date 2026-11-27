@@ -14,3 +14,12 @@ Desktop.ini
 # 打包产物与临时日志：影像本体走 scripts/export_tiles.ps1 + Release/网盘，不进 git
 *.zip
 *.log
+
+# 模型权重：U-Net 单次 30-67 MB，跑一次 12 分钟即可重建
+*.pt
+
+# LaTeX 中间文件（只提交 .tex 与图）
+*.aux
+*.toc
+*.out
+*.synctex.gz
