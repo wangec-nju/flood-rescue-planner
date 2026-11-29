@@ -1,0 +1,14 @@
+{
+  "population_estimate_2026_in_2015_reference_border": 899274.06,
+  "reference_2025_usual_residents_official": 911400,
+  "relative_difference_percent": -1.33,
+  "boundary_pixel_centers_in_old_county": 440542,
+  "nonnegative_pixels_in_old_county": 116961,
+  "nodata_pixels_in_old_county": 323581,
+  "positive_pixels_in_old_county": 112814,
+  "maximum_valid_people_per_pixel": 274.62078857421875,
+  "pixel_selection": "ImageDraw pixel-center approximation; boundary uses EPSG4490 degrees as WGS84 without datum transform",
+  "boundary_age_and_population_year": "2015 old Hengxian polygon, 2026 alpha population model, 2025 Hengzhou usual residents",
+  "official_stat_source": "https://www.gxhx.gov.cn/sj/tjgb/t6647673.html",
+  "interpretation": "Plausibility check only, not proof of cell-level accuracy or current administrative boundary"
+}

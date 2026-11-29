@@ -1,0 +1,47 @@
+{
+  "source_url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/CHN/v1/100m/constrained/chn_pop_2026_CN_100m_R2025A_v1.tif",
+  "source_path_at_processing": "/Users/niuguangze/Downloads/chn_pop_2026_CN_100m_R2025A_v1.tif",
+  "source_bytes": 920795037,
+  "source_sha256": "ca74e52f5862ddcc90ba0e2b5a31159c2d407af68664b2bc29d55e72b8b5248f",
+  "source_release": "WorldPop R2025A alpha v1; 2026 estimate produced 2025",
+  "units": "people per source pixel (NOT population density)",
+  "crs_epsg": 4326,
+  "pixel_size_degrees": [
+    0.00083333333,
+    0.00083333333
+  ],
+  "nodata": -99999.0,
+  "source_window_colrow": [
+    42292,
+    36448,
+    43403,
+    37350
+  ],
+  "crop_envelope_lonlat": [
+    108.74333217836,
+    22.435833579590007,
+    109.66916550799,
+    23.187500243250007
+  ],
+  "boundary_envelope_2015_lonlat": [
+    108.79366,
+    22.48654,
+    109.619,
+    23.13675
+  ],
+  "margin_degrees": 0.05,
+  "crop_shape": [
+    902,
+    1111
+  ],
+  "decoded_source_tiles": 6,
+  "crop_positive_pixels": 280213,
+  "crop_nonnegative_pixels": 289779,
+  "crop_nodata_pixels": 712343,
+  "crop_sha256": "db5f3058cbeb2af76a207c2e4762702a2988b424aeef601a9fe0a1cd9cd07d9f",
+  "limitations": [
+    "This envelope follows a 2015 Hengxian boundary, not verified 2026 Hengzhou limits.",
+    "The crop has NOT been masked to a chosen flood-study AOI or common observation area.",
+    "NoData must never be summed as negative population; product-specific NoData semantics need checking."
+  ]
+}

@@ -1,0 +1,145 @@
+[
+  {
+    "name": "hengzhou_2025_statistics.html",
+    "source_url": "https://www.gxhx.gov.cn/sj/tjgb/t6647673.html",
+    "final_url": "https://www.gxhx.gov.cn/sj/tjgb/t6647673.html",
+    "retrieved_utc": "2026-11-27T15:31:30.327918+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/html",
+    "bytes": 124144,
+    "sha256": "c64e5021c210e1b87ea0c4a241d6d03f413fcfd5ad25ed2627e98cd0a38dc796"
+  },
+  {
+    "name": "hengzhou_health_township.html",
+    "source_url": "https://www.gxhx.gov.cn/zwdt/ylws_59671/xzwsfwjg/",
+    "final_url": "https://www.gxhx.gov.cn/zwdt/ylws_59671/xzwsfwjg/",
+    "retrieved_utc": "2026-11-27T15:31:30.669665+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/html",
+    "bytes": 33774,
+    "sha256": "283ec53902eb3ffeb9a5f624580416f0500cf3b95b431a725ccd4fc40a9c1c07"
+  },
+  {
+    "name": "hengzhou_health_secondary.html",
+    "source_url": "https://www.gxhx.gov.cn/zwdt/ylws_59671/ejyljg/",
+    "final_url": "https://www.gxhx.gov.cn/zwdt/ylws_59671/ejyljg/",
+    "retrieved_utc": "2026-11-27T15:31:30.981447+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/html",
+    "bytes": 21492,
+    "sha256": "3388d3c25567b133f79e8d42c2f94e0f2967d6b2d40f10c3bc5bcf45fa912d88"
+  },
+  {
+    "name": "hengzhou_health_tertiary.html",
+    "source_url": "https://www.gxhx.gov.cn/zwdt/ylws_59671/sjyljg/",
+    "final_url": "https://www.gxhx.gov.cn/zwdt/ylws_59671/sjyljg/",
+    "retrieved_utc": "2026-11-27T15:31:31.262918+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/html",
+    "bytes": 19687,
+    "sha256": "c68d0530e942dc38d2a4904aa8e2d33dd0096d0451ca314f7b4989547faaae79"
+  },
+  {
+    "name": "nanning_health_2025_obstetric.html",
+    "source_url": "https://wjw.nanning.gov.cn/tzgg/t6544778.html",
+    "final_url": "https://wjw.nanning.gov.cn/tzgg/t6544778.html",
+    "retrieved_utc": "2026-11-27T15:31:34.063263+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/html",
+    "bytes": 577780,
+    "sha256": "d41987286b2bfebf0ad9cfd7eae1ec4aacd418bcc1d8bac26e0f4c5cddf6a195"
+  },
+  {
+    "name": "mca_guangxi_divisions.json",
+    "source_url": "https://dmfw.mca.gov.cn/9095/xzqh/getList?code=45",
+    "final_url": "https://dmfw.mca.gov.cn/9095/xzqh/getList?code=45",
+    "retrieved_utc": "2026-11-27T15:31:35.041768+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "application/json;charset=UTF-8",
+    "bytes": 10758,
+    "sha256": "bd2e4fdade32a4c7cbe40176bd5fa111474bad934b6f8a69d6c6b0244115cdb1"
+  },
+  {
+    "name": "mca_hengzhou_2021.html",
+    "source_url": "http://xzqh.mca.gov.cn/ssdescription?dcps=45&dcpid=2021",
+    "final_url": "http://xzqh.mca.gov.cn/ssdescription?dcps=45&dcpid=2021",
+    "retrieved_utc": "2026-11-27T15:31:35.384178+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/html;charset=GBK",
+    "bytes": 41333,
+    "sha256": "4a3abac3503c251fa80c87dc602613cf18fdfc52547c9a91fdf2188cec4bc12c"
+  },
+  {
+    "name": "hengzhou_shelters_government.html",
+    "source_url": "https://www.gxhx.gov.cn/yw/hzsyw/2026nhzsyw/t6677126.html",
+    "final_url": "https://www.gxhx.gov.cn/yw/hzsyw/2026nhzsyw/t6677126.html",
+    "retrieved_utc": "2026-11-27T15:31:35.767220+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/html",
+    "bytes": 43432,
+    "sha256": "c8ff451c60cf76835fb00135d8ef54753b577ad805990227bc6428c9f16a13ec"
+  },
+  {
+    "name": "hengzhou_shelters_xinhua.html",
+    "source_url": "https://www.news.cn/20260707/c0143eca56934184811e31d613a51c34/c.html",
+    "final_url": "https://www.news.cn/20260707/c0143eca56934184811e31d613a51c34/c.html",
+    "retrieved_utc": "2026-11-27T15:31:36.164148+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 13678,
+    "sha256": "6675a4aefd396ea92fb1ea5f291948d053f874c444d58c0c516dad6e672ab410"
+  },
+  {
+    "name": "hengzhou_shelters_nanning.html",
+    "source_url": "https://www.nanning.gov.cn/ywzx/tpxw/t6677270.html",
+    "final_url": "https://www.nanning.gov.cn/ywzx/tpxw/t6677270.html",
+    "retrieved_utc": "2026-11-27T15:31:36.584895+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/html",
+    "bytes": 39397,
+    "sha256": "ab0d01fa9ea77ec8d9e22217aeacb33522f4d5bf4d7ba7d4b1a091924e7d0bff"
+  },
+  {
+    "name": "worldpop_2026_landing.html",
+    "source_url": "https://hub.worldpop.org/geodata/summary?id=72928",
+    "final_url": "https://hub.worldpop.org/geodata/summary?id=72928",
+    "retrieved_utc": "2026-11-27T15:31:37.895664+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/html; charset=UTF-8",
+    "bytes": 18174,
+    "sha256": "ae9f24ad8ae5aca29585847f3e5112478923245de75d40a4eb4ac51bef110ea5"
+  },
+  {
+    "name": "geofabrik_guangxi_landing.html",
+    "source_url": "https://download.geofabrik.de/asia/china/guangxi.html",
+    "final_url": "https://download.geofabrik.de/asia/china/guangxi/index.html",
+    "retrieved_utc": "2026-11-27T15:31:40.538553+00:00",
+    "http_status": 200,
+    "last_modified": "Fri, 27 Nov 2026 15:30:26 GMT",
+    "content_type": "text/html",
+    "bytes": 37177,
+    "sha256": "595209931400c7fcec2398145a5c7fc1818f8ff6437aa8e5c56f482b31e9a2ce"
+  },
+  {
+    "name": "hengxian_boundary_2015_esri.json",
+    "source_url": "https://guangxi.tianditu.gov.cn/arcgis/rest/services/gxcitycountybl/MapServer/3/query?where=PAC%3D%27450127000000%27&outFields=NAME%2CPAC%2CELEMSTIME&returnGeometry=true&geometryPrecision=7&f=json",
+    "final_url": "https://guangxi.tianditu.gov.cn/arcgis/rest/services/gxcitycountybl/MapServer/3/query?where=PAC%3D%27450127000000%27&outFields=NAME%2CPAC%2CELEMSTIME&returnGeometry=true&geometryPrecision=7&f=json",
+    "retrieved_utc": "2026-11-27T15:31:45.559335+00:00",
+    "http_status": 200,
+    "last_modified": null,
+    "content_type": "text/plain;charset=utf-8",
+    "bytes": 645415,
+    "sha256": "d23e6e9ba25aef773b6d6287a403c74f28e7074164d80594da2f3db9dd0230fd"
+  }
+]

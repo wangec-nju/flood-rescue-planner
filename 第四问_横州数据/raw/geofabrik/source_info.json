@@ -1,0 +1,21 @@
+{
+  "official_page": "https://download.geofabrik.de/asia/china/guangxi.html",
+  "download": "https://download.geofabrik.de/asia/china/guangxi/guangxi-latest-free.gpkg.zip",
+  "server_last_modified_utc": "2026-11-27T04:23:01Z",
+  "files": [
+    "guangxi-latest-free.gpkg.zip",
+    "guangxi.gpkg"
+  ],
+  "license": "OpenStreetMap contributors, ODbL 1.0",
+  "note": "Post-event map snapshot, not emergency survey; extracted geopackage kept for reproducibility.",
+  "file_checksums": {
+    "guangxi-latest-free.gpkg.zip": {
+      "bytes": 138132885,
+      "sha256": "41b9df62110e9c2d7c79096aeb3d1d6698102b4ae5acafc0d46f41e6037a9c37"
+    },
+    "guangxi.gpkg": {
+      "bytes": 253509632,
+      "sha256": "106305dcaa236b6228bb1fe5b20ec017be009ce0ad16294f5328fff483bb95f8"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "quantile_points": 1001,
+  "attachment_pixels_per_band": 1200,
+  "bands": {
+    "B2": {
+      "target_before": {
+        "p05": 189.0,
+        "p50": 413.0,
+        "p95": 1061.0
+      },
+      "after": {
+        "p05": 27.0,
+        "p50": 58.0,
+        "p95": 96.0
+      },
+      "attachment": {
+        "p05": 27.0,
+        "p50": 58.0,
+        "p95": 96.0
+      },
+      "valid_pct": 99.743635374698
+    },
+    "B3": {
+      "target_before": {
+        "p05": 396.0,
+        "p50": 677.0,
+        "p95": 1306.0
+      },
+      "after": {
+        "p05": 32.0,
+        "p50": 67.0,
+        "p95": 112.0
+      },
+      "attachment": {
+        "p05": 32.0,
+        "p50": 67.0,
+        "p95": 112.0
+      },
+      "valid_pct": 99.74466351258886
+    },
+    "B4": {
+      "target_before": {
+        "p05": 238.0,
+        "p50": 536.0,
+        "p95": 1532.0
+      },
+      "after": {
+        "p05": 28.0,
+        "p50": 71.0,
+        "p95": 131.0
+      },
+      "attachment": {
+        "p05": 28.0,
+        "p50": 71.0,
+        "p95": 131.0
+      },
+      "valid_pct": 99.74475697966984
+    },
+    "B8": {
+      "target_before": {
+        "p05": 1462.0,
+        "p50": 2688.0,
+        "p95": 3677.0
+      },
+      "after": {
+        "p05": 28.0,
+        "p50": 123.0,
+        "p95": 191.0
+      },
+      "attachment": {
+        "p05": 28.0,
+        "p50": 123.0,
+        "p95": 191.0
+      },
+      "valid_pct": 99.74277547755291
+    }
+  },
+  "ratio_distortion": {
+    "ndvi_corr_true_vs_mapped": 0.9234168636619218,
+    "ndwi_corr_true_vs_mapped": 0.9331562940272042,
+    "ndvi_true_median": 0.658836305141449,
+    "ndvi_mapped_median": 0.25853657722473145,
+    "ndwi_true_median": -0.6028837561607361,
+    "ndwi_mapped_median": -0.2967033088207245,
+    "note": "per-band mapping cannot preserve band ratios; NDVI/NDWI are recomputed on the mapped bands so that they match what the model saw in training, and this correlation is the size of the distortion that costs"
+  }
+}

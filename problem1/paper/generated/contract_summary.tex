@@ -1,0 +1,11 @@
+\begin{tabular}{llll}
+\hline
+问 & 状态 & 声明级别 & 结论 \\
+\hline
+Q1 & complete & paper\_grade & 8 通道 U-Net 五折 IoU 0.7514；面积偏差 +2.2\%，但错位误差 178.45 km2 占全部误差 91.4\%，说明总面积为指标会误判模型 \\
+Q2 & complete & paper\_grade & 光学+SAR 融合将 IoU 从 0.318/0.456 提到 0.778，面积误差从 +53\% 降到 -1.5\%；22 通道 U-Net 点估计 0.8166，但相对树模型不显著。 \\
+Q3 & partial & paper\_grade & 24 通道 dropout 迁移变体在横州仅报 3.22 km2，与光学候选 57.4 km2 只重叠 0.49 km2；这是实测限制，不是主线上线成功。 \\
+Q4 & partial & provisional\_dry\_run & Q4 已做七情景集合分级，但 P3 迁移只有聚合面积、没有逐格概率栅格，当前只能作为 provisional dry run。 \\
+Q5 & partial & provisional\_dry\_run & Q5 已建立七情景样本平均随机分配模型；稳健方案平均覆盖 52.9\%，最差情景 19.1\%，但缺逐格概率栅格，仍是 provisional dry run。 \\
+\hline
+\end{tabular}

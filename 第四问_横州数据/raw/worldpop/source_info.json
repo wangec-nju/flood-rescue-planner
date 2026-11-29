@@ -1,0 +1,15 @@
+{
+  "official_landing": "https://hub.worldpop.org/geodata/summary?id=72928",
+  "official_download": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/CHN/v1/100m/constrained/chn_pop_2026_CN_100m_R2025A_v1.tif",
+  "files": [
+    "chn_pop_2026_CN_100m_R2025A_v1.tif"
+  ],
+  "description": "WorldPop R2025A v1 alpha 2026 population counts (people per pixel); source copied without modification",
+  "license_check": "See official product page; OSM-derived input layers may carry additional ODbL constraints.",
+  "file_checksums": {
+    "chn_pop_2026_CN_100m_R2025A_v1.tif": {
+      "bytes": 920795037,
+      "sha256": "ca74e52f5862ddcc90ba0e2b5a31159c2d407af68664b2bc29d55e72b8b5248f"
+    }
+  }
+}
