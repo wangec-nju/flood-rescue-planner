@@ -6,56 +6,38 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{multirow}
+\input{generated/paper_results.tex}
 \tihao{A}
 \baominghao{apmcm263XXXXX}
 \begin{document}
 \pagestyle{frontmatterstyle}
 \begin{abstract}
-We build a flood assessment chain that runs from pixel recognition to regional severity and
-rescue planning, and we report it with the numbers it actually achieves.
+We combine satellite observations, spatial validation, and network optimisation to map
+inundation, assess exposure, and plan emergency supplies for Hengzhou. On the contest tiles,
+an eight-channel U-Net achieves five-fold out-of-fold IoU \Result{q1.iou_mean}. Spatial
+misallocation accounts for \Result{q1.allocation_share} of its area-weighted pixel error.
+On the separate fusion split, combining pre-event optical imagery with post-event radar
+improves IoU to \Result{q2.fusion_iou}. The published 22-channel U-Net achieves out-of-fold
+IoU \Result{q2.iou_mean} on the attachment. The grading analysis tracks how area uncertainty
+can change a tile's assigned level.
 
-For recognition we assemble 1{,}000 pre-disaster optical tiles, post-disaster SAR tiles and
-binary labels onto a common grid, measure the true ground area of each pixel (74.79--75.40~m$^2$,
-not the nominal 100), repair nine tiles whose labels carry an anomalous scale, and partition the
-tiles so that no two splits share an edge (closest cross-split tiles 2{,}088~m apart). Recognition
-is evaluated five-fold with spatially blocked folds. A four-model progression is reported rather
-than a single figure: SAR threshold, random forest, gradient boosting, and two U-Nets. Expanding
-the input from 8 to 22 channels lifts the U-Net from IoU 0.7514 to \textbf{0.8166 $\pm$ 0.0815},
-which is the best result obtained and the model we report.
+For the 6 July 2026 Liulan Reservoir breach, dual-polarisation GF-3B imagery from the
+following day and historical surface-water occurrence identify
+\textbf{\Result{q3.new_water_km2}~km$^2$} of candidate new water across the observed scene,
+including \Result{q3.new_water_in_county_km2}~km$^2$ within the Hengzhou reference boundary.
+The acquisition covers \Result{q3.gf3_county_coverage_pct}\% of that boundary. Later optical
+imagery provides a separate comparison. The target area has no independent pixel-level
+reference for estimating recognition accuracy.
 
-We then do what the total-area error hides. Decomposing the pixel error into quantity
-$Q=|FP-FN|$ and allocation $D=2\min(FP,FN)$ shows that $D$ is \textbf{73.8\%} of the error: the
-area sum is nearly right while 99.49~km$^2$ sits in the wrong place. Stratifying by land cover
-locates the failure: cropland, water and wetland carry 85.1\% of all allocation error, while tree
-and built-up areas fail by omission with recall 0.450 and 0.395. This list is the specification
-for the fusion step.
+A grid-based assessment combines flood hazard, exposure and access indicators. Under the
+near-peak flood scenario, a two-stage model places supply points on a simulated flood-cut
+road network. The resulting plan covers \textbf{\Result{q5.expected_coverage_pct}\%} of
+modelled demand on the scenario-weighted measure. This is a planning estimate under assumed
+road closures and resources.
 
-Fusion is measured, not asserted. With the same model and split, optical alone reaches IoU 0.318,
-SAR alone 0.456, and their fusion 0.778, with the pooled area error falling from $+53\%$ to
-$-1.5\%$. The mechanism is that pre-disaster optical supplies the "what was here before" prior that
-removes SAR's false dark areas while SAR supplies the only flood signal. Intensity is graded on
-both the inundation ratio and a size-aware composite; the formula given in the reference notes
-degenerates at this scale (its top grade is unreachable, recall 0.00), which we demonstrate rather
-than adopt, and 7.5\% of tiles have at least a 5\% chance of changing grade under the measured
-area uncertainty.
-
-For the Hengzhou case, Sentinel-1 is shown to be blind to the event: inside the water body that
-optical resolves cleanly (MNDWI $-0.457 \rightarrow +0.480$) VV differs from the surrounding
-fields by less than 0.4~dB on every date, and a null pair of two pre-flood dates darkens more area
-than the flood pair does. Optical change detection therefore carries the case, giving
-\textbf{57.4~km$^2$} of standing water on 2026-07-13, about 46~km$^2$ of it new. ERA5 rainfall
-closes the attribution: 148--310~mm in 48~h across five points of the study area, mean 224~mm,
-and 0.0~mm on the mapping date, so the water is residual rain ponding rather than fresh rainfall
-or irrigation. The operational SAR product Copernicus GFM reports 3.99~km$^2$ for the same event,
-overlapping our map by 2.7\%; even restricted to the strongest water (MNDWI $>0.5$) GFM finds only
-4.7\%, which rules out a threshold artefact.
-
-Regional assessment and rescue planning are specified with the data we have and their missing
-inputs named, rather than filled with invented numbers.
-
-\keywords{flood mapping\quad optical--SAR fusion\quad error decomposition\quad Sentinel-1 blind
-spot\quad rainfall attribution}
+\keywords{flood mapping\quad optical--SAR fusion\quad reservoir breach\quad emergency supplies}
 \end{abstract}
+
 \newpage
 \tableofcontents
 \newpage
@@ -74,9 +56,8 @@ reflectance; the SAR carries no calibration history. Second, the ground pixel ar
 100~m$^2$ but 74.79--75.40~m$^2$, so every area figure changes by a quarter if that is ignored.
 Section~3 handles both before any model is trained.
 
-A second theme runs through the paper: a total-area error can look excellent while the map is
-badly wrong, because false positives and false negatives cancel. Section~5.4 decomposes the error
-so that this cannot happen silently.
+False positives and false negatives can cancel in a total-area estimate. The recognition
+evaluation therefore reports spatial allocation error separately from quantity error.
 
 \section{Problem and Data}
 
@@ -95,8 +76,10 @@ independently established.
 
 Supplementary data used later: Sentinel-1 RTC for the attachment (pre- and post-disaster VV/VH,
 stored as $(dB+35)\times5$), Copernicus DEM GLO-30, HAND, JRC Global Surface Water occurrence,
-ESA WorldCover 2021, Sentinel-2 L2A for Hengzhou, Copernicus GFM daily flood products, and ERA5
-reanalysis rainfall.
+ESA WorldCover 2021, GF-3B HH/HV and Sentinel-2 L2A for Hengzhou, and Copernicus GFM daily
+flood products. Exposure and planning add WorldPop, Overture building footprints, OpenStreetMap
+roads, and the available medical and shelter locations. The 2015 boundary is used as a
+reference for the Hengzhou administrative extent.
 
 \section{Preprocessing and Quality Control}
 
@@ -179,560 +162,382 @@ recorded pixel area and an independent ellipsoidal midpoint calculation is below
 
 \section{Problem 1: Recognition}
 
-\subsection{Model progression}
-Four model families are compared on identical folds, thresholds and area calibers, so the
-comparison measures the model and nothing else:
-
-\begin{enumerate}
-\item a physical SAR threshold, chosen on validation;
-\item a random forest on 45 hand-crafted features;
-\item a gradient-boosted tree on the same features, first hand-written and then LightGBM;
-\item a U-Net with masked BCE $+$ Dice loss, in an 8-channel and a 22-channel input.
-\end{enumerate}
-
-All pixel metrics are computed only where the validity mask is true. For each tile the predicted
-and reference target areas are
+\subsection{Model and evaluation}
+Problem 1 uses Attachment 1 for model fitting and evaluation. The eight-channel U-Net uses
+four stored optical bands, two band ratios, and raw-normalised and Lee-filtered versions of
+the post-event radar input. The model is trained with masked binary cross-entropy and Dice
+loss. Spatially blocked five-fold evaluation keeps neighbouring samples from being treated
+as independent observations. Only valid pixels enter the evaluation. For a binary prediction
+$\widehat y_i$, the predicted and reference areas are
 \begin{equation}
  \widehat A=\sum_i a_i v_i \widehat y_i,\qquad A=\sum_i a_i v_i y_i,
 \end{equation}
-where $a_i$ is ground pixel area, $v_i$ the validity mask and $y_i$ the binary label.
+where $a_i$ is ground pixel area and $v_i$ is the valid-pixel indicator.
 
-\subsection{Five-fold out-of-fold results}
-\begin{table}[htbp]
-\centering
-\caption{Five-fold out-of-fold results. Threshold in every model was chosen on the four training
-folds and applied once to the held-out fold.}
-\begin{tabular}{llccc}
-\toprule
-Model & Input & IoU & F1 & Fold range \\
-\midrule
-Random forest & 45 features & 0.7102 & 0.8257 & 0.60--0.83 \\
-Gradient boosting (hand-written) & 45 features & 0.7473 & 0.8521 & 0.61--0.86 \\
-LightGBM & 45 features & 0.8040 & 0.8894 & 0.69--0.89 \\
-U-Net base48 & 8 channels & 0.7514 & 0.8557 & 0.62--0.85 \\
-\textbf{U-Net base48} & \textbf{22 channels} & \textbf{0.8166} & \textbf{0.8972} & \textbf{0.68--0.88} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The single-split test figure of 0.765 obtained early in the work is withdrawn: with 130 test tiles
-its standard error is comparable to the differences being claimed, and it did not reproduce under
-folded evaluation.
-
-Two results deserve comment. First, replacing the model family barely moved the number
-(0.7473 to 0.7514), whereas expanding the input from 8 to 22 channels moved it a great deal
-(0.7514 to 0.8166, positive in all five folds). The bottleneck was the input, not the model.
-Second, the paired difference between the 22-channel U-Net and the 45-feature tree model is
-$+0.0126$ with $t=0.92$ and $p=0.411$, so these two are tied as far as five folds can resolve;
-the U-Net is reported because it has the higher point estimate and the smaller spread, not
-because it is significantly better.
-
-\subsection{Calibration and the operating point}
-Raw boosted-tree scores are not probabilities: their F1-optimal threshold moved between 0.20 and
-0.88 across folds, which is why a fixed threshold such as 0.72 has to be imposed by hand in
-practice. Isotonic regression fitted out-of-fold fixes the scale and collapses that range to
-0.47--0.49, at which point the soft area $\sum_i p_i a_i$ becomes usable as a probability mass.
-For the tree model the calibrated soft-area error is $-0.4\%\pm7.1\%$. This matters for Problems
-2 and 3, which need an area estimate with an uncertainty, not a score.
-
-\subsection{Where the error actually is}
-Reporting only the total-area error makes a model look accurate when it is not, because false
-positives and false negatives cancel. The error is therefore decomposed as
+\subsection{Spatial and area errors}
+Let $FP$ and $FN$ denote the area in false-positive and false-negative pixels.
+Quantity error measures net area disagreement, while allocation error measures the
+area exchanged between the predicted and reference locations.
 \begin{equation}
- Q=|FP-FN|,\qquad D=2\min(FP,FN),\qquad Q+D=FP+FN ,
+ Q=|FP-FN|,\qquad D=2\min(FP,FN),\qquad Q+D=FP+FN.
 \end{equation}
-where $Q$ is the quantity error and $D$ the allocation error.
+The five-fold baseline has IoU \Result{q1.iou_mean} and F1 \Result{q1.f1_mean}.
+At the pooled evaluation operating point the area bias is \Result{q1.area_bias_pct}\%.
+The quantity and allocation errors are \Result{q1.quantity_error_km2} and
+\Result{q1.allocation_error_km2}~km$^2$, respectively. The allocation share of
+\Result{q1.allocation_share} shows how substantial spatial error can persist despite a
+small aggregate area bias.
+
+The land-cover overlay is an error diagnostic. Cropland, water and wetlands account for
+\Result{q1.cropland_allocation_share}, \Result{q1.water_allocation_share} and
+\Result{q1.wetland_allocation_share} of allocation error, respectively.
+Recall falls to \Result{q1.tree_recall} in tree cover and \Result{q1.builtup_recall}
+in built-up areas. These are priorities for visual checks on the fusion output.
 
 \begin{table}[htbp]
 \centering
-\caption{Quantity and allocation error for the reported model, at its operating point.}
-\begin{tabular}{lrrrrrr}
+\caption{Attachment 1 error attribution for the eight-channel baseline.
+Percentages use the total allocation error as their denominator. Recall is computed
+within each land-cover class.}
+\label{tab_q1_attribution}
+\begin{tabular}{p{.49\linewidth}ll}
 \toprule
- & truth & predicted & bias & $Q$ & $D$ & $D$ share \\
+Diagnostic & Class & Value \\
 \midrule
-22-channel U-Net & 774.70 & 739.38 & $-4.6\%$ & 35.32 & 99.49 & \textbf{73.8\%} \\
+Share of allocation error & Cropland & \Result{q1.cropland_allocation_share} \\
+                           & Water & \Result{q1.water_allocation_share} \\
+                           & Wetland & \Result{q1.wetland_allocation_share} \\
+\addlinespace
+Recall of the labelled target & Tree cover & \Result{q1.tree_recall} \\
+                              & Built-up & \Result{q1.builtup_recall} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Nearly three quarters of the error is allocation, not quantity. The area sum is within 4.6\% while
-99.49~km$^2$ sits in the wrong place. Any claim based on the area sum alone would be wrong.
-
-Stratifying by WorldCover gives the failure list:
-
-\begin{table}[htbp]
-\centering
-\caption{Error by land cover for the 22-channel U-Net. Allocation share is the class's fraction
-of total allocation error.}
-\begin{tabular}{lrrrrrr}
-\toprule
-Class & pixels & truth & bias & precision & recall & $D$ share \\
-\midrule
-Cropland & 35.8\% & 298.78 & $-5.3\%$ & 0.945 & 0.895 & \textbf{41.3\%} \\
-Water & 11.5\% & 125.77 & $-7.1\%$ & 0.918 & 0.853 & 25.5\% \\
-Wetland & 8.7\% & 264.16 & $+4.7\%$ & 0.931 & 0.974 & 18.3\% \\
-Grass & 5.4\% & 44.22 & $-7.9\%$ & 0.937 & 0.863 & 6.9\% \\
-Tree & 30.2\% & 27.49 & $-47.9\%$ & 0.863 & \textbf{0.450} & 5.2\% \\
-Built-up & 6.9\% & 7.29 & $-51.7\%$ & 0.818 & \textbf{0.395} & 1.7\% \\
-Bare & 1.5\% & 6.98 & $-36.1\%$ & 0.913 & 0.583 & 1.0\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Three findings. Cropland, water and wetland together carry 85.1\% of all allocation error: these
-are the classes that look alike to the sensor, since saturated cropland, permanent water and
-wetland all have low SAR backscatter and high MNDWI. Tree and built-up areas fail in the opposite
-way, by omission rather than misplacement, with recall 0.450 and 0.395 and biases of
-$-47.9\%$ and $-51.7\%$: canopy volume scattering hides thin water underneath, and double bounce
-plus shadow makes urban inundation ambiguous. This table is the specification for the fusion step
-in Section~6, which has to explain how each of the three modes is addressed.
+The two diagnostics suggest different checks. For cropland and wetland, inspect whether
+predictions move from one field to the next or extend along patch boundaries. For tree
+cover and built-up land, inspect omitted areas first. Canopy scattering and urban double
+bounce are possible explanations for weak dark-water contrast. The land-cover overlay
+does not identify which of these mechanisms caused any individual error.
 
 \section{Problem 2: Fusion and Severity Grading}
 
-\subsection{Why fusion has to be measured, not assumed}
-The error list above says what fusion must fix: three classes that look alike to the sensor, and
-two that are hidden from it. Adding channels could fix the first and cannot fix the second, so the
-experiment separates the two questions.
-
-Three models are trained on the identical fixed split (646 / 132 / 130) and differ only in which
-channels their features come from: four optical channels, the SAR channel, or both.
+\subsection{Controlled fusion experiment}
+The fixed-split ablation compares the same feature-model setup with pre-event optical
+data alone, post-event SAR alone, and both together. The decision threshold is set on
+validation and applied to the held-out split. The optical observation provides
+pre-event land-cover context, helping the model distinguish ambiguous dark SAR returns.
 
 \begin{table}[htbp]
 \centering
-\caption{Channel ablation on the fixed split, test set of 130 tiles. Threshold chosen on
-validation and applied once.}
-\begin{tabular}{lccccc}
+\caption{Attachment 1 fixed-split fusion ablation.}
+\label{tab_q2_fusion}
+\begin{tabular}{lc}
 \toprule
-Configuration & precision & recall & IoU & F1 & pooled area error \\
+Input & Test IoU \\
 \midrule
-Optical only & 0.506 & 0.461 & 0.318 & 0.483 & $+53.4\%$ \\
-SAR only & 0.498 & 0.844 & 0.456 & 0.626 & $+54.7\%$ \\
-\textbf{Optical $+$ SAR} & \textbf{0.940} & 0.819 & \textbf{0.778} & \textbf{0.875} & $\mathbf{-1.5\%}$ \\
+Optical only & \Result{q2.optical_only_iou} \\
+SAR only & \Result{q2.sar_only_iou} \\
+Optical and SAR & \Result{q2.fusion_iou} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The single-source results are the point. Optical alone is nearly useless for this task (IoU 0.318)
-because the supplied optical imagery is pre-disaster: it cannot see the flood at all, it can only
-say what was there before. SAR alone does see water (recall 0.844) but also sees shadows,
-permanent water and wet soil, so precision drops to 0.498 and the area is overstated by more than
-half. Fusion lifts precision from 0.498 to 0.940 while keeping recall, and pulls the area error
-from $+53\%$ to $-1.5\%$.
+The joint input achieves precision \Result{q2.fusion_precision}, recall
+\Result{q2.fusion_recall}, F1 \Result{q2.fusion_f1} and pooled area error
+\Result{q2.fusion_area_error_pct}\%. The two single-source models isolate different
+information. Before-event optical images describe land and permanent water context.
+Post-event radar observes current scattering, which can be low over open water,
+shadow or smooth surfaces. Their combination improves the held-out fixed-split result.
 
-The mechanism is worth stating because it explains the whole pipeline: the pre-disaster optical
-channel supplies the prior that suppresses SAR's false dark areas, and SAR supplies the only
-evidence of inundation. Neither is sufficient; the pair is.
-
-\subsection{Channel expansion as the fusion gain}
-Holding the U-Net fixed and changing only the input shows how much of the fusion gain is carried
-by the channel set:
+\subsection{The 22-channel U-Net}
+The supervised fusion model combines six optical-derived channels, four pre/post Sentinel-1
+channels, two GF-3 channels, and ten geographic priors. In the separate five-fold protocol,
+the published model achieves mean IoU $\Result{q2.iou_mean}\pm\Result{q2.iou_sd}$ across folds
+and mean F1 \Result{q2.f1_mean}. The paired comparison recorded against the 45-feature
+LightGBM gives an IoU difference of \Result{q2.paired_delta_vs_gbdt45} with
+$p=\Result{q2.paired_p_vs_gbdt45}$. The evidence supports reporting the fusion model's point
+estimate, with substantial uncertainty about its advantage over the tuned tree model.
+The allocation-error diagnostic for the 22-channel configuration is
+\Result{q2.allocation_error_km2}~km$^2$ on the attachment.
 
 \begin{table}[htbp]
 \centering
-\caption{Effect of the input channel set on the same U-Net, five-fold out-of-fold.}
-\begin{tabular}{lccl}
+\caption{Attachment 1 five-fold out-of-fold U-Net results. The 22-channel values
+follow the published weights manifest. The fixed-split results in
+Table~\ref{tab_q2_fusion} use a separate evaluation protocol.}
+\label{tab_q2_channels}
+\begin{tabular}{lcc}
 \toprule
-Input & channels & IoU & note \\
+U-Net input & Mean IoU & Mean F1 \\
 \midrule
-B2/B3/B4/B8, NDVI, NDWI, normalised SAR, Lee SAR & 8 & 0.7514 & baseline \\
-$+\,$pre/post Sentinel-1 VV/VH, GF-3 raw and Lee, 10 geographic priors & 22 & \textbf{0.8166} & fusion model \\
+Eight channels & \Result{q1.iou_mean} & \Result{q1.f1_mean} \\
+Twenty-two channels & \Result{q2.iou_mean} & \Result{q2.f1_mean} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The gain is $+0.065$ and positive in all five folds. Paired over folds it gives $t=2.35$,
-$p=0.079$: consistent in direction, marginal in significance because the per-fold magnitudes vary.
-We state it as an improvement in the point estimate and in consistency, not as a decisive win.
-
-\subsection{Four-level severity grading}
-Grading on the inundation ratio alone is known to mislead: one square kilometre flooded completely
-and a thousand square kilometres flooded a fifth are not the same severity, yet a ratio reports
-them as comparable. A size-aware composite is therefore used alongside the ratio:
+\subsection{Severity and uncertainty}
+To distinguish extensive inundation from a high local inundation ratio, we report
 \begin{equation}
- R=\frac{A}{S},\qquad I=R\cdot\ln\!\left(1+\frac{A}{A_0}\right),
+ R=\frac{A}{S},\qquad I=R\ln\left(1+\frac{A}{A_0}\right),
 \end{equation}
-with $A$ the inundated area, $S$ the unit area and $A_0$ a reference area. Levels are mild,
-moderate, severe and extreme, with cut points set by natural breaks on the \emph{truth}
-distribution rather than on the model's, so that the rule is a definition rather than a fitted
-object.
+where $A$ is inundated area, $S$ is unit area and $A_0$ is a reference area in the same units.
+Four levels are defined from reference values. The reported size-aware rule reaches
+balanced recall \Result{q2.severity_balanced_recall}. Perturbing the area before applying
+the cut points shows that \Result{q2.grade_change_prob_5pct} of tiles have at least
+a 5\% probability of changing levels. This flags units whose grade is sensitive to the
+area estimate.
 
-\begin{table}[htbp]
-\centering
-\caption{Grading agreement for three area calibers and the ratio-only rule. Balanced recall is the
-mean per-level recall; a level the scheme can never produce scores zero.}
-\begin{tabular}{lccc}
-\toprule
-Area caliber & accuracy & balanced recall & note \\
-\midrule
-Soft area $\sum p_i a_i$ & 0.803 & \textbf{0.835} & calibrated, best balance \\
-Soft area minus background & 0.804 & 0.789 & background 2.01~pp \\
-Hard area & \textbf{0.819} & 0.806 & best accuracy \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The background term matters and is measured rather than assumed: tiles whose truth is exactly zero
-still accumulate a median 2.01 percentage points of soft share, because on a $256\times256$ tile
-some 65{,}000 pixels each carry a small probability. A dry tile reaches 2.2\% soft share against
-a true 0.86\%, crossing a 2\% cut and being graded one level too high. So the soft area is the
-caliber for pooled totals, where the background cancels, and the hard area is the caliber for
-per-unit grading.
-
-\subsection{Checking the reference formula rather than adopting it}
-The reference notes propose a second quantity, $Z=A/\sqrt{A_0}$ with $A_0=100$~km$^2$, and warn in
-the same passage that its dimensions are suspect. The warning is correct here and the check is
-decisive: with $A$ in km$^2$ and $A_0=100$, $Z=A/10$, while the largest inundated area on any
-tile is 4.92~km$^2$, so $Z$ cannot exceed 0.492 and the top level is unreachable across the entire
-dataset. Empirically that level contains zero samples and its recall is 0.00, which drags the
-balanced recall down to 0.663 even though the accuracy looks respectable at 0.953. Reporting
-accuracy alone would have hidden exactly this.
-
-A dimensionally clean composite $I=R\ln(1+A/A_0)$ gives balanced recall 0.866 at $A_0=5$, and is
-insensitive to the reference area: sweeping $A_0$ from 0.5 to 100 changes accuracy only from 0.961
-to 0.966. It is therefore the form we report, with the ratio reported alongside it, since the two
-answer different questions.
-
-\subsection{Propagation of area uncertainty into the grade}
-Using the measured fold-to-fold area spread of $\sigma=7.1\%$ and 4{,}000 Monte Carlo draws,
-7.5\% of tiles carry at least a 5\% chance of a grade change and 16 tiles at least 30\%. Those
-tiles should be reported with a grade \emph{and} a cross-boundary probability rather than a single
-label. This is the same discipline the operational products apply when they decline to force a
-classification.
+For a set of area draws $A^{(1)},\ldots,A^{(M)}$, the estimated instability of a unit
+is the fraction assigned a different level from its point estimate $\widehat A$:
+\begin{equation}
+ \widehat p_{\rm change}
+ =\frac{1}{M}\sum_{m=1}^{M}
+ \mathbf{1}\!\left\{g\!\left(I(A^{(m)},S)\right)
+ \ne g\!\left(I(\widehat A,S)\right)\right\},
+\end{equation}
+where $g$ applies the fixed level boundaries. This calculation holds the grade definition
+fixed while varying the estimated area. A tile close to a grade boundary can have a high
+change probability even when its estimated area is reasonably stable. This sensitivity
+check is separate from the validation of a map's pixel positions.
 
 \section{Problem 3: The Hengzhou Case}
 
-\subsection{Study area and the observation problem}
-Hengzhou covers 6{,}419~km$^2$ on a UTM 10~m grid of $7399\times8676$ pixels with a geodesic pixel
-area of 99.996~m$^2$. The event is well dated: heavy rain on 5--6 July 2026, clear optical imagery
-on 12--13 July, another pass on 16 July.
+\subsection{Event and observation windows}
+The Liulan Reservoir breach occurred on 6 July 2026. The GF-3B HH/HV scene from 7 July
+observes the early post-breach conditions and covers \Result{q3.gf3_county_coverage_pct}\%
+of the reference Hengzhou boundary. Sentinel-2 from 13 July provides a later, cloud-limited
+comparison. The available Sentinel-1 pair spans 4 and 16 July and samples the surface
+before the breach and again ten days after it.
 
-Problem 3 has three difficulties and the third is the one that decides the answer. There is no
-GF-3 imagery, so the modality used in Problem 1 is absent. There are no pixel labels, so
-supervision must be avoided. And no sensor observed the peak: by 16 July the water had receded, so
-grading the case on that date alone would systematically understate the extent. An advanced model
-cannot identify an image that was never taken.
+Each observation answers a different question. GF-3B indicates surface-water candidates
+early in the event. Sentinel-2 gives a later view where the cloud mask permits it.
+Sentinel-1 supplies the radar change diagnostic at its two acquisition dates. We
+preserve these dates and valid footprints in comparisons, since a disagreement can
+come from a change in water extent or from a change in what each sensor observed.
 
-\subsection{Sentinel-1 is blind to this event}
-The industry-default route is SAR thresholding, so it was tested rather than assumed.
-
-\begin{table}[htbp]
-\centering
-\caption{SAR evidence inside the water body that optical resolves cleanly (22.1~km$^2$), compared
-with a 300~m surrounding buffer.}
-\begin{tabular}{lccc}
-\toprule
-Date & VV inside (dB) & VV buffer (dB) & difference \\
-\midrule
-2026-07-04 & $-7.80$ & $-7.60$ & $-0.20$ \\
-2026-07-16 & $-7.00$ & $-6.60$ & $-0.40$ (brighter) \\
-2026-08-09 & $-9.00$ & $-8.80$ & $-0.20$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-All differences are within noise, on every one of the eight acquisition dates, while MNDWI over the
-same footprint swings from $-0.457$ to $+0.480$. A null control makes the point sharper: comparing
-two pre-flood dates darkens 423~km$^2$, more than the 190~km$^2$ darkened by the flood pair. The
-flood pair darkens less than two dates on which nothing happened.
-
-The explanation is physical. The water lay beneath the rice canopy, so C-band received volume
-scattering from stems rather than specular reflection from a water surface. This is not an
-algorithm failure to be tuned away; it is why the optical route carries this case.
-
-\subsection{Optical change detection, and the boundary correction}
-Applying MNDWI $>0$ with cloud masking, pre-flood subtraction, permanent-water removal, a slope
-constraint and a minimum speckle size gives 57.40~km$^2$ over the analysis rectangle for
-2026-07-13.
-
-That figure was wrong for the question being asked, and the correction matters more than the
-number. The analysis rectangle is 6{,}419~km$^2$ while Hengzhou itself encloses
-3{,}454.6~km$^2$: the rectangle is the boundary's bounding box, so roughly 46\% of it is
-neighbouring territory, and the pipeline had never clipped to the county.
+\subsection{Near-peak candidate inundation}
+We apply Otsu thresholds to the two GF-3B polarisations and classify the detected surface
+water against JRC historical occurrence~\cite{jrc}. Low historical occurrence is used as evidence
+for candidate new water. Persistent water is separated and intermediate occurrence is
+reported as ambiguous. Thresholding uses relative radar contrast because an absolute
+radiometric offset is undocumented. We measure the candidate area separately across the
+scene and inside the reference boundary, excluding locations outside the observed footprint.
 
 \begin{table}[htbp]
 \centering
-\caption{The same map under two footprints. The county figures are the ones the question asks
-for.}
+\caption{7 July GF-3B surface-water estimates in the observed footprint.}
+\label{tab_q3_gfthree}
 \begin{tabular}{lr}
 \toprule
- & area (km$^2$) \\
+Quantity & Area (km$^2$) \\
 \midrule
-Analysis rectangle (as first computed) & 57.40 \\
-\textbf{Inside the county boundary} & \textbf{12.74} \\
-Outside the county boundary & 44.65 \\
-\midrule
-Share of the county inundated & 0.369\% \\
-Connected bodies inside the county & 2{,}706 \\
-Largest single body inside the county & 0.58 \\
+Detected surface water, full scene & \Result{q3.sar_water_total_km2} \\
+Persistent water, full scene & \Result{q3.permanent_water_km2} \\
+Ambiguous occurrence, full scene & \Result{q3.transitional_km2} \\
+Candidate new water, full scene & \Result{q3.new_water_km2} \\
+Candidate new water, within Hengzhou & \Result{q3.new_water_in_county_km2} \\
+Candidate new water, 20--40~km downstream & \Result{q3.new_water_20_40km_downstream_km2} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Every large body sits outside the county. The biggest, 22.14~km$^2$, is \textbf{16.7~km} beyond
-the boundary; the next four are 14.7--18.6~km out. Inside the county the water is not one lake but
-2{,}706 fragments whose median size is 0.0020~km$^2$, and the largest is 0.58~km$^2$.
+The later optical candidate map estimates \Result{q3.optical_new_km2}~km$^2$ over its
+reported scene. The area intersecting the radar candidate map accounts for
+\Result{q3.optical_covered_pct}\% of the optical candidate area. This is a directional
+overlap across different dates and observation masks. Recession and cloud masking both
+affect the comparison.
 
-This also overturned the mechanism reading. Over the rectangle, the dominant body lay a median
-731~m from permanent water on cropland, which suggested rain ponding in isolated fields. Inside
-the county the water sits a median \textbf{94~m} from permanent water, on a mix of cropland
-(44.8\%), grass (18.4\%) and open water (18.2\%), with 84.5\% below HAND 2~m. That is the
-signature of river- and canal-connected flooding rather than isolated ponding, and it is closer to
-the fluvial and reservoir-release mechanisms the reference notes anticipated.
+For interpretation, the candidate mask and the observation mask must travel together.
+Candidate pixels within the radar image can enter area and exposure aggregation.
+Pixels beyond the radar footprint remain unobserved. Within the footprint, the JRC
+screen can still confuse historical seasonal water with event-induced inundation.
+The additional pre-event optical exclusion in Question~4 tests how much the area
+estimate moves under a separate screen.
 
-\subsection{Attribution by rainfall}
-Change detection alone cannot separate a flood pulse from irrigation, and recession is not
-decisive on its own because fields are drained after harvest in the same season. ERA5 hourly
-rainfall settles it. Across five points spanning the study area the 48-hour total is
-148--310~mm (mean 224~mm); the peak is 146~mm in nine hours on the night of 5--6 July; and on
-2026-07-13, the mapping date, rainfall is \textbf{0.0~mm}.
-
-Irrigation delivers roughly 10--20~mm per day, so 224--294~mm in two days is two weeks of water in
-48 hours, which would drown a crop rather than irrigate it. The mapped water cannot be a
-wet-looking surface from that day's rain, because there was none: it is residual water seven days
-after the storm. The attribution is therefore rain-driven flooding, and the boundary correction
-supplies the pathway: the water that matters inside Hengzhou is river- and canal-connected, so the
-rainfall fed a fluvial response rather than only ponding in fields.
-
-\subsection{Comparison with an operational SAR product}
-Copernicus GFM reports 3.99~km$^2$ over the rectangle for 16 July with 99.9\% observation coverage,
-of which \textbf{2.49~km$^2$} lies inside the county. Overlap with our county map is 0.82~km$^2$,
-which is 6.4\% of our area and 33\% of GFM's.
-
-The natural defence of a five-fold discrepancy is that our threshold is too loose, so it was
-tested directly. Stratifying our own map by MNDWI strength, GFM finds 1.1\% of the weakest
-quintile and 4.7\% even of the strongest water ($\mathrm{MNDWI}>0.5$). Threshold laxity cannot
-explain the gap: the unambiguous water is also largely invisible to SAR. The two products are not
-competing answers to one question -- GFM detects open water, where the surface specularly
-reflects, while optical detects water that is shallow or under canopy.
-
-\subsection{Uncertainty}
-On 13 July 31.1\% of the rectangle was cloud-blocked, and unobserved is not dry. The blind spot is
-not spatially biased: low-lying ground (HAND $<2$~m) makes up 29.5\% of the blocked area against
-31.1\% of the study area. A union of three dates cuts the blind spot to 6.4\% but mixes flood
-stages, so it is reported separately rather than merged. The peak itself was never observed:
-5--8 July is 100\% cloud covered in the available imagery, so the maximum extent is unknown and we
-report an observed extent, not a peak.
-
-\subsection{Transferring the trained model}
-Applying the Problem 1 model to Hengzhou was attempted rather than dismissed. The transferable
-channels are identifiable from measurement: pre- and post-Sentinel-1 VV/VH are stored in the same
-encoding in both domains (attachment medians $-9.8$ and $-16.2$~dB, Hengzhou $-7.4$ and
-$-13.4$~dB, the same $\sim$6~dB VV--VH offset), and the ten geographic priors are the same physical
-quantities on both sides. GF-3 does not exist for Hengzhou, and the optical channels cannot cross
-directly because the attachment stores per-band stretched display values; those are recovered by
-per-band quantile mapping onto the attachment's own distributions, which reproduces the marginals
-(B2/B3/B4/B8 medians 58/67/71/123, matching the attachment) while compressing band ratios -- NDVI's
-median moves from $+0.659$ to $+0.259$ at a rank correlation of 0.923.
-
-\paragraph{Which model was transferred.} The mainline model of Table~2 was trained on all channels
-and never asked to work without any of them. A separate variant was trained for this purpose: the
-same U-Net and folds, with two extra S1 difference channels and random modality dropout (optical
-$p=0.3$, GF-3 $p=0.5$). \textbf{This variant is not the mainline model}, and its in-domain number
-is deliberately lower because dropout spends capacity on robustness.
-
-\begin{table}[htbp]
-\centering
-\caption{In-domain cost of the transfer condition for the dropout variant (24 channels), by
-zeroing optical and GF-3 at evaluation time. Cohort: the same five folds and 816 tiles as
-Table~2, but a separately trained model.}
-\begin{tabular}{lccc}
-\toprule
-Fold & full input & transfer condition & relative loss \\
-\midrule
-0 & 0.7319 & 0.7136 & 2.5\% \\
-1 & 0.5623 & 0.0459 & 91.8\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The outcome is not the one hoped for: modality dropout does not reliably produce a model that
-survives losing two of its five modality groups. This is consistent with the ablation in
-Section~6.1, where SAR alone reached IoU 0.456 against 0.778 for fusion: a model restricted to
-Sentinel-1 and priors has a ceiling near the SAR-only level, and one fold reached it while another
-collapsed. Applied to Hengzhou the variant returns 3.22~km$^2$ over the rectangle, with the two
-folds disagreeing 10.32 against 1.46~km$^2$. The threshold map of Section~7.3 is therefore the
-result, and the transfer stands as a measured limitation.
+\subsection{Frozen model diagnostic}
+The published attachment weights were tested with aligned optical, radar and static inputs.
+The water-versus-background separation in Sentinel-1 change for this pair is
+\Result{q3.s1_change_separation_hengzhou_db}~dB in Hengzhou compared with
+\Result{q3.s1_change_separation_attachment_db}~dB on the attachment. The attachment
+pair also spans different seasons. The weak Hengzhou contrast motivates checking the
+observation dates and channel preparation together. The repository records conflicting
+outputs from the target-area transfer trials, so the frozen U-Net is treated as a transfer
+diagnostic. The regional analysis uses the dated GF-3B candidate mask.
 
 \section{Problem 4: Regional Assessment}
 
-\subsection{Units, and why they are cells rather than townships}
-The notes specify weighted Voronoi cells around the 17 township seats, with weights tuned so each
-cell's area approaches the official township area. That construction needs the seat coordinates
-and the official areas, and neither exists in the available data: the administrative division file
-stops at county level and the 2025 statistical bulletin carries no township area table. Without the
-constraint the weights cannot be inverted, so the unit is a $1\times1$~km cell clipped to the
-county, declared as an approximation and not as an administrative boundary.
+\subsection{Assessment units and indicators}
+The assessment uses \Result{q4.n_units} one-kilometre grid cells within the 2015 Hengzhou
+reference boundary. There are \Result{q4.n_units_with_flood} cells intersecting the
+analysis mask. The grid aggregation yields \Result{q4.flood_km2}~km$^2$ of candidate
+inundation. Applying an additional pre-event optical water exclusion gives
+\Result{q4.flood_km2_strict_new}~km$^2$ in the sensitivity check. Historic occurrence
+and the optical exclusion provide complementary screens.
 
-There are 3{,}450 such units, of which 1{,}051 contain inundation. A useful check on the whole
-chain is that their population sums to 903{,}913 against the county's published 911{,}400, a
-difference of $-0.8\%$.
+The \Result{q4.n_indicators} hazard, exposure and vulnerability indicators include
+inundation area, proportion and intensity, population, buildings, cropland, roads and
+facility presence, along with terrain and access proxies and modelled isolation.
+Population intersecting flood is approximated from gridded population and within-cell
+inundation fraction. The analysis yields an exposure proxy of \Result{q4.pop_in_flood_proxy}
+people, \Result{q4.buildings_in_flood} building footprints and
+\Result{q4.road_km_in_flood}~km of intersecting roads. An intersecting feature indicates
+exposure to the mapped extent. Facility presence is recorded separately from impact.
 
-\subsection{Indicators}
-Ten indicators cover the three layers: hazard is inundated area, inundation share and the
-size-aware intensity composite from Section~6.3; exposure is affected population, buildings, road
-length and cropland inside the flooded footprint; vulnerability is mean HAND of the flooded part,
-distance to the nearest medical facility and distance to the county edge. Every layer is summed to
-the cell by block index, so nothing is resampled twice.
+\subsection{Road-network isolation}
+We snap populated cells to a road graph and remove sampled edges intersecting the hazard
+mask. Under this closure rule \Result{q4.edges_cut_by_flood} edges are removed.
+The population outside the largest resulting component is approximately
+\Result{q4.island_population}, or \Result{q4.island_share_pct}\% of the reference
+population. Comparison with the intact graph attributes approximately
+\Result{q4.island_population_due_to_flood} of that proxy population to the simulated
+closures. These estimates depend on graph connectivity, snapping and the assumed closure
+rule. The median height above nearest drainage within the mapped area is
+\Result{q4.hand_median_flooded_m}~m, a physical plausibility check on the mask.
 
-\begin{table}[htbp]
+\subsection{Scoring and sensitivity}
+We combine AHP judgement weights with entropy weights using a game-theoretic combination.
+The AHP consistency ratio is \Result{q4.ahp_cr}. TOPSIS and VIKOR are applied to the same
+indicator matrix. Their rank correlation is \Result{q4.spearman_topsis_vikor} and
+\Result{q4.top20_overlap} of the top 20 grid cells are shared. Across
+\Result{q4.mc_draws} weight draws, the median width of the central rank interval is
+\Result{q4.median_rank_span} places. Across all runs, \Result{q4.n_stable_top20}
+cells enter the TOPSIS top 20 in at least 80\% of draws. This assessment supplies a
+grid-level scenario for planning.
+
+\begin{figure}[htbp]
 \centering
-\caption{Exposure inside the county's inundation.}
-\begin{tabular}{lr}
-\toprule
-Flooded area & 12.66~km$^2$ \\
-Units with inundation & 1{,}051 \\
-Population in the flooded footprint (proxy) & 3{,}402 \\
-Buildings with centroid in the flood & 49 \\
-Road length in the flood & 0.75~km \\
-Island population after the flood cuts the road graph & 12294.82461875731 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\includegraphics[width=\linewidth]{figures/fig_q4_ranking.pdf}
+\caption{Scenario-based grid rankings for the 7 July GF-3B candidate extent.
+Panel (a) shows the point ranks and the 5th--95th percentile rank intervals from
+weight perturbations for the leading TOPSIS cells. The dotted line marks rank 20.
+Panel (b) compares TOPSIS and VIKOR across the assessed cells.}
+\label{fig_q4_ranking}
+\end{figure}
 
-\subsection{Island population}
-The notes propose computing isolation on the road network as a graph rather than asking whether a
-road is `interrupted'', and the road data support it: every edge carries the grid pixels sampled
-along it, so deciding whether water cuts an edge is a lookup. Removing the edges that cross the
-flood leaves 30 connected components where there were 7. Taking the component that
-holds the most population as the mainland, 49 settlements with \textbf{12294.82461875731 people} fall outside
-it, which is 1.36\% of the county population. Of those, 31 settlements holding 8811.943360372446 people
-are isolated \emph{because} of the flood -- they were in the mainland before the edges were cut.
-
-The distinction matters for rescue: the largest isolated settlements have almost no inundation of
-their own. They are dry places that the water has cut off, not flooded places, so a plan driven by
-flood depth would miss them entirely.
-
-\subsection{Weights}
-Subjective and objective routes are combined as the notes ask. A ten-indicator AHP matrix gives
-consistency ratio \textbf{CR $=0.0088$}, well inside the 0.1 threshold. Entropy weighting raises
-the two indicators the AHP had discounted -- road length in the flood (0.027 $\rightarrow$ 0.294)
-and buildings in the flood (0.040 $\rightarrow$ 0.255) -- because their dispersion is high. The
-game-theoretic combination solves for the multipliers minimising the deviation from both and lands
-between them, with the largest combined weights on road length (0.183), intensity (0.165) and
-buildings (0.165).
-
-\subsection{Ranking and its stability}
-TOPSIS ranks the 1{,}051 flooded units. The leading units are small, densely exposed cells rather
-than the largest water bodies, which follows from the weighting: a cell with 0.13~km$^2$ of water
-but 104 affected people outranks one with 0.26~km$^2$ and 25 people.
-
-The Monte Carlo step is what makes the ranking usable, and it is also what limits it. With 500
-Dirichlet-perturbed weight vectors, 14 of the top 20 units stay in the top 20 in at least 80\% of
-draws, so the head of the list is robust. Below that it is not: the median 90\% rank interval is
-\textbf{515 places} wide. The honest output is a shortlist of the top ten to fifteen units plus the
-statement that the order among the rest is not identifiable from these weights.
+Figure~\ref{fig_q4_ranking} distinguishes uncertainty from two sources. The intervals
+show how the same method responds to changes in weights. The scatter shows how two
+methods order the same indicator matrix. Both analyses condition on the observed
+footprint and the selected hazard mask. The road-closure scenario introduces a further
+uncertainty because bridges or raised roads may remain passable through a flooded
+grid cell, and roads outside it may fail.
 
 \section{Problem 5: Rescue Allocation}
 
-\subsection{Model}
-The allocation problem is a two-stage stochastic mixed-integer programme. First-stage variables
-$y_j\in\{0,1\}$ open a distribution point before the extent is known; second-stage variables
-$x_{ij}^{s}\in[0,1]$ give the fraction of unit $i$'s demand served by point $j$ in scenario $s$:
-\begin{equation}
-\min\ \sum_s p_s\sum_i d_i^{s}\Bigl(1-\sum_j x_{ij}^{s}\Bigr)+c\sum_j y_j
-\end{equation}
-subject to $\sum_j x_{ij}^{s}\le 1$, $\sum_i d_i^{s}x_{ij}^{s}\le \mathrm{cap}\,y_j$,
-$x_{ij}^{s}=0$ when $d_{ij}>R$, and $\sum_j y_j\le B$.
+\subsection{Two-stage siting and distribution}
+We select the supply-point siting and allocation task. A first-stage binary decision
+$y_j$ opens candidate point $j$. Scenario-specific decisions $x_{ijs}$ assign the fraction
+of demand at grid $i$ served by point $j$. Supply quantity is
+$q_{ijs}=d_{is}x_{ijs}$, where $d_{is}$ is the scenario demand proxy. The optimisation
+penalises unmet demand, distance-based transport and time proxies, and opening costs.
+Coverage fractions cannot exceed one. Open points face capacity and transport limits.
+The road-network service radius and a priority quota on reachable high-ranked cells
+constrain the allocation.
 
-Three extent scenarios carry the uncertainty, and all three are derived rather than invented: the
-county optical map, the same map at 60\% extent as a recession case, and the GFM extent inside the
-county. Twelve candidate sites are the highest-population unflooded cells at least 3~km apart.
-Solved with HiGHS through \texttt{scipy.optimize.milp}; no heuristic search, because the problem
-is a MILP and saying so is the point.
+For scenario $s$, the unmet demand at cell $i$ is
+$d_{is}(1-\sum_j x_{ijs})$. The opening, coverage and capacity constraints include
+\begin{align}
+ &\sum_j y_j\le B,\qquad \sum_j x_{ijs}\le1,\\
+ &\sum_i d_{is}x_{ijs}\le C_j y_j,\qquad
+ x_{ijs}=0\ \text{if }\operatorname{dist}_{ij}>r.
+\end{align}
+Here $B$ is the opening budget in numbers of sites, $C_j$ is the assumed depot capacity,
+and $\operatorname{dist}_{ij}$ is computed after closing edges under the flood mask.
+The coverage bound also excludes a pair when the cut graph offers no usable path.
 
-\subsection{Result}
+We compare the near-peak demand, a reduced-demand sensitivity case, and a sparse
+GFM scenario~\cite{gfm}, using the simulated cut graph. The reported coverage aggregates
+served and total demand across scenarios, giving more weight to scenarios with more
+demand. The last link from a road node to a grid centre is approximated by straight-line
+distance.
+
+\subsection{Siting result and sensitivity}
+HiGHS selects \Result{q5.n_depots_opened} points from \Result{q5.n_candidates} candidates. Under the
+assumed \Result{q5.radius_km}~km service radius, coverage is
+\Result{q5.expected_coverage_pct}\% on the scenario-weighted measure, compared with
+\Result{q5.baseline_single_best_pct}\% for the best single point. The mean service distance
+is \Result{q5.mean_distance_km}~km. The plan is a scenario solution conditional on the
+assumed point capacity, fleet, budget and closure rule.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth]{figures/fig_q5_siting.pdf}
+\caption{Selected depot cells and the modelled spatial distribution of demand in the
+7 July GF-3B scenario. Symbol size increases with the population-based demand proxy.
+The base layer is the reference grid, including areas outside the satellite footprint.
+Coordinates use UTM zone 49N. Depot symbols identify grid centres.}
+\label{fig_q5_siting}
+\end{figure}
+
 \begin{table}[htbp]
 \centering
-\caption{Siting under a six-point budget.}
+\caption{Modelled reachability as the network service radius changes.}
+\label{tab_q5_radius}
 \begin{tabular}{lr}
 \toprule
-Depots opened & \textbf{6} \\
-Expected coverage & \textbf{90.6\%} \\
-Worst-scenario coverage & \textbf{85.9\%} \\
-Coverage from the single best site & 30.5\% \\
-Improvement over that baseline & $+60.1$ points \\
-Solver status & HiGHS optimal \\
+Radius (km) & Coverage ceiling (\%) \\
+\midrule
+15 & \Result{q5.coverage_ceiling_r15_pct} \\
+20 & \Result{q5.coverage_r20_pct} \\
+25 & \Result{q5.coverage_r25_pct} \\
+30 & \Result{q5.coverage_r30_pct} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Six depots cover 85.9\% of demand even in the worst scenario, against 30.5\% for the best single
-site. The gain is large because demand is spatially concentrated: 1{,}051 flooded cells hold
-3{,}402 affected people, and a handful of sites reach most of them within 15~km.
+At the baseline radius, the budget sweep reaches its coverage ceiling at
+\Result{q5.budget_at_saturation} points. Approximately
+\Result{q5.stranded_even_r40_pct}\% of demand remains unreachable even at 40~km
+on the simulated graph. The reachability result identifies where road-based allocation
+needs a separate access plan.
 
-Distances come from a Dijkstra pass on the road graph with the 33 edges that cross the flood
-removed, plus a straight last leg from the nearest reachable node, so the boat leg is explicit
-rather than assumed away. The network is sparser than straight-line distance suggests: the median
-candidate--unit distance is 35.2~km and only 12.0\% of pairs fall inside the 15~km radius.
-Coverage stays high because demand is concentrated, not because the network is dense -- which is
-itself the argument for siting depots near the flooded settlements rather than on the main roads.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_q5_coverage.pdf}
+\caption{Budget and reachability sensitivity for the 7 July GF-3B scenario.
+Panel (a) shows the optimised demand-weighted coverage across the tested opening budgets.
+Panel (b) gives the fraction of baseline demand reachable from some candidate within
+each radius. This ceiling is evaluated separately from the depot budget.}
+\label{fig_q5_coverage}
+\end{figure}
 
-Two assumptions remain. Capacity and budget are set without stock or cost data, so they are swept
-rather than fixed. The road graph is an after-event OSM snapshot with no passability status, so
-removing flooded edges models the water but not bridges that failed or roads later repaired.
+The map locates the selected cells for field verification (Figure~\ref{fig_q5_siting}).
+The budget sweep and radius comparison diagnose different constraints
+(Figure~\ref{fig_q5_coverage}). A larger budget can bring more candidate sites into the
+plan, but it leaves the cut road graph intact. Increasing the service radius allows
+longer feasible connections. Addresses in disconnected parts of the network require
+rechecking the closure assumptions or planning a different means of delivery.
 
 \section{Conclusions}
 
-\begin{enumerate}
-\item A quarter of every area figure depends on one preprocessing step: the ground pixel area is
-74.79--75.40~m$^2$, not 100.
-\item On the supplied data the model family is not the bottleneck. Replacing a gradient-boosted
-tree with a U-Net moved IoU by 0.004; expanding the input from 8 to 22 channels moved it by 0.065,
-positive in all five folds.
-\item A total-area error is not evidence of accuracy. Of the reported model's error, 73.8\% is
-allocation: 99.49~km$^2$ in the wrong place behind a $-4.6\%$ area bias.
-\item The failure modes are specific and quantified. Cropland, water and wetland carry 85.1\% of
-allocation error; tree and built-up areas are missed rather than misplaced, at recall 0.450 and
-0.395. Fusion addresses the first group, and the second must be declared as an omission.
-\item Fusion is worth $+53\%\rightarrow-1.5\%$ in area error because pre-disaster optical supplies
-a prior that suppresses SAR's false dark areas, while SAR supplies the only flood signal.
-\item Severity grading needs both a ratio and a scale term; the reference formula's own dimensional
-warning is correct at this scale, where its top level is unreachable and its balanced recall is
-0.663.
-\item Sentinel-1 is blind to the Hengzhou event by less than 0.4~dB against a MNDWI swing of 0.94.
-The operational SAR product consequently reports 3.99~km$^2$ where optical finds 57.4~km$^2$, and
-the difference is one of physical mechanism, not threshold.
-\item Rainfall closes the attribution: 148--310~mm in 48 hours and 0.0~mm on the mapping date,
-which excludes both irrigation and a wet-looking surface.
-\item The analysis footprint matters as much as the algorithm. Clipping to the county cuts the
-flood from 57.40~km2$ to \textbf{12.74~km2$}, moves 44.65~km2$ outside the county, and
-replaces the mechanism -- a median 731~m from permanent water becomes 94~m, i.e.\ river- and
-canal-connected rather than isolated ponding.
-\item A ranking without an error bar is not a ranking. Averaging AHP, entropy and a game-theoretic
-combination, then perturbing the weights 500 times, leaves only the head of the list stable; the
-median 90\% rank interval is 515 places wide.
-\item Isolation has to be computed on the network. Cutting the 33 edges the flood crosses leaves 49
-settlements holding 12{,}294 people outside the main component, and the largest of them are dry
-places that the water cut off rather than flooded places.
-\item The allocation problem is a MILP and should be solved as one: HiGHS returns an optimal
-six-depot plan covering 85.9\% of demand in the worst scenario against 30.5\% for the best single
-site.
-\end{enumerate}
+The attachment evaluation shows that aggregate area bias can conceal substantial
+spatial misallocation. Pre-event optical context improves the fixed-split SAR comparison,
+and the 22-channel U-Net gives the reported attachment out-of-fold estimate.
+The area perturbation analysis identifies grades sensitive to recognition uncertainty.
+
+The early post-breach GF-3B observation in Hengzhou indicates
+\Result{q3.new_water_km2}~km$^2$ of candidate new water across the scene, of which
+\Result{q3.new_water_in_county_km2}~km$^2$ lies within the reference boundary.
+The optical comparison and the inconclusive model transfer show why dates and
+observed footprints must accompany area estimates.
 
 \section{Limitations}
 
-Label 1 is used as ``target class''; its semantic identity is not independently established, so the
-area reported is the area of that class and not necessarily newly inundated ground.
+The attachment's binary positive class is used as the supervised target. Its semantic
+equivalence to newly inundated land has not been independently verified. The displayed
+optical values and their ratios are model features with scene-dependent radiometry.
 
-The Hengzhou peak was never observed: 5--8 July is fully cloud covered, so the maximum extent is
-unknown and only an observed extent is claimed.
+The target area has no independent pixel-level ground truth. GF-3B provides a partial
+coverage snapshot early after the event. JRC occurrence approximates historical water
+presence, and the later optical map samples a different date. These conditions limit
+inference about the true event maximum and the accuracy of the flood areas.
 
-Cross-domain transfer of the recognition model is limited to Sentinel-1 and the geographic priors.
-The optical channels cannot cross because the attachment's per-band stretch is not invertible, and
-GF-3 does not exist for the target. Measured under that condition the model varies from a 2.5\% to
-a 91.8\% loss across folds, i.e.\ it reaches at best SAR-only performance.
-
-Problem 4's units are 1~km cells, not the weighted Voronoi cells the notes specify: the 17 township
-seats and their official areas do not exist in the available data, so the weights that would match
-official areas cannot be inverted. Only one MCDM family is used, so there is no second-method
-cross-check. Problem 5 rests on two assumptions that no data can currently remove: capacity and
-budget are set without stock or cost figures, and the road graph is an after-event snapshot without
-passability status, so removing flooded edges models the water but not failed bridges.
-
-The architecture prescribed by the reference notes -- two non-shared encoders, multi-scale feature
-fusion, channel and spatial attention, mask-gated fusion, FiLM prior modulation and a shared
-temporal-difference decoder -- was not implemented. The channel set and the modality-dropout
-training strategy it motivates were implemented, and their measured effect is reported above.
+Q4 estimates grid-level exposure and simulated isolation. Water depth and validated
+township boundaries are absent from the evaluation, and facility locations indicate
+presence. The road snapshot does not record event-time passability. Q5 costs, fleet and
+capacity are planning assumptions, so changes in verified access or available resources
+require a new optimisation.
 
 \begin{thebibliography}{9}
 \bibitem{problem} Organizing Committee of the APMCM, ``2026 APMCM Problem A: Flood Disaster
@@ -755,9 +560,16 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence, vol.~2, pp.~165-
 
 \appendix
 \section{Reproducibility}
-All code and result artefacts are in the accompanying repository under \texttt{problem1/} and
-\texttt{problem3/}; Problem 2 reuses the Problem 1 code base, so its scripts carry a \texttt{q2\_}
-prefix rather than a separate directory.
+The source of the paper's metrics is \path{contracts/result_bundle.json}.
+From the repository root, validate the bundle and regenerate its LaTeX view.
+\begin{verbatim}
+python contracts/validate_bundle.py \
+    contracts/result_bundle.json --check-paths \
+    --emit-tex problem1/paper/generated
+\end{verbatim}
+Compile \path{problem1/paper/main.tex} with an XeTeX-compatible engine and refresh the table
+of contents and cross-references. The bundle records the cohort and source artefacts per question.
+Run \path{problem1/paper/plot_results.py} to regenerate the ranking and siting figures.
 
 \begin{itemize}
 \item Preprocessing: \path{pipeline_v2.py}, \path{radiometry.py}.
@@ -768,10 +580,21 @@ prefix rather than a separate directory.
 \item Error decomposition: \path{q1_qd_decompose.py}, \path{q1q2_on_unet22.py}.
 \item Fusion ablation: \path{q2_fusion.py}.
 \item Grading: \path{q2_grading.py}, \path{q2_grading2d.py}.
-\item Hengzhou: \path{p3_signal.py}, \path{p3_optical.py}, \path{p3_flood_map.py},
-\path{p3_shape.py}, \path{p3_transfer.py}.
+\item Hengzhou: \path{problem3/p3_gf3_map.py} and \path{problem3/p3_model_apply.py}.
+\item Regional scoring: \path{problem4/p4_units.py} and \path{problem4/p4_mcdm2.py}.
+\item Allocation: \path{problem4/p5_full.py} and \path{problem4/p5_sweep.py}.
 \end{itemize}
 
 Python 3.14, NumPy, SciPy, tifffile, rasterio, LightGBM and PyTorch were used. The 22-channel U-Net
 was trained from scratch on an NVIDIA RTX 5070 Laptop GPU; no ImageNet weights were used.
+\section{Recommendation to the Emergency Management Authority}
+To the Hengzhou emergency management authority:
+
+Use the observed 7 July footprint to prioritise field verification along the downstream
+corridor. Check gauge reports, bridge availability and passable road approaches before
+confirming service areas. Under the modelled closure scenario, additional depots beyond
+the budget-sweep saturation point produce little change within the baseline service radius.
+Verify an alternative approach for settlements that remain disconnected, and evaluate
+boat or other delivery alternatives where local conditions permit. Re-run the siting model
+with confirmed resources, road access and updated demand before issuing dispatch orders.
 \end{document}

@@ -1,0 +1,74 @@
+{
+  "rows": [
+    {
+      "date": "2026-07-07",
+      "sensor": "GF-3B new water",
+      "water_km2": 122.41,
+      "inside_county_km2": 64.32520000000001,
+      "clear_pct": 48.9,
+      "gf3_overlap_pct": 100.0
+    },
+    {
+      "date": "2026-07-09",
+      "sensor": "Landsat",
+      "water_km2": 0.0,
+      "inside_county_km2": 0.0,
+      "clear_pct": 4.446967432517235,
+      "gf3_overlap_pct": 44.56016155015542
+    },
+    {
+      "date": "2026-07-10",
+      "sensor": "Landsat",
+      "water_km2": 0.0684,
+      "inside_county_km2": 0.007200000000000001,
+      "clear_pct": 5.502463137985265,
+      "gf3_overlap_pct": 4.375892602113682
+    },
+    {
+      "date": "2026-07-12",
+      "sensor": "Sentinel-2",
+      "water_km2": 145.4779,
+      "inside_county_km2": 56.1051,
+      "clear_pct": 55.12156764732951,
+      "gf3_overlap_pct": 31.729080499512296
+    },
+    {
+      "date": "2026-07-13",
+      "sensor": "Sentinel-2",
+      "water_km2": 207.57840000000002,
+      "inside_county_km2": 123.39460000000001,
+      "clear_pct": 70.10637986978291,
+      "gf3_overlap_pct": 12.009342012463724
+    },
+    {
+      "date": "2026-07-17",
+      "sensor": "Landsat",
+      "water_km2": 0.0,
+      "inside_county_km2": 0.0,
+      "clear_pct": 7.232435993275605,
+      "gf3_overlap_pct": 1.4732965009208103
+    },
+    {
+      "date": "2026-07-18",
+      "sensor": "Landsat",
+      "water_km2": 0.0,
+      "inside_county_km2": 0.0,
+      "clear_pct": 4.9463760662958265,
+      "gf3_overlap_pct": 0.1483002509696555
+    },
+    {
+      "date": "2026-07-25",
+      "sensor": "Sentinel-2",
+      "water_km2": 206.9857,
+      "inside_county_km2": 138.6159,
+      "clear_pct": 64.95743571443214,
+      "gf3_overlap_pct": 2.0927049549799817
+    }
+  ],
+  "encodings": {
+    "index": "index*100+101 uint8, 0=nocover",
+    "s2_scl": "6 water, 8/9/10 cloud, 3 cloud shadow",
+    "landsat_qa": "1 land, 2 water, 3 cloud"
+  },
+  "note": "water is counted on clear pixels only; clear_pct is the share of the AOI the scene actually observed, so areas are not comparable across dates without it"
+}
