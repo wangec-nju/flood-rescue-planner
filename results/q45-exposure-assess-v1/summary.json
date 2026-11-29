@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "claim_status": "provisional_dry_run",
+  "model_id": "legacy-frozen-lightgbm ensemble",
+  "scenarios": [
+    "C1",
+    "C2",
+    "C3",
+    "O13",
+    "O25",
+    "fusion_consensus",
+    "fusion_union"
+  ],
+  "cells": 4485,
+  "depot_node": 12632,
+  "indicators": [
+    "new_share",
+    "people",
+    "buildings",
+    "road_length",
+    "medical_distance"
+  ],
+  "q4": {
+    "grade_counts": {
+      "1": 2242,
+      "2": 1346,
+      "3": 672,
+      "4": 225
+    },
+    "median_keep": 0.8571428571428571,
+    "buildings_exposed_total": 1406.0,
+    "road_exposed_km_total": 15.127556741836383,
+    "medical_distance_median_km": 8.691054690770864,
+    "shelter_distance_median_km": 29.075269530566683
+  },
+  "q5": {
+    "people_only": {
+      "kappa": 0.0,
+      "supply": 1930.4741653201668,
+      "plan_sum": 1930.474165320167,
+      "mean_coverage": 0.5289507172226223,
+      "worst_coverage": 0.19122516048829352
+    },
+    "kits_0.5": {
+      "kappa": 0.5,
+      "supply": 1975.5813081773097,
+      "plan_sum": 1975.5813081773092,
+      "mean_coverage": 0.5266247826130649,
+      "worst_coverage": 0.193848534612674
+    },
+    "kits_1.0": {
+      "kappa": 1.0,
+      "supply": 2020.688451034453,
+      "plan_sum": 2020.6884510344532,
+      "mean_coverage": 0.5236193553949267,
+      "worst_coverage": 0.19478192565533534
+    }
+  },
+  "inputs": {
+    "results/hengzhou-q234-v2/q23/region_scenarios.csv": "0603f3ba11e5142d2f5c8209b1f915d23590810787cff82b9a18fcec7cadfd77",
+    "results/hengzhou-q234-v2/q23/regions.csv": "aeb0625a3c08831ee789ba45f77125bb905a6d1d4c6a779fa02f84adfe4681eb",
+    "results/hengzhou-q234-v2/population-on-unvalidated-candidates.json": "dc1f3c0b09781f2afa2a9c502ab7ca28de4c0923209973033c1225be22321db3",
+    "results/q45-exposure-v1/exposure_grids.npz": "66eacd1dd19460fef3063ad2cb302e6cef828bd48e5b283d659d206c069d8437"
+  },
+  "limitations": [
+    "candidate extents, not observed inundation",
+    "buildings are model outlines published after the event",
+    "medical points are map markers; only 2 of 5 shelters located",
+    "kit-per-building coefficient is an assumption, hence the sweep"
+  ]
+}

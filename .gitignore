@@ -114,3 +114,7 @@ Desktop.ini
 !/results/hengzhou-q234-classified-v2/**/*.tif
 !/results/hengzhou-q234-classified-v2/roadgraph/*.npz
 !/results/hengzhou-q234-classified-v2/q4/*.csv.gz
+
+# Problem 4 building footprints are 151 MB and exceed the GitHub file limit;
+# fetch from the hengzhou-q4-data-v1 release per DOWNLOAD_LARGE_FILES.md.
+/第四问_横州数据/processed/buildings_overture_*.geojson

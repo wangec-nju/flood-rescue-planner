@@ -158,27 +158,40 @@
     "status": "partial",
     "claim_status": "provisional_dry_run",
     "paper_use": "methods_or_limitations_only",
-    "headline": "Q4 已做七情景集合分级，但 P3 迁移只有聚合面积、没有逐格概率栅格，当前只能作为 provisional dry run。",
-    "cohort": "Hengzhou 1 km grid, seven candidate scenarios, provisional",
+    "headline": "Q4 已用七情景集合分级，并接入建筑、道路、医疗与安置点暴露；五指标排序与三指标相比 Spearman 0.636，最紧急的 225 个单元换掉 41%。仍因输入非主线产物而只能作 provisional dry run。",
+    "cohort": "Hengzhou 1 km grid, seven candidate scenarios, five exposure indicators, provisional",
     "model_id": "legacy-frozen-lightgbm ensemble",
     "metrics": {
       "n_units": 6438,
       "n_scored": 4485,
       "scenario_count": 7,
-      "class_counts": {
-        "low": 2242,
-        "medium": 1346,
-        "high": 672,
-        "extreme": 225
-      },
-      "median_grade_retention": 0.571,
+      "indicators": [
+        "new_share",
+        "people",
+        "buildings",
+        "road_length",
+        "medical_distance"
+      ],
+      "median_grade_retention": 0.857,
       "full_agreement_fraction": 0.018,
+      "buildings_exposed_mean_per_scenario": 200.9,
+      "road_exposed_km_mean_per_scenario": 2.161,
+      "medical_distance_median_km": 8.69,
+      "shelter_distance_median_km": 29.08,
+      "rank_spearman_vs_three_indicator": 0.636,
+      "top_225_overlap_vs_three_indicator": 0.587,
+      "buildings_inventory": 260731,
+      "road_segments": 2249,
+      "road_km_total": 2781.4,
+      "medical_points": 21,
+      "shelter_points_geolocated": 2,
       "population_support": 0.2798,
       "missing_layers": [
-        "buildings",
-        "shelters",
-        "complete hospital coordinates"
-      ]
+        "current statutory boundary",
+        "verified shelter capacity",
+        "event-day facility status"
+      ],
+      "grade_counts_note": "counts are fixed by the 50/80/95 quantile definition, not by the indicator set"
     },
     "artifacts": [
       {
@@ -186,30 +199,36 @@
         "role": "report"
       },
       {
-        "path": "tools/q45_robust.py",
+        "path": "tools/q45_exposure.py",
         "role": "model"
       },
       {
-        "path": "results/q45-robust-v1/summary.json",
+        "path": "tools/q45_exposure_assess.py",
+        "role": "model"
+      },
+      {
+        "path": "results/q45-exposure-v1/summary.json",
         "role": "table"
       },
       {
-        "path": "results/q45-robust-v1/figures/q45_ensemble.png",
-        "role": "figure"
+        "path": "results/q45-exposure-assess-v1/summary.json",
+        "role": "table"
       },
       {
-        "path": "results/q45-robust-v1/q4_robust.csv",
+        "path": "results/q45-exposure-assess-v1/q4_exposure_scores.csv",
         "role": "table"
       }
     ],
     "limitations": [
-      "当前输入不是主线 22 通道 U-Net 的横州产物，claim_status 只能是 provisional_dry_run。",
-      "P3 迁移只有聚合面积，概率栅格 prob_hengzhou.npy 未入库，无法逐格绑定。",
-      "建筑、避难所容量和完整医院坐标缺失，不能作为真实灾情排名。",
-      "七情景完全一致的单元仅 1.8%，单情景等级不稳定。"
+      "输入不是主线 22 通道 U-Net 的横州产物，claim_status 只能是 provisional_dry_run。",
+      "建筑为 Overture 2026-11 发布的机器学习轮廓（多为 2023 年东亚建筑足迹），不是灾日建筑普查。",
+      "道路为 2026-11-27 OSM 快照，没有灾日通行状态。",
+      "医疗机构是政务地图标记点（21 处），非实测入口；5 处报道安置点仅 2 处有坐标。",
+      "2015 年横县界仅作空间参考，不是现势法定边界。"
     ],
     "paper_claims": [
-      "单情景等级约有一半在换情景后不成立，必须报告等级保持率。",
+      "等级计数由分位数定义固定，不能用来比较指标集优劣；应比较排序相关与最紧急集合的重合度。",
+      "加入建筑、道路与医疗可达性后，最紧急的 225 个单元有 41% 发生变化，说明评估结论对暴露层敏感。",
       "当前 Q4 数字只能进入方法演示和限制，不能作为论文结论。"
     ]
   },
@@ -217,22 +236,26 @@
     "status": "partial",
     "claim_status": "provisional_dry_run",
     "paper_use": "methods_or_limitations_only",
-    "headline": "Q5 已建立七情景样本平均随机分配模型；稳健方案平均覆盖 52.9%，最差情景 19.1%，但缺逐格概率栅格，仍是 provisional dry run。",
-    "cohort": "Hengzhou road graph, seven candidate scenarios, SAA allocation, provisional",
+    "headline": "Q5 在七情景样本平均随机分配中加入建筑暴露需求：按每栋 0.5 套物资计，平均覆盖 52.7%、最差 19.4%（纯人口口径为 52.9%/19.1%），系数假设已做 0/0.5/1.0 敏感性。",
+    "cohort": "Hengzhou road graph, seven scenarios, SAA allocation with building-weighted demand, provisional",
     "model_id": "legacy-frozen-lightgbm ensemble",
     "metrics": {
       "task": "emergency supply allocation",
-      "objective": "maximize served demand under road and supply constraints",
+      "objective": "maximize served demand under supply and road constraints",
       "scenario_count": 7,
-      "supply_assumption": 1930.5,
       "supply_fraction": 0.5,
+      "kit_per_building_sweep": {
+        "people_only": 0.0,
+        "kits_0.5": 0.5,
+        "kits_1.0": 1.0
+      },
+      "mean_coverage_people_only": 0.529,
+      "mean_coverage_kits_0_5": 0.5266,
+      "mean_coverage_kits_1_0": 0.5236,
+      "worst_coverage_people_only": 0.1912,
+      "worst_coverage_kits_0_5": 0.1938,
+      "worst_coverage_kits_1_0": 0.1948,
       "depot_node": 12632,
-      "mean_coverage": 0.529,
-      "worst_scenario_coverage": 0.1912,
-      "equal_share_mean_coverage": 0.5177,
-      "best_single_scenario_mean_coverage": 0.4986,
-      "best_single_scenario_worst_coverage": 0.0509,
-      "delta_vs_best_baseline": 0.0112,
       "scenario_only": true
     },
     "artifacts": [
@@ -241,26 +264,27 @@
         "role": "report"
       },
       {
-        "path": "tools/q45_robust.py",
+        "path": "tools/q45_exposure_assess.py",
         "role": "model"
       },
       {
-        "path": "results/q45-robust-v1/summary.json",
+        "path": "results/q45-exposure-assess-v1/summary.json",
         "role": "table"
       },
       {
-        "path": "results/q45-robust-v1/q5_allocation.csv",
+        "path": "results/q45-exposure-assess-v1/q5_demand.csv",
         "role": "table"
       }
     ],
     "limitations": [
-      "当前输入不是主线 22 通道 U-Net 的横州产物，不能作为论文结论。",
-      "出发点节点 12632、车辆和供给量是假设。",
-      "封路是情景，不是核实断路。"
+      "当前输入不是主线产物，不能作为论文结论。",
+      "每栋物资系数是假设（0/0.5/1.0 已做敏感性），不是调查值。",
+      "建筑是模型轮廓，重叠计数会受轮廓误差影响。",
+      "路网无灾日通行状态，封路为情景假设。"
     ],
     "paper_claims": [
-      "单情景最优计划换情景后会崩塌，C1 计划最差只剩 0.84% 覆盖。",
-      "跨情景规划的收益不大但更稳；论文必须同时报告平均和最差情景。"
+      "把建筑暴露纳入需求后，平均覆盖从 52.9% 降到 52.7%，最差情景从 19.1% 升到 19.4%，说明需求口径改变会同时移动平均与最差表现。",
+      "当前 Q5 数字只能进入方法演示和限制，不能作为横州调度结论。"
     ]
   },
   "paper": {

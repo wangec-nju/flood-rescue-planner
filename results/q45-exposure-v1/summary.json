@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "claim_status": "provisional_dry_run",
+  "model_id": "legacy-frozen-lightgbm ensemble",
+  "inputs": {
+    "population_meta": "dc1f3c0b09781f2afa2a9c502ab7ca28de4c0923209973033c1225be22321db3",
+    "buildings": "a03fbf7e890fbc38e200d101bbafa797ea5270f577958946b299fd5e1dd14dd1",
+    "roads": "1b6425843e27d3d72e0ea849f0fc47057995a280f1cd2a0aafd50559e627e8b6",
+    "medical": "555d0b0f505153e67c51727a429ea74fab638f6549b3806364954e0c7c033a40",
+    "shelters": "74fb39d5d579c7c8a58e6b46ffdfc7c0583392479f22c28cacf15d539a6a0812"
+  },
+  "totals": {
+    "buildings_used": 260731,
+    "buildings_source_features": 260731,
+    "road_segments": 2249,
+    "road_km": 2781.4293867280503,
+    "medical_points": 21,
+    "shelter_points": 2
+  },
+  "limitations": [
+    "buildings are model outlines published 2026-11, not a flood-day inventory",
+    "roads are a post-event OSM snapshot; no passability",
+    "medical points are map markers, not surveyed entrances",
+    "only 2 of 5 reported shelters have coordinates"
+  ]
+}
