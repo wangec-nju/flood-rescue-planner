@@ -351,7 +351,7 @@
     "status": "complete",
     "claim_status": "paper_grade",
     "paper_use": "methods_or_limitations_only",
-    "headline": "两阶段随机 MILP（HiGHS 最优）在模型淹没图上开设 6 个配送点，期望覆盖 54.1%、最差 54.1%、平均服务距离 7.8 km；单点基线 45.1%。预算扫描在 B=5 饱和于 54.1%，且 27 个优先单元在 15 km 内没有任何可达候选点",
+    "headline": "两阶段随机 MILP（HiGHS 最优）在模型淹没图上开设 6 个配送点，期望覆盖 54.1%、最差 54.1%、平均服务距离 7.8 km；单点基线 45.1%，增益仅 9.0 个百分点。预算在 B=5 饱和，且优先池 50 格中 23 格可达、24 格 15 km 内无可达候选点、3 格该情景无需求",
     "cohort": "Hengzhou U-Net flood (89.14 km2 in county, 1633 units), 12 candidates, 3 extent scenarios, road-network distances on the flood-cut graph",
     "model_id": "two-stage-stochastic-milp-4obj-highs",
     "metrics": {
