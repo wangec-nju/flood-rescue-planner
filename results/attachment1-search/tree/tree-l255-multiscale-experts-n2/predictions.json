@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "config_id": "tree-l255-multiscale-experts-n2",
+  "training_sha256": "4ca3070fbbce7a2c809b6612b1a5022d9fab85d6db1e502961d47b33f82a873e",
+  "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "script_sha256": "5118cd05535ae259b775d9ae5b32d8dcd3b841237e9425b044bf806a0037f78d",
+  "prediction_seconds": 40.65829117600515,
+  "scores": {
+    "100": {
+      "file": "sample_probs-100.npy",
+      "sha256": "c64517a8238c9434b32329626d6ff1821386d78256f7339bb97830448b9b768e"
+    },
+    "400": {
+      "file": "sample_probs-400.npy",
+      "sha256": "82fe117c876628a40c8b3121c438f61002fca0c70d9e861db99aedacff7bf098"
+    },
+    "1600": {
+      "file": "sample_probs-1600.npy",
+      "sha256": "07dbf602e9166eedd5d891b7f1bb023b55587fa056544fa6cd72886c08a17242"
+    }
+  },
+  "labels_read": false
+}

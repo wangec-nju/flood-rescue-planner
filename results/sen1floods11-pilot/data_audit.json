@@ -1,0 +1,1058 @@
+[
+  {
+    "chip": "Bolivia_60373",
+    "event": "Bolivia",
+    "split": "train",
+    "bounds": [
+      -65.0811457038911,
+      -13.568154051341253,
+      -65.03515196134417,
+      -13.522160308794334
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 199019,
+    "evaluated_pixels": 199019,
+    "water_pixels": 12480,
+    "evaluated_km2": 19.23281416187016
+  },
+  {
+    "chip": "Bolivia_195474",
+    "event": "Bolivia",
+    "split": "train",
+    "bounds": [
+      -65.35710815917261,
+      -15.407903753218033,
+      -65.31111441662568,
+      -15.361910010671114
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 261335,
+    "evaluated_pixels": 261335,
+    "water_pixels": 1551,
+    "evaluated_km2": 25.051931863850033
+  },
+  {
+    "chip": "Bolivia_432776",
+    "event": "Bolivia",
+    "split": "train",
+    "bounds": [
+      -65.0811457038911,
+      -14.396041417185803,
+      -65.03515196134417,
+      -14.350047674638883
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 156889,
+    "evaluated_pixels": 155318,
+    "water_pixels": 72145,
+    "evaluated_km2": 14.957454102651429
+  },
+  {
+    "chip": "Bolivia_103757",
+    "event": "Bolivia",
+    "split": "train",
+    "bounds": [
+      -65.26512067407877,
+      -14.258060189545045,
+      -65.21912693153185,
+      -14.212066446998126
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 88077,
+    "evaluated_pixels": 88077,
+    "water_pixels": 35362,
+    "evaluated_km2": 8.486843713310344
+  },
+  {
+    "chip": "Bolivia_314919",
+    "event": "Bolivia",
+    "split": "train",
+    "bounds": [
+      -65.12713944643801,
+      -14.350047674638883,
+      -65.08114570389108,
+      -14.304053932091964
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 188845,
+    "evaluated_pixels": 188845,
+    "water_pixels": 83678,
+    "evaluated_km2": 18.18949193494641
+  },
+  {
+    "chip": "Bolivia_294583",
+    "event": "Bolivia",
+    "split": "train",
+    "bounds": [
+      -64.71319576351574,
+      -12.188341774933667,
+      -64.66720202096882,
+      -12.142348032386748
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 130472,
+    "evaluated_pixels": 130472,
+    "water_pixels": 15008,
+    "evaluated_km2": 12.676368742566872
+  },
+  {
+    "chip": "Ghana_7496",
+    "event": "Ghana",
+    "split": "val",
+    "bounds": [
+      -1.563787246595263,
+      9.566698449759256,
+      -1.5177935040483435,
+      9.612692192306175
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262144,
+    "evaluated_pixels": 262144,
+    "water_pixels": 0,
+    "evaluated_km2": 25.684585655040742
+  },
+  {
+    "chip": "Ghana_141910",
+    "event": "Ghana",
+    "split": "val",
+    "bounds": [
+      -1.1038498211260679,
+      10.302598330509968,
+      -1.0578560785791484,
+      10.348592073056887
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262144,
+    "evaluated_pixels": 262144,
+    "water_pixels": 70650,
+    "evaluated_km2": 25.628234473298072
+  },
+  {
+    "chip": "Ghana_953791",
+    "event": "Ghana",
+    "split": "val",
+    "bounds": [
+      -1.0578560785791484,
+      10.440579558150727,
+      -1.011862336032229,
+      10.486573300697646
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262144,
+    "evaluated_pixels": 262144,
+    "water_pixels": 2772,
+    "evaluated_km2": 25.61720874094486
+  },
+  {
+    "chip": "Ghana_194723",
+    "event": "Ghana",
+    "split": "val",
+    "bounds": [
+      -1.1038498211260679,
+      9.336729737024658,
+      -1.0578560785791484,
+      9.382723479571577
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 47408,
+    "evaluated_pixels": 47408,
+    "water_pixels": 0,
+    "evaluated_km2": 4.64780646731735
+  },
+  {
+    "chip": "Ghana_1089161",
+    "event": "Ghana",
+    "split": "val",
+    "bounds": [
+      -1.287824791313746,
+      10.716542013432244,
+      -1.2418310487668265,
+      10.762535755979163
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 236164,
+    "evaluated_pixels": 236164,
+    "water_pixels": 2907,
+    "evaluated_km2": 23.058005727784685
+  },
+  {
+    "chip": "Ghana_103272",
+    "event": "Ghana",
+    "split": "val",
+    "bounds": [
+      -1.1498435636729876,
+      9.428717222118498,
+      -1.103849821126068,
+      9.474710964665418
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 259269,
+    "evaluated_pixels": 259269,
+    "water_pixels": 1558,
+    "evaluated_km2": 25.412907291551075
+  },
+  {
+    "chip": "India_59460",
+    "event": "India",
+    "split": "test",
+    "bounds": [
+      93.04534117241815,
+      26.492395707025633,
+      93.09133491496507,
+      26.538389449572552
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 209353,
+    "evaluated_pixels": 209353,
+    "water_pixels": 315,
+    "evaluated_km2": 18.658025603846713
+  },
+  {
+    "chip": "India_1050276",
+    "event": "India",
+    "split": "test",
+    "bounds": [
+      92.49341626185512,
+      26.170439509197195,
+      92.53941000440204,
+      26.216433251744114
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 255185,
+    "evaluated_pixels": 255185,
+    "water_pixels": 49005,
+    "evaluated_km2": 22.80419947973476
+  },
+  {
+    "chip": "India_44475",
+    "event": "India",
+    "split": "test",
+    "bounds": [
+      93.27530988515275,
+      26.446401964478714,
+      93.32130362769968,
+      26.492395707025633
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 260175,
+    "evaluated_pixels": 260175,
+    "water_pixels": 0,
+    "evaluated_km2": 23.195897086836105
+  },
+  {
+    "chip": "India_56450",
+    "event": "India",
+    "split": "test",
+    "bounds": [
+      92.53941000440203,
+      25.89447705391568,
+      92.58540374694896,
+      25.9404707964626
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 181248,
+    "evaluated_pixels": 181248,
+    "water_pixels": 82,
+    "evaluated_km2": 16.234339793359812
+  },
+  {
+    "chip": "India_500266",
+    "event": "India",
+    "split": "test",
+    "bounds": [
+      92.63139748949587,
+      26.078452024103356,
+      92.6773912320428,
+      26.124445766650275
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262141,
+    "evaluated_pixels": 262141,
+    "water_pixels": 38181,
+    "evaluated_km2": 23.443820035927693
+  },
+  {
+    "chip": "India_287642",
+    "event": "India",
+    "split": "test",
+    "bounds": [
+      92.58540374694896,
+      26.400408221931794,
+      92.63139748949588,
+      26.446401964478714
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 115377,
+    "evaluated_pixels": 115377,
+    "water_pixels": 17914,
+    "evaluated_km2": 10.290976611793562
+  },
+  {
+    "chip": "Mekong_254910",
+    "event": "Mekong",
+    "split": "train",
+    "bounds": [
+      105.8775953430087,
+      12.510297972762105,
+      105.92358908555562,
+      12.556291715309024
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 205495,
+    "evaluated_pixels": 205495,
+    "water_pixels": 135,
+    "evaluated_km2": 19.938034944127367
+  },
+  {
+    "chip": "Mekong_45934",
+    "event": "Mekong",
+    "split": "train",
+    "bounds": [
+      105.8775953430087,
+      12.096354289839828,
+      105.92358908555562,
+      12.142348032386748
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 261859,
+    "evaluated_pixels": 261859,
+    "water_pixels": 296,
+    "evaluated_km2": 25.445900258194374
+  },
+  {
+    "chip": "Mekong_474783",
+    "event": "Mekong",
+    "split": "train",
+    "bounds": [
+      105.69362037282102,
+      12.05036054729291,
+      105.73961411536794,
+      12.096354289839828
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262119,
+    "evaluated_pixels": 262119,
+    "water_pixels": 5780,
+    "evaluated_km2": 25.475437074850547
+  },
+  {
+    "chip": "Mekong_1149855",
+    "event": "Mekong",
+    "split": "train",
+    "bounds": [
+      106.01557657064944,
+      12.096354289839828,
+      106.06157031319637,
+      12.142348032386748
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 224775,
+    "evaluated_pixels": 224775,
+    "water_pixels": 17260,
+    "evaluated_km2": 21.842320966193274
+  },
+  {
+    "chip": "Mekong_1413877",
+    "event": "Mekong",
+    "split": "train",
+    "bounds": [
+      105.96958282810253,
+      12.05036054729291,
+      106.01557657064946,
+      12.096354289839828
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 256968,
+    "evaluated_pixels": 256968,
+    "water_pixels": 2512,
+    "evaluated_km2": 24.974826553904137
+  },
+  {
+    "chip": "Mekong_1282475",
+    "event": "Mekong",
+    "split": "train",
+    "bounds": [
+      105.78560785791485,
+      12.096354289839828,
+      105.83160160046178,
+      12.142348032386748
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262144,
+    "evaluated_pixels": 262144,
+    "water_pixels": 26551,
+    "evaluated_km2": 25.4735961211462
+  },
+  {
+    "chip": "Nigeria_225131",
+    "event": "Nigeria",
+    "split": "val",
+    "bounds": [
+      5.657230333271099,
+      9.428717222118498,
+      5.703224075818018,
+      9.474710964665418
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 241255,
+    "evaluated_pixels": 241255,
+    "water_pixels": 1131,
+    "evaluated_km2": 23.64721854854661
+  },
+  {
+    "chip": "Nigeria_984831",
+    "event": "Nigeria",
+    "split": "val",
+    "bounds": [
+      5.749217818364937,
+      8.830798569008545,
+      5.795211560911857,
+      8.876792311555464
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 240158,
+    "evaluated_pixels": 240158,
+    "water_pixels": 221680,
+    "evaluated_km2": 23.57820501234457
+  },
+  {
+    "chip": "Nigeria_31096",
+    "event": "Nigeria",
+    "split": "val",
+    "bounds": [
+      5.933192788552615,
+      8.554836113727028,
+      5.9791865310995345,
+      8.600829856273947
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 217487,
+    "evaluated_pixels": 217487,
+    "water_pixels": 816,
+    "evaluated_km2": 21.367814914346173
+  },
+  {
+    "chip": "Nigeria_143329",
+    "event": "Nigeria",
+    "split": "val",
+    "bounds": [
+      5.703224075818018,
+      9.428717222118498,
+      5.749217818364937,
+      9.474710964665418
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 249500,
+    "evaluated_pixels": 249500,
+    "water_pixels": 2777,
+    "evaluated_km2": 24.455291293286905
+  },
+  {
+    "chip": "Nigeria_598959",
+    "event": "Nigeria",
+    "split": "val",
+    "bounds": [
+      5.703224075818018,
+      8.922786054102383,
+      5.749217818364937,
+      8.968779796649303
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 211208,
+    "evaluated_pixels": 211208,
+    "water_pixels": 46528,
+    "evaluated_km2": 20.730882182187365
+  },
+  {
+    "chip": "Nigeria_78061",
+    "event": "Nigeria",
+    "split": "val",
+    "bounds": [
+      5.933192788552615,
+      8.600829856273947,
+      5.9791865310995345,
+      8.646823598820866
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 228886,
+    "evaluated_pixels": 228886,
+    "water_pixels": 5494,
+    "evaluated_km2": 22.485244772979293
+  },
+  {
+    "chip": "Pakistan_132143",
+    "event": "Pakistan",
+    "split": "test",
+    "bounds": [
+      71.52026966045982,
+      32.37959475303133,
+      71.56626340300674,
+      32.425588495578246
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262144,
+    "evaluated_pixels": 262144,
+    "water_pixels": 0,
+    "evaluated_km2": 22.06951475933075
+  },
+  {
+    "chip": "Pakistan_94095",
+    "event": "Pakistan",
+    "split": "test",
+    "bounds": [
+      70.78436977970911,
+      30.171895110779193,
+      70.83036352225604,
+      30.217888853326112
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 180570,
+    "evaluated_pixels": 180570,
+    "water_pixels": 53566,
+    "evaluated_km2": 15.554261474871527
+  },
+  {
+    "chip": "Pakistan_211386",
+    "event": "Pakistan",
+    "split": "test",
+    "bounds": [
+      70.5084073244276,
+      30.539845051154547,
+      70.55440106697452,
+      30.585838793701466
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 255405,
+    "evaluated_pixels": 255405,
+    "water_pixels": 6859,
+    "evaluated_km2": 21.92071741791492
+  },
+  {
+    "chip": "Pakistan_9684",
+    "event": "Pakistan",
+    "split": "test",
+    "bounds": [
+      70.5084073244276,
+      29.29801400238772,
+      70.55440106697452,
+      29.34400774493464
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 113550,
+    "evaluated_pixels": 113550,
+    "water_pixels": 1196,
+    "evaluated_km2": 9.866208593426819
+  },
+  {
+    "chip": "Pakistan_712873",
+    "event": "Pakistan",
+    "split": "test",
+    "bounds": [
+      70.83036352225604,
+      29.665963942763078,
+      70.87635726480296,
+      29.711957685309997
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 119557,
+    "evaluated_pixels": 119557,
+    "water_pixels": 1316,
+    "evaluated_km2": 10.350142590914707
+  },
+  {
+    "chip": "Pakistan_65724",
+    "event": "Pakistan",
+    "split": "test",
+    "bounds": [
+      71.38228843281907,
+      32.10363229774981,
+      71.428282175366,
+      32.14962604029673
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262143,
+    "evaluated_pixels": 262143,
+    "water_pixels": 0,
+    "evaluated_km2": 22.13534764187757
+  },
+  {
+    "chip": "Paraguay_179624",
+    "event": "Paraguay",
+    "split": "train",
+    "bounds": [
+      -56.3883283625233,
+      -23.226839986194346,
+      -56.342334619976384,
+      -23.180846243647427
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262109,
+    "evaluated_pixels": 262109,
+    "water_pixels": 42,
+    "evaluated_km2": 23.979212455190563
+  },
+  {
+    "chip": "Paraguay_683296",
+    "event": "Paraguay",
+    "split": "train",
+    "bounds": [
+      -57.308203213461695,
+      -24.10072109458582,
+      -57.262209470914776,
+      -24.0547273520389
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 259578,
+    "evaluated_pixels": 259578,
+    "water_pixels": 7409,
+    "evaluated_km2": 23.593156328377336
+  },
+  {
+    "chip": "Paraguay_403081",
+    "event": "Paraguay",
+    "split": "train",
+    "bounds": [
+      -57.400190698555534,
+      -23.364821213835107,
+      -57.354196956008614,
+      -23.318827471288188
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 249836,
+    "evaluated_pixels": 249836,
+    "water_pixels": 1202,
+    "evaluated_km2": 22.83331435565553
+  },
+  {
+    "chip": "Paraguay_792268",
+    "event": "Paraguay",
+    "split": "train",
+    "bounds": [
+      -57.58416566874321,
+      -25.020595945524207,
+      -57.53817192619629,
+      -24.974602202977287
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262120,
+    "evaluated_pixels": 262120,
+    "water_pixels": 1346,
+    "evaluated_km2": 23.6540881826559
+  },
+  {
+    "chip": "Paraguay_892933",
+    "event": "Paraguay",
+    "split": "train",
+    "bounds": [
+      -57.0782345007271,
+      -24.560658520055014,
+      -57.03224075818018,
+      -24.514664777508095
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262144,
+    "evaluated_pixels": 262144,
+    "water_pixels": 26570,
+    "evaluated_km2": 23.74208843124008
+  },
+  {
+    "chip": "Paraguay_191503",
+    "event": "Paraguay",
+    "split": "train",
+    "bounds": [
+      -56.98624701563326,
+      -24.51466477750809,
+      -56.94025327308634,
+      -24.468671034961172
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262144,
+    "evaluated_pixels": 262144,
+    "water_pixels": 90,
+    "evaluated_km2": 23.750588540403367
+  },
+  {
+    "chip": "Somalia_992457",
+    "event": "Somalia",
+    "split": "train",
+    "bounds": [
+      45.579798863997226,
+      2.7136308102682505,
+      45.625792606544145,
+      2.75962455281517
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 181140,
+    "evaluated_pixels": 181140,
+    "water_pixels": 7852,
+    "evaluated_km2": 17.972738638942353
+  },
+  {
+    "chip": "Somalia_205466",
+    "event": "Somalia",
+    "split": "train",
+    "bounds": [
+      45.625792606544145,
+      4.047449344128916,
+      45.671786349091064,
+      4.093443086675835
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 240083,
+    "evaluated_pixels": 240083,
+    "water_pixels": 93,
+    "evaluated_km2": 23.78902783550376
+  },
+  {
+    "chip": "Somalia_295782",
+    "event": "Somalia",
+    "split": "train",
+    "bounds": [
+      45.625792606544145,
+      2.7136308102682505,
+      45.671786349091064,
+      2.75962455281517
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 203048,
+    "evaluated_pixels": 203048,
+    "water_pixels": 16239,
+    "evaluated_km2": 20.14646779944257
+  },
+  {
+    "chip": "Somalia_371421",
+    "event": "Somalia",
+    "split": "train",
+    "bounds": [
+      45.11986143852803,
+      4.737355482332709,
+      45.165855181074946,
+      4.783349224879628
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 230962,
+    "evaluated_pixels": 230962,
+    "water_pixels": 34678,
+    "evaluated_km2": 22.864601894023114
+  },
+  {
+    "chip": "Somalia_93023",
+    "event": "Somalia",
+    "split": "train",
+    "bounds": [
+      45.717780091637984,
+      2.9895932655497672,
+      45.7637738341849,
+      3.035587008096687
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 187825,
+    "evaluated_pixels": 187825,
+    "water_pixels": 0,
+    "evaluated_km2": 18.631698041953374
+  },
+  {
+    "chip": "Somalia_685158",
+    "event": "Somalia",
+    "split": "train",
+    "bounds": [
+      45.48781137890339,
+      3.2195619782843647,
+      45.53380512145031,
+      3.2655557208312844
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 184172,
+    "evaluated_pixels": 184172,
+    "water_pixels": 25254,
+    "evaluated_km2": 18.265423544220972
+  },
+  {
+    "chip": "Spain_5816638",
+    "event": "Spain",
+    "split": "train",
+    "bounds": [
+      -0.6899061382037925,
+      38.266793799037025,
+      -0.6439123956568731,
+      38.312787541583944
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262052,
+    "evaluated_pixels": 262052,
+    "water_pixels": 379,
+    "evaluated_km2": 20.535855764774585
+  },
+  {
+    "chip": "Spain_716716",
+    "event": "Spain",
+    "split": "train",
+    "bounds": [
+      -0.6899061382037925,
+      38.174806313943186,
+      -0.6439123956568731,
+      38.220800056490106
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262067,
+    "evaluated_pixels": 262067,
+    "water_pixels": 2644,
+    "evaluated_km2": 20.562604719921627
+  },
+  {
+    "chip": "Spain_6199994",
+    "event": "Spain",
+    "split": "train",
+    "bounds": [
+      -0.643912395656873,
+      38.266793799037025,
+      -0.5979186531099535,
+      38.312787541583944
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 261902,
+    "evaluated_pixels": 261902,
+    "water_pixels": 783,
+    "evaluated_km2": 20.52410160378454
+  },
+  {
+    "chip": "Spain_2938657",
+    "event": "Spain",
+    "split": "train",
+    "bounds": [
+      -0.827887365844551,
+      38.220800056490106,
+      -0.7818936232976316,
+      38.266793799037025
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262074,
+    "evaluated_pixels": 262074,
+    "water_pixels": 9772,
+    "evaluated_km2": 20.550373795075274
+  },
+  {
+    "chip": "Spain_7370579",
+    "event": "Spain",
+    "split": "train",
+    "bounds": [
+      -0.7818936232976315,
+      38.08281882884935,
+      -0.735899880750712,
+      38.12881257139627
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262045,
+    "evaluated_pixels": 262045,
+    "water_pixels": 70035,
+    "evaluated_km2": 20.586395687186904
+  },
+  {
+    "chip": "Spain_1167260",
+    "event": "Spain",
+    "split": "train",
+    "bounds": [
+      -0.827887365844551,
+      38.12881257139627,
+      -0.7818936232976316,
+      38.174806313943186
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262119,
+    "evaluated_pixels": 262119,
+    "water_pixels": 42519,
+    "evaluated_km2": 20.579453367083012
+  },
+  {
+    "chip": "Sri-Lanka_152185",
+    "event": "Sri-Lanka",
+    "split": "train",
+    "bounds": [
+      81.36293056550059,
+      7.680955005335557,
+      81.40892430804752,
+      7.726948747882476
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262144,
+    "evaluated_pixels": 262144,
+    "water_pixels": 2198,
+    "evaluated_km2": 25.810091457677842
+  },
+  {
+    "chip": "Sri-Lanka_612594",
+    "event": "Sri-Lanka",
+    "split": "train",
+    "bounds": [
+      81.22494933785984,
+      7.634961262788638,
+      81.27094308040677,
+      7.680955005335557
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262144,
+    "evaluated_pixels": 262144,
+    "water_pixels": 43125,
+    "evaluated_km2": 25.812812391131402
+  },
+  {
+    "chip": "Sri-Lanka_63307",
+    "event": "Sri-Lanka",
+    "split": "train",
+    "bounds": [
+      81.22494933785984,
+      7.726948747882476,
+      81.27094308040677,
+      7.772942490429395
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262144,
+    "evaluated_pixels": 262144,
+    "water_pixels": 7005,
+    "evaluated_km2": 25.80735430603981
+  },
+  {
+    "chip": "Sri-Lanka_845821",
+    "event": "Sri-Lanka",
+    "split": "train",
+    "bounds": [
+      81.17895559531291,
+      6.117167758740294,
+      81.22494933785984,
+      6.163161501287213
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 240758,
+    "evaluated_pixels": 240758,
+    "water_pixels": 234546,
+    "evaluated_km2": 23.78101516597129
+  },
+  {
+    "chip": "Sri-Lanka_178753",
+    "event": "Sri-Lanka",
+    "split": "train",
+    "bounds": [
+      80.76501191239065,
+      6.577105184209489,
+      80.81100565493757,
+      6.623098926756408
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 253873,
+    "evaluated_pixels": 253873,
+    "water_pixels": 645,
+    "evaluated_km2": 25.054663360238703
+  },
+  {
+    "chip": "Sri-Lanka_55568",
+    "event": "Sri-Lanka",
+    "split": "train",
+    "bounds": [
+      80.85699939748449,
+      6.43912395656873,
+      80.90299314003141,
+      6.48511769911565
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 212858,
+    "evaluated_pixels": 212858,
+    "water_pixels": 15268,
+    "evaluated_km2": 21.012592436236293
+  },
+  {
+    "chip": "USA_778194",
+    "event": "USA",
+    "split": "train",
+    "bounds": [
+      -94.70111590410725,
+      38.6807374819593,
+      -94.65512216156033,
+      38.72673122450622
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262070,
+    "evaluated_pixels": 262070,
+    "water_pixels": 3838,
+    "evaluated_km2": 20.421524442478887
+  },
+  {
+    "chip": "USA_955053",
+    "event": "USA",
+    "split": "train",
+    "bounds": [
+      -95.5290032699518,
+      38.58874999686546,
+      -95.48300952740487,
+      38.63474373941238
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262140,
+    "evaluated_pixels": 262140,
+    "water_pixels": 35838,
+    "evaluated_km2": 20.452800267414347
+  },
+  {
+    "chip": "USA_519181",
+    "event": "USA",
+    "split": "train",
+    "bounds": [
+      -94.65512216156033,
+      39.232662392522336,
+      -94.6091284190134,
+      39.278656135069255
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262127,
+    "evaluated_pixels": 262127,
+    "water_pixels": 2152,
+    "evaluated_km2": 20.269927609381213
+  },
+  {
+    "chip": "USA_933610",
+    "event": "USA",
+    "split": "train",
+    "bounds": [
+      -95.20704707212336,
+      38.72673122450622,
+      -95.16105332957643,
+      38.772724967053136
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262027,
+    "evaluated_pixels": 262027,
+    "water_pixels": 3823,
+    "evaluated_km2": 20.405248252035825
+  },
+  {
+    "chip": "USA_179917",
+    "event": "USA",
+    "split": "train",
+    "bounds": [
+      -94.65512216156033,
+      38.95669993724081,
+      -94.6091284190134,
+      39.00269367978773
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262094,
+    "evaluated_pixels": 262094,
+    "water_pixels": 511,
+    "evaluated_km2": 20.345624536791764
+  },
+  {
+    "chip": "USA_994009",
+    "event": "USA",
+    "split": "train",
+    "bounds": [
+      -95.02307210193568,
+      39.232662392522336,
+      -94.97707835938876,
+      39.278656135069255
+    ],
+    "pixels": 262144,
+    "label_valid_pixels": 262018,
+    "evaluated_pixels": 262018,
+    "water_pixels": 1897,
+    "evaluated_km2": 20.261499459611162
+  }
+]

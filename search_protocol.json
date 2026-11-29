@@ -1,0 +1,1113 @@
+{
+  "schema": 1,
+  "id": "attachment1-persistent-search",
+  "source_split": "problem/data/attachment1/split.json",
+  "source_split_sha256": "1ead1746b8804bf65e8751318a050373ab6ec2130ebc28f52fe4e17c639a10ec",
+  "cache_dir": "results/attachment1-search/cache",
+  "output_dir": "results/attachment1-search",
+  "data": {
+    "fit_source_role": "train",
+    "development_source_role": "val",
+    "forbidden_raster_roles": [
+      "test",
+      "buffer"
+    ],
+    "fit_tiles": 571,
+    "development_tiles": 146,
+    "patch": 128,
+    "core": 64,
+    "halo": 32,
+    "patches_per_tile": 2,
+    "supervision_per_patch": 256,
+    "supervised_pixels": 292352,
+    "development_samples_per_tile": 2048,
+    "sampling_seed": 20261128,
+    "train_sampling_namespace": "structure",
+    "context_windows": [
+      3,
+      7,
+      15,
+      31
+    ],
+    "feature_columns": {
+      "raw": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "local": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "multiscale": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    "normalization": "five DN channels /255; no spectral or physical interpretation",
+    "source_masks": "same read_tile as the frozen original experiment; no implicit RGBA mask",
+    "sample_area_weight": "pixel_geodesic_area * tile_valid_population / 2048",
+    "padding": "reflect within tile only, never read neighboring tiles"
+  },
+  "folds": {
+    "count": 3,
+    "unit": "original 0.1-degree block",
+    "assignment": "within each region sort blocks by mean latitude then mean longitude then id, split ordered blocks into 3 contiguous numpy.array_split groups",
+    "never_use_labels_to_assign": true,
+    "inner_selection": "for outer k use other folds A/B: threshold-fit A evaluate B, then fit B evaluate A; aggregate crossed confusion and select candidate; refit threshold A+B and evaluate k",
+    "outer_disclosure": "only after candidate bank and fold-specific expansions are sealed",
+    "interpretation": "seen-development nested spatial cross-fitting; previous exposure prevents a pristine independent-test claim"
+  },
+  "objective": {
+    "primary": "west area-F1",
+    "guard": "all area-F1 >= baseline all area-F1 on the exact same inner crossed predictions",
+    "baseline_model": "tree-l15-raw-pooled-n1",
+    "baseline_checkpoint": 100,
+    "baseline_policy": "global",
+    "tie_break": [
+      "west F1 descending",
+      "all F1 descending",
+      "west tile area MAE ascending",
+      "complexity ascending",
+      "candidate id ascending"
+    ],
+    "no_business_recall_guarantee": true,
+    "mandatory_metrics": [
+      "west recall",
+      "west FPR",
+      "west FP/FN",
+      "all/east/west F1",
+      "tile area MAE",
+      "signed area bias",
+      "per-fold",
+      "per-block"
+    ],
+    "material_gain_reference": 0.01
+  },
+  "thresholds": {
+    "grid": [
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.09,
+      0.1,
+      0.11,
+      0.12,
+      0.13,
+      0.14,
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19,
+      0.2,
+      0.21,
+      0.22,
+      0.23,
+      0.24,
+      0.25,
+      0.26,
+      0.27,
+      0.28,
+      0.29,
+      0.3,
+      0.31,
+      0.32,
+      0.33,
+      0.34,
+      0.35,
+      0.36,
+      0.37,
+      0.38,
+      0.39,
+      0.4,
+      0.41,
+      0.42,
+      0.43,
+      0.44,
+      0.45,
+      0.46,
+      0.47,
+      0.48,
+      0.49,
+      0.5,
+      0.51,
+      0.52,
+      0.53,
+      0.54,
+      0.55,
+      0.56,
+      0.57,
+      0.58,
+      0.59,
+      0.6,
+      0.61,
+      0.62,
+      0.63,
+      0.64,
+      0.65,
+      0.66,
+      0.67,
+      0.68,
+      0.69,
+      0.7,
+      0.71,
+      0.72,
+      0.73,
+      0.74,
+      0.75,
+      0.76,
+      0.77,
+      0.78,
+      0.79,
+      0.8,
+      0.81,
+      0.82,
+      0.83,
+      0.84,
+      0.85,
+      0.86,
+      0.87,
+      0.88,
+      0.89,
+      0.9,
+      0.91,
+      0.92,
+      0.93,
+      0.94,
+      0.95,
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      0.995
+    ],
+    "policies": [
+      "global",
+      "regional"
+    ],
+    "objective": "area F1 of calibration population (all or each region)",
+    "tie": "lowest threshold",
+    "calibration_scope": "current inner calibration fold(s) only; never outer labels or whole-development priors"
+  },
+  "tree": {
+    "configurations": [
+      {
+        "id": "tree-l15-raw-pooled-n1",
+        "leaves": 15,
+        "features": "raw",
+        "domain": "pooled",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-raw-pooled-n2",
+        "leaves": 15,
+        "features": "raw",
+        "domain": "pooled",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-raw-experts-n1",
+        "leaves": 15,
+        "features": "raw",
+        "domain": "experts",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-raw-experts-n2",
+        "leaves": 15,
+        "features": "raw",
+        "domain": "experts",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-local-pooled-n1",
+        "leaves": 15,
+        "features": "local",
+        "domain": "pooled",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-local-pooled-n2",
+        "leaves": 15,
+        "features": "local",
+        "domain": "pooled",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-local-experts-n1",
+        "leaves": 15,
+        "features": "local",
+        "domain": "experts",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-local-experts-n2",
+        "leaves": 15,
+        "features": "local",
+        "domain": "experts",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-multiscale-pooled-n1",
+        "leaves": 15,
+        "features": "multiscale",
+        "domain": "pooled",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-multiscale-pooled-n2",
+        "leaves": 15,
+        "features": "multiscale",
+        "domain": "pooled",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-multiscale-experts-n1",
+        "leaves": 15,
+        "features": "multiscale",
+        "domain": "experts",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l15-multiscale-experts-n2",
+        "leaves": 15,
+        "features": "multiscale",
+        "domain": "experts",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-raw-pooled-n1",
+        "leaves": 63,
+        "features": "raw",
+        "domain": "pooled",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-raw-pooled-n2",
+        "leaves": 63,
+        "features": "raw",
+        "domain": "pooled",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-raw-experts-n1",
+        "leaves": 63,
+        "features": "raw",
+        "domain": "experts",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-raw-experts-n2",
+        "leaves": 63,
+        "features": "raw",
+        "domain": "experts",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-local-pooled-n1",
+        "leaves": 63,
+        "features": "local",
+        "domain": "pooled",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-local-pooled-n2",
+        "leaves": 63,
+        "features": "local",
+        "domain": "pooled",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-local-experts-n1",
+        "leaves": 63,
+        "features": "local",
+        "domain": "experts",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-local-experts-n2",
+        "leaves": 63,
+        "features": "local",
+        "domain": "experts",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-multiscale-pooled-n1",
+        "leaves": 63,
+        "features": "multiscale",
+        "domain": "pooled",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-multiscale-pooled-n2",
+        "leaves": 63,
+        "features": "multiscale",
+        "domain": "pooled",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-multiscale-experts-n1",
+        "leaves": 63,
+        "features": "multiscale",
+        "domain": "experts",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l63-multiscale-experts-n2",
+        "leaves": 63,
+        "features": "multiscale",
+        "domain": "experts",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-raw-pooled-n1",
+        "leaves": 255,
+        "features": "raw",
+        "domain": "pooled",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-raw-pooled-n2",
+        "leaves": 255,
+        "features": "raw",
+        "domain": "pooled",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-raw-experts-n1",
+        "leaves": 255,
+        "features": "raw",
+        "domain": "experts",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-raw-experts-n2",
+        "leaves": 255,
+        "features": "raw",
+        "domain": "experts",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-local-pooled-n1",
+        "leaves": 255,
+        "features": "local",
+        "domain": "pooled",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-local-pooled-n2",
+        "leaves": 255,
+        "features": "local",
+        "domain": "pooled",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-local-experts-n1",
+        "leaves": 255,
+        "features": "local",
+        "domain": "experts",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-local-experts-n2",
+        "leaves": 255,
+        "features": "local",
+        "domain": "experts",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-multiscale-pooled-n1",
+        "leaves": 255,
+        "features": "multiscale",
+        "domain": "pooled",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-multiscale-pooled-n2",
+        "leaves": 255,
+        "features": "multiscale",
+        "domain": "pooled",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-multiscale-experts-n1",
+        "leaves": 255,
+        "features": "multiscale",
+        "domain": "experts",
+        "negative_weight": 1,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      {
+        "id": "tree-l255-multiscale-experts-n2",
+        "leaves": 255,
+        "features": "multiscale",
+        "domain": "experts",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      }
+    ],
+    "max_rounds": 1600,
+    "learning_rate": 0.05,
+    "min_child_samples": 100,
+    "seed": 20261128,
+    "threads": 4,
+    "deterministic": true,
+    "subsample": 1,
+    "feature_fraction": 1,
+    "negative_weights": "sample weight 1 for positive, configured value for negative",
+    "checkpoints_are_one_training_trajectory": true
+  },
+  "neural": {
+    "configurations": [
+      {
+        "id": "nn-pixel_mlp_wide-cosine",
+        "architecture": "pixel_mlp_wide",
+        "recipe": {
+          "id": "cosine",
+          "loss": "bce",
+          "peak_lr": 0.001,
+          "schedule": "warmup_cosine",
+          "negative_weight": 1
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-pixel_mlp_wide-fast",
+        "architecture": "pixel_mlp_wide",
+        "recipe": {
+          "id": "fast",
+          "loss": "bce",
+          "peak_lr": 0.003,
+          "schedule": "warmup_cosine",
+          "negative_weight": 1
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-pixel_mlp_wide-focal",
+        "architecture": "pixel_mlp_wide",
+        "recipe": {
+          "id": "focal",
+          "loss": "focal",
+          "peak_lr": 0.001,
+          "schedule": "warmup_cosine",
+          "negative_weight": 1,
+          "gamma": 2
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-pixel_mlp_wide-negative",
+        "architecture": "pixel_mlp_wide",
+        "recipe": {
+          "id": "negative",
+          "loss": "weighted_bce",
+          "peak_lr": 0.001,
+          "schedule": "warmup_cosine",
+          "negative_weight": 2
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-pixel_mlp_wide-constant",
+        "architecture": "pixel_mlp_wide",
+        "recipe": {
+          "id": "constant",
+          "loss": "bce",
+          "peak_lr": 0.001,
+          "schedule": "constant",
+          "negative_weight": 1
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-local_cnn-cosine",
+        "architecture": "local_cnn",
+        "recipe": {
+          "id": "cosine",
+          "loss": "bce",
+          "peak_lr": 0.001,
+          "schedule": "warmup_cosine",
+          "negative_weight": 1
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-local_cnn-fast",
+        "architecture": "local_cnn",
+        "recipe": {
+          "id": "fast",
+          "loss": "bce",
+          "peak_lr": 0.003,
+          "schedule": "warmup_cosine",
+          "negative_weight": 1
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-local_cnn-focal",
+        "architecture": "local_cnn",
+        "recipe": {
+          "id": "focal",
+          "loss": "focal",
+          "peak_lr": 0.001,
+          "schedule": "warmup_cosine",
+          "negative_weight": 1,
+          "gamma": 2
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-local_cnn-negative",
+        "architecture": "local_cnn",
+        "recipe": {
+          "id": "negative",
+          "loss": "weighted_bce",
+          "peak_lr": 0.001,
+          "schedule": "warmup_cosine",
+          "negative_weight": 2
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-local_cnn-constant",
+        "architecture": "local_cnn",
+        "recipe": {
+          "id": "constant",
+          "loss": "bce",
+          "peak_lr": 0.001,
+          "schedule": "constant",
+          "negative_weight": 1
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-unet_early-cosine",
+        "architecture": "unet_early",
+        "recipe": {
+          "id": "cosine",
+          "loss": "bce",
+          "peak_lr": 0.001,
+          "schedule": "warmup_cosine",
+          "negative_weight": 1
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-unet_early-fast",
+        "architecture": "unet_early",
+        "recipe": {
+          "id": "fast",
+          "loss": "bce",
+          "peak_lr": 0.003,
+          "schedule": "warmup_cosine",
+          "negative_weight": 1
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-unet_early-focal",
+        "architecture": "unet_early",
+        "recipe": {
+          "id": "focal",
+          "loss": "focal",
+          "peak_lr": 0.001,
+          "schedule": "warmup_cosine",
+          "negative_weight": 1,
+          "gamma": 2
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-unet_early-negative",
+        "architecture": "unet_early",
+        "recipe": {
+          "id": "negative",
+          "loss": "weighted_bce",
+          "peak_lr": 0.001,
+          "schedule": "warmup_cosine",
+          "negative_weight": 2
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      },
+      {
+        "id": "nn-unet_early-constant",
+        "architecture": "unet_early",
+        "recipe": {
+          "id": "constant",
+          "loss": "bce",
+          "peak_lr": 0.001,
+          "schedule": "constant",
+          "negative_weight": 1
+        },
+        "seeds": [
+          20261129,
+          20261130,
+          20261131
+        ],
+        "checkpoints": [
+          8,
+          32,
+          64
+        ]
+      }
+    ],
+    "batch_size": 16,
+    "threads": 4,
+    "epochs": 64,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "augmentation": false,
+    "class_resampling": false,
+    "warmup_epochs": 2,
+    "min_lr": 1e-05,
+    "shuffle": "seed+epoch",
+    "no_early_stopping": true,
+    "checkpoint_selection": "inner folds only, all predeclared checkpoints retained",
+    "ensemble": "arithmetic mean of probabilities from all three predeclared seeds, never best seed",
+    "input": "full patch for spatial networks; mathematically equivalent sparse supervised-point forward for RF1 MLP",
+    "probe": "16 fixed fit-only patches; report unweighted BCE and active loss each epoch",
+    "validation_access_during_training": false
+  },
+  "extensions": {
+    "tree": {
+      "rule": "each outer branch chooses top 2 tree base configurations using only its inner crossed scores; train union for physical reuse but admit each extension only to originating branches; a separate all-development final-selection branch is explicitly not an independent score",
+      "leaves": 511,
+      "checkpoints": [
+        1600,
+        3200
+      ],
+      "max_rounds": 3200,
+      "keep_selected_feature_domain_weight": true
+    },
+    "neural": {
+      "rule": "each branch selects one recipe per architecture using its inner crossed scores; continue all 3 seeds of those configurations for 64 additional epochs, admit only originating branch",
+      "epochs": 128,
+      "checkpoint": 128,
+      "schedule": "new 64-epoch cycle with the original recipe peak LR and original optimizer state; constant recipe remains constant",
+      "description": "additional training budget plus declared learning-rate restart; not a pure epoch-only intervention"
+    },
+    "ensembles": {
+      "rule": "within each inner branch, mean probabilities of top three feasible distinct base configurations, recalibrate inside the branch; allow only that branch",
+      "count": 3
+    }
+  },
+  "final_fidelity": {
+    "rule": "each branch admits its top three sampled candidates plus baseline; infer all valid development pixels for physically shared union; recalibrate/reselect only on that branch inner full-pixel data, then score held-out fold",
+    "sampled_results_are_screening_only": true,
+    "final_model": "all-development selection and calibration; no independent score is claimed for this final fitted choice"
+  },
+  "saturation": {
+    "required": [
+      "complete initial declared library",
+      "tree 100/400/1600 and selected 3200 budget comparisons",
+      "neural 8/32/64 and selected 128 budgets",
+      "all three neural seeds",
+      "full-pixel verification of finalists",
+      "per-block sensitivity",
+      "ledger retains every failure and candidate"
+    ],
+    "slope_trigger": "if best feasible inner result improves by >=0.005 at final budget, declare unsaturated and predeclare a further expansion before evaluating it",
+    "uncertainty": "intervals allowing a material 0.01 gain are inconclusive, not proof of equivalence",
+    "claim_limit": "best among executed/admitted candidates; finite search cannot establish global optimum"
+  },
+  "boundaries": {
+    "frozen": [
+      "original experiment artifacts",
+      "original source images",
+      "this protocol after freeze"
+    ],
+    "new_paths": [
+      "tools/*search*.py",
+      "results/attachment1-search/**",
+      "docs/持续模型搜索-Attachment1.md"
+    ],
+    "no_production_promotion": true
+  },
+  "execution": {
+    "max_active_training_processes": 2,
+    "threads_per_process": 4,
+    "initial_tree_plus_one_neural_worker": true,
+    "fail_closed": true,
+    "resume_only_matching_hashes": true
+  }
+}

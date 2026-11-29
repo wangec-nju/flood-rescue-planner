@@ -1,0 +1,70 @@
+{
+  "allowed": true,
+  "status": "admitted",
+  "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "selection_path": "results/attachment1-search/base-inner-selection.json",
+  "selection_sha256": "d87e2d0d26f3814e6c778476c596a8970eab9423bc3b2fa9ec99b96870b68cbc",
+  "configurations": [
+    "nn-pixel_mlp_wide-fast",
+    "nn-local_cnn-fast",
+    "nn-unet_early-cosine",
+    "nn-unet_early-fast",
+    "nn-unet_early-constant"
+  ],
+  "branches": [
+    "0",
+    "1",
+    "2",
+    "final"
+  ],
+  "admitted_by_branch": {
+    "0": [
+      "nn-pixel_mlp_wide-fast@128",
+      "nn-local_cnn-fast@128",
+      "nn-unet_early-fast@128"
+    ],
+    "1": [
+      "nn-pixel_mlp_wide-fast@128",
+      "nn-local_cnn-fast@128",
+      "nn-unet_early-cosine@128"
+    ],
+    "2": [
+      "nn-pixel_mlp_wide-fast@128",
+      "nn-local_cnn-fast@128",
+      "nn-unet_early-fast@128"
+    ],
+    "final": [
+      "nn-pixel_mlp_wide-fast@128",
+      "nn-local_cnn-fast@128",
+      "nn-unet_early-constant@128"
+    ]
+  },
+  "originating_branches": {
+    "nn-pixel_mlp_wide-fast": [
+      "0",
+      "1",
+      "2",
+      "final"
+    ],
+    "nn-local_cnn-fast": [
+      "0",
+      "1",
+      "2",
+      "final"
+    ],
+    "nn-unet_early-fast": [
+      "0",
+      "2"
+    ],
+    "nn-unet_early-cosine": [
+      "1"
+    ],
+    "nn-unet_early-constant": [
+      "final"
+    ]
+  },
+  "continuation": "all 3 seeds resume optimizer at 64; another 64-epoch LR cycle",
+  "outer_scores_read": false,
+  "script_sha256": "f4ac618baa1ffb0f1d484995e40dc453ad58c4e8b7548dad050cd9504e5b1bf6"
+}

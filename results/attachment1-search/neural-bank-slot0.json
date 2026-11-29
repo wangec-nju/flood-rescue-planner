@@ -1,0 +1,131 @@
+{
+  "status": "complete",
+  "family": "neural",
+  "worker_slot": 0,
+  "total_tasks": 23,
+  "completed": [
+    {
+      "config": "nn-pixel_mlp_wide-cosine",
+      "seed": 20261129,
+      "status": "complete"
+    },
+    {
+      "config": "nn-pixel_mlp_wide-cosine",
+      "seed": 20261131,
+      "status": "complete"
+    },
+    {
+      "config": "nn-pixel_mlp_wide-fast",
+      "seed": 20261130,
+      "status": "complete"
+    },
+    {
+      "config": "nn-pixel_mlp_wide-focal",
+      "seed": 20261129,
+      "status": "complete"
+    },
+    {
+      "config": "nn-pixel_mlp_wide-focal",
+      "seed": 20261131,
+      "status": "complete"
+    },
+    {
+      "config": "nn-pixel_mlp_wide-negative",
+      "seed": 20261130,
+      "status": "complete"
+    },
+    {
+      "config": "nn-pixel_mlp_wide-constant",
+      "seed": 20261129,
+      "status": "complete"
+    },
+    {
+      "config": "nn-pixel_mlp_wide-constant",
+      "seed": 20261131,
+      "status": "complete"
+    },
+    {
+      "config": "nn-local_cnn-cosine",
+      "seed": 20261130,
+      "status": "complete"
+    },
+    {
+      "config": "nn-local_cnn-fast",
+      "seed": 20261129,
+      "status": "complete"
+    },
+    {
+      "config": "nn-local_cnn-fast",
+      "seed": 20261131,
+      "status": "complete"
+    },
+    {
+      "config": "nn-local_cnn-focal",
+      "seed": 20261130,
+      "status": "complete"
+    },
+    {
+      "config": "nn-local_cnn-negative",
+      "seed": 20261129,
+      "status": "complete"
+    },
+    {
+      "config": "nn-local_cnn-negative",
+      "seed": 20261131,
+      "status": "complete"
+    },
+    {
+      "config": "nn-local_cnn-constant",
+      "seed": 20261130,
+      "status": "complete"
+    },
+    {
+      "config": "nn-unet_early-cosine",
+      "seed": 20261129,
+      "status": "complete"
+    },
+    {
+      "config": "nn-unet_early-cosine",
+      "seed": 20261131,
+      "status": "complete"
+    },
+    {
+      "config": "nn-unet_early-fast",
+      "seed": 20261130,
+      "status": "complete"
+    },
+    {
+      "config": "nn-unet_early-focal",
+      "seed": 20261129,
+      "status": "complete"
+    },
+    {
+      "config": "nn-unet_early-focal",
+      "seed": 20261131,
+      "status": "complete"
+    },
+    {
+      "config": "nn-unet_early-negative",
+      "seed": 20261130,
+      "status": "complete"
+    },
+    {
+      "config": "nn-unet_early-constant",
+      "seed": 20261129,
+      "status": "complete"
+    },
+    {
+      "config": "nn-unet_early-constant",
+      "seed": 20261131,
+      "status": "complete"
+    }
+  ],
+  "failed": null,
+  "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "script_hashes": {
+    "run_search_neural.py": "b58357f63821052cd56e8502f25b0395f4ef6da4a0f13bedab2de4ee43040c4d",
+    "search_neural_models.py": "ef24ad54b49e339c636501e3e6926ef24686239207d9666e3702b23f888b1b20",
+    "structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+  },
+  "elapsed_seconds": 9887.972783565521
+}

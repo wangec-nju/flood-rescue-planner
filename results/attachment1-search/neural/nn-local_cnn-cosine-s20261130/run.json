@@ -1,0 +1,66 @@
+{
+  "configuration": {
+    "id": "nn-local_cnn-cosine",
+    "architecture": "local_cnn",
+    "recipe": {
+      "id": "cosine",
+      "loss": "bce",
+      "peak_lr": 0.001,
+      "schedule": "warmup_cosine",
+      "negative_weight": 1
+    },
+    "seeds": [
+      20261129,
+      20261130,
+      20261131
+    ],
+    "checkpoints": [
+      8,
+      32,
+      64
+    ]
+  },
+  "seed": 20261130,
+  "binding": {
+    "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+    "manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+    "training_hashes": {
+      "train_x.npy": "ea757d42dd4f3ec2c2f95841054eaeec413617c13f4db7d5b4bf90b2614f309c",
+      "train_targets.npy": "01ff8739a0e487b274f2bb9a49996a2e537cce1cac408ce451f1c16b10132127",
+      "train_indices.npy": "dcd116047dc33eec0461793053db5ff9cef426afbcff77b792fb9d3f6420656c"
+    },
+    "script_hashes": {
+      "search_neural_models.py": "ef24ad54b49e339c636501e3e6926ef24686239207d9666e3702b23f888b1b20",
+      "run_search_neural.py": "b58357f63821052cd56e8502f25b0395f4ef6da4a0f13bedab2de4ee43040c4d",
+      "structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+    }
+  },
+  "probe_rows": [
+    404,
+    330,
+    1023,
+    471,
+    30,
+    1100,
+    702,
+    1083,
+    801,
+    763,
+    730,
+    479,
+    578,
+    699,
+    758,
+    1059
+  ],
+  "train_patches": 1142,
+  "train_only": true,
+  "torch": "2.15.0+cpu",
+  "status": "complete",
+  "cycle_start": 0,
+  "initial_probe": {
+    "probe_bce": 0.7166481018066406,
+    "probe_active_loss": 0.7166481018066406
+  },
+  "final_epoch": 64
+}

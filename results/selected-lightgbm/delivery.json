@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "selection": "tree-l255-multiscale-experts-n2@1600/global",
+  "thresholds": {
+    "east": 0.72,
+    "west": 0.72
+  },
+  "selection_basis": "user-fixed-selection+inner-development evidence",
+  "archive": "results/selected-lightgbm/fixed-lightgbm-package.zip",
+  "archive_sha256": "c7716d8e65dae0c05f1814e288fce90142d1a2dbb92d8b467160bb3c345bd805",
+  "archive_bytes": 35097114,
+  "archive_integrity_verified": true,
+  "package_manifest_sha256": "479b383118a6e41ce077dc28a46a5a5f58aa90ceb97007281fa14a629ac9824f",
+  "portability_receipt": "results/selected-lightgbm/verification/receipt.json",
+  "portability_receipt_sha256": "c76ac310f7373807bd412024937de45891b619b7d3bbd3a33d53cab402daaead",
+  "exporter_sha256": "6dad2cf353f58157357d03c2e43ac3348e5ea6e5772aa4999405b41be749df6c",
+  "tests_sha256": "7f64b5a86dd3042ccec240e8b3eb970f9832f59e4f38169d81c94b69c47c5893",
+  "tests_passed": 4,
+  "real_raw_reproduced_tiles": 2,
+  "synthetic_mask_variants": 1,
+  "all_probability_binary_invalid_comparisons_exact": true,
+  "relocated_isolated_python_passed": true,
+  "training_performed": false,
+  "independent_outer_validation": false,
+  "scores_calibrated": false
+}

@@ -1,0 +1,242 @@
+{
+  "status": "passed",
+  "scope": "complete_experiment",
+  "integrity": {
+    "status": "passed",
+    "counts": {
+      "fit": 298,
+      "excluded_original_buffer": 106,
+      "seen_outer_benchmark": 146,
+      "excluded_original_test": 177,
+      "internal_buffer": 175,
+      "internal_calibration": 98
+    },
+    "supervised_points": 152576,
+    "source_files": 1626,
+    "source_split_sha256": "1ead1746b8804bf65e8751318a050373ab6ec2130ebc28f52fe4e17c639a10ec",
+    "structure_split_sha256": "df3400f6d75c4d9810b2d80900e0c26495b344d865377f362dc3751cbbe50e0d",
+    "train_meta_sha256": "c4c7bccb247e48a6851d5bb168ce29c5cae12ff3b538532f8c4f59080d60362e",
+    "protocol_sha256": "bf6cf0c417527a4acd2c6740b0d0a0dcde2b73570783adff69d63206b52789a4"
+  },
+  "verifier_sha256": "599839810b6ea3509b272906f3566818ac577c3267e74818df4ef06f70d496e4",
+  "checker_sha256": "6015d12d7684046a867c1282851d5ede1854c119a33a1ef5f7c1d67cc3db8678",
+  "independence": "Direct boolean confusion; WGS84 polygon areas; no runner/model metrics imported.",
+  "runs": [
+    {
+      "model": "lgb_small",
+      "seed": 20261128,
+      "status": "passed",
+      "run_sha256": "74ce05cf6a5d60181091facfdc8691023454a77d90d27fd45af8dc457e45abb9",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.4,
+        "area_mae": 0.3
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "lgb_large",
+      "seed": 20261128,
+      "status": "passed",
+      "run_sha256": "30a499da30cd734127829756a4085debca00c9a9e9831385766ae501a59374da",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.4,
+        "area_mae": 0.35
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "pixel_mlp_small",
+      "seed": 20261128,
+      "status": "passed",
+      "run_sha256": "e1031d17de7cea71971685f0b7f31cc181d3d328e1aa8f2054a9d81faa94f04c",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.5,
+        "area_mae": 0.5
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "pixel_mlp_small",
+      "seed": 20261129,
+      "status": "passed",
+      "run_sha256": "aa14863fa9cccba63cff530598c14ab20020245d59a0316527c496cc79ee6e8c",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.45,
+        "area_mae": 0.45
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "pixel_mlp_wide",
+      "seed": 20261128,
+      "status": "passed",
+      "run_sha256": "249ac4382ce443e148f2b3140ad539d16b6dc8b1d4df12342d95737884ac31c5",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.5,
+        "area_mae": 0.55
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "pixel_mlp_wide",
+      "seed": 20261129,
+      "status": "passed",
+      "run_sha256": "aa2647f06fd09a6d4e7379d650495d931a7cc6d4b7feb030096af0c01b70e342",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.6,
+        "area_mae": 0.6
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "local_cnn",
+      "seed": 20261128,
+      "status": "passed",
+      "run_sha256": "ec4d0efb23e2b2da173834636bc7e004f1e7308e6b7e7d65c86f2d2e4dd2fef9",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.5,
+        "area_mae": 0.5
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "local_cnn",
+      "seed": 20261129,
+      "status": "passed",
+      "run_sha256": "1928c69ff39a3cda5f54527978cbe786f82bf49815579b894d31c3a5ca52d09b",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.55,
+        "area_mae": 0.55
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "unet_early",
+      "seed": 20261128,
+      "status": "passed",
+      "run_sha256": "4c176dd8995e1bccc931c3353cf82105ff00cba75202769a0f713f88eb7c0a97",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.3,
+        "area_mae": 0.3
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "unet_early",
+      "seed": 20261129,
+      "status": "passed",
+      "run_sha256": "651a6de01be5ce1e928f4200cff460d73758aa77ec4bb91fade606cda762431a",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.75,
+        "area_mae": 0.7
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "unet_splitstem",
+      "seed": 20261128,
+      "status": "passed",
+      "run_sha256": "85514749dfebad074b573e4d87ae11ced6a6226028f1d1710ea64e6cb03bf643",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.35,
+        "area_mae": 0.35
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    },
+    {
+      "model": "unet_splitstem",
+      "seed": 20261129,
+      "status": "passed",
+      "run_sha256": "2f628eda4302d89c3cd284adfdc709c53068d68e7db28cbe72858ee258fb39e8",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.7,
+        "area_mae": 0.65
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    }
+  ]
+}

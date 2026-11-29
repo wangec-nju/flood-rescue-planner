@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "binding": {
+    "parent_protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+    "followup_protocol_sha256": "b60aa21a0336241e2235385bfca682257f8af8f52ad7c112fdd4ad90e26bb2ac",
+    "parent_manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+    "followup_manifest_sha256": "4b9fefdeb60b1002bcb70c96e40fc80e1091c643ecd3707cf44d9a48c4dac94a",
+    "script_hashes": {
+      "run_supervision_neural.py": "30df0b07e8c8cc94bca0c516f32239f66718d6aa06ed7aee902aab80711e4f32",
+      "prepare_supervision_cache.py": "15c539e347edf8f945b34001eab13f16b1d7f8a405ecdbd847eb6a0f5ba5c519",
+      "search_protocol_checker.py": "1db368ab0946507cf86dae6de3eabc31b57baaa2857e088df21faa1600c251ff",
+      "search_neural_models.py": "ef24ad54b49e339c636501e3e6926ef24686239207d9666e3702b23f888b1b20",
+      "run_search_neural.py": "b58357f63821052cd56e8502f25b0395f4ef6da4a0f13bedab2de4ee43040c4d",
+      "structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+    }
+  },
+  "training_tiles": 571,
+  "parent_patches_exact": 1142,
+  "parent_points_exact": 292352,
+  "development_arrays_opened": false,
+  "training_performed": false
+}

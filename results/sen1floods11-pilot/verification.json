@@ -1,0 +1,2648 @@
+{
+  "passed": true,
+  "timestamp_utc": "2026-11-28T14:19:57.466862+00:00",
+  "tolerance": {
+    "absolute_km2": 1e-06,
+    "absolute_metric": 1e-09
+  },
+  "limitations": [
+    "pixel_areas is shared with benchmark_core; area algorithm is not independently reimplemented",
+    "checks exported binary test predictions; does not retrain or verify probability calibration"
+  ],
+  "verifier_sha256": "366dc346565faad85b4611f1bdba5d9da907f573ce6645e69dba12b88bc4615c",
+  "checks": [
+    "start_hashes_unchanged",
+    "original_data_hashes",
+    "frozen_event_disjoint_splits",
+    "prediction_coverage_and_geographic_grids",
+    "independent_fixed_domain",
+    "identical_method_nodata_masks",
+    "per_chip_area_confusion",
+    "per_event_metrics",
+    "pooled_csv_and_json_metrics",
+    "quantity_allocation_identity",
+    "macro_event_f1"
+  ],
+  "methods": [
+    "threshold_vv",
+    "threshold_vh",
+    "lee_threshold_vv",
+    "lee_threshold_vh",
+    "lgb_vv",
+    "lgb_dual",
+    "lgb_context",
+    "lgb_lee_context"
+  ],
+  "test_events": [
+    "India",
+    "Pakistan"
+  ],
+  "test_chip_count": 12,
+  "verified_prediction_count": 96,
+  "per_prediction": [
+    {
+      "method": "threshold_vv",
+      "chip": "India_59460",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        4278.290726013482,
+        599251.4494575448,
+        23798.56472017616,
+        18030697.298944373
+      ],
+      "valid_pixels": 209353,
+      "prediction_sha256": "ac76ab5866bdc665d00f36dce6437bae1a09e8e3f4c61ba5b74b71e89f918586"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "India_59460",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        5258.829494312406,
+        589089.441282887,
+        22818.025951877236,
+        18040859.30711903
+      ],
+      "valid_pixels": 209353,
+      "prediction_sha256": "234e3f5f89d81c43c77feb0f59ce61f8a2a445e5c93a2a744b5efc6b133fd78f"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "India_59460",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        4991.360322888941,
+        664667.5874196738,
+        23085.4951233007,
+        17965281.160982244
+      ],
+      "valid_pixels": 209353,
+      "prediction_sha256": "c319c31863e360092d710d3e6f34c0b12589edce3802e17f428ba5327bd3c13a"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "India_59460",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        7843.738688066602,
+        505228.88781342655,
+        20233.11675812304,
+        18124719.86058849
+      ],
+      "valid_pixels": 209353,
+      "prediction_sha256": "c1e6ab488863f2df525e4ac39a9b54dd95805c58dff3a0e8752d541159be24bf"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "India_59460",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        4545.686184994876,
+        648802.4842303656,
+        23531.169261194766,
+        17981146.264171552
+      ],
+      "valid_pixels": 209353,
+      "prediction_sha256": "67165cd6b7fcb10712d3e0507069e7127b7eac1bd45089a9f1bb6cdedf49f3b1"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "India_59460",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        7130.633638069034,
+        819913.2120409049,
+        20946.22180812061,
+        17810035.536361013
+      ],
+      "valid_pixels": 209353,
+      "prediction_sha256": "b50f740ad318703605967c592a8a94b7a2e49cbbcaca92ab42891c777eed0955"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "India_59460",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        11676.436001390219,
+        1229706.1782429032,
+        16400.419444799423,
+        17400242.570159014
+      ],
+      "valid_pixels": 209353,
+      "prediction_sha256": "0373ce96aa8ec08c0c36f80d3c855f746589357cc326d6a53b586ed13acadfea"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "India_59460",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        10963.380710978061,
+        760228.8838960081,
+        17113.47473521158,
+        17869719.86450591
+      ],
+      "valid_pixels": 209353,
+      "prediction_sha256": "e8e1dad315b8d1d47798b72a2f86810f29378c97d5b5fa48372249a9e73cc845"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "India_1050276",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1212625.941381719,
+        613765.3228243068,
+        3166583.6438917294,
+        17811224.57164075
+      ],
+      "valid_pixels": 255185,
+      "prediction_sha256": "f04c897a5f443210701d60e67008d6911f74db3027f6f16006854a185165a8c6"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "India_1050276",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        2260999.774844367,
+        1206434.6456548125,
+        2118209.8104290813,
+        17218555.248810243
+      ],
+      "valid_pixels": 255185,
+      "prediction_sha256": "db6306ca17b1a45c7214c15064054cda5fc48be63e99e58567ea716e4910cf1f"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "India_1050276",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1408674.505991809,
+        929329.0174477324,
+        2970535.0792816393,
+        17495660.877017323
+      ],
+      "valid_pixels": 255185,
+      "prediction_sha256": "8c339abdd26b9f44b79f532b8667d9078c54096d663dc3262d6145b5814d1284"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "India_1050276",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        2791356.99657787,
+        1705992.726831738,
+        1587852.5886955783,
+        16718997.167633317
+      ],
+      "valid_pixels": 255185,
+      "prediction_sha256": "420636cd3bfaed59b1a42cf6c1680db38dc7f2cd1169beebd597a0f415c72f18"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "India_1050276",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1242829.6534694172,
+        660056.7831398696,
+        3136379.931804031,
+        17764933.111325186
+      ],
+      "valid_pixels": 255185,
+      "prediction_sha256": "e12bb364a44b7fdc456925eb581d06d4a56a4f1369226e2802f4db8707b76385"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "India_1050276",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        2379223.32853055,
+        1384096.670317728,
+        1999986.2567428984,
+        17040893.224147327
+      ],
+      "valid_pixels": 255185,
+      "prediction_sha256": "484716cb2e389ae337abb4042daba9f44d31a722d7860fcf21be23ed4b2dd618"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "India_1050276",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        3351748.5760127716,
+        2769314.891954191,
+        1027461.0092606768,
+        15655675.002510864
+      ],
+      "valid_pixels": 255185,
+      "prediction_sha256": "f74ba57448f3305c2a3e8163241b43273a885bad90e82724a7517f06393924bd"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "India_1050276",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        3364440.4412477054,
+        2779859.009797368,
+        1014769.144025743,
+        15645130.884667687
+      ],
+      "valid_pixels": 255185,
+      "prediction_sha256": "fe85634166dcd7a68a40971b59999bf24765bea5d0627a39ce9409d7acbcdeb9"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "India_44475",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        133551.78675637022,
+        0.0,
+        23062345.30008739
+      ],
+      "valid_pixels": 260175,
+      "prediction_sha256": "4c70a42397e396f05a2f92e21387300b9c578b4ce40ef44da1b7a3293f97c3c6"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "India_44475",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        182232.69555204734,
+        0.0,
+        23013664.39129171
+      ],
+      "valid_pixels": 260175,
+      "prediction_sha256": "292301215c7249770789203c082204a1d6b3cc8dd1cf3956f68233fa7acac338"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "India_44475",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        50549.13766132295,
+        0.0,
+        23145347.949182436
+      ],
+      "valid_pixels": 260175,
+      "prediction_sha256": "173fc89649cdc34cdadb2de452b6f7fb2bb2c2b3cd01fdba187ea7f4a6a361bb"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "India_44475",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        43863.31958353892,
+        0.0,
+        23152033.76726022
+      ],
+      "valid_pixels": 260175,
+      "prediction_sha256": "b237f2c15489e89ae6ffa668f17f1eb92a4769bed4f417c553619d5dd91f0312"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "India_44475",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        148618.8141749613,
+        0.0,
+        23047278.272668798
+      ],
+      "valid_pixels": 260175,
+      "prediction_sha256": "bd741cafcdbc1b5fff6f2c7ba6f55a6a76795a6c0c1bbea10a2a8efa92541c8b"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "India_44475",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        220211.3994274065,
+        0.0,
+        22975685.687416352
+      ],
+      "valid_pixels": 260175,
+      "prediction_sha256": "07f751802baa834c29c345d58032200b6f040b75831f749c4ef754d698061f9d"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "India_44475",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        205765.30474572256,
+        0.0,
+        22990131.782098036
+      ],
+      "valid_pixels": 260175,
+      "prediction_sha256": "4f7f4692b7245e6ea3ab5148155f54dbd6c26c896b1ce82f22d3cd59ce1e02df"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "India_44475",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        135868.38778322563,
+        0.0,
+        23060028.699060533
+      ],
+      "valid_pixels": 260175,
+      "prediction_sha256": "6e19435c43d2d5d0e9d46d5eef8795b09973ea11abc9662c51cdf76228a89bab"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "India_56450",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        359350.7499274872,
+        7344.282285913825,
+        15867644.761149015
+      ],
+      "valid_pixels": 181248,
+      "prediction_sha256": "a0a5ff87ac5fcc153947176e28e5ca9ef37c7fe37e2fca3c5b0746dd55829242"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "India_56450",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        985.2096164897084,
+        487620.787205562,
+        6359.072669424117,
+        15739374.72387094
+      ],
+      "valid_pixels": 181248,
+      "prediction_sha256": "bf011566ce637847c1f82c4d33b12386d015aa3b556e4365880a626ed44a532a"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "India_56450",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        321282.13321151957,
+        7344.282285913825,
+        15905713.377864983
+      ],
+      "valid_pixels": 181248,
+      "prediction_sha256": "98ce6b4536f373db7c3f6634b19a2b9262c3bc4247b43100833509d84920a008"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "India_56450",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        806.0807167366147,
+        444181.67912633345,
+        6538.20156917721,
+        15782813.831950169
+      ],
+      "valid_pixels": 181248,
+      "prediction_sha256": "61fb5a77279cd140dfa8f4a3d974c2d6aea72cd52cc51bbff8a0658729cb048a"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "India_56450",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        391595.7737786807,
+        7344.282285913825,
+        15835399.737297822
+      ],
+      "valid_pixels": 181248,
+      "prediction_sha256": "d841372b53aea116b93fff8b18aacc39ee297faf3e32e85dd1b02661c5779327"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "India_56450",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        985.2096164897084,
+        637559.1578429528,
+        6359.072669424117,
+        15589436.35323355
+      ],
+      "valid_pixels": 181248,
+      "prediction_sha256": "91ea3e9b5ea73b473b1f3a03c73e0b350bb9e3cc356c4dd05d10ff22c390e122"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "India_56450",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        626.9513495080173,
+        922750.0344612449,
+        6717.330936405808,
+        15304245.476615258
+      ],
+      "valid_pixels": 181248,
+      "prediction_sha256": "ba2e7ee1c9e96409a6823e8f3bba7cca61b0269bbff7c680116877153be7048f"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "India_56450",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        844380.797888495,
+        7344.282285913825,
+        15382614.713188007
+      ],
+      "valid_pixels": 181248,
+      "prediction_sha256": "ef78b575d3385a6592051b529591a41a528f1d4e20a247cf287f4d7f4e4766b2"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "India_500266",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        467535.4143245481,
+        192100.67855760455,
+        2947031.9609577656,
+        19837151.982093472
+      ],
+      "valid_pixels": 262141,
+      "prediction_sha256": "1938afdc68356128d199143d0a92315769d44e416859522db4e97ff3e111c60d"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "India_500266",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1473570.6488568783,
+        1523891.2230626978,
+        1940996.7264254354,
+        18505361.43758838
+      ],
+      "valid_pixels": 262141,
+      "prediction_sha256": "7075a21a8afdba25d35829405de8f766c856d1f694043dcd31404fd4c3fb966f"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "India_500266",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        517077.6138969846,
+        136204.8544668518,
+        2897489.761385329,
+        19893047.806184225
+      ],
+      "valid_pixels": 262141,
+      "prediction_sha256": "90aa240a549bd046dc9d6c2f7869e44e5b3cb10caaa836c212132a83b5df64ed"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "India_500266",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1930481.837132156,
+        2236799.279570464,
+        1484085.5381501578,
+        17792453.381080613
+      ],
+      "valid_pixels": 262141,
+      "prediction_sha256": "1a8a7751543d92a115f1edc90c9ead401ba03f398ae35ea4e6640f8747cc6c8d"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "India_500266",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        492575.9232082702,
+        217410.2701025717,
+        2921991.4520740435,
+        19811842.390548505
+      ],
+      "valid_pixels": 262141,
+      "prediction_sha256": "088a2804659b834eb1bef6d5c92633d0972593617c34126281c790a5de3a30f0"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "India_500266",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1546366.8652190864,
+        1531224.1065827943,
+        1868200.5100632273,
+        18498028.554068282
+      ],
+      "valid_pixels": 262141,
+      "prediction_sha256": "ce735eb398c365a038a9530fd3ce73d2b92d6e70fdce344eeef40b7a149f872e"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "India_500266",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        2257801.814781606,
+        3109748.3679886833,
+        1156765.5605007075,
+        16919504.292662393
+      ],
+      "valid_pixels": 262141,
+      "prediction_sha256": "9f19e6c88eca78349f216e137bbce48a15ae66d6490ab96d634233aeb726f737"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "India_500266",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        2250290.2632100172,
+        3241846.7534254678,
+        1164277.1120722964,
+        16787405.90722561
+      ],
+      "valid_pixels": 262141,
+      "prediction_sha256": "0ee2f5a174fed0ad5b7dd644d98b5781092a1694bb34834e66f63b64975b5117"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "India_287642",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        782585.1229937673,
+        582074.4934844337,
+        815236.2438277006,
+        8111080.751487557
+      ],
+      "valid_pixels": 115377,
+      "prediction_sha256": "ad93a9da2dec860d6cc56232e2a144a753000bae818705442038fc040d370ff2"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "India_287642",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1034116.203809958,
+        1451012.845708739,
+        563705.1630115099,
+        7242142.399263252
+      ],
+      "valid_pixels": 115377,
+      "prediction_sha256": "17f1157e096a3eab93d463640749489f3336eb513248150ac140fc176f439c94"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "India_287642",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        947238.4021210261,
+        758053.236701712,
+        650582.9647004418,
+        7935102.008270279
+      ],
+      "valid_pixels": 115377,
+      "prediction_sha256": "3aed804d483a998cdf093dd033565a0174968a798582601ad2cdf66036923f2f"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "India_287642",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1239886.1145101078,
+        2059941.5761659928,
+        357935.2523113601,
+        6633213.668805998
+      ],
+      "valid_pixels": 115377,
+      "prediction_sha256": "f9e91e85f49fb5852e18aa228e2eb0e9c30078542834f1ae6cfe09c90514d5a2"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "India_287642",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        802921.2629575692,
+        615075.9127995186,
+        794900.1038638987,
+        8078079.332172472
+      ],
+      "valid_pixels": 115377,
+      "prediction_sha256": "b04f7b02831436b2d80881d268d3cfe5b3ba8ad8c7bf05a32eaf0edfd9fee3ed"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "India_287642",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1132407.5974242985,
+        1565180.2169515565,
+        465413.76939716935,
+        7127975.028020434
+      ],
+      "valid_pixels": 115377,
+      "prediction_sha256": "2b62f9f41042a7a3a02a629d81eeb03160f0dbccd684aebd2b67fffbba33b63a"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "India_287642",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1470719.2657039426,
+        3122236.413482923,
+        127102.10111752525,
+        5570918.8314890675
+      ],
+      "valid_pixels": 115377,
+      "prediction_sha256": "daddf744baaf6665b4e420f117fcf8bbc97223cfc127009b283fb9673f1df5b3"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "India_287642",
+      "event": "India",
+      "tp_fp_fn_tn_m2": [
+        1459480.847777035,
+        3198141.871030204,
+        138340.5190444328,
+        5495013.373941787
+      ],
+      "valid_pixels": 115377,
+      "prediction_sha256": "e1f9096cb1ee4d450dcd281a3092608ffb251033c559a2d9f6694b379b2694c9"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "Pakistan_132143",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        373958.0797781348,
+        0.0,
+        21695556.679552615
+      ],
+      "valid_pixels": 262144,
+      "prediction_sha256": "b26e100d4fb048957d6b77a8426e312ceac14074cd3ebf5ca8815a937bdf403a"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "Pakistan_132143",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        1097280.5932480767,
+        0.0,
+        20972234.166082673
+      ],
+      "valid_pixels": 262144,
+      "prediction_sha256": "6267141ec8dffe2a8c7fc1e579041728a31b8b3ac059e9982ddbf7e7d1aad871"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "Pakistan_132143",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        413017.4045172781,
+        0.0,
+        21656497.35481347
+      ],
+      "valid_pixels": 262144,
+      "prediction_sha256": "f239ccbb9a6f819d529bda0e425cacf749f876fd4305d642ad74b6b374ccc395"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "Pakistan_132143",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        1396630.8869399354,
+        0.0,
+        20672883.872390814
+      ],
+      "valid_pixels": 262144,
+      "prediction_sha256": "610796689cb21089494a9327c86d0fb360a12797da799b5aeb014e6238895921"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "Pakistan_132143",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        409232.8427050784,
+        0.0,
+        21660281.91662567
+      ],
+      "valid_pixels": 262144,
+      "prediction_sha256": "f5d608942fa8989e44a60ecebd5873e9a00049b3e12d13036ba3f4cc7772d974"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "Pakistan_132143",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        1139963.7399411276,
+        0.0,
+        20929551.019389622
+      ],
+      "valid_pixels": 262144,
+      "prediction_sha256": "02ace88001c045fc5c831f2bbc38b9a9b317c51b9b34d2aeec286272bb14b902"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "Pakistan_132143",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        1845169.9094614238,
+        0.0,
+        20224344.849869326
+      ],
+      "valid_pixels": 262144,
+      "prediction_sha256": "837cdc200b2724f297b18069e20896c2a8160b9ac4f0f801d7fad0e2a7147ebd"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "Pakistan_132143",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        1776480.7801130041,
+        0.0,
+        20293033.979217745
+      ],
+      "valid_pixels": 262144,
+      "prediction_sha256": "2e1b6a31283c3a1af84131a5fe05174b23cee28eaccef7c416f07d2a4de7f6f5"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "Pakistan_94095",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        3609462.321481053,
+        1817949.1658822224,
+        1004533.584895663,
+        9122316.402614083
+      ],
+      "valid_pixels": 180570,
+      "prediction_sha256": "50321a46707aea1511ea950e675a280d6e1b71bb719d686fefb2d6c741b37ce3"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "Pakistan_94095",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        4000104.62818335,
+        3772269.920874521,
+        613891.2781933658,
+        7167995.647621784
+      ],
+      "valid_pixels": 180570,
+      "prediction_sha256": "91a929a134ab1657469b6f474db40ba3dbf33dd4ae15695fc1fdf0572a792672"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "Pakistan_94095",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        3761582.2661959007,
+        2451759.103401307,
+        852413.640180815,
+        8488506.465094998
+      ],
+      "valid_pixels": 180570,
+      "prediction_sha256": "520cf26073b5aca5694786b076f90cc452d15e094b0d5324732289b7d89a5aa4"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "Pakistan_94095",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        4173931.1383423805,
+        4735851.790932644,
+        440064.7680343352,
+        6204413.777563661
+      ],
+      "valid_pixels": 180570,
+      "prediction_sha256": "c9d3ca29c31da596aaecaca5ffc80a4f9a31d2c1b5ce0fa8a202d4093aaa8918"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "Pakistan_94095",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        3628240.6079660617,
+        1881262.1772627532,
+        985755.2984106541,
+        9059003.391233552
+      ],
+      "valid_pixels": 180570,
+      "prediction_sha256": "0b58d9691427407bc7d95fe497cb3e35cd1d6cdca5e9c1d18327c096c56ebf88"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "Pakistan_94095",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        4022069.535329528,
+        3904231.4456057176,
+        591926.3710471876,
+        7036034.122890588
+      ],
+      "valid_pixels": 180570,
+      "prediction_sha256": "beed75547777acd02e6973af91f0f90ec47725976a1b5b2a884e9e42d8e3f10a"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "Pakistan_94095",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        4362744.799034312,
+        5405183.401330993,
+        251251.10734240338,
+        5535082.167165313
+      ],
+      "valid_pixels": 180570,
+      "prediction_sha256": "f8078595917bd582b4caec47a850089903c8ee573c1d34055fdeeb773442abba"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "Pakistan_94095",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        4390824.521733064,
+        5605631.1501180865,
+        223171.38464365155,
+        5334634.418378219
+      ],
+      "valid_pixels": 180570,
+      "prediction_sha256": "ec71a75965efccc1398a3941642f63f23ef32c769ce8ce16ffd162aec9a0d58c"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "Pakistan_211386",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        206614.50311083347,
+        1580586.0151892938,
+        382101.8187595159,
+        19751415.080855012
+      ],
+      "valid_pixels": 255405,
+      "prediction_sha256": "82c652aa70856945d312e0d2f0daa1698ae5ccce98b6cb1f6eada3e98807c56e"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "Pakistan_211386",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        331933.49840528145,
+        5342239.680707369,
+        256782.8234650679,
+        15989761.415336937
+      ],
+      "valid_pixels": 255405,
+      "prediction_sha256": "afe3d2fd0c90b0801748b54a93fbc3ef147cb627379d9d06c58888c25662efef"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "Pakistan_211386",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        250566.0080217123,
+        2556265.028990928,
+        338150.31384863704,
+        18775736.067053378
+      ],
+      "valid_pixels": 255405,
+      "prediction_sha256": "49350c99c8eed68a6431070249fa6b8b08abbd8c8d1645cf12c3de61b5fa59f8"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "Pakistan_211386",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        416734.26830998063,
+        8309617.743939411,
+        171982.05356036872,
+        13022383.352104895
+      ],
+      "valid_pixels": 255405,
+      "prediction_sha256": "9241c0169aee58b85a0e3d3b33a866df7ff3de2697afb3812f84894255279e4b"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "Pakistan_211386",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        211678.92656406388,
+        1700485.5865600482,
+        377037.39530628547,
+        19631515.509484258
+      ],
+      "valid_pixels": 255405,
+      "prediction_sha256": "018445ed6b3d93179f06ed9b9cc82e2a336e6047e81cbfb395e03612da3c4b63"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "Pakistan_211386",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        349444.0954947695,
+        5798321.779101092,
+        239272.22637557983,
+        15533679.316943213
+      ],
+      "valid_pixels": 255405,
+      "prediction_sha256": "bed97d41dc3081be825b9b76643cd14ae25f41cea01358d1ffd9a1522b909a12"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "Pakistan_211386",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        469089.22635665163,
+        10022893.151028898,
+        119627.09551369771,
+        11309107.945015408
+      ],
+      "valid_pixels": 255405,
+      "prediction_sha256": "34d7d65f5e705592644caf849e60da94744d4223b8ae1b3dbeba7d4079433a34"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "Pakistan_211386",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        476813.00321853533,
+        10380289.864153858,
+        111903.31865181401,
+        10951711.231890447
+      ],
+      "valid_pixels": 255405,
+      "prediction_sha256": "f91fb8a9f3a6a9b1eb826114deab67ab9e795e219832985060f13f391a1883e0"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "Pakistan_9684",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        49614.99381542951,
+        44920.38692872226,
+        54308.498570952564,
+        9717364.714112066
+      ],
+      "valid_pixels": 113550,
+      "prediction_sha256": "40fd4e0e1a3a58126edfaf4973d1bbe9d1e44747376cdf6a281f4dc94262cfb5"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "Pakistan_9684",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        68297.0335054025,
+        537143.7289775237,
+        35626.45888097957,
+        9225141.372063264
+      ],
+      "valid_pixels": 113550,
+      "prediction_sha256": "bd1c5395d40b6ea7790a1b7bc94baca293e8dc52f3697070e8e243b700c2796c"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "Pakistan_9684",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        60302.651297371835,
+        35797.22982577607,
+        43620.84108901024,
+        9726487.871215012
+      ],
+      "valid_pixels": 113550,
+      "prediction_sha256": "680844fb504b4321fdff04160417c429f436a1eff120ee7886550277762fecfd"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "Pakistan_9684",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        90107.26156662405,
+        711442.1973870695,
+        13816.230819758028,
+        9050842.903653719
+      ],
+      "valid_pixels": 113550,
+      "prediction_sha256": "f522bdabf14dc817735ef46675644723f93d750b50ea9f2acb0f86065c79ac24"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "Pakistan_9684",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        51179.0867683962,
+        49786.14513036981,
+        52744.405617985874,
+        9712498.955910418
+      ],
+      "valid_pixels": 113550,
+      "prediction_sha256": "964082b5f41ae92ba68bcdfafefa6ef8c07e5999b686709a8b91ec4c60634e27"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "Pakistan_9684",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        76899.48399098963,
+        505080.2858348675,
+        27024.008395392448,
+        9257204.81520592
+      ],
+      "valid_pixels": 113550,
+      "prediction_sha256": "c0dca03a7ffd21bb2d7383dff749312c049e2dcde6e10424dccfd82aecd2e931"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "Pakistan_9684",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        101838.18816407025,
+        838038.24428197,
+        2085.3042223118246,
+        8924246.856758818
+      ],
+      "valid_pixels": 113550,
+      "prediction_sha256": "d3f58e766c8bafcf929a9b21691083235c596ed151b58efca10e9770a45e1f7e"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "Pakistan_9684",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        100708.59275463969,
+        828393.9771887697,
+        3214.899631742388,
+        8933891.123852018
+      ],
+      "valid_pixels": 113550,
+      "prediction_sha256": "22dab737c83ffd55f673f5c14adeddd65cdcc452cb67ddb04354dded23d6dbe9"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "Pakistan_712873",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        43974.69944091886,
+        198244.62823056802,
+        69955.492227979,
+        10037967.771015283
+      ],
+      "valid_pixels": 119557,
+      "prediction_sha256": "cc50a9b569935d450c0675ef8355d9aebbbdf95157ccb3d59f9d669ff5c96402"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "Pakistan_712873",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        53842.955962050706,
+        539409.407881964,
+        60087.23570684716,
+        9696802.991363887
+      ],
+      "valid_pixels": 119557,
+      "prediction_sha256": "071e18df6ecfecd7e1062ab2d2d16ed708e21f5c6b7e1b89d3616617150e9df0"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "Pakistan_712873",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        50206.86304166168,
+        245424.35539254174,
+        63723.32862723619,
+        9990788.043853309
+      ],
+      "valid_pixels": 119557,
+      "prediction_sha256": "31cf83c11c08f294556568ae1e3d94255fcffe8699b4d09b44349289191658dd"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "Pakistan_712873",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        62152.716411456466,
+        823175.4130176306,
+        51777.4752574414,
+        9413036.98622822
+      ],
+      "valid_pixels": 119557,
+      "prediction_sha256": "2f8fafe4ebe1aaaf57a5c5d808927bf895c4028b22c293cbc45438f2154d0668"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "Pakistan_712873",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        44667.257933009416,
+        214000.39508052915,
+        69262.93373588845,
+        10022212.004165322
+      ],
+      "valid_pixels": 119557,
+      "prediction_sha256": "fcda155d13fae36d03aede833b3519b31069d599ec441d16f05653d4a7e5ec89"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "Pakistan_712873",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        58084.699335858226,
+        589100.7086753547,
+        55845.49233303964,
+        9647111.690570496
+      ],
+      "valid_pixels": 119557,
+      "prediction_sha256": "4970c112082d603f86e835cf2b89b52f1c7aae6edda258735e0ee8bd624552f2"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "Pakistan_712873",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        68472.32355735824,
+        932775.0658359043,
+        45457.86811153963,
+        9303437.333409946
+      ],
+      "valid_pixels": 119557,
+      "prediction_sha256": "d7c2f6aa7fa77aa12c4ae1fba6a0bfc785f0b7a362572f3bf13505a5788d12a6"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "Pakistan_712873",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        68558.9419128634,
+        935548.4887104854,
+        45371.249756034464,
+        9300663.910535365
+      ],
+      "valid_pixels": 119557,
+      "prediction_sha256": "8c2a583e6b8f905bb65ac5717f2a12d55b5c0c27a4ef9de73ae2c02e67b2fb85"
+    },
+    {
+      "method": "threshold_vv",
+      "chip": "Pakistan_65724",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        1300851.4621581957,
+        0.0,
+        20834496.179719374
+      ],
+      "valid_pixels": 262143,
+      "prediction_sha256": "42cd744d016ec4c8c3037295be4b451dac00596159a4a92792a7ebd9a6659c99"
+    },
+    {
+      "method": "threshold_vh",
+      "chip": "Pakistan_65724",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        3183838.7998379245,
+        0.0,
+        18951508.842039645
+      ],
+      "valid_pixels": 262143,
+      "prediction_sha256": "51cb70347f8d1be3500bf8a9a3db81c77537bfdb1912bc417b2898170985c7ca"
+    },
+    {
+      "method": "lee_threshold_vv",
+      "chip": "Pakistan_65724",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        1917328.521598503,
+        0.0,
+        20218019.120279066
+      ],
+      "valid_pixels": 262143,
+      "prediction_sha256": "be19b9a9144f479d04cd2a18cb0283e774f58c6a1c42a9e12944a3155204ac23"
+    },
+    {
+      "method": "lee_threshold_vh",
+      "chip": "Pakistan_65724",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        4014459.912370302,
+        0.0,
+        18120887.729507267
+      ],
+      "valid_pixels": 262143,
+      "prediction_sha256": "7f4497d274c81e7af963ee5afdadda4d2117c1e0134ad5074c486f9cc476c11a"
+    },
+    {
+      "method": "lgb_vv",
+      "chip": "Pakistan_65724",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        1369837.847236894,
+        0.0,
+        20765509.794640675
+      ],
+      "valid_pixels": 262143,
+      "prediction_sha256": "4cf6fc802bd5e0dc6664687ed5b90d48d8f0f8e586769bc8fec5490ff73bcbb0"
+    },
+    {
+      "method": "lgb_dual",
+      "chip": "Pakistan_65724",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        3325865.2062045485,
+        0.0,
+        18809482.43567302
+      ],
+      "valid_pixels": 262143,
+      "prediction_sha256": "697c189084c1045b87c664fb3be2cf244ce5ba54d1d01caf41e4f9d26714e345"
+    },
+    {
+      "method": "lgb_context",
+      "chip": "Pakistan_65724",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        5047737.248534337,
+        0.0,
+        17087610.393343233
+      ],
+      "valid_pixels": 262143,
+      "prediction_sha256": "c845d0ede74e1df35d6e9b312c4b8c0aa406d9b448adb430e02efdf754c29324"
+    },
+    {
+      "method": "lgb_lee_context",
+      "chip": "Pakistan_65724",
+      "event": "Pakistan",
+      "tp_fp_fn_tn_m2": [
+        0.0,
+        5228440.533544019,
+        0.0,
+        16906907.10833355
+      ],
+      "valid_pixels": 262143,
+      "prediction_sha256": "dc60e70ddebec8bbccf116ec38d5227e35f0be4158524ddb337049494edd221c"
+    }
+  ],
+  "grid_verification": {
+    "tolerance_pixels": 1e-07,
+    "measure": "maximum Euclidean displacement of four outer corners in reference-label pixel coordinates",
+    "finding": "Initial exact-affine comparison rejected SAR/label scale coefficient differences consistent with floating-point serialization. CRS and shape remain exact checks; no resampling or broad Affine default tolerance is used.",
+    "max_measured_displacement_pixels": 5.1779135800960945e-11,
+    "nonidentical_affine_count": 12,
+    "comparisons": [
+      {
+        "context": "India_59460/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/India_59460",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/India_59460",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/India_59460",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/India_59460",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/India_59460",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/India_59460",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/India_59460",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/India_59460",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "India_1050276/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/India_1050276",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/India_1050276",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/India_1050276",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/India_1050276",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/India_1050276",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/India_1050276",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/India_1050276",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/India_1050276",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "India_44475/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/India_44475",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/India_44475",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/India_44475",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/India_44475",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/India_44475",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/India_44475",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/India_44475",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/India_44475",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "India_56450/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/India_56450",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/India_56450",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/India_56450",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/India_56450",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/India_56450",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/India_56450",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/India_56450",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/India_56450",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "India_500266/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/India_500266",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/India_500266",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/India_500266",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/India_500266",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/India_500266",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/India_500266",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/India_500266",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/India_500266",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "India_287642/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/India_287642",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/India_287642",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/India_287642",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/India_287642",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/India_287642",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/India_287642",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/India_287642",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/India_287642",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "Pakistan_132143/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/Pakistan_132143",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/Pakistan_132143",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/Pakistan_132143",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/Pakistan_132143",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/Pakistan_132143",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/Pakistan_132143",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/Pakistan_132143",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/Pakistan_132143",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "Pakistan_94095/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/Pakistan_94095",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/Pakistan_94095",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/Pakistan_94095",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/Pakistan_94095",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/Pakistan_94095",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/Pakistan_94095",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/Pakistan_94095",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/Pakistan_94095",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "Pakistan_211386/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/Pakistan_211386",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/Pakistan_211386",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/Pakistan_211386",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/Pakistan_211386",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/Pakistan_211386",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/Pakistan_211386",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/Pakistan_211386",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/Pakistan_211386",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "Pakistan_9684/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/Pakistan_9684",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/Pakistan_9684",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/Pakistan_9684",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/Pakistan_9684",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/Pakistan_9684",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/Pakistan_9684",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/Pakistan_9684",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/Pakistan_9684",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "Pakistan_712873/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/Pakistan_712873",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/Pakistan_712873",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/Pakistan_712873",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/Pakistan_712873",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/Pakistan_712873",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/Pakistan_712873",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/Pakistan_712873",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/Pakistan_712873",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "Pakistan_65724/SAR",
+        "max_corner_displacement_pixels": 5.1779135800960945e-11,
+        "corner_displacements_pixels": [
+          0.0,
+          3.661337804883862e-11,
+          3.661337804883862e-11,
+          5.1779135800960945e-11
+        ],
+        "max_affine_coefficient_difference": 6.423897871976614e-18,
+        "exact_affine_equal": false
+      },
+      {
+        "context": "threshold_vv/Pakistan_65724",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "threshold_vh/Pakistan_65724",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vv/Pakistan_65724",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lee_threshold_vh/Pakistan_65724",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_vv/Pakistan_65724",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_dual/Pakistan_65724",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_context/Pakistan_65724",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      },
+      {
+        "context": "lgb_lee_context/Pakistan_65724",
+        "max_corner_displacement_pixels": 0.0,
+        "corner_displacements_pixels": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_affine_coefficient_difference": 0.0,
+        "exact_affine_equal": true
+      }
+    ]
+  },
+  "pooled_counts_m2": {
+    "threshold_vv": [
+      6376691.287274282,
+      7796604.219174884,
+      8470894.090137396,
+      193879261.493271
+    ],
+    "threshold_vh": [
+      9229108.78267809,
+      19912463.769994125,
+      5618476.594733588,
+      181763401.94245172
+    ],
+    "lee_threshold_vv": [
+      7000639.670889355,
+      10479677.610635146,
+      7846945.706522323,
+      191196188.10181075
+    ],
+    "lee_threshold_vh": [
+      10713300.152255379,
+      26987185.413678486,
+      4134285.2251563,
+      174688680.2987674
+    ],
+    "lgb_vv": [
+      6478638.405051783,
+      8306165.03220164,
+      8368946.972359896,
+      193369700.6802442
+    ],
+    "lgb_dual": [
+      9572611.44857964,
+      21420747.92852605,
+      5274973.928832039,
+      180255117.78391987
+    ],
+    "lgb_context": [
+      12094717.580961611,
+      35451318.21134919,
+      2752867.7964500673,
+      166224547.50109667
+    ],
+    "lgb_lee_context": [
+      12122079.992564838,
+      35715110.49764899,
+      2725505.38484684,
+      165960755.21479687
+    ]
+  },
+  "metrics_json_sha256": "e698406de59e0efc9d76e79f4b7d5120669fb5e58b17f8b24c0ebe640b3ca2a5"
+}

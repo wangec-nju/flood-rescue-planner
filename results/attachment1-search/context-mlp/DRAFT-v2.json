@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "id": "attachment1-context-mlp-controlled-followup",
+  "status": "DRAFT",
+  "adaptive_research": true,
+  "training_admitted": false,
+  "outer_scores_read_for_design": false,
+  "independent_test": false,
+  "parent_protocol_path": "search_protocol.json",
+  "parent_protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "parent_manifest_path": "results/attachment1-search/cache/manifest.json",
+  "parent_manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "output_dir": "results/attachment1-search/context-mlp",
+  "evidence": {
+    "base_inner_selection": {
+      "path": "results/attachment1-search/base-inner-selection.json",
+      "sha256": "d87e2d0d26f3814e6c778476c596a8970eab9423bc3b2fa9ec99b96870b68cbc"
+    },
+    "base_family_summary": {
+      "path": "results/attachment1-search/base-family-summary.json",
+      "sha256": "f0c4f993ead6b269d6e48af42ce72a56b2af6b6ad101aeb26ea578a03ede1cf0"
+    },
+    "matched_tree_contrasts": {
+      "path": "results/attachment1-search/base-factor-contrasts-v2.json",
+      "sha256": "13809f7671b6e1c441f5dfd919c2ef5278265a357bd73471271e3f5ec139e129"
+    }
+  },
+  "branch_recipe_source_contract": {
+    "source_field": "branches[branch].ranking in the SHA-bound base_inner_selection artifact",
+    "filter": "original base nn-pixel_mlp_wide configurations at checkpoints 8/32/64 only; feasible rows in stored ranking order",
+    "pick": "first filtered row independently per branch; no feasible row means no admission, never substitute final or another branch",
+    "all_four_branches_fast_is_verified_assertion": true,
+    "exclude_128_and_supervision_candidates": true,
+    "nonfast_branch_rule": "This fixed-fast controlled comparison must refuse that branch and require a separately declared recipe-matched reference; no relabeling of fast as matched",
+    "not_an_admission_proposals_recipe_inference": true
+  },
+  "prediction_adapter_contract": {
+    "family": "context_mlp_seed_ensemble",
+    "complexity_rule": "3 seeds * number of domains * actual trainable parameters per domain",
+    "complexity_by_new_arm": {"multiscale45-pooled": 118275, "raw5-experts": 194310, "multiscale45-experts": 236550},
+    "new_adapter_required": true,
+    "old_full_predictor_evaluator_verifier_must_remain_frozen": true,
+    "do_not_append_unknown_family_to_existing_controller": true,
+    "existing_supervision_controller_stops_at_inner_diagnostics": true
+  },
+  "branch_recipe_inheritance": {
+    "0": {
+      "source_candidate_id": "nn-pixel_mlp_wide-fast@32/regional",
+      "parent_config_id": "nn-pixel_mlp_wide-fast",
+      "recipe": {
+        "id": "fast",
+        "loss": "bce",
+        "peak_lr": 0.003,
+        "schedule": "warmup_cosine",
+        "negative_weight": 1
+      },
+      "selection_sha256": "d87e2d0d26f3814e6c778476c596a8970eab9423bc3b2fa9ec99b96870b68cbc"
+    },
+    "1": {
+      "source_candidate_id": "nn-pixel_mlp_wide-fast@32/regional",
+      "parent_config_id": "nn-pixel_mlp_wide-fast",
+      "recipe": {
+        "id": "fast",
+        "loss": "bce",
+        "peak_lr": 0.003,
+        "schedule": "warmup_cosine",
+        "negative_weight": 1
+      },
+      "selection_sha256": "d87e2d0d26f3814e6c778476c596a8970eab9423bc3b2fa9ec99b96870b68cbc"
+    },
+    "2": {
+      "source_candidate_id": "nn-pixel_mlp_wide-fast@32/regional",
+      "parent_config_id": "nn-pixel_mlp_wide-fast",
+      "recipe": {
+        "id": "fast",
+        "loss": "bce",
+        "peak_lr": 0.003,
+        "schedule": "warmup_cosine",
+        "negative_weight": 1
+      },
+      "selection_sha256": "d87e2d0d26f3814e6c778476c596a8970eab9423bc3b2fa9ec99b96870b68cbc"
+    },
+    "final": {
+      "source_candidate_id": "nn-pixel_mlp_wide-fast@32/regional",
+      "parent_config_id": "nn-pixel_mlp_wide-fast",
+      "recipe": {
+        "id": "fast",
+        "loss": "bce",
+        "peak_lr": 0.003,
+        "schedule": "warmup_cosine",
+        "negative_weight": 1
+      },
+      "selection_sha256": "d87e2d0d26f3814e6c778476c596a8970eab9423bc3b2fa9ec99b96870b68cbc"
+    }
+  },
+  "motivation": {
+    "descriptive_not_causal": true,
+    "final_tree_matched_domain_experts_west_median": 0.0379711885416632,
+    "final_tree_matched_raw_to_multiscale_west_median": 0.031962836665672345,
+    "final_MLP_fast_32_to_64_best_policy_west_delta": -0.002461483264647568,
+    "interpretation": "Observed tree contrasts motivate an MLP representation/domain probe; they do not establish gains for MLP or a global optimum."
+  },
+  "base_reference": {
+    "arm": "raw5-pooled",
+    "refit": false,
+    "parent_config_id": "nn-pixel_mlp_wide-fast",
+    "seeds": [
+      20261129,
+      20261130,
+      20261131
+    ],
+    "checkpoints": [
+      8,
+      32,
+      64
+    ],
+    "sealed_bank_sha256": "807c1a64dcaedfb49d77a00fe7c1905b6c1302956d07d3d03765791f573fbf06",
+    "frozen_base_scores": {
+      "nn-pixel_mlp_wide-fast@8": {
+        "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-fast@8.npy",
+        "sha256": "1d208ca37f04cf7e6ab1250c8effe1f304eb9b5e1d152b60fd88fdc24e2f7feb",
+        "complexity": 97155,
+        "family": "neural_ensemble",
+        "config_id": "nn-pixel_mlp_wide-fast",
+        "checkpoint": 8,
+        "components": [
+          {
+            "seed": 20261129,
+            "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261129/sample_probs-8.npy",
+            "sha256": "8d485ec48c977c0bc51398db7b8b89762e6578fe9cab941de582d510ab7c6e3d"
+          },
+          {
+            "seed": 20261130,
+            "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261130/sample_probs-8.npy",
+            "sha256": "6591b695fb58068aa92a882e6fc3fbe99d1bfb1eba36664ad5016ece55db674c"
+          },
+          {
+            "seed": 20261131,
+            "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261131/sample_probs-8.npy",
+            "sha256": "074e34aad1c31921342560eea4a5c99c94fa1491204e464d5be2e101d0de87c5"
+          }
+        ]
+      },
+      "nn-pixel_mlp_wide-fast@32": {
+        "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-fast@32.npy",
+        "sha256": "76da8b4c39c4a5c658e82b8b9b63a2c111a4382ec61417ccc8981544ed2f541e",
+        "complexity": 97155,
+        "family": "neural_ensemble",
+        "config_id": "nn-pixel_mlp_wide-fast",
+        "checkpoint": 32,
+        "components": [
+          {
+            "seed": 20261129,
+            "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261129/sample_probs-32.npy",
+            "sha256": "dfa93bf86c6d8189078eea3718067b4ca2f165455c06fa824913de2d1f5683c5"
+          },
+          {
+            "seed": 20261130,
+            "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261130/sample_probs-32.npy",
+            "sha256": "282907a3196a25ac8fdf2a6dbc38715bf13e31955defdbd92e0524ef61ddb735"
+          },
+          {
+            "seed": 20261131,
+            "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261131/sample_probs-32.npy",
+            "sha256": "ef4cf40a7f2453020cf78ec5ff7319f59c678a2948f0ac68ea5eb8ca535cd65b"
+          }
+        ]
+      },
+      "nn-pixel_mlp_wide-fast@64": {
+        "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-fast@64.npy",
+        "sha256": "3cdd6326edaeae671690ab1dda01b7f7e4f12d42f85354a69f2ab23130ab418e",
+        "complexity": 97155,
+        "family": "neural_ensemble",
+        "config_id": "nn-pixel_mlp_wide-fast",
+        "checkpoint": 64,
+        "components": [
+          {
+            "seed": 20261129,
+            "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261129/sample_probs-64.npy",
+            "sha256": "bb0e9fbd65ad0c7d8ed13dc0b742a751e29704733f0e870a421e5073875bc76e"
+          },
+          {
+            "seed": 20261130,
+            "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261130/sample_probs-64.npy",
+            "sha256": "65edb6c591033eea7bea8e899ab533efdc848e270727c3da5e1914eeb38d9e0e"
+          },
+          {
+            "seed": 20261131,
+            "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261131/sample_probs-64.npy",
+            "sha256": "9bf462ccc470c6bbd09fe1f7e066fa043028c6ea3c3b2e0331478712314fc176"
+          }
+        ]
+      }
+    },
+    "never_choose_best_seed": true
+  },
+  "new_arms": [
+    {
+      "id": "multiscale45-pooled",
+      "channels": 45,
+      "domain": "pooled",
+      "originating_branches": [
+        "0",
+        "1",
+        "2",
+        "final"
+      ],
+      "parent_config_id": "nn-pixel_mlp_wide-fast"
+    },
+    {
+      "id": "raw5-experts",
+      "channels": 5,
+      "domain": "experts",
+      "originating_branches": [
+        "0",
+        "1",
+        "2",
+        "final"
+      ],
+      "parent_config_id": "nn-pixel_mlp_wide-fast"
+    },
+    {
+      "id": "multiscale45-experts",
+      "channels": 45,
+      "domain": "experts",
+      "originating_branches": [
+        "0",
+        "1",
+        "2",
+        "final"
+      ],
+      "parent_config_id": "nn-pixel_mlp_wide-fast"
+    }
+  ],
+  "data": {
+    "cache_dir": "results/attachment1-search/cache",
+    "tile_population": 571,
+    "patch_population": 1142,
+    "points_per_patch": 256,
+    "points_per_tile": 512,
+    "total_points": 292352,
+    "train_array_allowlist": [
+      "train_x.npy",
+      "train_targets.npy",
+      "train_indices.npy",
+      "tree_train_features.npy",
+      "train_regions.npy"
+    ],
+    "features": "tree_train_features.npy float32[292352,45] -> [1142,256,45], unchanged C-order original patch/sample order",
+    "targets": "train_targets.npy float32[1142,256], unchanged binary targets",
+    "packed_input": "contiguous float32[N,C,1,256]",
+    "raw5_gate": "Every point, label and patch row bitwise equals frozen run_search_neural.batch plus search_neural_models.supervised_logits gather",
+    "point_resampling": false,
+    "class_filtering": false,
+    "new_training_pixels": false,
+    "train_feature_context_mask": "original input_mask; never class/label-valid mask",
+    "training_hashes": {
+      "train_x.npy": "ea757d42dd4f3ec2c2f95841054eaeec413617c13f4db7d5b4bf90b2614f309c",
+      "train_targets.npy": "01ff8739a0e487b274f2bb9a49996a2e537cce1cac408ce451f1c16b10132127",
+      "train_indices.npy": "dcd116047dc33eec0461793053db5ff9cef426afbcff77b792fb9d3f6420656c",
+      "tree_train_features.npy": "76a71dd90ca00ef34a8a6dba0b79b3c1fffe51ad9180f8522d3ab98d73287907",
+      "train_regions.npy": "71c6c6423e7941792e13a8301f8fedc1c2ec766e3f6d3c2aa02669af83e19dd8"
+    }
+  },
+  "model": {
+    "base_factory": "structure_models.make_model(pixel_mlp_wide,seed)",
+    "hidden_widths": [
+      176,
+      176
+    ],
+    "channels45_initialization": "Create exact base model first; replace first Conv2d with 45 inputs; copy first5 weights and bias; set added40 weights to0; all later parameters bitwise unchanged; preserve post-base-factory RNG state",
+    "experts_initialization": "Each east/west expert independently uses the same declared seed and identical factory/expansion; separate optimizer states",
+    "parameters_per_model": {
+      "raw5": 32385,
+      "multiscale45": 39425
+    },
+    "floating_point_note": "Raw data and parameter preservation are bitwise gates; expanded Conv2d initial outputs are mathematically identical but may differ by floating-point kernel rounding."
+  },
+  "training": {
+    "recipe": {
+      "id": "fast",
+      "loss": "bce",
+      "peak_lr": 0.003,
+      "schedule": "warmup_cosine",
+      "negative_weight": 1
+    },
+    "seeds": [
+      20261129,
+      20261130,
+      20261131
+    ],
+    "epochs": 64,
+    "checkpoints": [
+      8,
+      32,
+      64
+    ],
+    "batch_size": 16,
+    "threads": 4,
+    "optimizer": "AdamW",
+    "constructor": "torch.optim.AdamW(model.parameters(), lr=recipe[peak_lr], weight_decay=0.0001); original defaults",
+    "weight_decay": 0.0001,
+    "warmup_epochs": 2,
+    "min_lr": 1e-05,
+    "loss_function": "reuse frozen search_neural_models.active_loss",
+    "lr_function": "reuse frozen search_neural_models.learning_rate",
+    "epoch_order": "torch.randperm(1142,generator=torch.Generator().manual_seed(seed+epoch)); one-based epoch",
+    "experts_order": "Generate SAME global permutation, then stable-filter by train patch region, then batch16 per expert; do not filter/rebalance by class",
+    "drop_last": false,
+    "augmentation": false,
+    "class_resampling": false,
+    "early_stopping": false,
+    "validation_during_fit": false,
+    "per_domain_patch_counts": {
+      "east": 536,
+      "west": 606
+    },
+    "updates_per_epoch": {
+      "pooled": 72,
+      "east": 34,
+      "west": 38
+    },
+    "same_epoch_is_not_equal_optimizer_updates": true,
+    "log_each_domain_updates_and_point_exposure": true
+  },
+  "selection": {
+    "scope": "each outer branch inner folds only; final all-dev branch separate and not independent OOF",
+    "seed_ensemble": "arithmetic mean probabilities of all3 seeds; experts route by explicit east/west metadata",
+    "threshold_grid_reference": "search_protocol.json thresholds unchanged",
+    "baseline_and_guard_reference": "search_protocol.json unchanged",
+    "physical_model_reuse": "Union of own-branch admitted arms/recipes only; physical reuse never expands branch admission",
+    "no_outer_labels_before_all_branch_choices_freeze": true
+  },
+  "continuation": {
+    "epochs128_preapproved": false,
+    "trigger": "Requires later own-branch inner evidence and explicit extension admission; no automatic 64->128 continuation",
+    "trigger_threshold": null,
+    "optimizer_or_schedule_changes_preapproved": false
+  },
+  "execution": {
+    "trainer_implemented": false,
+    "worker_or_controller_modified": false,
+    "requires_separate_training_admission": true,
+    "requires_existing_two_slots_idle": true,
+    "global_worker_slots": 2,
+    "no_new_fit_authorized_by_this_draft": true
+  },
+  "helper_hashes": {
+    "context_mlp_models.py": "588bf5c3a55e95ea49a9733d27ad53c71509363870ae47c2d403e3546b954173",
+    "test_context_mlp_models.py": "cc7639940e6b3e5402ab04988d81f538065739ce361b531cde52452175e93a79",
+    "structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4",
+    "search_neural_models.py": "ef24ad54b49e339c636501e3e6926ef24686239207d9666e3702b23f888b1b20",
+    "run_search_neural.py": "b58357f63821052cd56e8502f25b0395f4ef6da4a0f13bedab2de4ee43040c4d",
+    "prepare_search_cache.py": "cc5f9bbf644fbd4286180451903d7d570f53125f551a901786073f73711c5c09"
+  },
+  "required_data_equivalence_receipt": "results/attachment1-search/context-mlp/train-equivalence-verification-v2.json"
+}

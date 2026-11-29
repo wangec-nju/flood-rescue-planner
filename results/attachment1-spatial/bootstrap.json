@@ -1,0 +1,2305 @@
+{
+  "condition": "Percentile 95% paired spatial-block bootstrap intervals, conditional on one fixed split and fitted models; not event-level generalization or training uncertainty.",
+  "difference_definition": "candidate minus reference; positive delta F1 and negative delta MAE favor candidate",
+  "numpy_version": "2.5.5",
+  "groups": {
+    "primary": {
+      "tile_count": 168,
+      "block_count": 19,
+      "blocks": [
+        "1136_287",
+        "1136_290",
+        "1136_291",
+        "1136_292",
+        "1137_287",
+        "1137_290",
+        "1137_291",
+        "1137_292",
+        "1138_291",
+        "1138_292",
+        "1167_286",
+        "1167_287",
+        "1167_288",
+        "1168_286",
+        "1168_287",
+        "1168_288",
+        "1169_286",
+        "1169_287",
+        "1169_288"
+      ],
+      "replicates": 2000,
+      "seed": 20261128,
+      "paired_draws_sha256": "768b49512a128d0b2b5a905aae3e1d3d66467e5dbce61f962cbdf9e1a124825f",
+      "draw_algorithm": "numpy.default_rng(seed).multinomial(B, ones(B)/B, size=2000)",
+      "caution": null,
+      "comparisons": [
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.002048922343708015,
+          "delta_f1_ci95": {
+            "lower": -0.023346017669552778,
+            "upper": 0.03071290314329911,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.024407948509449884,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.0015491562787274314,
+            "upper": 0.050418758141086276,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.208370118880146,
+          "delta_f1_ci95": {
+            "lower": -0.2801399259890775,
+            "upper": -0.14912395548473595,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 1.3174829197179683,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.614980362967772,
+            "upper": 2.137449558932656,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.2274728442944895,
+          "delta_f1_ci95": {
+            "lower": 0.11223828190754931,
+            "upper": 0.2897589755744303,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.1264641458991888,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.16294374841234427,
+            "upper": -0.0795967505529041,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.031499511316720186,
+          "delta_f1_ci95": {
+            "lower": -0.04628711547609658,
+            "upper": 0.07633451045615676,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.10060004221238941,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.1496555970531545,
+            "upper": -0.044913701826208983,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.23802362039267538,
+          "delta_f1_ci95": {
+            "lower": 0.11351089430980829,
+            "upper": 0.30507633067255724,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.13585627517239124,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.18029540813229414,
+            "upper": -0.07875710484118768,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": 0.22542392195078148,
+          "delta_f1_ci95": {
+            "lower": 0.1287116925253681,
+            "upper": 0.2714712414954884,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.1508720944086387,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.2105032431189033,
+            "upper": -0.08358348365440693,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": 0.02945058897301217,
+          "delta_f1_ci95": {
+            "lower": -0.03304872388101967,
+            "upper": 0.06695787214967995,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.1250079907218393,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.19421823943496694,
+            "upper": -0.05064135522193703,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "f1",
+          "delta_f1": 0.010550776098185888,
+          "delta_f1_ci95": {
+            "lower": -0.01061890724819603,
+            "upper": 0.030238754903675967,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.009392129273202432,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.02291379615487059,
+            "upper": 0.005299367224035883,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.10527334717755667,
+          "delta_f1_ci95": {
+            "lower": 0.05400632111958857,
+            "upper": 0.17607921160114312,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.002342240782373106,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.011035634218886264,
+            "upper": 0.004872547739035404,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.016062724885671186,
+          "delta_f1_ci95": {
+            "lower": -0.004211207002827207,
+            "upper": 0.032119284389511046,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.08347877851182994,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.0009515960500434843,
+            "upper": 0.20514976077012495,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.48682603304074873,
+          "delta_f1_ci95": {
+            "lower": 0.3222751726864821,
+            "upper": 0.5808674739512585,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.05436050907754118,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.11065649637189771,
+            "upper": -0.007709606399020162,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.3026429905166067,
+          "delta_f1_ci95": {
+            "lower": 0.1389309763117123,
+            "upper": 0.41185606325719176,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.050359497997274585,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.11166644602278583,
+            "upper": -0.005183210837059934,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.5313934507512583,
+          "delta_f1_ci95": {
+            "lower": 0.32804103720852584,
+            "upper": 0.6422129143410122,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.06324539252738973,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.12769276674209468,
+            "upper": -0.008397113082084585,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.3815526858631921,
+          "delta_f1_ci95": {
+            "lower": 0.15186142086515755,
+            "upper": 0.5209327990846405,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.05201826829516808,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10604906402469856,
+            "upper": -0.006588937286995095,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.19736964333905005,
+          "delta_f1_ci95": {
+            "lower": -0.03648127628476312,
+            "upper": 0.3515808649748043,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.04801725721490148,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.1069445390105368,
+            "upper": -0.0034446601427460307,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "area_mae",
+          "delta_f1": 0.04456741771050954,
+          "delta_f1_ci95": {
+            "lower": 0.003251026741179214,
+            "upper": 0.06631916189723482,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.008884883449848544,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.02126335976481695,
+            "upper": 0.00396338914928273,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        }
+      ]
+    },
+    "all_test": {
+      "tile_count": 177,
+      "block_count": 19,
+      "blocks": [
+        "1136_287",
+        "1136_290",
+        "1136_291",
+        "1136_292",
+        "1137_287",
+        "1137_290",
+        "1137_291",
+        "1137_292",
+        "1138_291",
+        "1138_292",
+        "1167_286",
+        "1167_287",
+        "1167_288",
+        "1168_286",
+        "1168_287",
+        "1168_288",
+        "1169_286",
+        "1169_287",
+        "1169_288"
+      ],
+      "replicates": 2000,
+      "seed": 20261128,
+      "paired_draws_sha256": "768b49512a128d0b2b5a905aae3e1d3d66467e5dbce61f962cbdf9e1a124825f",
+      "draw_algorithm": "numpy.default_rng(seed).multinomial(B, ones(B)/B, size=2000)",
+      "caution": null,
+      "comparisons": [
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.005766874861112714,
+          "delta_f1_ci95": {
+            "lower": -0.019907481638747403,
+            "upper": 0.036889842237455395,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.019869937660935366,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.006642448494662778,
+            "upper": 0.04566173841165624,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.20931132599320473,
+          "delta_f1_ci95": {
+            "lower": -0.27667240115861075,
+            "upper": -0.15160514359604357,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 1.3488594608331614,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.6451717306392867,
+            "upper": 2.129546106546675,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.2288415027385225,
+          "delta_f1_ci95": {
+            "lower": 0.11486270933269434,
+            "upper": 0.29181357601020624,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.12314438416893864,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.15985217227871953,
+            "upper": -0.07789320415033334,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.03483788485004391,
+          "delta_f1_ci95": {
+            "lower": -0.04072952053963674,
+            "upper": 0.08030570897093708,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.09861222579396348,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.14673312840650696,
+            "upper": -0.04636432098771071,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.23952784536078614,
+          "delta_f1_ci95": {
+            "lower": 0.11667995855337125,
+            "upper": 0.3065425460681272,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.13208429135240202,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.17622059564420522,
+            "upper": -0.07832851043731565,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": 0.22307462787740978,
+          "delta_f1_ci95": {
+            "lower": 0.1250835583775093,
+            "upper": 0.2683571012101023,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.143014321829874,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.20292748443505884,
+            "upper": -0.07709040137939326,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": 0.029071009988931196,
+          "delta_f1_ci95": {
+            "lower": -0.03324553159508837,
+            "upper": 0.06656514089491421,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.11848216345489884,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.18564674377470672,
+            "upper": -0.0470675698866225,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "f1",
+          "delta_f1": 0.010686342622263645,
+          "delta_f1_ci95": {
+            "lower": -0.010210725191398038,
+            "upper": 0.030026159544562288,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.00893990718346338,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.02210981367079266,
+            "upper": 0.005011543463922816,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.10412619322846242,
+          "delta_f1_ci95": {
+            "lower": 0.052618656525704466,
+            "upper": 0.1739018738536842,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.005316200843916624,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.015983290088294265,
+            "upper": 0.0025483437958136847,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.014520164360638388,
+          "delta_f1_ci95": {
+            "lower": -0.0050559774667860175,
+            "upper": 0.02988244594156341,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.08886609111158197,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.0044666065245760255,
+            "upper": 0.20147708609157006,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.48361740353655225,
+          "delta_f1_ci95": {
+            "lower": 0.31884761078330803,
+            "upper": 0.5780338174424516,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.05464597255205243,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10807233194552536,
+            "upper": -0.011150871116991565,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.30103157303062233,
+          "delta_f1_ci95": {
+            "lower": 0.13814572909707107,
+            "upper": 0.4087976162588749,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.05087622009766811,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10854867958230298,
+            "upper": -0.008596124990015249,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.5282667105071583,
+          "delta_f1_ci95": {
+            "lower": 0.3252252120015479,
+            "upper": 0.6381701138688127,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.06317588118924383,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.1255860077866637,
+            "upper": -0.01146012489936536,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.37949121030808985,
+          "delta_f1_ci95": {
+            "lower": 0.15049118026194094,
+            "upper": 0.5189905421957965,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.04932977170813581,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10083938943279422,
+            "upper": -0.006298526481806523,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.19690537980215994,
+          "delta_f1_ci95": {
+            "lower": -0.03506305165787181,
+            "upper": 0.3515152259815512,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.045560019253751485,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10136473929076784,
+            "upper": -0.003192117584429036,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "area_mae",
+          "delta_f1": 0.044649306970606095,
+          "delta_f1_ci95": {
+            "lower": 0.0037027824319975037,
+            "upper": 0.0663281926685202,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.0085299086371914,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.0205296701487737,
+            "upper": 0.003454068702992797,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        }
+      ]
+    },
+    "metadata_anomalies": {
+      "tile_count": 9,
+      "block_count": 3,
+      "blocks": [
+        "1169_286",
+        "1169_287",
+        "1169_288"
+      ],
+      "replicates": 2000,
+      "seed": 20261128,
+      "paired_draws_sha256": "3747731cb14dd96fe73f44814ae3df22901a79d8bb1ff316dd85b3827212deac",
+      "draw_algorithm": "numpy.default_rng(seed).multinomial(B, ones(B)/B, size=2000)",
+      "caution": null,
+      "comparisons": [
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.10881374478766496,
+          "delta_f1_ci95": {
+            "lower": 0.07638717394723564,
+            "upper": 0.10881374478766496,
+            "valid_replicates": 1933,
+            "undefined_replicates": 67
+          },
+          "delta_tile_mae_km2": -0.06483959817800339,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10959413132337481,
+            "upper": -0.021974697451271112,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.036672963773436804,
+          "delta_f1_ci95": {
+            "lower": -0.06694023451370268,
+            "upper": 0.0007911298960161994,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 1.9345548949834366,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.07206087356152385,
+            "upper": 2.3534204530769447,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.10239346355959762,
+          "delta_f1_ci95": {
+            "lower": 0.0,
+            "upper": 0.12069201522193082,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.06117549853760253,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10923735687256977,
+            "upper": -0.03240252191390656,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.08924058376178105,
+          "delta_f1_ci95": {
+            "lower": 0.0557146296857851,
+            "upper": 0.12152144338582194,
+            "valid_replicates": 1933,
+            "undefined_replicates": 67
+          },
+          "delta_tile_mae_km2": -0.06150631931667899,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10959413132337481,
+            "upper": -0.015313543221612456,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.10617620844355931,
+          "delta_f1_ci95": {
+            "lower": 0.0,
+            "upper": 0.12233033880875258,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.061673926712602786,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10866652062367649,
+            "upper": -0.02658026882068347,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": -0.006420281228067343,
+          "delta_f1_ci95": {
+            "lower": -0.014469324387185956,
+            "upper": 0.015397379761863395,
+            "valid_replicates": 1933,
+            "undefined_replicates": 67
+          },
+          "delta_tile_mae_km2": 0.0036640996404008717,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.010427824462635446,
+            "upper": 0.01858285504083615,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": -0.01957316102588391,
+          "delta_f1_ci95": {
+            "lower": -0.030021961491707855,
+            "upper": 0.04360452690556001,
+            "valid_replicates": 1933,
+            "undefined_replicates": 67
+          },
+          "delta_tile_mae_km2": 0.003333278861324406,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.0,
+            "upper": 0.006661154229658656,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "f1",
+          "delta_f1": 0.003782744883961686,
+          "delta_f1_ci95": {
+            "lower": 0.0,
+            "upper": 0.004329777142808688,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.0004984281750002664,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.007086425549197011,
+            "upper": 0.005822253093223088,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": -0.018890988485015872,
+          "delta_f1_ci95": {
+            "lower": -0.03554767143786226,
+            "upper": 0.0,
+            "valid_replicates": 1933,
+            "undefined_replicates": 67
+          },
+          "delta_tile_mae_km2": -0.060830121992729184,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10959413132337481,
+            "upper": -0.01040050823440216,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": -0.01844630110188219,
+          "delta_f1_ci95": {
+            "lower": -0.03578612657639556,
+            "upper": 0.0012458219955773923,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.18942925964028595,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10695393409039453,
+            "upper": 0.4006580139182219,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.08867598257760644,
+          "delta_f1_ci95": {
+            "lower": 0.0,
+            "upper": 0.09710754971879629,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.05997462407626252,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10952277631027624,
+            "upper": -0.020739241848377506,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.08783569625528763,
+          "delta_f1_ci95": {
+            "lower": 0.06789677669857297,
+            "upper": 0.1227138055518766,
+            "valid_replicates": 1933,
+            "undefined_replicates": 67
+          },
+          "delta_tile_mae_km2": -0.060521699305014054,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10959413132337481,
+            "upper": -0.015204278656422154,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.1132668642391015,
+          "delta_f1_ci95": {
+            "lower": 0.0,
+            "upper": 0.1187591799488927,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.061878336210520725,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10909464896991104,
+            "upper": -0.019935442619876932,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.10756697106262231,
+          "delta_f1_ci95": {
+            "lower": 0.05634620430136482,
+            "upper": 0.12373532776317114,
+            "valid_replicates": 1933,
+            "undefined_replicates": 67
+          },
+          "delta_tile_mae_km2": 0.0008554979164666632,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.010338733613975346,
+            "upper": 0.01224576517275069,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.1067266847403035,
+          "delta_f1_ci95": {
+            "lower": 0.10344444813643523,
+            "upper": 0.1227138055518766,
+            "valid_replicates": 1933,
+            "undefined_replicates": 67
+          },
+          "delta_tile_mae_km2": 0.00030842268771512707,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.004803770422019994,
+            "upper": 0.005497721469379031,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "area_mae",
+          "delta_f1": 0.024590881661495062,
+          "delta_f1_ci95": {
+            "lower": 0.0,
+            "upper": 0.025767834881369966,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.0019037121342582036,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.005194183365672827,
+            "upper": 0.0008037992285005735,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        }
+      ]
+    },
+    "primary_east": {
+      "tile_count": 72,
+      "block_count": 9,
+      "blocks": [
+        "1167_286",
+        "1167_287",
+        "1167_288",
+        "1168_286",
+        "1168_287",
+        "1168_288",
+        "1169_286",
+        "1169_287",
+        "1169_288"
+      ],
+      "replicates": 2000,
+      "seed": 20261128,
+      "paired_draws_sha256": "6e05e9c7cce6289a38d2dd5748d71ccd9b888d58276a5ba564f3d9b67113785d",
+      "draw_algorithm": "numpy.default_rng(seed).multinomial(B, ones(B)/B, size=2000)",
+      "caution": null,
+      "comparisons": [
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.058933633716102496,
+          "delta_f1_ci95": {
+            "lower": 0.04743281029706847,
+            "upper": 0.0673887921409344,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.019126028974568277,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.043234152512115494,
+            "upper": 0.000840473011226328,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.3251503798020031,
+          "delta_f1_ci95": {
+            "lower": -0.39206004308178455,
+            "upper": -0.24442866456706078,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 2.829585358178017,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 2.2234700976583373,
+            "upper": 3.325747156078013,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.3183514900276656,
+          "delta_f1_ci95": {
+            "lower": 0.26494318895228575,
+            "upper": 0.3811424497136502,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.0778056670988882,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10617025004451706,
+            "upper": -0.037173653341939006,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.05852912107016195,
+          "delta_f1_ci95": {
+            "lower": -0.0021665166110381396,
+            "upper": 0.08645819348309079,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.02370679168808884,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.06614266308180364,
+            "upper": 0.005786395662785763,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.3238091598117926,
+          "delta_f1_ci95": {
+            "lower": 0.27647884988668586,
+            "upper": 0.3795095803665126,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.07557147327646803,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.1033143043261085,
+            "upper": -0.036996148993656525,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": 0.2594178563115631,
+          "delta_f1_ci95": {
+            "lower": 0.2051809743719821,
+            "upper": 0.3215522031550306,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.05867963812431992,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.09119229023393018,
+            "upper": -0.021885902574429104,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": -0.0004045126459405468,
+          "delta_f1_ci95": {
+            "lower": -0.05207844717069212,
+            "upper": 0.025544840323475645,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.004580762713520564,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.02310011925302171,
+            "upper": 0.006818217877253831,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "f1",
+          "delta_f1": 0.005457669784126984,
+          "delta_f1_ci95": {
+            "lower": -0.008977812422655534,
+            "upper": 0.024763549189017908,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.002234193822420169,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.0027076158429328928,
+            "upper": 0.009123155840208494,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.005724842448868935,
+          "delta_f1_ci95": {
+            "lower": 0.002752244547931753,
+            "upper": 0.009338373290354508,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.0019244771714181375,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.0034734573071260504,
+            "upper": -0.0005014318942559679,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.027057617819440098,
+          "delta_f1_ci95": {
+            "lower": 0.01572324423904948,
+            "upper": 0.04365847183279746,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.1939100773595473,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.007693977361790415,
+            "upper": 0.3817345737575286,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.634743232975354,
+          "delta_f1_ci95": {
+            "lower": 0.5427083406976903,
+            "upper": 0.6768288765404735,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.13634827901491442,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.21918299296054344,
+            "upper": -0.06288136626845695,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.43193591210476645,
+          "delta_f1_ci95": {
+            "lower": 0.2995833234987429,
+            "upper": 0.5175336449694478,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.12718963163516567,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.23372880536243873,
+            "upper": -0.04747479336305578,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.7036242868885113,
+          "delta_f1_ci95": {
+            "lower": 0.6049588549048012,
+            "upper": 0.7497367915131342,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.1575624067633195,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.260493126139717,
+            "upper": -0.06529663302619867,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.629018390526485,
+          "delta_f1_ci95": {
+            "lower": 0.5365107135556045,
+            "upper": 0.6693234615772707,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.13442380184349628,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.2165890968905322,
+            "upper": -0.06166351226871669,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.4262110696558975,
+          "delta_f1_ci95": {
+            "lower": 0.29446836903556706,
+            "upper": 0.5112300190088367,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.12526515446374753,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.2306927863721715,
+            "upper": -0.0459196068684923,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "area_mae",
+          "delta_f1": 0.06888105391315735,
+          "delta_f1_ci95": {
+            "lower": 0.04578732686117759,
+            "upper": 0.0817927916407661,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.021214127748405087,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.041818042620141806,
+            "upper": -0.0038835406654178176,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        }
+      ]
+    },
+    "all_test_east": {
+      "tile_count": 81,
+      "block_count": 9,
+      "blocks": [
+        "1167_286",
+        "1167_287",
+        "1167_288",
+        "1168_286",
+        "1168_287",
+        "1168_288",
+        "1169_286",
+        "1169_287",
+        "1169_288"
+      ],
+      "replicates": 2000,
+      "seed": 20261128,
+      "paired_draws_sha256": "6e05e9c7cce6289a38d2dd5748d71ccd9b888d58276a5ba564f3d9b67113785d",
+      "draw_algorithm": "numpy.default_rng(seed).multinomial(B, ones(B)/B, size=2000)",
+      "caution": null,
+      "comparisons": [
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.07089682791099366,
+          "delta_f1_ci95": {
+            "lower": 0.057119951946125624,
+            "upper": 0.09843206351164882,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.024205314441616638,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.04723557817729321,
+            "upper": -0.005048809320312996,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.3171802184422552,
+          "delta_f1_ci95": {
+            "lower": -0.37611405120885527,
+            "upper": -0.22911017276139348,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 2.7301375289341747,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 2.1683674612400283,
+            "upper": 3.1523877739626336,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.3253537741383104,
+          "delta_f1_ci95": {
+            "lower": 0.27285107762544997,
+            "upper": 0.3872412412263924,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.07595787059207869,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10374476634343073,
+            "upper": -0.04065990654298367,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.0706896575780519,
+          "delta_f1_ci95": {
+            "lower": 0.019871861638803497,
+            "upper": 0.10149139766284143,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.027906739202376657,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.06525537720465427,
+            "upper": -0.001303328541047534,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.33152070448178556,
+          "delta_f1_ci95": {
+            "lower": 0.2843760386582242,
+            "upper": 0.3865754188459929,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.07402730143603858,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.10122465921467472,
+            "upper": -0.04044800053637922,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": 0.25445694622731674,
+          "delta_f1_ci95": {
+            "lower": 0.201218893741747,
+            "upper": 0.31342487092507626,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.05175255615046205,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.08307664129668725,
+            "upper": -0.01829826768563188,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": -0.000207170332941764,
+          "delta_f1_ci95": {
+            "lower": -0.04991196838253127,
+            "upper": 0.025622813191378022,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.0037014247607600193,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.020318118040164833,
+            "upper": 0.0058404967205726395,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "f1",
+          "delta_f1": 0.006166930343475152,
+          "delta_f1_ci95": {
+            "lower": -0.007487758327560659,
+            "upper": 0.024666881487207838,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.0019305691560401045,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.00261644914497389,
+            "upper": 0.007339820540717456,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.004522799966840138,
+          "delta_f1_ci95": {
+            "lower": -0.0008315785511562394,
+            "upper": 0.008142277060690501,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.008469548818230477,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.022500696433186355,
+            "upper": -0.002111926339169141,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.02442203480745162,
+          "delta_f1_ci95": {
+            "lower": 0.009394259636428592,
+            "upper": 0.04094035160518825,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.19341220872407383,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.022481951496992766,
+            "upper": 0.3581318730902342,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.6275051961979335,
+          "delta_f1_ci95": {
+            "lower": 0.522546140323963,
+            "upper": 0.6714279203606475,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.12786231735506418,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.20503257903997124,
+            "upper": -0.06179597661481649,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.4277975289236944,
+          "delta_f1_ci95": {
+            "lower": 0.28894404012276914,
+            "upper": 0.5151008812408051,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.11978208359848214,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.2189427233919787,
+            "upper": -0.05006309356890439,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.6965103212173844,
+          "delta_f1_ci95": {
+            "lower": 0.5854857830652724,
+            "upper": 0.7460904628947614,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.14693084336856405,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.24431123835096424,
+            "upper": -0.06603535807033191,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.6229823962310934,
+          "delta_f1_ci95": {
+            "lower": 0.5216406419426024,
+            "upper": 0.664889068943605,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.1193927685368337,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.1983918224040085,
+            "upper": -0.04845346268848608,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.42327472895685425,
+          "delta_f1_ci95": {
+            "lower": 0.288434223262395,
+            "upper": 0.5094192192886678,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.11131253478025166,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.21185328107441118,
+            "upper": -0.03754444130871295,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "area_mae",
+          "delta_f1": 0.06900512501945089,
+          "delta_f1_ci95": {
+            "lower": 0.04607078682005886,
+            "upper": 0.08173890381931313,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.019068526013499884,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.0382532125667808,
+            "upper": -0.0035543950415054286,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        }
+      ]
+    },
+    "primary_west": {
+      "tile_count": 96,
+      "block_count": 10,
+      "blocks": [
+        "1136_287",
+        "1136_290",
+        "1136_291",
+        "1136_292",
+        "1137_287",
+        "1137_290",
+        "1137_291",
+        "1137_292",
+        "1138_291",
+        "1138_292"
+      ],
+      "replicates": 2000,
+      "seed": 20261128,
+      "paired_draws_sha256": "26699dd4f19be8a7ca3b0189c5c07a54c4c8d7aaa50f383b0bac66dafa768e7d",
+      "draw_algorithm": "numpy.default_rng(seed).multinomial(B, ones(B)/B, size=2000)",
+      "caution": null,
+      "comparisons": [
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.030734848064370407,
+          "delta_f1_ci95": {
+            "lower": -0.04261149570708415,
+            "upper": -0.011918442664127097,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.05705843162246349,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.031696134177474314,
+            "upper": 0.07790024380823997,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.16270887022399733,
+          "delta_f1_ci95": {
+            "lower": -0.20920440461516102,
+            "upper": -0.12602463182053772,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.18340609087293214,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.05129345817202591,
+            "upper": 0.3002997888519912,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.04626124645021826,
+          "delta_f1_ci95": {
+            "lower": 0.0006904070642729051,
+            "upper": 0.07680171411522092,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.1629580049994143,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.19681979563296034,
+            "upper": -0.1020012564406616,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.06712693765568031,
+          "delta_f1_ci95": {
+            "lower": -0.09123567740719478,
+            "upper": -0.0488464501084593,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.15826998010561485,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.1935853191051912,
+            "upper": -0.09420820434237072,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.04541633552202409,
+          "delta_f1_ci95": {
+            "lower": -0.012597514416786929,
+            "upper": 0.09617391801769407,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.18106987659433368,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.2220550334136988,
+            "upper": -0.10614341917776357,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": 0.07699609451458866,
+          "delta_f1_ci95": {
+            "lower": 0.01759699273911239,
+            "upper": 0.1134887164002551,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.22001643662187778,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.270307678696949,
+            "upper": -0.13923022309905334,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": -0.036392089591309906,
+          "delta_f1_ci95": {
+            "lower": -0.07244461431662154,
+            "upper": -0.01398383308821513,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.21532841172807834,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.2641615300315643,
+            "upper": -0.13763845351091109,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "f1",
+          "delta_f1": -0.0008449109281941647,
+          "delta_f1_ci95": {
+            "lower": -0.02225654497235569,
+            "upper": 0.025463028630860144,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.018111871594919393,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.03617258814152189,
+            "upper": 0.006876994036982616,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.2112078988783593,
+          "delta_f1_ci95": {
+            "lower": 0.17064870598651885,
+            "upper": 0.25085014257852184,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.002655563490589305,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.019191930847278247,
+            "upper": 0.008985269585604768,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": -0.009294770977099107,
+          "delta_f1_ci95": {
+            "lower": -0.037555407434116436,
+            "upper": 0.01566966479735345,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.0006553043760419153,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.004636052170604256,
+            "upper": 0.005176408615861543,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.24092932487599272,
+          "delta_f1_ci95": {
+            "lower": 0.19580114742445417,
+            "upper": 0.281737394952323,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.007130318375488748,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.011701630382424846,
+            "upper": 0.021994674805279828,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.07396227571551048,
+          "delta_f1_ci95": {
+            "lower": 0.02716712255571374,
+            "upper": 0.12324559830291142,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.0072631022311437365,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.01251393113979044,
+            "upper": 0.019179260013697737,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.22918324322329964,
+          "delta_f1_ci95": {
+            "lower": 0.16986716254317222,
+            "upper": 0.29342287078143964,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.0074923681495576155,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.013878822546437629,
+            "upper": 0.03076822786652197,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.029721425997633416,
+          "delta_f1_ci95": {
+            "lower": -0.0032558462115008205,
+            "upper": 0.06653656261756762,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.009785881866078053,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.00025172429518691304,
+            "upper": 0.023688108011288515,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": -0.13724562316284883,
+          "delta_f1_ci95": {
+            "lower": -0.19665079397006027,
+            "upper": -0.06893780424780538,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.009918665721733042,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.0013943460864598311,
+            "upper": 0.024257142775374538,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "area_mae",
+          "delta_f1": -0.011746081652693086,
+          "delta_f1_ci95": {
+            "lower": -0.03633545391080746,
+            "upper": 0.028276748651612216,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.00036204977406886774,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.012076550697644602,
+            "upper": 0.01871119630522924,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        }
+      ]
+    },
+    "all_test_west": {
+      "tile_count": 96,
+      "block_count": 10,
+      "blocks": [
+        "1136_287",
+        "1136_290",
+        "1136_291",
+        "1136_292",
+        "1137_287",
+        "1137_290",
+        "1137_291",
+        "1137_292",
+        "1138_291",
+        "1138_292"
+      ],
+      "replicates": 2000,
+      "seed": 20261128,
+      "paired_draws_sha256": "26699dd4f19be8a7ca3b0189c5c07a54c4c8d7aaa50f383b0bac66dafa768e7d",
+      "draw_algorithm": "numpy.default_rng(seed).multinomial(B, ones(B)/B, size=2000)",
+      "caution": null,
+      "comparisons": [
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.030734848064370407,
+          "delta_f1_ci95": {
+            "lower": -0.04261149570708415,
+            "upper": -0.011918442664127097,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.05705843162246349,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.031696134177474314,
+            "upper": 0.07790024380823997,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.16270887022399733,
+          "delta_f1_ci95": {
+            "lower": -0.20920440461516102,
+            "upper": -0.12602463182053772,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.18340609087293214,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.05129345817202591,
+            "upper": 0.3002997888519912,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.04626124645021826,
+          "delta_f1_ci95": {
+            "lower": 0.0006904070642729051,
+            "upper": 0.07680171411522092,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.1629580049994143,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.19681979563296034,
+            "upper": -0.1020012564406616,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": -0.06712693765568031,
+          "delta_f1_ci95": {
+            "lower": -0.09123567740719478,
+            "upper": -0.0488464501084593,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.15826998010561485,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.1935853191051912,
+            "upper": -0.09420820434237072,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "f1",
+          "delta_f1": 0.04541633552202409,
+          "delta_f1_ci95": {
+            "lower": -0.012597514416786929,
+            "upper": 0.09617391801769407,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.18106987659433368,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.2220550334136988,
+            "upper": -0.10614341917776357,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": 0.07699609451458866,
+          "delta_f1_ci95": {
+            "lower": 0.01759699273911239,
+            "upper": 0.1134887164002551,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.22001643662187778,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.270307678696949,
+            "upper": -0.13923022309905334,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "f1",
+          "delta_f1": -0.036392089591309906,
+          "delta_f1_ci95": {
+            "lower": -0.07244461431662154,
+            "upper": -0.01398383308821513,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.21532841172807834,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.2641615300315643,
+            "upper": -0.13763845351091109,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "f1",
+          "delta_f1": -0.0008449109281941647,
+          "delta_f1_ci95": {
+            "lower": -0.02225654497235569,
+            "upper": 0.025463028630860144,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.018111871594919393,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.03617258814152189,
+            "upper": 0.006876994036982616,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.2112078988783593,
+          "delta_f1_ci95": {
+            "lower": 0.17064870598651885,
+            "upper": 0.25085014257852184,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": -0.002655563490589305,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.019191930847278247,
+            "upper": 0.008985269585604768,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_optical",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": -0.009294770977099107,
+          "delta_f1_ci95": {
+            "lower": -0.037555407434116436,
+            "upper": 0.01566966479735345,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.0006553043760419153,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.004636052170604256,
+            "upper": 0.005176408615861543,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.24092932487599272,
+          "delta_f1_ci95": {
+            "lower": 0.19580114742445417,
+            "upper": 0.281737394952323,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.007130318375488748,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.011701630382424846,
+            "upper": 0.021994674805279828,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.07396227571551048,
+          "delta_f1_ci95": {
+            "lower": 0.02716712255571374,
+            "upper": 0.12324559830291142,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.0072631022311437365,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.01251393113979044,
+            "upper": 0.019179260013697737,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "sar_threshold",
+          "op": "area_mae",
+          "delta_f1": 0.22918324322329964,
+          "delta_f1_ci95": {
+            "lower": 0.16986716254317222,
+            "upper": 0.29342287078143964,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.0074923681495576155,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.013878822546437629,
+            "upper": 0.03076822786652197,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": 0.029721425997633416,
+          "delta_f1_ci95": {
+            "lower": -0.0032558462115008205,
+            "upper": 0.06653656261756762,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.009785881866078053,
+          "delta_tile_mae_km2_ci95": {
+            "lower": 0.00025172429518691304,
+            "upper": 0.023688108011288515,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_sar_context",
+          "reference": "lgb_sar",
+          "op": "area_mae",
+          "delta_f1": -0.13724562316284883,
+          "delta_f1_ci95": {
+            "lower": -0.19665079397006027,
+            "upper": -0.06893780424780538,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.009918665721733042,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.0013943460864598311,
+            "upper": 0.024257142775374538,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        },
+        {
+          "candidate": "lgb_fusion_context",
+          "reference": "lgb_fusion",
+          "op": "area_mae",
+          "delta_f1": -0.011746081652693086,
+          "delta_f1_ci95": {
+            "lower": -0.03633545391080746,
+            "upper": 0.028276748651612216,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          },
+          "delta_tile_mae_km2": 0.00036204977406886774,
+          "delta_tile_mae_km2_ci95": {
+            "lower": -0.012076550697644602,
+            "upper": 0.01871119630522924,
+            "valid_replicates": 2000,
+            "undefined_replicates": 0
+          }
+        }
+      ]
+    }
+  }
+}

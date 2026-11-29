@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "attachment1-supervision-followup",
+  "parent_protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "status": "predeclared-not-yet-admitted",
+  "cache_dir": "results/attachment1-search/supervision/cache",
+  "output_dir": "results/attachment1-search/supervision",
+  "empty_core_rule": "Keep every scheduled core. Its input/label-valid mask determines supervision. Sparse arms use min(256, valid_count) without replacement. Dense arms use all valid points. An all-invalid batch performs no optimizer step and is counted explicitly; no class-based replacement.",
+  "reason": "The initial library uses only 512 supervised pixels per training tile. Saturating optimizer/tree iterations alone cannot establish that available training annotation has been sufficiently used.",
+  "timing": "Declared after tree-family inner screening, before any outer score from the new study. Original study remains immutable. Follow-up is explicitly adaptive research on a previously seen development population.",
+  "training_population": "Exactly the original 571 training tiles; no development/test/buffer labels enter fitting.",
+  "development_population": "Same 146 seen-development tiles, same sampled indices/area weights and three spatial folds as the parent protocol.",
+  "objective": "Same west area-F1 priority and inner all-area-F1 >= baseline guard. Preserve full provenance and branch-specific admission.",
+  "tree_training_point_ladder": {
+    "budgets_per_tile": [2048, 8192, 32768],
+    "subset_rule": "Retain all original 512 supervised coordinates per tile. Add a fixed per-tile random permutation of remaining valid coordinates; higher budgets contain every lower-budget point. Use min(budget, valid population).",
+    "seed_key": "20261128:supervision:{tile_id}",
+    "configuration_rule": "For each branch independently, select its highest-ranked feasible native tree configuration after the declared 511-leaf/3200-round extension; if no nonbaseline tree qualifies, use its baseline. Share identical physical fits but never share branch admission.",
+    "checkpoints": [100, 400, 1600, 3200],
+    "unchanged": ["feature definition", "region-expert choice", "negative-class weight", "learning rate", "min_child_samples", "threshold policies"],
+    "interpretation": "Increasing supervision and spatial coverage together, not a pure optimizer-budget change.",
+    "further_extension": "If 8192-to-32768 inner west F1 gain remains >=0.005 for a branch, admit an all-valid-training-pixels run for that branch. Otherwise examine spatial-block uncertainty; an interval allowing +0.01 remains inconclusive."
+  },
+  "neural_supervision_question": {
+    "required_before_final_close": true,
+    "hypothesis": "Spatial nets already compute dense feature maps but their loss uses only 256 points per 64x64 core; denser supervision and rotating core coverage may improve use of the available training labels at similar forward-compute cost.",
+    "arms": ["dense labels on the original two cores per tile", "256 points per core with cycling core positions", "dense labels with cycling core positions"],
+    "selection_rule": "Each branch admits its best neural architecture/recipe from the complete initial+128-epoch library, using its inner metrics only; all three seeds are retained. Initial sparse-fixed-core fit is the reference.",
+    "core_rotation": "Within each region-independent tile, a seed-fixed permutation of its 16 non-overlapping 64x64 cells is visited two cells per epoch, cycling every eight epochs. Invalid label/input pixels never contribute to loss. Permutations and sparse point draws depend only on tile/seed/epoch, never on label class.",
+    "budget": "64 epochs, original batch size 16 and original selected recipe. No best-seed picking or early stopping on development labels.",
+    "notes": "For RF1 MLP, dense loss increases forward work; record its measured cost. Empty-valid cores must be handled by a predeclared, tested input-domain rule rather than label-based replacement."
+  },
+  "entry_gate": "Implement preparation/training and independent validation; execute leakage, nesting, mask/index and branch-admission counterexamples before any follow-up fit. Do not modify or relabel completed parent results.",
+  "reporting": "Report parent-library and follow-up results separately, and distinguish the nested procedure from the final all-development chosen fitted model. No pristine independent-test or global-optimality claim."
+}

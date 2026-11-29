@@ -1,0 +1,16 @@
+{
+  "task": "Sen1Floods11 observed water binary classification; not new inundation",
+  "seed": 20261128,
+  "samples_per_train_chip": 7000,
+  "threads": 4,
+  "tree": {"n_estimators": 120, "num_leaves": 15, "learning_rate": 0.06, "min_child_samples": 80, "reg_lambda": 1.0},
+  "lee": {"window": 5, "enl": 4.0, "domain": "linear_power"},
+  "context_windows": [3, 7],
+  "common_valid": "manual label 0/1 AND both SAR raster masks/finite AND >=50% SAR support in 7x7",
+  "probability_thresholds": [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95],
+  "sar_threshold_score": "score=-dB; thresholds 5..30 inclusive in 0.5 increments",
+  "selection_metric": "validation pooled area-weighted F1; ties choose first ascending score threshold",
+  "models": ["threshold_vv", "threshold_vh", "lee_threshold_vv", "lee_threshold_vh", "lgb_vv", "lgb_dual", "lgb_context", "lgb_lee_context"],
+  "reporting": "all predeclared methods, no test-driven model modification; per-chip/per-event and pooled counts; no population confidence interval from two test events",
+  "limitations": ["pilot six chips per event", "single training seed", "no GPU/U-Net/DTF-Net replication", "no S2 quality masks", "no event peak or township ground truth"]
+}

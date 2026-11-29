@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "synthetic_only": true,
+  "real_training_subprocesses": 0,
+  "mocked_child_commands": 18,
+  "neural_configurations": 3,
+  "extended_added_verified": 7,
+  "ensembled_added_verified": 11,
+  "current_tree_feasible_distinct_configurations": {
+    "0": 36,
+    "1": 36,
+    "2": 36,
+    "final": 36
+  },
+  "wrapper_schema_compatibility": "passed",
+  "interrupted_extension_running_receipt_refuses_wrapper_restart": true,
+  "script_sha256": "e0e4300d4a8871028d51c1d1a6d6330cd701661f1c4c8971f717f5760320b2b3"
+}

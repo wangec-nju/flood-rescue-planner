@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "config_id": "tree-l255-raw-experts-n2",
+  "training_sha256": "447657eb96a99c3144c9b49eeb197212d9cdaf049704b001c82dbcbec354f89c",
+  "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "script_sha256": "5118cd05535ae259b775d9ae5b32d8dcd3b841237e9425b044bf806a0037f78d",
+  "prediction_seconds": 28.31061615899671,
+  "scores": {
+    "100": {
+      "file": "sample_probs-100.npy",
+      "sha256": "fe9a4013490e57e5428f53fe05fafedd44fcf9b4c48a74a436747c8b01a4f9ec"
+    },
+    "400": {
+      "file": "sample_probs-400.npy",
+      "sha256": "bc9391b59679f050f9718f6760303a120bbd32326fafb2cde934f0e9e2d33c9b"
+    },
+    "1600": {
+      "file": "sample_probs-1600.npy",
+      "sha256": "37e342384e4e6e4e106a966c842ed713182f6287e8a757f777f70f03d7195eff"
+    }
+  },
+  "labels_read": false
+}

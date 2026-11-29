@@ -1,0 +1,139 @@
+{
+  "status": "complete",
+  "scope": "input-only-alignment-and-normalization",
+  "script_sha256": "8b2b434127b326c1208b03c2580f13579ba33a126c4f853c9d5cc8b8d166172a",
+  "frozen_warp_source": "run_attachment1.py:warp_input",
+  "frozen_warp_function_sha256": "b6995584bbdb3416b93baf7aa7a51aa12122c713191a7eb37ae9436cc4377748",
+  "frozen_source_file_sha256": "be661f38434447aa54536ad3ca0d9e6e6c55a99e0c8a44786210fb4d11808f90",
+  "sources": {
+    "optical": {
+      "path": "/home/ojuis/flood-rescue-planner/problem/data/attachment1/tiles/optical/before_s2_1467.TIF",
+      "sha256": "9dfa7fd21bc3783b523f804280310467518d656892ec11bcc6b2974202b62247"
+    },
+    "sar": {
+      "path": "/home/ojuis/flood-rescue-planner/problem/data/attachment1/tiles/sar/after_gf3_hh_1467.TIF",
+      "sha256": "48e3718a33f6eda6f297b9c1a5b54874b995be409248e7a41b1ace1501238764"
+    },
+    "grid": {
+      "path": "/home/ojuis/flood-rescue-planner/results/attachment1-search/supervision/input-preprocessing-verification/west-1467-grid.json",
+      "sha256": "c775490aedefd47e9ab5ca4c87b3d1a742568bef31d6d8e9a4c37118528fe47c"
+    }
+  },
+  "grid": {
+    "crs": "EPSG:4326",
+    "height": 256,
+    "width": 256,
+    "transform": [
+      8.332999999999258e-05,
+      0.0,
+      113.52014712,
+      0.0,
+      -8.333000000000645e-05,
+      28.763690570000005,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "source_metadata": {
+    "optical": {
+      "colorinterp": [
+        "red",
+        "green",
+        "blue",
+        "alpha"
+      ],
+      "descriptions": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "nodata": null,
+      "mask_flags": [
+        [
+          "per_dataset",
+          "alpha"
+        ],
+        [
+          "per_dataset",
+          "alpha"
+        ],
+        [
+          "per_dataset",
+          "alpha"
+        ],
+        [
+          "all_valid"
+        ]
+      ],
+      "transform": [
+        8.332999999999258e-05,
+        0.0,
+        113.52014712,
+        0.0,
+        -8.333000000000645e-05,
+        28.763690570000005,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:4326"
+    },
+    "sar": {
+      "colorinterp": [
+        "gray"
+      ],
+      "descriptions": [
+        null
+      ],
+      "nodata": null,
+      "mask_flags": [
+        [
+          "all_valid"
+        ]
+      ],
+      "transform": [
+        8.332999999999258e-05,
+        0.0,
+        113.52012568,
+        0.0,
+        -8.333000000000645e-05,
+        28.763682740000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:4326"
+    }
+  },
+  "input_contract": {
+    "optical": "4 stored-order uint8 bands",
+    "sar": "1 uint8 band",
+    "data_resampling": "bilinear",
+    "mask_resampling": "nearest",
+    "mask": "all-five-band finite/explicit-nodata/footprint intersection; no implicit alpha or labels",
+    "normalization": "float32 DN /255; all five channels zero outside common input_mask"
+  },
+  "output_path": "/home/ojuis/flood-rescue-planner/results/attachment1-search/supervision/input-preprocessing-verification/west-1467.npz",
+  "output_sha256": "0403af6cbd796f1d8ca480266cdd499402bf44be2b64c2d6afbde798da4f974c",
+  "arrays": [
+    "x",
+    "input_mask"
+  ],
+  "x_sha256": "8c981ca27e44d22c7566c7002a05e4887c5e4391360054c2e5d6b2e7f258787a",
+  "input_mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+  "input_pixels": 65536,
+  "raster_files_opened": [
+    "/home/ojuis/flood-rescue-planner/problem/data/attachment1/tiles/optical/before_s2_1467.TIF",
+    "/home/ojuis/flood-rescue-planner/problem/data/attachment1/tiles/sar/after_gf3_hh_1467.TIF"
+  ],
+  "ground_truth_opened": false,
+  "prediction_performed": false,
+  "training_performed": false,
+  "versions": {
+    "numpy": "2.5.5",
+    "rasterio": "1.5.2",
+    "gdal": "3.12.2"
+  }
+}

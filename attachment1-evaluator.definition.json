@@ -1,0 +1,6 @@
+{
+ "schema":1,"id":"attachment1-validation","title":"官方附件独立实验的协议与防泄漏量尺","root_hint":".",
+ "detect":{"primitive":"exists","path":"attachment1_protocol.json"},
+ "claims":[{"id":"split-guard","layer":"E3","category":"broken-trace","statement":"1000个唯一瓦片非空划分，跨划分最少0.02度间距，输入无重复，防泄漏反例测试通过。","probe":{"primitive":"all","of":[{"primitive":"exists","path":"problem/data/attachment1/split.json"},{"primitive":"run","cmd":"/home/ojuis/flood-rescue-planner/.venv/bin/python -m unittest discover -s tools -p test_attachment1_protocol.py -v","expect_exit":0,"timeout_ms":30000}]},"expect":{"op":"is_true"},"falsifier":"删除冻结split后评价器必须失败；测试中重叠/重复/空测试集均必须被拒绝。"}],
+ "falsification":{"copy_scope":["tools/check_attachment1_protocol.py","tools/test_attachment1_protocol.py","attachment1_protocol.json","problem/data/attachment1/split.json"],"mutations":[{"primitive":"remove","path":"problem/data/attachment1/split.json"}],"expect_fail":["split-guard"],"expect_pass":[]}
+}

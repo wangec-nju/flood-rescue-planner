@@ -1,0 +1,45 @@
+{
+  "status": "complete",
+  "version": 2,
+  "selection": "tree-l255-multiscale-experts-n2@1600/global",
+  "thresholds": {
+    "east": 0.72,
+    "west": 0.72
+  },
+  "selection_basis": "user-fixed-selection+inner-development evidence",
+  "archive": "results/selected-lightgbm/fixed-lightgbm-package-v2.zip",
+  "archive_sha256": "16a8a8e6095732c8d002cee7c96220e72c0daedf7d763861d8830eebe13d4ed7",
+  "archive_bytes": 35097571,
+  "archive_integrity_verified": true,
+  "package": "results/selected-lightgbm/package-v2",
+  "package_manifest_sha256": "2b3e449fea3ffc4de404e18d496c6856610187f3664ae3b9c71b2fae3d104fbf",
+  "portability_receipt": "results/selected-lightgbm/verification-v2/receipt.json",
+  "portability_receipt_sha256": "e5d0052d10bf17b3d56111bc93bb0f3502f9e5148a871801ef59497a0d01fdd2",
+  "exporter_sha256": "966e6986ed0d2b11ed9fa0ec11f44b6039723e030d0e6b78333f379019d13087",
+  "verification_script_sha256": "46431350c27dc5556e4f5fbddc809fff00fdf45c60f38207fdbfcee7dec3abbc",
+  "tests_sha256": "7f64b5a86dd3042ccec240e8b3eb970f9832f59e4f38169d81c94b69c47c5893",
+  "tests_passed": 4,
+  "python_compatibility": {
+    "minimum": "3.12",
+    "tested": "3.14.4",
+    "tested_platform": "current Linux host",
+    "other_platform_binaries_verified": false
+  },
+  "tested_platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "requires_python_metadata": {
+    "numpy": ">=3.12",
+    "scipy": ">=3.12",
+    "lightgbm": ">=3.10",
+    "rasterio": ">=3.12"
+  },
+  "weight_and_numeric_bytes_unchanged_from_v1": true,
+  "real_raw_reproduced_tiles": 2,
+  "synthetic_mask_variants": 1,
+  "all_probability_binary_invalid_comparisons_exact": true,
+  "relocated_isolated_python_passed": true,
+  "label_1_semantics_confirmed": false,
+  "binary_semantics": "Prediction of attachment label 1 only; all post-event water versus new inundation not verified; not Wpre/Wpost or verified new inundation",
+  "scores_calibrated": false,
+  "training_performed": false,
+  "independent_outer_validation": false
+}

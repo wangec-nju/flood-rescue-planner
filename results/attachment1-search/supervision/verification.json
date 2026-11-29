@@ -1,0 +1,202 @@
+{
+  "status": "passed",
+  "scope": "train-only-supervision-cache-and-coordinate-instruments",
+  "followup_sha256": "b60aa21a0336241e2235385bfca682257f8af8f52ad7c112fdd4ad90e26bb2ac",
+  "parent_manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "cache_manifest_sha256": "4b9fefdeb60b1002bcb70c96e40fc80e1091c643ecd3707cf44d9a48c4dac94a",
+  "verifier_sha256": "c4828e01a1b352638c2a9be69a5bf24c54811149d9caf7357632dbddac69db8d",
+  "context_verifier_sha256": "d262658faba2e8775d26f0789266f68d70b2b8b4fe8874b0085caaaa25802db4",
+  "training_tiles": 571,
+  "source_files_verified": 1713,
+  "parent_prefix_points_verified": 292352,
+  "full_training_pixels_aligned": 37421056,
+  "all_valid_training_points": 37387520,
+  "supervised_points_by_budget": {
+    "2048": 1169408,
+    "8192": 4677632,
+    "32768": 18710528
+  },
+  "additional_points_by_budget": {
+    "2048": 877056,
+    "8192": 4385280,
+    "32768": 18418176
+  },
+  "total_cores": 9136,
+  "empty_valid_cores": 0,
+  "real_rotating_dense_cores_checked": 96,
+  "direct_context_checks": [
+    {
+      "id": 1001,
+      "region": "east",
+      "checked_points": 16,
+      "max_context_error": 2.927250331019593e-08,
+      "flat_coordinates": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        12,
+        15,
+        17,
+        3857,
+        11865,
+        19932,
+        28341,
+        36822,
+        45232,
+        53606,
+        61680
+      ]
+    },
+    {
+      "id": 1222,
+      "region": "east",
+      "checked_points": 16,
+      "max_context_error": 2.9669867673831618e-08,
+      "flat_coordinates": [
+        3,
+        4,
+        5,
+        8,
+        10,
+        12,
+        15,
+        17,
+        3857,
+        11930,
+        20172,
+        28345,
+        36548,
+        45003,
+        53332,
+        61679
+      ]
+    },
+    {
+      "id": 1466,
+      "region": "east",
+      "checked_points": 16,
+      "max_context_error": 2.953741284894562e-08,
+      "flat_coordinates": [
+        0,
+        1,
+        5,
+        6,
+        9,
+        10,
+        12,
+        15,
+        3861,
+        12369,
+        20495,
+        28782,
+        36997,
+        45163,
+        53432,
+        61680
+      ]
+    },
+    {
+      "id": 1483,
+      "region": "west",
+      "checked_points": 16,
+      "max_context_error": 1.4466996267614718e-08,
+      "flat_coordinates": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        12,
+        14,
+        15,
+        3856,
+        11950,
+        20395,
+        28795,
+        36903,
+        45148,
+        53330,
+        61680
+      ]
+    },
+    {
+      "id": 1728,
+      "region": "west",
+      "checked_points": 16,
+      "max_context_error": 2.9802322387695312e-08,
+      "flat_coordinates": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        3855,
+        11945,
+        20256,
+        28530,
+        36678,
+        45185,
+        53480,
+        61673
+      ]
+    },
+    {
+      "id": 2000,
+      "region": "west",
+      "checked_points": 16,
+      "max_context_error": 2.417299482804225e-08,
+      "flat_coordinates": [
+        2,
+        4,
+        6,
+        9,
+        11,
+        12,
+        13,
+        14,
+        3855,
+        12085,
+        20414,
+        28615,
+        36728,
+        44941,
+        53271,
+        61680
+      ]
+    }
+  ],
+  "coordinate_tests": {
+    "status": "passed",
+    "sentinel_cores": 16,
+    "rotation_epochs": 16,
+    "empty_core_points": 0,
+    "partial_core_points": 13,
+    "all_invalid_batch_step_allowed": false,
+    "rejected_counterexamples": [
+      "duplicate-point",
+      "changed-parent-order",
+      "changed-extra-permutation",
+      "out-of-domain-index",
+      "one-column-dense-label-shift",
+      "label-valid-mask-used-for-input-context"
+    ],
+    "actual_optimizer_run": false
+  },
+  "real_counterexamples": [
+    "real-context-feature-plus-0.05-rejected",
+    "real-duplicate-supervision-point-rejected"
+  ],
+  "original_test_read": false,
+  "development_arrays_read": false,
+  "training_performed": false,
+  "fit_admission_granted": false,
+  "limitations": [
+    "40 context columns are directly spot-checked, not exhaustively recomputed by a second implementation.",
+    "All-invalid optimizer-step behavior is only an instrument contract here; an actual trainer must independently enforce and test it."
+  ]
+}

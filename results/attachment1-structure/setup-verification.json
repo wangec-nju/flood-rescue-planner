@@ -1,0 +1,11 @@
+{
+ "scope":"Fixed, predeclared model-comparison study; no production model is replaced or automatically promoted.",
+ "object":"/home/ojuis/flood-rescue-planner",
+ "protocol":"structure_protocol.json",
+ "definition":"benchmark-defs/defs/targets/structure-validation.json",
+ "definition_check":{"tool":"evolve_method(action=check)","ok":true,"mutations_applied":1,"expected_failed":["structure-guard"],"actually_failed":["structure-guard"]},
+ "local_gate":{"tool":"check_structure_protocol.py","status":"passed","fit_tiles":298,"calibration_tiles":98,"seen_outer_tiles":146,"supervised_points":152576,"source_files":1626,"unit_tests":15,"injected_counterexamples":10,"raw_supervised_labels_independently_compared":152576},
+ "managed_loop":{"tool":"evolve_run(action=report,target=structure-validation)","status":"unavailable","reason":"Project definition is not registered in this deployment; installed writable_ceiling is empty. No installation, policy change or experiment-loop bypass attempted.","automatic_promotion":false},
+ "boundaries":{"new_artifacts":"structure protocol/split, dedicated research scripts and results/attachment1-structure", "frozen":"original images, original Attachment1 experiment, split/cache/protocol after preparation", "original_test_raster_reads":false},
+ "evidence":"Model experiment outputs and independent numerical verification, not an unavailable managed optimization ledger, provide the empirical comparisons. All candidates including failures remain disclosed."
+}

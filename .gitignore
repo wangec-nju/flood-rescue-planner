@@ -1,25 +1,86 @@
-# Python
+# Local environments, caches, and isolated download snapshots
+/.venv/
+/.cache/
+/.upstream/
 __pycache__/
-*.py[cod]
-.venv/
 .ipynb_checkpoints/
-
-# 竞赛原始附件（团队自备，不入库）
-paired_dataset/
-
-# OS
+/paired_dataset/
 Thumbs.db
 Desktop.ini
-
-# 打包产物与临时日志：影像本体走 scripts/export_tiles.ps1 + Release/网盘，不进 git
-*.zip
 *.log
-
-# 模型权重：U-Net 单次 30-67 MB，跑一次 12 分钟即可重建
-*.pt
-
-# LaTeX 中间文件（只提交 .tex 与图）
-*.aux
-*.toc
 *.out
 *.synctex.gz
+*.py[cod]
+.pytest_cache/
+.DS_Store
+/templates/**/build/
+*.aux
+*.fls
+*.fdb_latexmk
+*.toc
+
+# External datasets and large generated files remain on disk.
+# Upstream-tracked datasets retain their Git history through sparse checkout.
+/data/
+/problem/data/
+*.tif
+*.tiff
+*.npy
+*.npz
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.tar
+*.tar.gz
+*.zip
+*.7z
+*.partial
+*.download-attempt-*
+*.recovery-*
+*.png
+*.jpg
+*.jpeg
+/papers/
+
+# Keep analysis metadata and reports; regenerate large model/array outputs.
+/results/**
+!/results/**/
+!/results/**/*.md
+!/results/**/*.json
+!/results/**/*.jsonl
+!/results/**/*.csv
+!/results/**/*.sha256
+!/results/**/requirements*.txt
+/results/**/models/
+/results/**/cache/
+/results/**/files/
+/results/**/.download.lock
+/results/**/api-*.json
+/results/**/tree-*.json
+/results/**/continuation.json
+/results/**/source.json
+/results/**/download*.json
+/results/**/processing-receipt.json
+/results/**/raster-audit/
+/results/**/release-hengzhou-v1*/
+/results/**/package*/
+/results/hengzhou-upstream/
+/tools/recover_hengzhou_june15.py
+/tools/run_hengzhou_after_audit.py
+
+# Publish the validated portable model once, with its small reference files.
+!/results/selected-lightgbm/fixed-lightgbm-package-v2.zip
+!/results/selected-lightgbm/package-v2/
+/results/selected-lightgbm/package-v2/*
+!/results/selected-lightgbm/package-v2/README.md
+!/results/selected-lightgbm/package-v2/manifest.json
+
+# Figures cited by the completed reports and source template assets.
+!/results/sen1floods11-pilot/*.png
+!/results/attachment1-spatial/*.png
+!/results/attachment1-attribution/*.png
+!/results/attachment1-error-geometry/failure_examples.png
+!/results/attachment1-structure/report/*.png
+!templates/**/*.png
+!templates/**/*.jpg

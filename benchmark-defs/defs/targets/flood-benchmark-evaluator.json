@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "flood-benchmark-evaluator",
+  "title": "洪水公开数据基准的评价器校验，不宣称模型性能已改善",
+  "root_hint": ".",
+  "detect": {"primitive": "exists", "path": "benchmark_protocol.json"},
+  "claims": [
+    {"id":"numerical-evaluator", "layer":"E3", "category":"broken-trace", "statement":"基准评价器必须通过独立单元测试，覆盖事件隔离、有效标签、面积混淆量、阈值边界及Lee的功率域行为。", "probe":{"primitive":"all","of":[{"primitive":"exists","path":"tools/benchmark_core.py"},{"primitive":"run","cmd":"/home/ojuis/flood-rescue-planner/.venv/bin/python -m unittest discover -s tools -p test_benchmark_core.py -v", "timeout_ms":30000,"expect_exit":0}]}, "expect":{"op":"is_true"}, "falsifier":"移除benchmark_core.py应导致测试导入失败，不能继续报通过。"},
+    {"id":"declared-protocol", "layer":"E2", "category":"dead-claim", "statement":"数据基准必须有独立冻结的协议文件。", "probe":{"primitive":"exists","path":"benchmark_protocol.json"},"expect":{"op":"is_true"},"falsifier":"移除协议文件应使本断言失败。"}
+  ],
+  "falsification": {
+    "copy_scope":["tools/benchmark_core.py","tools/test_benchmark_core.py","benchmark_protocol.json"],
+    "mutations":[{"primitive":"remove","path":"tools/benchmark_core.py"}],
+    "expect_fail":["numerical-evaluator"],
+    "expect_pass":["declared-protocol"]
+  }
+}

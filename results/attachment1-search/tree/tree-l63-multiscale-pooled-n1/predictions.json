@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "config_id": "tree-l63-multiscale-pooled-n1",
+  "training_sha256": "420d3bcf312894f5fd21a37db45cb9268a9e3e97161850c1a1a49b6c5ec704a4",
+  "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "script_sha256": "5118cd05535ae259b775d9ae5b32d8dcd3b841237e9425b044bf806a0037f78d",
+  "prediction_seconds": 10.374452635995112,
+  "scores": {
+    "100": {
+      "file": "sample_probs-100.npy",
+      "sha256": "02f0f3c5934e28e0e15d4c571993dd1d8c8c3281ba80f96f7ce595126addabee"
+    },
+    "400": {
+      "file": "sample_probs-400.npy",
+      "sha256": "bd6833045292b8e43ab6f86feb84ecfb302496f65766c8eb067b3eb632913f48"
+    },
+    "1600": {
+      "file": "sample_probs-1600.npy",
+      "sha256": "854be20f166049ef89667cf75259eaa5ed8ebeb657cbbdb79660466ed9385a7a"
+    }
+  },
+  "labels_read": false
+}

@@ -1,0 +1,2000 @@
+{
+  "replicates": 2000,
+  "seed": 20261128,
+  "draws": {
+    "all": {
+      "blocks": [
+        "1134_287",
+        "1134_290",
+        "1134_291",
+        "1134_292",
+        "1135_287",
+        "1135_290",
+        "1135_291",
+        "1135_292",
+        "1165_286",
+        "1165_287",
+        "1165_288",
+        "1166_286",
+        "1166_287",
+        "1166_288"
+      ],
+      "tile_count": 146,
+      "draws_sha256": "656e026e92f6b8ac573d1d4ef0f62f5c01e2bf2cacc280f93393814c0f1f5c73"
+    },
+    "east": {
+      "blocks": [
+        "1165_286",
+        "1165_287",
+        "1165_288",
+        "1166_286",
+        "1166_287",
+        "1166_288"
+      ],
+      "tile_count": 63,
+      "draws_sha256": "da1d166bfa3b2705b172b1b7b8b2e5a80679c4048edef76a48e462d964d6bcd4"
+    },
+    "west": {
+      "blocks": [
+        "1134_287",
+        "1134_290",
+        "1134_291",
+        "1134_292",
+        "1135_287",
+        "1135_290",
+        "1135_291",
+        "1135_292"
+      ],
+      "tile_count": 83,
+      "draws_sha256": "bdbdfa70944f0a57864e2a9c286d59086e6cbd389dd25f1c1e0e5284a5305285"
+    }
+  },
+  "comparisons": [
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.04177067623732067,
+      "ci95_percentile": [
+        0.028269460635860135,
+        0.05020397742201178
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.04551511230733049,
+      "ci95_percentile": [
+        -0.05603490595295063,
+        -0.03510244151011311
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.02815468860207382,
+      "ci95_percentile": [
+        -0.040062119590573195,
+        0.003509566620970213
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.1405623624048178,
+      "ci95_percentile": [
+        0.04770606508978707,
+        0.2429517271085757
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.009139542861819727,
+      "ci95_percentile": [
+        -0.0197011933027681,
+        0.00558868713781933
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.06385920820826729,
+      "ci95_percentile": [
+        0.02415092504281311,
+        0.11377201675444108
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.0012127018184905913,
+      "ci95_percentile": [
+        -0.07324689673885817,
+        0.028461837523911664
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.0944462315758538,
+      "ci95_percentile": [
+        -0.16423184229491863,
+        -0.026667240264449
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.022390230240629694,
+      "ci95_percentile": [
+        0.0052934716260452505,
+        0.029358914635478697
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.08080281407665102,
+      "ci95_percentile": [
+        -0.1310065207986674,
+        -0.0345908212838074
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.15594960617606296,
+      "ci95_percentile": [
+        -0.21122489578989306,
+        -0.11980582751438468
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "all",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.1597363938525008,
+      "ci95_percentile": [
+        0.09620462047495831,
+        0.22958931215598333
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.035101523374526766,
+      "ci95_percentile": [
+        0.023324469921133604,
+        0.04104166313876909
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.04529713282877043,
+      "ci95_percentile": [
+        -0.05871762109011024,
+        -0.03275381150649426
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.003648448442791108,
+      "ci95_percentile": [
+        -0.013355101757346114,
+        0.011039682253908991
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.043370694154401035,
+      "ci95_percentile": [
+        0.007684519715387243,
+        0.08904492000620237
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.0068444792176696745,
+      "ci95_percentile": [
+        -0.007969167191557274,
+        0.01881224792207201
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.003964113863900831,
+      "ci95_percentile": [
+        -0.018102489908821996,
+        0.029891124718220537
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.01434462349882104,
+      "ci95_percentile": [
+        -0.05636380063913081,
+        0.046104209130722676
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.13911322351837002,
+      "ci95_percentile": [
+        -0.22965831696999117,
+        -0.04606598491904616
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.009278736194044845,
+      "ci95_percentile": [
+        -0.0020423672696777257,
+        0.01350756989082206
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.02127658262842247,
+      "ci95_percentile": [
+        -0.043405874123413686,
+        -0.0064658241591609815
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.11195530693253664,
+      "ci95_percentile": [
+        -0.17860255959404348,
+        -0.0746202075204157
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "all",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.01378245191053995,
+      "ci95_percentile": [
+        -0.053460119727242336,
+        0.08697476913733598
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.04997841246123713,
+      "ci95_percentile": [
+        0.02999043218624555,
+        0.05583289923219724
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.08142386461663476,
+      "ci95_percentile": [
+        -0.1230582939425065,
+        -0.040711892462332554
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.0041135630123340094,
+      "ci95_percentile": [
+        -0.005927248518997499,
+        0.016494406522862114
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.014012321411682405,
+      "ci95_percentile": [
+        -0.010269314507008898,
+        0.046521998712345046
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.0068444792176696745,
+      "ci95_percentile": [
+        -0.007969167191557274,
+        0.01881224792207201
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.003964113863900831,
+      "ci95_percentile": [
+        -0.018102489908821996,
+        0.029891124718220537
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.0013573684255127616,
+      "ci95_percentile": [
+        -0.057258389203011316,
+        0.0334420017969292
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.08453996379012763,
+      "ci95_percentile": [
+        -0.1441258729608247,
+        -0.021657581951060524
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.007424136060969755,
+      "ci95_percentile": [
+        -0.00576004413245254,
+        0.012228071139158676
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.025196071506062956,
+      "ci95_percentile": [
+        -0.05112143436874879,
+        -0.008338929266669317
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.08951610405505045,
+      "ci95_percentile": [
+        -0.15827605176568527,
+        -0.05262856708025452
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "all",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.023203808066308007,
+      "ci95_percentile": [
+        -0.11693767840558741,
+        0.07729691603806275
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.02433992363572135,
+      "ci95_percentile": [
+        0.01228178190518947,
+        0.06483809745063662
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.04184797672965934,
+      "ci95_percentile": [
+        -0.05703056461259662,
+        -0.020897229832941663
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.06645826502549734,
+      "ci95_percentile": [
+        0.05925901424818936,
+        0.091757221756183
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.04447577204167183,
+      "ci95_percentile": [
+        -0.06584515371441577,
+        -0.020924398661061022
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.0301303958299991,
+      "ci95_percentile": [
+        0.0018279089839086105,
+        0.03425811158647929
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.012235706610230906,
+      "ci95_percentile": [
+        -0.026624370124552876,
+        0.002441057386530332
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.07141933970145387,
+      "ci95_percentile": [
+        -0.22749441925171332,
+        -0.045757810518652686
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.03865092959101507,
+      "ci95_percentile": [
+        0.03155488363020251,
+        0.0451840016451448
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.0004389956512388382,
+      "ci95_percentile": [
+        -0.0175940163888762,
+        0.0047373191107135115
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.0008696592235809819,
+      "ci95_percentile": [
+        -0.00566368882976423,
+        0.009004450722773776
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.09784480318235855,
+      "ci95_percentile": [
+        -0.2777643779563899,
+        -0.06589822489619133
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "east",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.06406053433269746,
+      "ci95_percentile": [
+        0.046420817569623074,
+        0.07395273454250811
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.007138419304466237,
+      "ci95_percentile": [
+        -0.002952392579091856,
+        0.028596093130207167
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.02868292682385279,
+      "ci95_percentile": [
+        -0.04276999013569213,
+        -0.012318653477735503
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.03120017561970201,
+      "ci95_percentile": [
+        0.024194271799347744,
+        0.04213846748932282
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.019233007506633676,
+      "ci95_percentile": [
+        -0.029845410084550685,
+        -0.0069614962034268285
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.005870113673209887,
+      "ci95_percentile": [
+        -0.0335171768594541,
+        0.0121191887599843
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.003070043930813976,
+      "ci95_percentile": [
+        -0.004188078263904382,
+        0.010405815400811577
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.043278950117575765,
+      "ci95_percentile": [
+        -0.20445625518835936,
+        -0.016305378726721356
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.0235346130956898,
+      "ci95_percentile": [
+        0.00751559172505617,
+        0.03953306515070305
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.0013622283217472608,
+      "ci95_percentile": [
+        -0.015091179111254294,
+        0.003891728334680322
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.0015972743879990314,
+      "ci95_percentile": [
+        -0.005782579654472569,
+        0.00406787207675857
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.11066956085978596,
+      "ci95_percentile": [
+        -0.3306118135588462,
+        -0.07551229790451985
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "east",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.09999013034555083,
+      "ci95_percentile": [
+        0.07183172161015858,
+        0.117432503979101
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.0013695579696254567,
+      "ci95_percentile": [
+        -0.00598687684087641,
+        0.004756202705224699
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.003840954033131394,
+      "ci95_percentile": [
+        -0.007907958476244523,
+        0.0002482203180988185
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.02071247997451242,
+      "ci95_percentile": [
+        0.01313256354177006,
+        0.03210671966259793
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.01149981297694394,
+      "ci95_percentile": [
+        -0.020051002203741286,
+        -0.0023704859380788558
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.005870113673209887,
+      "ci95_percentile": [
+        -0.0335171768594541,
+        0.0121191887599843
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.003070043930813976,
+      "ci95_percentile": [
+        -0.004188078263904382,
+        0.010405815400811577
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.02097865694637191,
+      "ci95_percentile": [
+        -0.1658004418626593,
+        0.004449308710410906
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.008156652666656522,
+      "ci95_percentile": [
+        -0.01527127060418254,
+        0.03092537215792915
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.007660878765707868,
+      "ci95_percentile": [
+        -0.025045364483589072,
+        -0.002099583101780267
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.0016399202723882678,
+      "ci95_percentile": [
+        -0.0026116464603200273,
+        0.008033368111646151
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.10613572247785497,
+      "ci95_percentile": [
+        -0.32830348974163487,
+        -0.07369606394080841
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "east",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.11844584044220807,
+      "ci95_percentile": [
+        0.0718808107472963,
+        0.15103979023382286
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.022662718219500222,
+      "ci95_percentile": [
+        0.013221482871407165,
+        0.03024319524642398
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.048298600757852084,
+      "ci95_percentile": [
+        -0.06557950968428003,
+        -0.034023050328161566
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.02687914058344082,
+      "ci95_percentile": [
+        -0.03968644952881851,
+        -0.009856361578651303
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.28101299457504514,
+      "ci95_percentile": [
+        0.2255648870774562,
+        0.3751704987885803
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.005779849052845676,
+      "ci95_percentile": [
+        -0.016166171744657638,
+        0.0032032830432588435
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.1216179989741153,
+      "ci95_percentile": [
+        0.07716344246361788,
+        0.1894199187636457
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.03510604915265397,
+      "ci95_percentile": [
+        -0.0689743850553652,
+        -0.0047374713618141134
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.19547178764227258,
+      "ci95_percentile": [
+        -0.2584641788244405,
+        -0.14903868287310018
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.007921025463626552,
+      "ci95_percentile": [
+        -0.0037462311102835996,
+        0.02216698424438086
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.14279517332863423,
+      "ci95_percentile": [
+        -0.19251205239682784,
+        -0.10630164327958808
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.158170171183646,
+      "ci95_percentile": [
+        -0.2012275304846298,
+        -0.12453935033922725
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "west",
+      "operating_point": "fixed_0.5",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.2323578293916284,
+      "ci95_percentile": [
+        0.14653987087185866,
+        0.3290256673126218
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.023636026664867915,
+      "ci95_percentile": [
+        0.016427357624355318,
+        0.02919200447961268
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.057907915699972945,
+      "ci95_percentile": [
+        -0.077422769576689,
+        -0.04366904621215486
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.005539189548868562,
+      "ci95_percentile": [
+        -0.014411198000834425,
+        0.004522672913618762
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.09088916649952405,
+      "ci95_percentile": [
+        0.04633707001089079,
+        0.1575113880215774
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.009131144178081085,
+      "ci95_percentile": [
+        -0.0012929503685721272,
+        0.018769841882812388
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.004642745258894521,
+      "ci95_percentile": [
+        -0.03243439043621056,
+        0.056222390005691104
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.028608349527249277,
+      "ci95_percentile": [
+        -0.04512771915020609,
+        -0.011356735971545906
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.26256881034590973,
+      "ci95_percentile": [
+        -0.32316039887777254,
+        -0.19650624036198155
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 2.595478927103212e-05,
+      "ci95_percentile": [
+        -0.005194612385302738,
+        0.003403880573155152
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.036213888883201484,
+      "ci95_percentile": [
+        -0.0807349399526951,
+        -0.013155643686549388
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.11361319899723571,
+      "ci95_percentile": [
+        -0.1386847502091375,
+        -0.09097527499152336
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "west",
+      "operating_point": "f1",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.051652291961817864,
+      "ci95_percentile": [
+        -0.12173404296089602,
+        0.05393765304873605
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.04104099159974614,
+      "ci95_percentile": [
+        0.033983630383644596,
+        0.04609791100192583
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "lgb_large",
+      "reference": "lgb_small",
+      "variable": "num_leaves only, 15 to 63",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.14031209795110128,
+      "ci95_percentile": [
+        -0.17162029107502674,
+        -0.11812416006533737
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 1,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.0008102338885327409,
+      "ci95_percentile": [
+        -0.007138444241026748,
+        0.008688390419135104
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "pixel_mlp_wide",
+      "reference": "pixel_mlp_small",
+      "variable": "pixel MLP width/capacity",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.03337695353798931,
+      "ci95_percentile": [
+        -0.00787992957327421,
+        0.09110700333580399
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": 0.009131144178081085,
+      "ci95_percentile": [
+        -0.0012929503685721272,
+        0.018769841882812388
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "local_cnn",
+      "reference": "pixel_mlp_small",
+      "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": 0.004642745258894521,
+      "ci95_percentile": [
+        -0.03243439043621056,
+        0.056222390005691104
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.03518010528764731,
+      "ci95_percentile": [
+        -0.04845849033464737,
+        -0.021407433328712228
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "pixel_mlp_wide",
+      "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.15490004616093983,
+      "ci95_percentile": [
+        -0.2111151909112027,
+        -0.08503235821771171
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.0023277840380433734,
+      "ci95_percentile": [
+        -0.0075873304952752355,
+        0.0020599128228945985
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_splitstem",
+      "reference": "unet_early",
+      "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.045565559241513676,
+      "ci95_percentile": [
+        -0.09632951598779195,
+        -0.02031990950975816
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 2,
+      "favorable_direction": "negative"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "area_f1",
+      "delta_candidate_minus_reference": -0.08430201651975802,
+      "ci95_percentile": [
+        -0.10758825502627467,
+        -0.06273171358158937
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "positive"
+    },
+    {
+      "candidate": "unet_early",
+      "reference": "lgb_small",
+      "variable": "architecture/learning method as a package, not one component",
+      "region": "west",
+      "operating_point": "area_mae",
+      "metric": "tile_mae_km2",
+      "delta_candidate_minus_reference": -0.13072101115108542,
+      "ci95_percentile": [
+        -0.2068755394187527,
+        -0.018784824830128888
+      ],
+      "valid_replicates": 2000,
+      "undefined_replicates": 0,
+      "candidate_fit_count": 2,
+      "reference_fit_count": 1,
+      "favorable_direction": "negative"
+    }
+  ],
+  "method": "Resample geographic blocks with replacement within each reported population; common draws across all models, actual fits and operating points. Recompute ratios/MAE per actual fit, then mean fits. Fixed inner-selected thresholds; no seed resampling or synthetic tree repeats.",
+  "interval_scope": "conditional spatial percentile intervals, not multiplicity-adjusted"
+}

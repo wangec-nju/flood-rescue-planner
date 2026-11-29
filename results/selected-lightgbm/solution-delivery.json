@@ -1,0 +1,22 @@
+{
+  "status": "completed-for-user-fixed-model-and-solution-scope",
+  "source_model": "tree-l255-multiscale-experts-n2@1600/global",
+  "threshold": 0.72,
+  "model_delivery": "results/selected-lightgbm/delivery-v2.json",
+  "model_portability": "results/selected-lightgbm/verification-v2/receipt.json",
+  "core_tests_passed": 8,
+  "exporter_tests_passed": 4,
+  "independent_document_and_core_review": "passed; one wording issue corrected",
+  "search_stopped_by_user": true,
+  "search_saturation_proven": false,
+  "hengzhou_observations_generated": false,
+  "files": {
+    "docs/问题2-多源融合与洪水分级.md": "5e268c39efce4a1dd62cd10a350205eb450a041ffb965c37819df78a7bf834e2",
+    "docs/问题3-跨域迁移与洪峰情景.md": "8a8abdb057d73faafd99e2d7c8fa3b2b89f7373ae4100ccbe3244afc3854ffb6",
+    "docs/问题4-乡镇灾情评价与稳健排序.md": "751c9d10c5d5a8943acadee55a55f419ac1aad84612e781f7a72d01d83f8f892",
+    "docs/题目2-3-4-解答总览.md": "2f442b01dc20fd8b62d2bf5f15af208329ef5641e83c203c32c8461df56aeb96",
+    "docs/固定模型复现与Q234运行.md": "e52270958612105f792428dc82fe5bf79e901340fce65d354360de7dc925db00",
+    "tools/flood_assessment_core.py": "dbfdb27500fe52988fa69138cb6f4882f9546d461812cbbcc1f6cd1a90740111",
+    "tools/test_flood_assessment_core.py": "601a81a7ac2038d97895cd07d0435a0bb22bffab7ec3d09a6b0acae661c3cd96"
+  }
+}

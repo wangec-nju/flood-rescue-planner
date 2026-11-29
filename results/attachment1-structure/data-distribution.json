@@ -1,0 +1,30 @@
+{
+  "east": {
+    "fit_tiles": 142,
+    "fit_full_pixel_positive_fraction": 0.21509197396291813,
+    "supervised_positive_fraction": 0.22399042546749115,
+    "supervised_points": 72704,
+    "internal_calibration": {
+      "tiles": 40,
+      "positive_fraction": 0.31558532983563253
+    },
+    "seen_outer_benchmark": {
+      "tiles": 63,
+      "positive_fraction": 0.08305093627724985
+    }
+  },
+  "west": {
+    "fit_tiles": 156,
+    "fit_full_pixel_positive_fraction": 0.3525748619666466,
+    "supervised_positive_fraction": 0.3544045388698578,
+    "supervised_points": 79872,
+    "internal_calibration": {
+      "tiles": 58,
+      "positive_fraction": 0.3176777280610183
+    },
+    "seen_outer_benchmark": {
+      "tiles": 83,
+      "positive_fraction": 0.02503562835325678
+    }
+  }
+}

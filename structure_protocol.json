@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "experiment": "attachment1-structure-screening",
+  "purpose": "Fixed exploratory architecture/technology comparisons with identical sparse supervised pixels; estimate promising directions without changing the original benchmark or declaring a new pristine test.",
+  "split_path": "structure_split.json",
+  "split_sha256": "df3400f6d75c4d9810b2d80900e0c26495b344d865377f362dc3751cbbe50e0d",
+  "cache_dir": "results/attachment1-structure/data-cache",
+  "cache_manifest_sha256": "c4c7bccb247e48a6851d5bb168ce29c5cae12ff3b538532f8c4f59080d60362e",
+  "input": {"channels": 5, "scale": 255, "patch": 128, "core": 64, "halo": 32, "patches_per_tile": 2, "points_per_patch": 256, "supervised_points": 152576, "sampling_seed": 20261128, "padding": "reflect inside each tile; never read neighbors", "normalization": "divide all 5 unnamed optical/SAR DN channels by 255; no fitted normalization", "mask": "original finite+explicit NoData+footprint rule, ignore implicit RGBA alpha", "original_spectral_or_label_semantics": "unverified; do not infer NIR, dB, permanent water or newly inundated truth"},
+  "training": {"epochs": 8, "batch_size": 16, "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "threads": 4, "loss": "BCEWithLogitsLoss", "class_weight": null, "augmentation": false, "drop_last": false, "checkpoint": "final_epoch", "shuffle_seed": "model_seed+epoch", "paired_unet_backend_init": true, "batch_norm": false, "dropout": false, "scheduler": null, "additional_supervised_labels": false, "neural_seeds": [20261128, 20261129]},
+  "models": {
+    "lgb_small": {"family": "tree", "seeds": [20261128], "n_estimators": 100, "num_leaves": 15, "learning_rate": 0.05, "min_child_samples": 100, "class_weight": null},
+    "lgb_large": {"family": "tree", "seeds": [20261128], "n_estimators": 100, "num_leaves": 63, "learning_rate": 0.05, "min_child_samples": 100, "class_weight": null},
+    "pixel_mlp_small": {"family": "neural", "seeds": [20261128, 20261129], "hidden_channels": [52, 52], "kernel_size": 1, "parameters": 3121, "receptive_field": 1},
+    "pixel_mlp_wide": {"family": "neural", "seeds": [20261128, 20261129], "hidden_channels": [176, 176], "kernel_size": 1, "parameters": 32385, "receptive_field": 1},
+    "local_cnn": {"family": "neural", "seeds": [20261128, 20261129], "hidden_channels": [16, 16], "kernel_size": 3, "parameters": 3073, "receptive_field": 5},
+    "unet_early": {"family": "neural", "seeds": [20261128, 20261129], "channels": [8, 16, 32], "upsampling": "bilinear", "parameters": 29905, "maximum_receptive_field": 52},
+    "unet_splitstem": {"family": "neural", "seeds": [20261128, 20261129], "channels": [8, 16, 32], "stem": "optical 4->4->4 and SAR 1->4->4, concatenate 8; remaining encoder/decoder identical to unet_early", "upsampling": "bilinear", "parameters": 29437, "maximum_receptive_field": 52}
+  },
+  "thresholds": [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95],
+  "operating_points": ["fixed_0.5", "f1", "area_mae"],
+  "evaluation": {"calibration_role": "internal_calibration", "benchmark_role": "seen_outer_benchmark", "no_original_test": true, "expected_role_counts": {"fit": 298, "internal_calibration": 98, "internal_buffer": 175, "seen_outer_benchmark": 146, "excluded_original_test": 177, "excluded_original_buffer": 106}, "global_threshold_only": true, "threshold_tie_break": "lowest", "f1_objective": "area weighted F1 on internal calibration only", "area_mae_objective": "mean per-tile absolute positive area error on internal calibration only", "groups": ["all", "east", "west"], "metrics": ["area_f1", "area_iou", "precision", "recall", "fpr", "fp_km2", "fn_km2", "signed_bias_km2", "tile_mae_km2"], "all_valid_pixels": true, "score_storage": "float32 score arrays, NaN outside the fixed common valid domain", "inference": "16 disjoint 64x64 cores per 256 tile; each neural input 128x128 with halo32, exact crop/stitch, no overlap averaging"},
+  "predeclared_comparisons": [
+    {"candidate": "lgb_large", "reference": "lgb_small", "variable": "num_leaves only, 15 to 63"},
+    {"candidate": "pixel_mlp_wide", "reference": "pixel_mlp_small", "variable": "pixel MLP width/capacity"},
+    {"candidate": "local_cnn", "reference": "pixel_mlp_small", "variable": "spatial 5x5 receptive field at approximately matched parameter budget; width also differs"},
+    {"candidate": "unet_early", "reference": "pixel_mlp_wide", "variable": "multiscale spatial architecture at approximately matched parameter budget; not a single-layer causal intervention"},
+    {"candidate": "unet_splitstem", "reference": "unet_early", "variable": "modality-separated stem connections; shared backend initialization, 1.565% fewer parameters"},
+    {"candidate": "unet_early", "reference": "lgb_small", "variable": "architecture/learning method as a package, not one component"}
+  ],
+  "uncertainty": {"bootstrap_replicates": 2000, "seed": 20261128, "block_source": "existing 0.1-degree spatial block ids", "paired": true, "neural_summary": "mean of per-seed metrics plus both raw seed results; never choose best seed", "bootstrap_statistic": "paired block resampling shared across candidates and seeds, then mean the per-seed metrics; deterministic trees have one actual fit, not two independent repeats", "limits": "Only conditional spatial uncertainty and two initialization/order realizations. Not event transfer or a definitive architecture ranking; unadjusted multiple comparisons."},
+  "interpretation": {"primary_op": "f1", "priority": "report west and all together; area MAE and recall guard against apparent improvements by predicting almost all background", "recommendation": "Exploratory directions for a future independently frozen evaluation, no automatic winner promotion from seen_outer_benchmark", "data_budget": "Every method uses exactly the same 152576 unique supervised pixels; neural models repeat them for 8 epochs. Unlabeled local context is the structural variable.", "compute_budget": "Equal neural epochs/optimizer, not equal wall time or individually optimized hyperparameters. Underconvergence is a limitation, not proof that a model family cannot work.", "forbidden": ["load any original-test raster", "select thresholds or epochs using seen_outer_benchmark", "change protocol after observing scores", "overwrite original experimental artifacts", "claim independent real-world flood-label semantics"]}
+}

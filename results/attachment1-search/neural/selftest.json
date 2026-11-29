@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "learning": [
+    {
+      "architecture": "pixel_mlp_wide",
+      "initial_bce": 0.6870409250259399,
+      "final_bce": 0.11847430467605591,
+      "accuracy": 1.0,
+      "steps": 11,
+      "seconds": 0.05275857999367872,
+      "resume_exact": true
+    },
+    {
+      "architecture": "local_cnn",
+      "initial_bce": 0.6944832801818848,
+      "final_bce": 0.11918729543685913,
+      "accuracy": 1.0,
+      "steps": 20,
+      "seconds": 0.19664234299852978,
+      "resume_exact": true
+    },
+    {
+      "architecture": "unet_early",
+      "initial_bce": 0.6984625458717346,
+      "final_bce": 0.10724835842847824,
+      "accuracy": 1.0,
+      "steps": 20,
+      "seconds": 0.5370891670027049,
+      "resume_exact": true
+    }
+  ],
+  "loss_equivalence": true,
+  "sparse_gradients": true,
+  "spatial_whole_vs_tiled_max_error": {
+    "local_cnn": 0.0,
+    "unet_early": 5.960464477539063e-08
+  },
+  "index_counterexample_detected": true,
+  "script_hashes": {
+    "search_neural_models.py": "ef24ad54b49e339c636501e3e6926ef24686239207d9666e3702b23f888b1b20",
+    "run_search_neural.py": "6352e5d0381e66a72411706ed266fabdb6b7f117e7caf9c835e45264942d2cfb",
+    "structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+  }
+}

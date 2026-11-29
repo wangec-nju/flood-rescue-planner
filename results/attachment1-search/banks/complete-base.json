@@ -1,0 +1,2370 @@
+{
+  "status": "sealed",
+  "scope": "complete_base_bank",
+  "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "expected_candidate_ids": [
+    "tree-l15-raw-pooled-n1@100",
+    "tree-l15-raw-pooled-n1@400",
+    "tree-l15-raw-pooled-n1@1600",
+    "tree-l15-raw-pooled-n2@100",
+    "tree-l15-raw-pooled-n2@400",
+    "tree-l15-raw-pooled-n2@1600",
+    "tree-l15-raw-experts-n1@100",
+    "tree-l15-raw-experts-n1@400",
+    "tree-l15-raw-experts-n1@1600",
+    "tree-l15-raw-experts-n2@100",
+    "tree-l15-raw-experts-n2@400",
+    "tree-l15-raw-experts-n2@1600",
+    "tree-l15-local-pooled-n1@100",
+    "tree-l15-local-pooled-n1@400",
+    "tree-l15-local-pooled-n1@1600",
+    "tree-l15-local-pooled-n2@100",
+    "tree-l15-local-pooled-n2@400",
+    "tree-l15-local-pooled-n2@1600",
+    "tree-l15-local-experts-n1@100",
+    "tree-l15-local-experts-n1@400",
+    "tree-l15-local-experts-n1@1600",
+    "tree-l15-local-experts-n2@100",
+    "tree-l15-local-experts-n2@400",
+    "tree-l15-local-experts-n2@1600",
+    "tree-l15-multiscale-pooled-n1@100",
+    "tree-l15-multiscale-pooled-n1@400",
+    "tree-l15-multiscale-pooled-n1@1600",
+    "tree-l15-multiscale-pooled-n2@100",
+    "tree-l15-multiscale-pooled-n2@400",
+    "tree-l15-multiscale-pooled-n2@1600",
+    "tree-l15-multiscale-experts-n1@100",
+    "tree-l15-multiscale-experts-n1@400",
+    "tree-l15-multiscale-experts-n1@1600",
+    "tree-l15-multiscale-experts-n2@100",
+    "tree-l15-multiscale-experts-n2@400",
+    "tree-l15-multiscale-experts-n2@1600",
+    "tree-l63-raw-pooled-n1@100",
+    "tree-l63-raw-pooled-n1@400",
+    "tree-l63-raw-pooled-n1@1600",
+    "tree-l63-raw-pooled-n2@100",
+    "tree-l63-raw-pooled-n2@400",
+    "tree-l63-raw-pooled-n2@1600",
+    "tree-l63-raw-experts-n1@100",
+    "tree-l63-raw-experts-n1@400",
+    "tree-l63-raw-experts-n1@1600",
+    "tree-l63-raw-experts-n2@100",
+    "tree-l63-raw-experts-n2@400",
+    "tree-l63-raw-experts-n2@1600",
+    "tree-l63-local-pooled-n1@100",
+    "tree-l63-local-pooled-n1@400",
+    "tree-l63-local-pooled-n1@1600",
+    "tree-l63-local-pooled-n2@100",
+    "tree-l63-local-pooled-n2@400",
+    "tree-l63-local-pooled-n2@1600",
+    "tree-l63-local-experts-n1@100",
+    "tree-l63-local-experts-n1@400",
+    "tree-l63-local-experts-n1@1600",
+    "tree-l63-local-experts-n2@100",
+    "tree-l63-local-experts-n2@400",
+    "tree-l63-local-experts-n2@1600",
+    "tree-l63-multiscale-pooled-n1@100",
+    "tree-l63-multiscale-pooled-n1@400",
+    "tree-l63-multiscale-pooled-n1@1600",
+    "tree-l63-multiscale-pooled-n2@100",
+    "tree-l63-multiscale-pooled-n2@400",
+    "tree-l63-multiscale-pooled-n2@1600",
+    "tree-l63-multiscale-experts-n1@100",
+    "tree-l63-multiscale-experts-n1@400",
+    "tree-l63-multiscale-experts-n1@1600",
+    "tree-l63-multiscale-experts-n2@100",
+    "tree-l63-multiscale-experts-n2@400",
+    "tree-l63-multiscale-experts-n2@1600",
+    "tree-l255-raw-pooled-n1@100",
+    "tree-l255-raw-pooled-n1@400",
+    "tree-l255-raw-pooled-n1@1600",
+    "tree-l255-raw-pooled-n2@100",
+    "tree-l255-raw-pooled-n2@400",
+    "tree-l255-raw-pooled-n2@1600",
+    "tree-l255-raw-experts-n1@100",
+    "tree-l255-raw-experts-n1@400",
+    "tree-l255-raw-experts-n1@1600",
+    "tree-l255-raw-experts-n2@100",
+    "tree-l255-raw-experts-n2@400",
+    "tree-l255-raw-experts-n2@1600",
+    "tree-l255-local-pooled-n1@100",
+    "tree-l255-local-pooled-n1@400",
+    "tree-l255-local-pooled-n1@1600",
+    "tree-l255-local-pooled-n2@100",
+    "tree-l255-local-pooled-n2@400",
+    "tree-l255-local-pooled-n2@1600",
+    "tree-l255-local-experts-n1@100",
+    "tree-l255-local-experts-n1@400",
+    "tree-l255-local-experts-n1@1600",
+    "tree-l255-local-experts-n2@100",
+    "tree-l255-local-experts-n2@400",
+    "tree-l255-local-experts-n2@1600",
+    "tree-l255-multiscale-pooled-n1@100",
+    "tree-l255-multiscale-pooled-n1@400",
+    "tree-l255-multiscale-pooled-n1@1600",
+    "tree-l255-multiscale-pooled-n2@100",
+    "tree-l255-multiscale-pooled-n2@400",
+    "tree-l255-multiscale-pooled-n2@1600",
+    "tree-l255-multiscale-experts-n1@100",
+    "tree-l255-multiscale-experts-n1@400",
+    "tree-l255-multiscale-experts-n1@1600",
+    "tree-l255-multiscale-experts-n2@100",
+    "tree-l255-multiscale-experts-n2@400",
+    "tree-l255-multiscale-experts-n2@1600",
+    "nn-pixel_mlp_wide-cosine@8",
+    "nn-pixel_mlp_wide-cosine@32",
+    "nn-pixel_mlp_wide-cosine@64",
+    "nn-pixel_mlp_wide-fast@8",
+    "nn-pixel_mlp_wide-fast@32",
+    "nn-pixel_mlp_wide-fast@64",
+    "nn-pixel_mlp_wide-focal@8",
+    "nn-pixel_mlp_wide-focal@32",
+    "nn-pixel_mlp_wide-focal@64",
+    "nn-pixel_mlp_wide-negative@8",
+    "nn-pixel_mlp_wide-negative@32",
+    "nn-pixel_mlp_wide-negative@64",
+    "nn-pixel_mlp_wide-constant@8",
+    "nn-pixel_mlp_wide-constant@32",
+    "nn-pixel_mlp_wide-constant@64",
+    "nn-local_cnn-cosine@8",
+    "nn-local_cnn-cosine@32",
+    "nn-local_cnn-cosine@64",
+    "nn-local_cnn-fast@8",
+    "nn-local_cnn-fast@32",
+    "nn-local_cnn-fast@64",
+    "nn-local_cnn-focal@8",
+    "nn-local_cnn-focal@32",
+    "nn-local_cnn-focal@64",
+    "nn-local_cnn-negative@8",
+    "nn-local_cnn-negative@32",
+    "nn-local_cnn-negative@64",
+    "nn-local_cnn-constant@8",
+    "nn-local_cnn-constant@32",
+    "nn-local_cnn-constant@64",
+    "nn-unet_early-cosine@8",
+    "nn-unet_early-cosine@32",
+    "nn-unet_early-cosine@64",
+    "nn-unet_early-fast@8",
+    "nn-unet_early-fast@32",
+    "nn-unet_early-fast@64",
+    "nn-unet_early-focal@8",
+    "nn-unet_early-focal@32",
+    "nn-unet_early-focal@64",
+    "nn-unet_early-negative@8",
+    "nn-unet_early-negative@32",
+    "nn-unet_early-negative@64",
+    "nn-unet_early-constant@8",
+    "nn-unet_early-constant@32",
+    "nn-unet_early-constant@64"
+  ],
+  "scores": {
+    "tree-l15-raw-pooled-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-pooled-n1/sample_probs-100.npy",
+      "sha256": "ca482cb04d2d1da33f91069b332924e51d5b59edb1084cb2e80516db0969e904",
+      "complexity": 1500,
+      "family": "tree",
+      "config_id": "tree-l15-raw-pooled-n1",
+      "checkpoint": 100
+    },
+    "tree-l15-raw-pooled-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-pooled-n1/sample_probs-400.npy",
+      "sha256": "8b196b5c6935a37c1772741b5ef9a58b7c806a6bb56044d7b43ca7eb64e6d30f",
+      "complexity": 6000,
+      "family": "tree",
+      "config_id": "tree-l15-raw-pooled-n1",
+      "checkpoint": 400
+    },
+    "tree-l15-raw-pooled-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-pooled-n1/sample_probs-1600.npy",
+      "sha256": "a24bc43f7dc749a1d9ff5db39b50c522977bf07294f3f05fd16f69774d034653",
+      "complexity": 24000,
+      "family": "tree",
+      "config_id": "tree-l15-raw-pooled-n1",
+      "checkpoint": 1600
+    },
+    "tree-l15-raw-pooled-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-pooled-n2/sample_probs-100.npy",
+      "sha256": "8b1eee7b45370991186b3501f27e4be3cec56888cae1a69e7acad27b6a4d52fc",
+      "complexity": 1500,
+      "family": "tree",
+      "config_id": "tree-l15-raw-pooled-n2",
+      "checkpoint": 100
+    },
+    "tree-l15-raw-pooled-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-pooled-n2/sample_probs-400.npy",
+      "sha256": "90712227f3f8f873f10794731ebc6a474e58e10e682a5de4ea49d242334ad8b4",
+      "complexity": 6000,
+      "family": "tree",
+      "config_id": "tree-l15-raw-pooled-n2",
+      "checkpoint": 400
+    },
+    "tree-l15-raw-pooled-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-pooled-n2/sample_probs-1600.npy",
+      "sha256": "4e38d543b1faa4fe2f76482241532a67bde343267cb7d0d749c71fac593e4964",
+      "complexity": 24000,
+      "family": "tree",
+      "config_id": "tree-l15-raw-pooled-n2",
+      "checkpoint": 1600
+    },
+    "tree-l15-raw-experts-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-experts-n1/sample_probs-100.npy",
+      "sha256": "09d4a0397890aa4c9ec8c4d9269ff9c5904dae296a26bd6aad8b0fcde132a40f",
+      "complexity": 3000,
+      "family": "tree",
+      "config_id": "tree-l15-raw-experts-n1",
+      "checkpoint": 100
+    },
+    "tree-l15-raw-experts-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-experts-n1/sample_probs-400.npy",
+      "sha256": "363b2167e101633e10f0bc58abf568fa15155403c98bac92686d8d0669f6344a",
+      "complexity": 12000,
+      "family": "tree",
+      "config_id": "tree-l15-raw-experts-n1",
+      "checkpoint": 400
+    },
+    "tree-l15-raw-experts-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-experts-n1/sample_probs-1600.npy",
+      "sha256": "45f92cf8f1a280d9e15a5cf05be8e1fa6acdc864c330816dfcaf3041e424f68f",
+      "complexity": 48000,
+      "family": "tree",
+      "config_id": "tree-l15-raw-experts-n1",
+      "checkpoint": 1600
+    },
+    "tree-l15-raw-experts-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-experts-n2/sample_probs-100.npy",
+      "sha256": "783e1d1f22d8b3f81e1d8529225875d8f66957358292a86bd40921e66d53a946",
+      "complexity": 3000,
+      "family": "tree",
+      "config_id": "tree-l15-raw-experts-n2",
+      "checkpoint": 100
+    },
+    "tree-l15-raw-experts-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-experts-n2/sample_probs-400.npy",
+      "sha256": "d521705f116a176d051d19377ae9708cc3ff00fde0971187527104890a94d3d1",
+      "complexity": 12000,
+      "family": "tree",
+      "config_id": "tree-l15-raw-experts-n2",
+      "checkpoint": 400
+    },
+    "tree-l15-raw-experts-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-raw-experts-n2/sample_probs-1600.npy",
+      "sha256": "d06fb4390750ca37f1994bfde6acb7e3c546da2b0088a0ca03dca7b60fe4802c",
+      "complexity": 48000,
+      "family": "tree",
+      "config_id": "tree-l15-raw-experts-n2",
+      "checkpoint": 1600
+    },
+    "tree-l15-local-pooled-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l15-local-pooled-n1/sample_probs-100.npy",
+      "sha256": "961a6d386f220fe64e98264044657d48daed8c818159bbc163ec9a27264e1541",
+      "complexity": 1500,
+      "family": "tree",
+      "config_id": "tree-l15-local-pooled-n1",
+      "checkpoint": 100
+    },
+    "tree-l15-local-pooled-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l15-local-pooled-n1/sample_probs-400.npy",
+      "sha256": "bc09ed13ebb5ef26dbf646e7ee2b12ebde56c01c626b0528ac71cc9ef68f90f9",
+      "complexity": 6000,
+      "family": "tree",
+      "config_id": "tree-l15-local-pooled-n1",
+      "checkpoint": 400
+    },
+    "tree-l15-local-pooled-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-local-pooled-n1/sample_probs-1600.npy",
+      "sha256": "897a118ae55d2950b46c61d796a2e9e05c4872bd930e14842a07a0d00f60fd90",
+      "complexity": 24000,
+      "family": "tree",
+      "config_id": "tree-l15-local-pooled-n1",
+      "checkpoint": 1600
+    },
+    "tree-l15-local-pooled-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l15-local-pooled-n2/sample_probs-100.npy",
+      "sha256": "81f4f1e241c9c2608daa6ed6dd8ed6651fe64584193cd6c803b88ab85850746d",
+      "complexity": 1500,
+      "family": "tree",
+      "config_id": "tree-l15-local-pooled-n2",
+      "checkpoint": 100
+    },
+    "tree-l15-local-pooled-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l15-local-pooled-n2/sample_probs-400.npy",
+      "sha256": "30becba038cb68191e697c72731f0676e503d87f1a78c5860a2e51ddeafa2a34",
+      "complexity": 6000,
+      "family": "tree",
+      "config_id": "tree-l15-local-pooled-n2",
+      "checkpoint": 400
+    },
+    "tree-l15-local-pooled-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-local-pooled-n2/sample_probs-1600.npy",
+      "sha256": "e772bd1581922b28d723d1e8cd59a34a4a1b67804e9e17c25a4f6be38acbafca",
+      "complexity": 24000,
+      "family": "tree",
+      "config_id": "tree-l15-local-pooled-n2",
+      "checkpoint": 1600
+    },
+    "tree-l15-local-experts-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l15-local-experts-n1/sample_probs-100.npy",
+      "sha256": "b312cbaa6eafaf5f07c60cfc5748c65b1c275258a06cc2686c257e929474dd25",
+      "complexity": 3000,
+      "family": "tree",
+      "config_id": "tree-l15-local-experts-n1",
+      "checkpoint": 100
+    },
+    "tree-l15-local-experts-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l15-local-experts-n1/sample_probs-400.npy",
+      "sha256": "41e309849c3e54048456337a0dca70b68223adf37d39d7e7b986ee71fea3e0e9",
+      "complexity": 12000,
+      "family": "tree",
+      "config_id": "tree-l15-local-experts-n1",
+      "checkpoint": 400
+    },
+    "tree-l15-local-experts-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-local-experts-n1/sample_probs-1600.npy",
+      "sha256": "b17b4d960a8183ca610545ea7b60e29c76b4ac264afe69ee7d0f1510116cd649",
+      "complexity": 48000,
+      "family": "tree",
+      "config_id": "tree-l15-local-experts-n1",
+      "checkpoint": 1600
+    },
+    "tree-l15-local-experts-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l15-local-experts-n2/sample_probs-100.npy",
+      "sha256": "8f7e86570379c0d155e0dd3856f7b7539e828025dd724f161edbd32c1069961b",
+      "complexity": 3000,
+      "family": "tree",
+      "config_id": "tree-l15-local-experts-n2",
+      "checkpoint": 100
+    },
+    "tree-l15-local-experts-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l15-local-experts-n2/sample_probs-400.npy",
+      "sha256": "9a9b28b9ac939556bbcc88a40e80d01a5a216bd5896a6d1b7562c4d17ad6e329",
+      "complexity": 12000,
+      "family": "tree",
+      "config_id": "tree-l15-local-experts-n2",
+      "checkpoint": 400
+    },
+    "tree-l15-local-experts-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-local-experts-n2/sample_probs-1600.npy",
+      "sha256": "5f9c25e257dd0c7abe055fdeccd7683de568bcb0ea9843611e4664e8148b2794",
+      "complexity": 48000,
+      "family": "tree",
+      "config_id": "tree-l15-local-experts-n2",
+      "checkpoint": 1600
+    },
+    "tree-l15-multiscale-pooled-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-pooled-n1/sample_probs-100.npy",
+      "sha256": "fcad30995f3f9fba32990312dc3224739948d37dba7f5202fd532c1c1acd48a1",
+      "complexity": 1500,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-pooled-n1",
+      "checkpoint": 100
+    },
+    "tree-l15-multiscale-pooled-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-pooled-n1/sample_probs-400.npy",
+      "sha256": "4931c1717367fcb31064854c5e66fb998b09b4c6d96150f7e5eee0ebc9422fb7",
+      "complexity": 6000,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-pooled-n1",
+      "checkpoint": 400
+    },
+    "tree-l15-multiscale-pooled-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-pooled-n1/sample_probs-1600.npy",
+      "sha256": "a50b7f57dab24548faae38123ef9d0d57dbc0d1915f057ad38794967a5d7fe80",
+      "complexity": 24000,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-pooled-n1",
+      "checkpoint": 1600
+    },
+    "tree-l15-multiscale-pooled-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-pooled-n2/sample_probs-100.npy",
+      "sha256": "1776654b21ed4fd5da69f760bb34496edf277139d90577018f85637723df7f7d",
+      "complexity": 1500,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-pooled-n2",
+      "checkpoint": 100
+    },
+    "tree-l15-multiscale-pooled-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-pooled-n2/sample_probs-400.npy",
+      "sha256": "2593ba9cfe6a30e3fcc625df1b498e30c2253bf9b0d018e0d7f8974d9b57f308",
+      "complexity": 6000,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-pooled-n2",
+      "checkpoint": 400
+    },
+    "tree-l15-multiscale-pooled-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-pooled-n2/sample_probs-1600.npy",
+      "sha256": "1c1e61aae5e2b2232d967082fea9a819dbebb43ece23a7c16fdc8c6ae6a53183",
+      "complexity": 24000,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-pooled-n2",
+      "checkpoint": 1600
+    },
+    "tree-l15-multiscale-experts-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-experts-n1/sample_probs-100.npy",
+      "sha256": "0f5a02ff723e2f84ba174578f68917933ff1a734a6e5012e3c1c67a19e055e15",
+      "complexity": 3000,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-experts-n1",
+      "checkpoint": 100
+    },
+    "tree-l15-multiscale-experts-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-experts-n1/sample_probs-400.npy",
+      "sha256": "3ac37e11f4e9d5b1650df3c852f37b9f7da7faeece438dd0e09ebc3b04840489",
+      "complexity": 12000,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-experts-n1",
+      "checkpoint": 400
+    },
+    "tree-l15-multiscale-experts-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-experts-n1/sample_probs-1600.npy",
+      "sha256": "243599a556364707b774cb5c19ad7c38c6ea5bbf1a3d80473203062d4f47be4e",
+      "complexity": 48000,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-experts-n1",
+      "checkpoint": 1600
+    },
+    "tree-l15-multiscale-experts-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-experts-n2/sample_probs-100.npy",
+      "sha256": "669d22423d34e1f99332e035684ab8802fe0a4706396581f89defa6af47231d6",
+      "complexity": 3000,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-experts-n2",
+      "checkpoint": 100
+    },
+    "tree-l15-multiscale-experts-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-experts-n2/sample_probs-400.npy",
+      "sha256": "d973d2a0e7c72dafb914cff9002e73a15effe2cbde260b47d8e27091aeb447de",
+      "complexity": 12000,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-experts-n2",
+      "checkpoint": 400
+    },
+    "tree-l15-multiscale-experts-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l15-multiscale-experts-n2/sample_probs-1600.npy",
+      "sha256": "ce9a3eb70dc7a5c074a080febf3a0cca462f9bc183aed885eb1816300664b1fa",
+      "complexity": 48000,
+      "family": "tree",
+      "config_id": "tree-l15-multiscale-experts-n2",
+      "checkpoint": 1600
+    },
+    "tree-l63-raw-pooled-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-pooled-n1/sample_probs-100.npy",
+      "sha256": "6a2f278f6c309760533a5f1687b79c8b889079c56d478ac322fa31a533cad468",
+      "complexity": 6300,
+      "family": "tree",
+      "config_id": "tree-l63-raw-pooled-n1",
+      "checkpoint": 100
+    },
+    "tree-l63-raw-pooled-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-pooled-n1/sample_probs-400.npy",
+      "sha256": "fb3ff47b91fb118e20fbf57fe4d4cc050b3e1d7d42e50d068737cdbe02a0ad1d",
+      "complexity": 25200,
+      "family": "tree",
+      "config_id": "tree-l63-raw-pooled-n1",
+      "checkpoint": 400
+    },
+    "tree-l63-raw-pooled-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-pooled-n1/sample_probs-1600.npy",
+      "sha256": "5df829e1b935a05222788c2dfe8401105eea5b7546e03a4f9620e84f32527fac",
+      "complexity": 100800,
+      "family": "tree",
+      "config_id": "tree-l63-raw-pooled-n1",
+      "checkpoint": 1600
+    },
+    "tree-l63-raw-pooled-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-pooled-n2/sample_probs-100.npy",
+      "sha256": "dea648ff60cc514ab1c75b9ca004945070b10dff6e9d6cf9b99f3c5d5aa103d6",
+      "complexity": 6300,
+      "family": "tree",
+      "config_id": "tree-l63-raw-pooled-n2",
+      "checkpoint": 100
+    },
+    "tree-l63-raw-pooled-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-pooled-n2/sample_probs-400.npy",
+      "sha256": "f13ec49a8dcdc0f938649e9db2201f487204815e8fd42f8b40f7d42e6bd7f94f",
+      "complexity": 25200,
+      "family": "tree",
+      "config_id": "tree-l63-raw-pooled-n2",
+      "checkpoint": 400
+    },
+    "tree-l63-raw-pooled-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-pooled-n2/sample_probs-1600.npy",
+      "sha256": "aa4fee3195845662355ef747cc261b2e5158059ceccd7ce9fd5149e4787dc845",
+      "complexity": 100800,
+      "family": "tree",
+      "config_id": "tree-l63-raw-pooled-n2",
+      "checkpoint": 1600
+    },
+    "tree-l63-raw-experts-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-experts-n1/sample_probs-100.npy",
+      "sha256": "df130fbee3d8bdcd98c4aaba7dd96fa664061ce5864e9b702afcbcb40dc916fb",
+      "complexity": 12600,
+      "family": "tree",
+      "config_id": "tree-l63-raw-experts-n1",
+      "checkpoint": 100
+    },
+    "tree-l63-raw-experts-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-experts-n1/sample_probs-400.npy",
+      "sha256": "5f03ef073d5c884f03163a8855035c972830cf2ffbc66d9d838d018c0a85a007",
+      "complexity": 50400,
+      "family": "tree",
+      "config_id": "tree-l63-raw-experts-n1",
+      "checkpoint": 400
+    },
+    "tree-l63-raw-experts-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-experts-n1/sample_probs-1600.npy",
+      "sha256": "283cb286cb9db23b33d0ea3fb2f4b52a76db4a70be26bdef2d3a183d89f4e852",
+      "complexity": 201600,
+      "family": "tree",
+      "config_id": "tree-l63-raw-experts-n1",
+      "checkpoint": 1600
+    },
+    "tree-l63-raw-experts-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-experts-n2/sample_probs-100.npy",
+      "sha256": "1f2370517cab9af796bbbbd634e2cd083de6f9e5e1d09e7600af48b00fb81759",
+      "complexity": 12600,
+      "family": "tree",
+      "config_id": "tree-l63-raw-experts-n2",
+      "checkpoint": 100
+    },
+    "tree-l63-raw-experts-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-experts-n2/sample_probs-400.npy",
+      "sha256": "7092b76683175aaab3d413df92202fdfbdd04981d8101c75a4d958be13de23a3",
+      "complexity": 50400,
+      "family": "tree",
+      "config_id": "tree-l63-raw-experts-n2",
+      "checkpoint": 400
+    },
+    "tree-l63-raw-experts-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-raw-experts-n2/sample_probs-1600.npy",
+      "sha256": "67460938f5989712c879ac5ed105b513d2a39fff2baf1b0e20b873dded8e62db",
+      "complexity": 201600,
+      "family": "tree",
+      "config_id": "tree-l63-raw-experts-n2",
+      "checkpoint": 1600
+    },
+    "tree-l63-local-pooled-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l63-local-pooled-n1/sample_probs-100.npy",
+      "sha256": "00e6807b4a02f696fe54d6e3337266afaf28449cdf82e32a4bbc9b3497cc4675",
+      "complexity": 6300,
+      "family": "tree",
+      "config_id": "tree-l63-local-pooled-n1",
+      "checkpoint": 100
+    },
+    "tree-l63-local-pooled-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l63-local-pooled-n1/sample_probs-400.npy",
+      "sha256": "86f16ef226029996ef2845a42bdfd908329893657c087667bc5c918cf8b5dea3",
+      "complexity": 25200,
+      "family": "tree",
+      "config_id": "tree-l63-local-pooled-n1",
+      "checkpoint": 400
+    },
+    "tree-l63-local-pooled-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-local-pooled-n1/sample_probs-1600.npy",
+      "sha256": "198e024b122c8074ff8ee51d8eed359a7b9f1ad52877b61d007bf5378a27716a",
+      "complexity": 100800,
+      "family": "tree",
+      "config_id": "tree-l63-local-pooled-n1",
+      "checkpoint": 1600
+    },
+    "tree-l63-local-pooled-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l63-local-pooled-n2/sample_probs-100.npy",
+      "sha256": "a1562fa8bdc0532f65d8822c73973150ee4ef688479627b02940fb4b49c0ac7f",
+      "complexity": 6300,
+      "family": "tree",
+      "config_id": "tree-l63-local-pooled-n2",
+      "checkpoint": 100
+    },
+    "tree-l63-local-pooled-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l63-local-pooled-n2/sample_probs-400.npy",
+      "sha256": "c9ebe20e1583cfe2761ff9950375c0c6cd64a95e6f4a16efd9526a5bfb51ab95",
+      "complexity": 25200,
+      "family": "tree",
+      "config_id": "tree-l63-local-pooled-n2",
+      "checkpoint": 400
+    },
+    "tree-l63-local-pooled-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-local-pooled-n2/sample_probs-1600.npy",
+      "sha256": "e3b69e393e49d8534007079afadb9a97d4a85ec82e990d946e26c37018884311",
+      "complexity": 100800,
+      "family": "tree",
+      "config_id": "tree-l63-local-pooled-n2",
+      "checkpoint": 1600
+    },
+    "tree-l63-local-experts-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l63-local-experts-n1/sample_probs-100.npy",
+      "sha256": "d435da1213cc695e70c05df0fb9714a4700e47e9151787fe22dc3779aa7e7b08",
+      "complexity": 12600,
+      "family": "tree",
+      "config_id": "tree-l63-local-experts-n1",
+      "checkpoint": 100
+    },
+    "tree-l63-local-experts-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l63-local-experts-n1/sample_probs-400.npy",
+      "sha256": "8a15c0db20d8b355a38bce240c69acf440c044a250e293637fa5d4d83516ddfa",
+      "complexity": 50400,
+      "family": "tree",
+      "config_id": "tree-l63-local-experts-n1",
+      "checkpoint": 400
+    },
+    "tree-l63-local-experts-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-local-experts-n1/sample_probs-1600.npy",
+      "sha256": "3b6b9c64611f997af9a3b8700090cc28474ac7ef2574215347c34416b227b2b3",
+      "complexity": 201600,
+      "family": "tree",
+      "config_id": "tree-l63-local-experts-n1",
+      "checkpoint": 1600
+    },
+    "tree-l63-local-experts-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l63-local-experts-n2/sample_probs-100.npy",
+      "sha256": "f044b805008da082972cd6a98792d35d73d6678b64cb015aad9bf3257d02a9f5",
+      "complexity": 12600,
+      "family": "tree",
+      "config_id": "tree-l63-local-experts-n2",
+      "checkpoint": 100
+    },
+    "tree-l63-local-experts-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l63-local-experts-n2/sample_probs-400.npy",
+      "sha256": "882f4387b250b5494c6de82dce3cb5335008e8ec944dd215bdb178fb3a991dee",
+      "complexity": 50400,
+      "family": "tree",
+      "config_id": "tree-l63-local-experts-n2",
+      "checkpoint": 400
+    },
+    "tree-l63-local-experts-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-local-experts-n2/sample_probs-1600.npy",
+      "sha256": "2a0919a3173e2c1ab2cd56fbab488b272adc1991e0203fb7662f92ef930d0cb2",
+      "complexity": 201600,
+      "family": "tree",
+      "config_id": "tree-l63-local-experts-n2",
+      "checkpoint": 1600
+    },
+    "tree-l63-multiscale-pooled-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-pooled-n1/sample_probs-100.npy",
+      "sha256": "02f0f3c5934e28e0e15d4c571993dd1d8c8c3281ba80f96f7ce595126addabee",
+      "complexity": 6300,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-pooled-n1",
+      "checkpoint": 100
+    },
+    "tree-l63-multiscale-pooled-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-pooled-n1/sample_probs-400.npy",
+      "sha256": "bd6833045292b8e43ab6f86feb84ecfb302496f65766c8eb067b3eb632913f48",
+      "complexity": 25200,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-pooled-n1",
+      "checkpoint": 400
+    },
+    "tree-l63-multiscale-pooled-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-pooled-n1/sample_probs-1600.npy",
+      "sha256": "854be20f166049ef89667cf75259eaa5ed8ebeb657cbbdb79660466ed9385a7a",
+      "complexity": 100800,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-pooled-n1",
+      "checkpoint": 1600
+    },
+    "tree-l63-multiscale-pooled-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-pooled-n2/sample_probs-100.npy",
+      "sha256": "7f7074971a487da0b23a4f14546182611135b3be656d8461cb6adfbebebe28eb",
+      "complexity": 6300,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-pooled-n2",
+      "checkpoint": 100
+    },
+    "tree-l63-multiscale-pooled-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-pooled-n2/sample_probs-400.npy",
+      "sha256": "008187b0480ac41672fcca94c37f2d7a07b102d28991f9097cd851bfa0f1b88f",
+      "complexity": 25200,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-pooled-n2",
+      "checkpoint": 400
+    },
+    "tree-l63-multiscale-pooled-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-pooled-n2/sample_probs-1600.npy",
+      "sha256": "b42d479c81c53646db5afd06672f1b14ef1ca6a9e6490c4c0b8b4e431a8444cd",
+      "complexity": 100800,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-pooled-n2",
+      "checkpoint": 1600
+    },
+    "tree-l63-multiscale-experts-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-experts-n1/sample_probs-100.npy",
+      "sha256": "2a4baaf0e814aeb2a82c0518979aff2330e238c73e84bc806ed25362fce1cf89",
+      "complexity": 12600,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-experts-n1",
+      "checkpoint": 100
+    },
+    "tree-l63-multiscale-experts-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-experts-n1/sample_probs-400.npy",
+      "sha256": "6f459e20d950106e4ecb09eaad405e880069a1a45e19565a0d6ab5e2977ea73f",
+      "complexity": 50400,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-experts-n1",
+      "checkpoint": 400
+    },
+    "tree-l63-multiscale-experts-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-experts-n1/sample_probs-1600.npy",
+      "sha256": "396e2f41720a1bf2a098f90df0b74cbbb1856ba661cae3b2812f1ced5a57d66b",
+      "complexity": 201600,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-experts-n1",
+      "checkpoint": 1600
+    },
+    "tree-l63-multiscale-experts-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-experts-n2/sample_probs-100.npy",
+      "sha256": "8e88292fde054a4cc11bc7c779e8111d87c99da83f51aed4ea436e6dbe2a80c4",
+      "complexity": 12600,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-experts-n2",
+      "checkpoint": 100
+    },
+    "tree-l63-multiscale-experts-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-experts-n2/sample_probs-400.npy",
+      "sha256": "3952ab648d8666c80e0d3624dc4f07569b7aa5e4a45fdf731b12da4b19fe608b",
+      "complexity": 50400,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-experts-n2",
+      "checkpoint": 400
+    },
+    "tree-l63-multiscale-experts-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l63-multiscale-experts-n2/sample_probs-1600.npy",
+      "sha256": "bb16fb103fa0cbc0fdaa4afd7b50000744cf604c36c657483656526cd72b5d96",
+      "complexity": 201600,
+      "family": "tree",
+      "config_id": "tree-l63-multiscale-experts-n2",
+      "checkpoint": 1600
+    },
+    "tree-l255-raw-pooled-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-pooled-n1/sample_probs-100.npy",
+      "sha256": "94d7e10cacdc61eb5f4d7c5459f73701dc8c02af48a7c7064053361e132a2f79",
+      "complexity": 25500,
+      "family": "tree",
+      "config_id": "tree-l255-raw-pooled-n1",
+      "checkpoint": 100
+    },
+    "tree-l255-raw-pooled-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-pooled-n1/sample_probs-400.npy",
+      "sha256": "c7f788b671345cccf8dc23abd27adc3132c691a886854bd53772ec043038b9f4",
+      "complexity": 102000,
+      "family": "tree",
+      "config_id": "tree-l255-raw-pooled-n1",
+      "checkpoint": 400
+    },
+    "tree-l255-raw-pooled-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-pooled-n1/sample_probs-1600.npy",
+      "sha256": "b42af94ad418393a085603a6762532b794ad747301504c0928e2a2e55dc7a0b3",
+      "complexity": 408000,
+      "family": "tree",
+      "config_id": "tree-l255-raw-pooled-n1",
+      "checkpoint": 1600
+    },
+    "tree-l255-raw-pooled-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-pooled-n2/sample_probs-100.npy",
+      "sha256": "5d38f96e6b56f2f05cb8874ec5b0da411ef57573862eacc100c86b56ebcc4ce2",
+      "complexity": 25500,
+      "family": "tree",
+      "config_id": "tree-l255-raw-pooled-n2",
+      "checkpoint": 100
+    },
+    "tree-l255-raw-pooled-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-pooled-n2/sample_probs-400.npy",
+      "sha256": "fe89042d9c9d9bfa366a7fe69aeea7a44fe8881f329b88a72505eb4e67661e57",
+      "complexity": 102000,
+      "family": "tree",
+      "config_id": "tree-l255-raw-pooled-n2",
+      "checkpoint": 400
+    },
+    "tree-l255-raw-pooled-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-pooled-n2/sample_probs-1600.npy",
+      "sha256": "fdd473f03bccfa4d0282fa09004d222a8d9a1b87965268c97d34b7a8b55b68d2",
+      "complexity": 408000,
+      "family": "tree",
+      "config_id": "tree-l255-raw-pooled-n2",
+      "checkpoint": 1600
+    },
+    "tree-l255-raw-experts-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-experts-n1/sample_probs-100.npy",
+      "sha256": "24c752fa6333c6646ec1243700d4f4528cda58a1d891e1dfeef130c21c7b55b7",
+      "complexity": 51000,
+      "family": "tree",
+      "config_id": "tree-l255-raw-experts-n1",
+      "checkpoint": 100
+    },
+    "tree-l255-raw-experts-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-experts-n1/sample_probs-400.npy",
+      "sha256": "b800264753c1582bde8bb7129c0b6b0b579a057993539c5bbdae8f5c2a584f18",
+      "complexity": 204000,
+      "family": "tree",
+      "config_id": "tree-l255-raw-experts-n1",
+      "checkpoint": 400
+    },
+    "tree-l255-raw-experts-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-experts-n1/sample_probs-1600.npy",
+      "sha256": "12e1bf9aee6f959ffb427598034e33ef75667ee659b6bbe5e41fd0e0c5c3c2d8",
+      "complexity": 816000,
+      "family": "tree",
+      "config_id": "tree-l255-raw-experts-n1",
+      "checkpoint": 1600
+    },
+    "tree-l255-raw-experts-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-experts-n2/sample_probs-100.npy",
+      "sha256": "fe9a4013490e57e5428f53fe05fafedd44fcf9b4c48a74a436747c8b01a4f9ec",
+      "complexity": 51000,
+      "family": "tree",
+      "config_id": "tree-l255-raw-experts-n2",
+      "checkpoint": 100
+    },
+    "tree-l255-raw-experts-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-experts-n2/sample_probs-400.npy",
+      "sha256": "bc9391b59679f050f9718f6760303a120bbd32326fafb2cde934f0e9e2d33c9b",
+      "complexity": 204000,
+      "family": "tree",
+      "config_id": "tree-l255-raw-experts-n2",
+      "checkpoint": 400
+    },
+    "tree-l255-raw-experts-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-raw-experts-n2/sample_probs-1600.npy",
+      "sha256": "37e342384e4e6e4e106a966c842ed713182f6287e8a757f777f70f03d7195eff",
+      "complexity": 816000,
+      "family": "tree",
+      "config_id": "tree-l255-raw-experts-n2",
+      "checkpoint": 1600
+    },
+    "tree-l255-local-pooled-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l255-local-pooled-n1/sample_probs-100.npy",
+      "sha256": "6b0b054c2727a20bedce1c2c9cf44cd4fbddcd3b81ae6d0abcbea856f8a864fd",
+      "complexity": 25500,
+      "family": "tree",
+      "config_id": "tree-l255-local-pooled-n1",
+      "checkpoint": 100
+    },
+    "tree-l255-local-pooled-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l255-local-pooled-n1/sample_probs-400.npy",
+      "sha256": "4915d3ee8a6992c0ac8a0702e962b73da82fcf249510937dbc149ed2b65106fa",
+      "complexity": 102000,
+      "family": "tree",
+      "config_id": "tree-l255-local-pooled-n1",
+      "checkpoint": 400
+    },
+    "tree-l255-local-pooled-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-local-pooled-n1/sample_probs-1600.npy",
+      "sha256": "28a50f23d22166591cd08c5d7ad8ec68c122ce61196e57aa65ecc6f6bd9051d3",
+      "complexity": 408000,
+      "family": "tree",
+      "config_id": "tree-l255-local-pooled-n1",
+      "checkpoint": 1600
+    },
+    "tree-l255-local-pooled-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l255-local-pooled-n2/sample_probs-100.npy",
+      "sha256": "e827f9b09d27c42f55f2c6e246671e867a80d2f8791036255f392e6e33268cee",
+      "complexity": 25500,
+      "family": "tree",
+      "config_id": "tree-l255-local-pooled-n2",
+      "checkpoint": 100
+    },
+    "tree-l255-local-pooled-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l255-local-pooled-n2/sample_probs-400.npy",
+      "sha256": "87ff181366a9f50ad24b6aeeb7e330159dfee534d979711ed535152f10e91b85",
+      "complexity": 102000,
+      "family": "tree",
+      "config_id": "tree-l255-local-pooled-n2",
+      "checkpoint": 400
+    },
+    "tree-l255-local-pooled-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-local-pooled-n2/sample_probs-1600.npy",
+      "sha256": "e6ea08251bfab782daf5a35749e4b52186b7018886d2f596a9747f2f15b44417",
+      "complexity": 408000,
+      "family": "tree",
+      "config_id": "tree-l255-local-pooled-n2",
+      "checkpoint": 1600
+    },
+    "tree-l255-local-experts-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l255-local-experts-n1/sample_probs-100.npy",
+      "sha256": "7e3dbe464946b4851577309c414fb8ac6ba5790911605dfebf5823222f227c68",
+      "complexity": 51000,
+      "family": "tree",
+      "config_id": "tree-l255-local-experts-n1",
+      "checkpoint": 100
+    },
+    "tree-l255-local-experts-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l255-local-experts-n1/sample_probs-400.npy",
+      "sha256": "04b67110028f23dae6febcaa48ac5e028a5b32046f8a675ef0f52c70994af353",
+      "complexity": 204000,
+      "family": "tree",
+      "config_id": "tree-l255-local-experts-n1",
+      "checkpoint": 400
+    },
+    "tree-l255-local-experts-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-local-experts-n1/sample_probs-1600.npy",
+      "sha256": "66311f33fae6ad21de33dacba79bb1b361cee99c13611e23c5df67453601b58b",
+      "complexity": 816000,
+      "family": "tree",
+      "config_id": "tree-l255-local-experts-n1",
+      "checkpoint": 1600
+    },
+    "tree-l255-local-experts-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l255-local-experts-n2/sample_probs-100.npy",
+      "sha256": "1d44750138ca4d64647e8f7cf421a7eaf4391dc0e7f836a2db1e24af25adf4fb",
+      "complexity": 51000,
+      "family": "tree",
+      "config_id": "tree-l255-local-experts-n2",
+      "checkpoint": 100
+    },
+    "tree-l255-local-experts-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l255-local-experts-n2/sample_probs-400.npy",
+      "sha256": "e2cdda6ff181734fe55186a78ba212cf36e8752f8f8e6df9ad49bc6fb3ea597a",
+      "complexity": 204000,
+      "family": "tree",
+      "config_id": "tree-l255-local-experts-n2",
+      "checkpoint": 400
+    },
+    "tree-l255-local-experts-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-local-experts-n2/sample_probs-1600.npy",
+      "sha256": "74f9295b0d0b5f93c862474110d7e4a1351bc4d09430d853d2de74acbd045a40",
+      "complexity": 816000,
+      "family": "tree",
+      "config_id": "tree-l255-local-experts-n2",
+      "checkpoint": 1600
+    },
+    "tree-l255-multiscale-pooled-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-pooled-n1/sample_probs-100.npy",
+      "sha256": "cc0e2f0b0a30e4bf6e26debf9f2495101b412a3a8ed4a2823f1a99ad7db0083e",
+      "complexity": 25500,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-pooled-n1",
+      "checkpoint": 100
+    },
+    "tree-l255-multiscale-pooled-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-pooled-n1/sample_probs-400.npy",
+      "sha256": "5b43417dfbc0cff9e40feb6906d9eeed7e7fc97010ddccc3e638012a2eb87f59",
+      "complexity": 102000,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-pooled-n1",
+      "checkpoint": 400
+    },
+    "tree-l255-multiscale-pooled-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-pooled-n1/sample_probs-1600.npy",
+      "sha256": "9581ecf903ecd7be85ec094ab410b1987fd6d0312741a73d519bdd145c44fd47",
+      "complexity": 408000,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-pooled-n1",
+      "checkpoint": 1600
+    },
+    "tree-l255-multiscale-pooled-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-pooled-n2/sample_probs-100.npy",
+      "sha256": "bb3de13a60458323dbe5d02fdeeb49c9b10980964ea0a5add0780553564dec20",
+      "complexity": 25500,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-pooled-n2",
+      "checkpoint": 100
+    },
+    "tree-l255-multiscale-pooled-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-pooled-n2/sample_probs-400.npy",
+      "sha256": "be03549939e8a13ec46bae1991be63bc11b1b71539be4d1c44262545a0a416f9",
+      "complexity": 102000,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-pooled-n2",
+      "checkpoint": 400
+    },
+    "tree-l255-multiscale-pooled-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-pooled-n2/sample_probs-1600.npy",
+      "sha256": "5a98d90528b2bfe16bf20264ed909bcf68c69702283107a5dc46617258550b2b",
+      "complexity": 408000,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-pooled-n2",
+      "checkpoint": 1600
+    },
+    "tree-l255-multiscale-experts-n1@100": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-experts-n1/sample_probs-100.npy",
+      "sha256": "64f006b27e94740c0886dfba24bb075eb0d91e5e0f09729acd72db73376dabea",
+      "complexity": 51000,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-experts-n1",
+      "checkpoint": 100
+    },
+    "tree-l255-multiscale-experts-n1@400": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-experts-n1/sample_probs-400.npy",
+      "sha256": "af7d57729769fb86f860db17db4117c6dfd35e08af64f8cdd13620d139a4c883",
+      "complexity": 204000,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-experts-n1",
+      "checkpoint": 400
+    },
+    "tree-l255-multiscale-experts-n1@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-experts-n1/sample_probs-1600.npy",
+      "sha256": "c37a38500b49539c4d9c85ccc9fd47db7d5ee0db53eb083515af470ca7b230d7",
+      "complexity": 816000,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-experts-n1",
+      "checkpoint": 1600
+    },
+    "tree-l255-multiscale-experts-n2@100": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/sample_probs-100.npy",
+      "sha256": "c64517a8238c9434b32329626d6ff1821386d78256f7339bb97830448b9b768e",
+      "complexity": 51000,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-experts-n2",
+      "checkpoint": 100
+    },
+    "tree-l255-multiscale-experts-n2@400": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/sample_probs-400.npy",
+      "sha256": "82fe117c876628a40c8b3121c438f61002fca0c70d9e861db99aedacff7bf098",
+      "complexity": 204000,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-experts-n2",
+      "checkpoint": 400
+    },
+    "tree-l255-multiscale-experts-n2@1600": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/sample_probs-1600.npy",
+      "sha256": "07dbf602e9166eedd5d891b7f1bb023b55587fa056544fa6cd72886c08a17242",
+      "complexity": 816000,
+      "family": "tree",
+      "config_id": "tree-l255-multiscale-experts-n2",
+      "checkpoint": 1600
+    },
+    "nn-pixel_mlp_wide-cosine@8": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-cosine@8.npy",
+      "sha256": "69ec702012f785167033131a45b3bfb8f8b3e67321e15ebe0e660be4d5ab44f5",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-cosine",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261129/sample_probs-8.npy",
+          "sha256": "6154cce6159fc0773e0b397d59b8d9eeb7f2332d3077f42d4ba534d7ff3c9907"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261130/sample_probs-8.npy",
+          "sha256": "a810117c172c597b62c337da48586ddc57adb00175892145c0f4fd7b64b2ae1b"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261131/sample_probs-8.npy",
+          "sha256": "730b0003997a89bc0fa939f8884a9a1be451134a3addbb3137feeae43fced5a4"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-cosine@32": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-cosine@32.npy",
+      "sha256": "00d35ffecfc349ec9732c355c0144b30a3597a77e8487bdecb8f74078571e0b3",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-cosine",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261129/sample_probs-32.npy",
+          "sha256": "8d7c37f94346875c12c3b6f83daec9b6c5c875f99978e85b528bf930be421205"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261130/sample_probs-32.npy",
+          "sha256": "b8d37e5898ede96100f808dcf436ddf9bb454d19c24d605250069599d6cce95c"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261131/sample_probs-32.npy",
+          "sha256": "0c8ca132a8ffa268af45f0fbb4812d9e04e3df0597e1e62a2dca8e5b531e41ab"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-cosine@64": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-cosine@64.npy",
+      "sha256": "55040f8e107cdaeae0e5db41552a8bc7132c9bf627c0b4a3e2ebdec4dd0d9331",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-cosine",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261129/sample_probs-64.npy",
+          "sha256": "a7d8a920ad92efa2981838ff94a6f4d21590c97e8ab19787aaae5f4ea0b67ae2"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261130/sample_probs-64.npy",
+          "sha256": "71f859f929d28633f0f0689825c7cb28522e06605e16656eadda5128615b509d"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261131/sample_probs-64.npy",
+          "sha256": "65571a3bd728b12da39ef566a8b26b756bdf758952ce960fb22ad603eb650cb3"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-fast@8": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-fast@8.npy",
+      "sha256": "1d208ca37f04cf7e6ab1250c8effe1f304eb9b5e1d152b60fd88fdc24e2f7feb",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-fast",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261129/sample_probs-8.npy",
+          "sha256": "8d485ec48c977c0bc51398db7b8b89762e6578fe9cab941de582d510ab7c6e3d"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261130/sample_probs-8.npy",
+          "sha256": "6591b695fb58068aa92a882e6fc3fbe99d1bfb1eba36664ad5016ece55db674c"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261131/sample_probs-8.npy",
+          "sha256": "074e34aad1c31921342560eea4a5c99c94fa1491204e464d5be2e101d0de87c5"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-fast@32": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-fast@32.npy",
+      "sha256": "76da8b4c39c4a5c658e82b8b9b63a2c111a4382ec61417ccc8981544ed2f541e",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-fast",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261129/sample_probs-32.npy",
+          "sha256": "dfa93bf86c6d8189078eea3718067b4ca2f165455c06fa824913de2d1f5683c5"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261130/sample_probs-32.npy",
+          "sha256": "282907a3196a25ac8fdf2a6dbc38715bf13e31955defdbd92e0524ef61ddb735"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261131/sample_probs-32.npy",
+          "sha256": "ef4cf40a7f2453020cf78ec5ff7319f59c678a2948f0ac68ea5eb8ca535cd65b"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-fast@64": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-fast@64.npy",
+      "sha256": "3cdd6326edaeae671690ab1dda01b7f7e4f12d42f85354a69f2ab23130ab418e",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-fast",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261129/sample_probs-64.npy",
+          "sha256": "bb0e9fbd65ad0c7d8ed13dc0b742a751e29704733f0e870a421e5073875bc76e"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261130/sample_probs-64.npy",
+          "sha256": "65edb6c591033eea7bea8e899ab533efdc848e270727c3da5e1914eeb38d9e0e"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261131/sample_probs-64.npy",
+          "sha256": "9bf462ccc470c6bbd09fe1f7e066fa043028c6ea3c3b2e0331478712314fc176"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-focal@8": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-focal@8.npy",
+      "sha256": "d93f7baa89740398624bc0558b4412c54d0930e6c854a3d43e700dc2e5de7c3a",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-focal",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261129/sample_probs-8.npy",
+          "sha256": "6ec3ebde5a1cfbed2cd3d51d89797b1173fe4a842a3a48bb4dfb42567f994179"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261130/sample_probs-8.npy",
+          "sha256": "78a6b3b11ed92a63eef7335dc29ac4f2eb8966f244bc22f1c3779cf66700788b"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261131/sample_probs-8.npy",
+          "sha256": "c3735747e0fcb4564cd41e25a73a3c5070482aef1efc8a0789bc46be055e280f"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-focal@32": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-focal@32.npy",
+      "sha256": "16214a10b1d22e0c15e4c39d5ce31f1ff85696c7107ef33317008009b0285537",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-focal",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261129/sample_probs-32.npy",
+          "sha256": "3909172baebf5114e81b59730c9387c7aa4422cb8034740d93cc18f17ec38f2c"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261130/sample_probs-32.npy",
+          "sha256": "dd14714f690ef2ad227baa5c6045dbeebf9d8ec04a2823ca3a461b7d4759c361"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261131/sample_probs-32.npy",
+          "sha256": "6dec5c49036f2835d1cb56430f328045cbb649b783ff690486fd2ac8051cd03b"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-focal@64": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-focal@64.npy",
+      "sha256": "5a70e63dc78d141bb459f2931472690ca8ac84f8fb63028f81e031e7ea133417",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-focal",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261129/sample_probs-64.npy",
+          "sha256": "06df815468dfa90832ccb69a4af18b3659d69d08ac1a177a4cde4db16c64fa1b"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261130/sample_probs-64.npy",
+          "sha256": "febed4ce55218c852da666fe8d34fde092c688788dd06e6ef06ccab033798f71"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261131/sample_probs-64.npy",
+          "sha256": "84cb60e4bed340e9d182fe897fd91159fab600755bb7aaca6a95210525085ab5"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-negative@8": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-negative@8.npy",
+      "sha256": "814c0a9bac8bcd6c98e0b13f27d347ec4b8e9466173280676214c169e39e142e",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-negative",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261129/sample_probs-8.npy",
+          "sha256": "a225c1542a2b98f9611c88b856418af1617788caa6ed6a2cbe8d3f92f75df821"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261130/sample_probs-8.npy",
+          "sha256": "8877911ea02a6c6df493542190ca52e40b874f0fc50e5501121f5bd25cbe74a9"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261131/sample_probs-8.npy",
+          "sha256": "128967ba84bbb553c6ce1ea360e8852fa6c1ac56bfa9ece6effac19d85a9e235"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-negative@32": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-negative@32.npy",
+      "sha256": "0cdb8d25782b3c9cfae86da4e872e3942f70de5bdaae40b4af2ebb3c6f1593e6",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-negative",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261129/sample_probs-32.npy",
+          "sha256": "d4e69558c124469236d48a329a3f7b7ae55edc9749eb19404129fef1d798a7fe"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261130/sample_probs-32.npy",
+          "sha256": "c4afe03cf33b59611dd1ef5e0f7c2bce3188c8f047ca127576837d7c5bdf32d8"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261131/sample_probs-32.npy",
+          "sha256": "30d6e310d8ca32b76c3f11edfbe1ec620c42c30f52f56f162ee8f91e1ae136d9"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-negative@64": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-negative@64.npy",
+      "sha256": "93fd5e25773a9e2aa48deb8afb3d872ea286e360f9b08c35c4e9c2875808853e",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-negative",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261129/sample_probs-64.npy",
+          "sha256": "ce709cedb5bf478989bd29358f28e2d2359553124d104019e8b2a912cdbebe9d"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261130/sample_probs-64.npy",
+          "sha256": "c2db3e75b5bee4ef9abdce0c1d15385b1a895775475d80ca67142134c9f81d88"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261131/sample_probs-64.npy",
+          "sha256": "8f35f8dedd03bf5a13c376ff9672840cff4c8f15c2d6f4542ea5d14cdc64c9fd"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-constant@8": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-constant@8.npy",
+      "sha256": "62042813c777a298cb4fcbcaaf5cff9e17509e70851b167938c50116e76ed296",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-constant",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261129/sample_probs-8.npy",
+          "sha256": "d3b7138a2935be1f1a7fc7421bcad1a1d20d28f0e19cdb198919ad54c11af435"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261130/sample_probs-8.npy",
+          "sha256": "8c621987a302136f9c4ffe3e477ba441ca96df5000322bf302e32d0fae5f6f14"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261131/sample_probs-8.npy",
+          "sha256": "49867e1c978e8977aa25eab9019aba64af67f6855678e266acf20b6e1830f5fc"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-constant@32": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-constant@32.npy",
+      "sha256": "28903df68d2f5f75b2964f8bde2617358614029f9e8f89ec3ba5826c035d9a09",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-constant",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261129/sample_probs-32.npy",
+          "sha256": "f3e1d1e208129fc089de252553c5de94621cdf930d90ac4f096c4fa64b7772d9"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261130/sample_probs-32.npy",
+          "sha256": "e11ee12ebe508be07390d8eeffef1a67404ebe854fc444665f5e68e323337c34"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261131/sample_probs-32.npy",
+          "sha256": "4c7a9a6e0e8cda8f49912ca48f0db3c3b19c8d11748c1b08159fdc1bceff9ad4"
+        }
+      ]
+    },
+    "nn-pixel_mlp_wide-constant@64": {
+      "path": "results/attachment1-search/ensembles/nn-pixel_mlp_wide-constant@64.npy",
+      "sha256": "5f1eb3c7a4f6ab4639b99a6ad3999d89715ea6ee9ce60024e075cbc676b3b0ee",
+      "complexity": 97155,
+      "family": "neural_ensemble",
+      "config_id": "nn-pixel_mlp_wide-constant",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261129/sample_probs-64.npy",
+          "sha256": "676a14eee76c23b08837072e6b04c1f34c7905ddae69a469d8db7efb16ac12b6"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261130/sample_probs-64.npy",
+          "sha256": "509b16ca40480502debe3dd2f08e25c10085f72c509e22ca14088db8b3b0fd41"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261131/sample_probs-64.npy",
+          "sha256": "69de8afcea8469591658d07f075e82f9517cc0bbd2b8323ae18f835fef6e5385"
+        }
+      ]
+    },
+    "nn-local_cnn-cosine@8": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-cosine@8.npy",
+      "sha256": "bcf110af6e97d6211d0348127be396c02beb3dce7d60e323e83c169117f9c90d",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-cosine",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-cosine-s20261129/sample_probs-8.npy",
+          "sha256": "057a4f42ceb24281c454f0a034d0eb71377c27ca882f5ad0e430ad1195b55c3d"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-cosine-s20261130/sample_probs-8.npy",
+          "sha256": "85ff9b233def3612af3689f6a11ef2398aa9d63c83143f527748eb2d302d5ec2"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-cosine-s20261131/sample_probs-8.npy",
+          "sha256": "446c2f702566859c30239f72ff2c37d595232c7a4e30655e233e865fa14829c8"
+        }
+      ]
+    },
+    "nn-local_cnn-cosine@32": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-cosine@32.npy",
+      "sha256": "0907df013b4d908b83cbf23bffe32f9dd1f5d1c56618ad82fa4bd38b7198e347",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-cosine",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-cosine-s20261129/sample_probs-32.npy",
+          "sha256": "b825dbd7ad6156f8a6f412d089ca00807883987b4481155d543fbe926369a921"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-cosine-s20261130/sample_probs-32.npy",
+          "sha256": "5632f0d7d86cb9f762b95e19884f716991a9e810fc843630378fd84453c1bf0a"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-cosine-s20261131/sample_probs-32.npy",
+          "sha256": "bdba354d6f2dec86b788d066d3a670eda63e3db32c1ce6a2d8080b14785f3b95"
+        }
+      ]
+    },
+    "nn-local_cnn-cosine@64": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-cosine@64.npy",
+      "sha256": "4675a924f19b69645db9a6ecd8f67c9d2c32352595428a69a01640f334f8b925",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-cosine",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-cosine-s20261129/sample_probs-64.npy",
+          "sha256": "e27e67fe7152877d6bdb7695029d782a311d852fcd6553cf080df7b58a2ddad3"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-cosine-s20261130/sample_probs-64.npy",
+          "sha256": "a05b7abbee90ddf6bfb887fd1c34ed53fa11f173a76652ddde996b202cc8788a"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-cosine-s20261131/sample_probs-64.npy",
+          "sha256": "5f2e71563cee28bc321cbe7954d20308693489d261346e87a7106f80b9325d0b"
+        }
+      ]
+    },
+    "nn-local_cnn-fast@8": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-fast@8.npy",
+      "sha256": "206b8cd07f91a5e8f7232bfc01edef71dd42ae64e826e8412860421781ac9a41",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-fast",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-fast-s20261129/sample_probs-8.npy",
+          "sha256": "99b737ceabf4678a14381e5efb83ec009184ff2375e161e385f4661dff3e51d2"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-fast-s20261130/sample_probs-8.npy",
+          "sha256": "39d445137377df8e9fddbf4a7cfdb4c9dc54caabd461c5a4a27f8a842a2a3186"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-fast-s20261131/sample_probs-8.npy",
+          "sha256": "32efe06ab63c21175abe2753fd05eae1cf2497552076aa08213b5016ce9907ec"
+        }
+      ]
+    },
+    "nn-local_cnn-fast@32": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-fast@32.npy",
+      "sha256": "98187ce746385e009a05c2c3c35a795ad1d8fde10e5cb00152a2e601ef75d559",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-fast",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-fast-s20261129/sample_probs-32.npy",
+          "sha256": "a080eed5e82552e62e2b2d2e4071f2f7bd3520a6f85de11eae6f257882119098"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-fast-s20261130/sample_probs-32.npy",
+          "sha256": "874c19425222e37aef6d7885d43f65f7f48f920ac530340e32547dc3013b6aaf"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-fast-s20261131/sample_probs-32.npy",
+          "sha256": "ff51c893f265b6fcefd96d272f961c4f2af5a0df7f8621d08b561e7db6f13044"
+        }
+      ]
+    },
+    "nn-local_cnn-fast@64": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-fast@64.npy",
+      "sha256": "2b033965dc40e3ba07208c364696a92fcecdea66018ad1370047e4faddb5e9b3",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-fast",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-fast-s20261129/sample_probs-64.npy",
+          "sha256": "d6e48e0e7e3789cb128274a03685da15319a704b2b7e78a03096580ec2e06056"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-fast-s20261130/sample_probs-64.npy",
+          "sha256": "fa772e1c686b9631a43dd5a2785e30ec95c06a111c03f480aa475f2f82a7a3df"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-fast-s20261131/sample_probs-64.npy",
+          "sha256": "a7328e4d9a37514807de2acd79fe34145648b7fb18c230e702fc564ec5c9a9ba"
+        }
+      ]
+    },
+    "nn-local_cnn-focal@8": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-focal@8.npy",
+      "sha256": "a3436d225da931e0d2adadd33b16e0985cb604d537c5dbe14b9780074fba96a6",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-focal",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-focal-s20261129/sample_probs-8.npy",
+          "sha256": "073e4a410223abb94977c432cff3fc4a1986b97a677aec3eb96d9665904bf0b5"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-focal-s20261130/sample_probs-8.npy",
+          "sha256": "824bf33ff6a529f3ef5a9225ec882040bbfb46dbe21531fb3dde3e40cd1a539d"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-focal-s20261131/sample_probs-8.npy",
+          "sha256": "228ceb721d549bade7dc931e41abea3ae30422754800cf7dfcc783c8500b54bb"
+        }
+      ]
+    },
+    "nn-local_cnn-focal@32": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-focal@32.npy",
+      "sha256": "08253cedf0fec071c33406b71548fa29fce69071093e727f84cc684539f568ce",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-focal",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-focal-s20261129/sample_probs-32.npy",
+          "sha256": "fed034e8932b9d58f0d1123f554fe93b0189c496ab607418f50f17fdb0baca48"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-focal-s20261130/sample_probs-32.npy",
+          "sha256": "9cd2874400e7227303d00d2c2fcaf3764071afed97ee4dfdd11e5fabd3c74299"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-focal-s20261131/sample_probs-32.npy",
+          "sha256": "c52f4b2a16557ed3526a31e0be1b05f18eabb3b4d04d9c24868e1a3470da2bd2"
+        }
+      ]
+    },
+    "nn-local_cnn-focal@64": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-focal@64.npy",
+      "sha256": "c57962d427fe753864db06d1738c3dec9813752527e4bf4150cdc1b3fcbe4b45",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-focal",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-focal-s20261129/sample_probs-64.npy",
+          "sha256": "ebd66636d5169b1f40ea91a7e2fb095ca43b513b6753b9473cd9e31ab9c3dc5e"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-focal-s20261130/sample_probs-64.npy",
+          "sha256": "51cc544ddf50614afde0f0f56b1d101c49ca0fb6dab6f2cbef76a0c5322701b5"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-focal-s20261131/sample_probs-64.npy",
+          "sha256": "e3ad5138742680cecfb0c370cc7f03d1b81e7c57d13a6520eb5e7403f0594269"
+        }
+      ]
+    },
+    "nn-local_cnn-negative@8": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-negative@8.npy",
+      "sha256": "ca9890d9ef6347fe7489030ddbd488b4d4bebc30eea30a700a90ab8eb6a1c449",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-negative",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-negative-s20261129/sample_probs-8.npy",
+          "sha256": "1b2bc81039c0b8a0fd27c3926e0e46571256d5fad0703dc13e4d14ef2d73b612"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-negative-s20261130/sample_probs-8.npy",
+          "sha256": "88dbc5e12a69d33cf546f61bee3ab55ac77e60fbadade5a54ad8d2eaa67810bd"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-negative-s20261131/sample_probs-8.npy",
+          "sha256": "64b022436bfb700e950c79a64f7be35c27085ba9a1872cfa8847c9bc398f15dc"
+        }
+      ]
+    },
+    "nn-local_cnn-negative@32": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-negative@32.npy",
+      "sha256": "14b3884ead34014ae58efbbb672c1c203860a1dc684d1a1ccf202dedcfb40930",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-negative",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-negative-s20261129/sample_probs-32.npy",
+          "sha256": "f062700f0b5f5fa4915b1f553bae9aeedc7e2bf09c2d7d880d2bed5cd36f41be"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-negative-s20261130/sample_probs-32.npy",
+          "sha256": "7a6b907b9e11423b432c0c93c0ccbb616cb23fdc11977450a817f85f0808d96c"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-negative-s20261131/sample_probs-32.npy",
+          "sha256": "a7db77d31c07d17ec88fbb77e217aa485241ddd47be562a58a8edaa8fca6e0d7"
+        }
+      ]
+    },
+    "nn-local_cnn-negative@64": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-negative@64.npy",
+      "sha256": "d8d09dab8d9f5e3218a2cf47b8ac73e24f04f1de75ea56a300b3b39d8f3c02fd",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-negative",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-negative-s20261129/sample_probs-64.npy",
+          "sha256": "e5aac79bf227efa9534dc9ef32de5098dca124e80f74a0a7decf47cf38429a47"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-negative-s20261130/sample_probs-64.npy",
+          "sha256": "52cbdcb37550cb9db411dd41186e3f27264694cac8ba6079198e4b246a8953f9"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-negative-s20261131/sample_probs-64.npy",
+          "sha256": "bc0674c5be5df942ce55f08419a15bca223f62b4d6fc39d496a73b574eca0b71"
+        }
+      ]
+    },
+    "nn-local_cnn-constant@8": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-constant@8.npy",
+      "sha256": "44cbaabbb172e1b3c42f2e24425391a03cbb44fe8f1d6d2810517145ba93fcb4",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-constant",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-constant-s20261129/sample_probs-8.npy",
+          "sha256": "6b006b25e0f6104f9663abd5d6df74b698ad4259306f4d337de0ba65df6b168e"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-constant-s20261130/sample_probs-8.npy",
+          "sha256": "b353a70af4998204353c7be1a632730fe92748986908f353437c8e7086992022"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-constant-s20261131/sample_probs-8.npy",
+          "sha256": "b7ae48e0d7121589f7a1d0e317966cbe9957da77315aa91eed626eb21e8c7f67"
+        }
+      ]
+    },
+    "nn-local_cnn-constant@32": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-constant@32.npy",
+      "sha256": "a56726152e79d84aa488bd0b3932d079b566050f40e7112de05d9038743f8735",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-constant",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-constant-s20261129/sample_probs-32.npy",
+          "sha256": "d86e10142a98eac4ff91e6dcb70414ed3f7df8bad84d12c8ba9240a6837433ff"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-constant-s20261130/sample_probs-32.npy",
+          "sha256": "442a5e5849f2bc71ad2994f5944b7e3983658deb8394fa2f18090245e84fcee9"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-constant-s20261131/sample_probs-32.npy",
+          "sha256": "3914f3ee39f49dbab8462b5399f48262122eaf19e5a6e78adbecf960b765295b"
+        }
+      ]
+    },
+    "nn-local_cnn-constant@64": {
+      "path": "results/attachment1-search/ensembles/nn-local_cnn-constant@64.npy",
+      "sha256": "780dd68a144c296291c001f6204804c2efc42a2be4fd8ba3bd3782e12e140ab7",
+      "complexity": 9219,
+      "family": "neural_ensemble",
+      "config_id": "nn-local_cnn-constant",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-local_cnn-constant-s20261129/sample_probs-64.npy",
+          "sha256": "5315d04a024ccdaa82297d2cb5b5e021487f98af2ba10c745598d5e9b8b2db23"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-local_cnn-constant-s20261130/sample_probs-64.npy",
+          "sha256": "51a7899cb30e04cb6ff29669bc120a276ac0341b20c591fa954f2dad94d0be53"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-local_cnn-constant-s20261131/sample_probs-64.npy",
+          "sha256": "87f8b7178ac549b16de4db85730319441ec3135608c9e9ed548121939ecb36b9"
+        }
+      ]
+    },
+    "nn-unet_early-cosine@8": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-cosine@8.npy",
+      "sha256": "50363a81a1b0b4328394540c91b08314763c249703cecf3bca7cf6216bea5800",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-cosine",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-cosine-s20261129/sample_probs-8.npy",
+          "sha256": "7b460619e505f1e829f034b92a4d76ea0ab2f41d7fdf709b790fc5c17a5472b1"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-cosine-s20261130/sample_probs-8.npy",
+          "sha256": "e1e5166ffa007614332b1767e968fd148ff0462277b4c1db788082a70b252836"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-cosine-s20261131/sample_probs-8.npy",
+          "sha256": "b193bf0e6013c7b4594733f2ed92866b2f8b9009cdb25672f28121a0e25ecdb0"
+        }
+      ]
+    },
+    "nn-unet_early-cosine@32": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-cosine@32.npy",
+      "sha256": "249fec81e7456de9a66fca7a53c835d63cf564605d972b77ff4d296b2d5451e1",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-cosine",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-cosine-s20261129/sample_probs-32.npy",
+          "sha256": "e594f2ee1588b4537c200abe8a7aedd0b6c3477bfac708e1f137470be2349c15"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-cosine-s20261130/sample_probs-32.npy",
+          "sha256": "1e2fa9e9498837c797e7c63d15f5829da132d71acbe742c4bafd2474a9c4b1a1"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-cosine-s20261131/sample_probs-32.npy",
+          "sha256": "efb2d8c62fcaa2eb03aba4dab37a5f933eae0b78eec23c34bf2821bebce0f2a9"
+        }
+      ]
+    },
+    "nn-unet_early-cosine@64": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-cosine@64.npy",
+      "sha256": "1a780f7adcb12f1c9e91f2df4a7b7999fb550bd1a5b4eb2fe900d29ef52bbe6d",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-cosine",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-cosine-s20261129/sample_probs-64.npy",
+          "sha256": "1f1975dffbbe5fa8bc68d47d0e9ec11f9bd59b57fbbff1c2d58bb7b748b6f571"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-cosine-s20261130/sample_probs-64.npy",
+          "sha256": "269859bb9815edcea614ed162b5d7af5dba2f28cfc8f54a84d1f5547854c7f52"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-cosine-s20261131/sample_probs-64.npy",
+          "sha256": "34bf7c5063fa8b60cb8ed4dddfa9fbb97cb0bbaf14dcdd8163f95d95dbe4dace"
+        }
+      ]
+    },
+    "nn-unet_early-fast@8": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-fast@8.npy",
+      "sha256": "1b4ccb094b365745eb62f3d73e41804215049257c21a183403094fe171494214",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-fast",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-fast-s20261129/sample_probs-8.npy",
+          "sha256": "f63923b91dd6f5d4a9e9126f2341dd33d5c4b2a876bfc1e19bba2158aac395db"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-fast-s20261130/sample_probs-8.npy",
+          "sha256": "26ec501e6240124ef7caad80979b1b7985b210c04247f8ca1bf9a6f41498fcb1"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-fast-s20261131/sample_probs-8.npy",
+          "sha256": "f2760f2865a04fba55f1b455ee6a58e5d1de143183f00c36036f3c54606db1a6"
+        }
+      ]
+    },
+    "nn-unet_early-fast@32": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-fast@32.npy",
+      "sha256": "92ab1dfd4d73aab82c110c8f365b49409646e961a2d2f30038c15f883333a58b",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-fast",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-fast-s20261129/sample_probs-32.npy",
+          "sha256": "dbd13ef6ebf3b30204182b80a397f038c016d2e1076dfba43f3c26adf374de6a"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-fast-s20261130/sample_probs-32.npy",
+          "sha256": "3f817cab2ad90726777ada4697db7b6ff1f01fdab8c0747b61fd4cb63b6de48a"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-fast-s20261131/sample_probs-32.npy",
+          "sha256": "3ad0536ea1f100d2c57bcff4e3c498bea1f0d7bcc44faa927b3819ecc49f2fbc"
+        }
+      ]
+    },
+    "nn-unet_early-fast@64": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-fast@64.npy",
+      "sha256": "79647f5411f8738be5411112f5e2e033b715739fd96dfbe5b56605f3389c193c",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-fast",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-fast-s20261129/sample_probs-64.npy",
+          "sha256": "e596238bdd3c27f789abf318ce2c05bb09edbd142cf40d75289b4af827b3d360"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-fast-s20261130/sample_probs-64.npy",
+          "sha256": "f52a18e066f3436ef213d974e3c226f381eb5c2ca7f14fc02b92996820835e9b"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-fast-s20261131/sample_probs-64.npy",
+          "sha256": "21ba17554cb55a35d70e8ab0a8f18db7304a56064ddb4f72bcd783660c746973"
+        }
+      ]
+    },
+    "nn-unet_early-focal@8": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-focal@8.npy",
+      "sha256": "258b63029cd119217d0233ebc7c958a105ffce9d7e2bdc10b2728b18d21033b3",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-focal",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-focal-s20261129/sample_probs-8.npy",
+          "sha256": "590126a458dbd1ba697f277a7de221c36f62f4a16be790e37a1b99da5d094f2f"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-focal-s20261130/sample_probs-8.npy",
+          "sha256": "3b2f48c508480491ff4738cbd456ad6a4f915ee945a4a8a577260ac285edf75f"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-focal-s20261131/sample_probs-8.npy",
+          "sha256": "8e3eb3f77af391d29a119778c4cd7d91dfda34f83c0fd5f630a3b52b77ba70df"
+        }
+      ]
+    },
+    "nn-unet_early-focal@32": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-focal@32.npy",
+      "sha256": "4b2d40ae57b06c95c7307573abd4aee5ceda9dfbfffbafe9f2771e2023ff94d0",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-focal",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-focal-s20261129/sample_probs-32.npy",
+          "sha256": "5e1b4fd15d514791475c51dc6d40d923833196e35bef0124ae00438c085307fb"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-focal-s20261130/sample_probs-32.npy",
+          "sha256": "dfe9da77bb6fc00b7e08a0239beaa7f72213c13443cac6244d3874eed70b1b99"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-focal-s20261131/sample_probs-32.npy",
+          "sha256": "aa91ac6c8e8391ffd9f88c0c961fe48f77f18206f23554f22ac37a508deb7621"
+        }
+      ]
+    },
+    "nn-unet_early-focal@64": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-focal@64.npy",
+      "sha256": "a4fa2baab48d5f1b0c7e6934b8347460505a616a668f51235d2514d1b7bb0b8b",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-focal",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-focal-s20261129/sample_probs-64.npy",
+          "sha256": "29fe0e5de6088723e096be5380f9f7f8ff32a83a0a7b64ca0186e41cfd64606f"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-focal-s20261130/sample_probs-64.npy",
+          "sha256": "2b289326b4fc0a7b6f44e4fd21956037ddf4ce6b757909ac64e299b5e20684fb"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-focal-s20261131/sample_probs-64.npy",
+          "sha256": "06b8f5a66f7225f74223999ee976cfcb8cf970fa3a391dd1337edec29cf68c7b"
+        }
+      ]
+    },
+    "nn-unet_early-negative@8": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-negative@8.npy",
+      "sha256": "68acedb81d033f9c8e7e0124ff764ced0836cc8dfbeaac4f5eba2458105bfaa6",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-negative",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-negative-s20261129/sample_probs-8.npy",
+          "sha256": "c3daef4246bae8de8a0531525a743abe2787fa46610fd7a5509598f79f52b6db"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-negative-s20261130/sample_probs-8.npy",
+          "sha256": "642d34980a358a6b3f63bd68424b29e70cddcfb3d4dd20df841947da9752b0e0"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-negative-s20261131/sample_probs-8.npy",
+          "sha256": "142a726c1216eae04f26cdbd6bd1b55aec5bbe34a5ec8b78cf95280f6b99de4f"
+        }
+      ]
+    },
+    "nn-unet_early-negative@32": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-negative@32.npy",
+      "sha256": "1a3900aedb4ad81073c388b7fd0bb7fbc2f206c077be177fc683187da01c7961",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-negative",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-negative-s20261129/sample_probs-32.npy",
+          "sha256": "33dc07accef7a544f970a5a725ba1c8cb29cedb7204b859a8532509b13a41f4c"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-negative-s20261130/sample_probs-32.npy",
+          "sha256": "eb5f546ae8652ad92c716073916071124b96649a8a8a32ab604cadb2936c191a"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-negative-s20261131/sample_probs-32.npy",
+          "sha256": "d5025c034009103851aff85983b17d12ff2ef09dd982a1455d12ee2b9fd4c20a"
+        }
+      ]
+    },
+    "nn-unet_early-negative@64": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-negative@64.npy",
+      "sha256": "2c8fe3913304614108d2b0081e476ab9b680c62d561a6c5f5ebb4598bc569b84",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-negative",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-negative-s20261129/sample_probs-64.npy",
+          "sha256": "3c0561d01afe793188e313bae8bbe6e20c5d625ecbc63c5881d09e9f2ee92d71"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-negative-s20261130/sample_probs-64.npy",
+          "sha256": "b7c913e5c05eb0bc1e5b8786ee828f386df035bb7678f41dde472d09a84ae18c"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-negative-s20261131/sample_probs-64.npy",
+          "sha256": "fe4ee828d79b2aba4f5c05ae89adfe0e3986a1ef0e39a386ed2e92a3f7680044"
+        }
+      ]
+    },
+    "nn-unet_early-constant@8": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-constant@8.npy",
+      "sha256": "332f885f0617591c5ebd18a2fcd35790dc8812ddc11448ea07f1883e7711bb06",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-constant",
+      "checkpoint": 8,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-constant-s20261129/sample_probs-8.npy",
+          "sha256": "41abc65e453c8cb48b78474da9294cb60113fdc4e107d4967ad0fd529a139cca"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-constant-s20261130/sample_probs-8.npy",
+          "sha256": "7d26597a4f2c72842d483c06603c09f6550b2e0492ffe9ea9e853732aee0d4ff"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-constant-s20261131/sample_probs-8.npy",
+          "sha256": "894e89c2a3899008f7ef3a7a556c62d34549f381a801035af49e69d93e6c53b9"
+        }
+      ]
+    },
+    "nn-unet_early-constant@32": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-constant@32.npy",
+      "sha256": "7a5fa63ba5d22358e32f2ced1ee1faad7868aa04ecec8065d897046023124881",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-constant",
+      "checkpoint": 32,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-constant-s20261129/sample_probs-32.npy",
+          "sha256": "ac8658b54cfae1144a5ceb5b2ed0e56b905edc1d523fd1ba10024c4e0efe4d6e"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-constant-s20261130/sample_probs-32.npy",
+          "sha256": "6b9dec102963585f0d07819bbdda52f13586fd86cda04c98647c0b6f0bd0b4c0"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-constant-s20261131/sample_probs-32.npy",
+          "sha256": "467a987ea7e9fd98f5fd817496047a919e5f1dae4e790b2cb749c3b6fc7fb954"
+        }
+      ]
+    },
+    "nn-unet_early-constant@64": {
+      "path": "results/attachment1-search/ensembles/nn-unet_early-constant@64.npy",
+      "sha256": "6c02e613159310d690aba7f9d48bbc860f1ebf8f687eb38448ceb23cd3d427c1",
+      "complexity": 89715,
+      "family": "neural_ensemble",
+      "config_id": "nn-unet_early-constant",
+      "checkpoint": 64,
+      "components": [
+        {
+          "seed": 20261129,
+          "path": "results/attachment1-search/neural/nn-unet_early-constant-s20261129/sample_probs-64.npy",
+          "sha256": "ef2a324c818cf93c71325787cd0c11d3b1f1d3664c839c5cad548d37a28f9713"
+        },
+        {
+          "seed": 20261130,
+          "path": "results/attachment1-search/neural/nn-unet_early-constant-s20261130/sample_probs-64.npy",
+          "sha256": "a4b2089e8d1c135bc592b4752af8693cfc6e63b50f233c08d8bac48cb1f34909"
+        },
+        {
+          "seed": 20261131,
+          "path": "results/attachment1-search/neural/nn-unet_early-constant-s20261131/sample_probs-64.npy",
+          "sha256": "185c6ec9e8b068994e596dd1852ae974691eea4c96373525926fc23d70d05138"
+        }
+      ]
+    }
+  },
+  "admissions": {
+    "0": [],
+    "1": [],
+    "2": [],
+    "final": []
+  },
+  "sources": {
+    "results/attachment1-search/tree/tree-l15-raw-pooled-n1/training.json": "971c623caaba3ad3f6b7ed19dda63380bac31b9e0216eb5dcb2b2742450c971f",
+    "results/attachment1-search/tree/tree-l15-raw-pooled-n1/predictions.json": "cb7b2a0bc08ca7580525d2de4c39b9cf17a28f1f854b4e304c3d602aa2c1b0a1",
+    "results/attachment1-search/tree/tree-l15-raw-pooled-n2/training.json": "db85a780af00cfe6058eb2e3eb4284afaffd21b6f600b85764b83de1b1d4aef4",
+    "results/attachment1-search/tree/tree-l15-raw-pooled-n2/predictions.json": "32c5539ba245201e4310fd9b43bcd4839f1b478754cfc2ee8ac4783607544ede",
+    "results/attachment1-search/tree/tree-l15-raw-experts-n1/training.json": "9ce86f26eaa3b998b264c85f722079d52443a5fd2f75f98dc19252e2ddd86852",
+    "results/attachment1-search/tree/tree-l15-raw-experts-n1/predictions.json": "986c012c6f62eda1f44d9d3aecd0b1df5d882abb2176de41da9c6a571709f334",
+    "results/attachment1-search/tree/tree-l15-raw-experts-n2/training.json": "199800dd468ef99a78f96e91794c62ca328c9d6e77778e196ee9a665230cbc22",
+    "results/attachment1-search/tree/tree-l15-raw-experts-n2/predictions.json": "b29b55c319f24f0962b8b9ec5e1d48084339f3ad7586635c0e6231eb5f2ad163",
+    "results/attachment1-search/tree/tree-l15-local-pooled-n1/training.json": "58c1db7dc8c3e365aa49b6c866c5a3338eb714f29c6002b8cced75a93997405d",
+    "results/attachment1-search/tree/tree-l15-local-pooled-n1/predictions.json": "08f79bf476130d7b8b3a75ff79f03b465af5d95ba106d0d5bf43edefd60007bf",
+    "results/attachment1-search/tree/tree-l15-local-pooled-n2/training.json": "35668e28271cfe6e5a85559c42a8e946ebc56728ffc94e983cfb8e08e1c3ba0b",
+    "results/attachment1-search/tree/tree-l15-local-pooled-n2/predictions.json": "9dda8cb8ba41f65de3eb26a02c1db2d87533d413096b1320ff18456962b58362",
+    "results/attachment1-search/tree/tree-l15-local-experts-n1/training.json": "3e5a995c90d6ddcbdb8a3963957b2af38124290d1e4dab112d53d4b3a6c07083",
+    "results/attachment1-search/tree/tree-l15-local-experts-n1/predictions.json": "6e5e38903e937e125276afc846e7b6222df32b052c5e75842ae5e0a11de3027a",
+    "results/attachment1-search/tree/tree-l15-local-experts-n2/training.json": "51d290da3990470cf43259ed67b5d9dae1a2f9e52ca34bd7f72ec04f55c12a9d",
+    "results/attachment1-search/tree/tree-l15-local-experts-n2/predictions.json": "e7a69d05170dafc58dc62f6d0baf7018d5f7d9109fa58e8439ac6081675671d3",
+    "results/attachment1-search/tree/tree-l15-multiscale-pooled-n1/training.json": "feb212c6ae997782d1e9992308485178fa2de4f5ab7c19cc85224bbfcd8e0426",
+    "results/attachment1-search/tree/tree-l15-multiscale-pooled-n1/predictions.json": "60dda524dab1a48e8e10455349d8455b9727a730aefd29f30a376ad458970ee2",
+    "results/attachment1-search/tree/tree-l15-multiscale-pooled-n2/training.json": "a6e96cd04770c27710f4d1a6a0c27c438b40fa3d88db6b2938d5b28b72d58fc3",
+    "results/attachment1-search/tree/tree-l15-multiscale-pooled-n2/predictions.json": "9a9fa75b76c655a92c57adb8e74cffcb032ed5ef0478c8d1965764574faa3676",
+    "results/attachment1-search/tree/tree-l15-multiscale-experts-n1/training.json": "fd5af23d579e860d847ca6fb492f5e3d63db782544e07f4bf7b6c972d5e0b88c",
+    "results/attachment1-search/tree/tree-l15-multiscale-experts-n1/predictions.json": "2243499cbe796b1965d577265074a81e85cba642894c9da1e2e62af309bde837",
+    "results/attachment1-search/tree/tree-l15-multiscale-experts-n2/training.json": "1a954d67c7d874cb1c45fcf98aa0e594f11430fb4c7f3f44900efd7ddc139b2a",
+    "results/attachment1-search/tree/tree-l15-multiscale-experts-n2/predictions.json": "86ffe2f2a9779fe7e8b77a8d9b5a2c87fde8731a8d88010f0d93e3b6f5ed36c2",
+    "results/attachment1-search/tree/tree-l63-raw-pooled-n1/training.json": "5b0f16caf4ea5ca2b7500098faf2fbf283ef554292a6d701db9a6d1fed488b48",
+    "results/attachment1-search/tree/tree-l63-raw-pooled-n1/predictions.json": "4c86a90ed49dc24385b180fa73785f5dcccf3dcd8a0f7b9d2209163154144b8f",
+    "results/attachment1-search/tree/tree-l63-raw-pooled-n2/training.json": "0799302bcbcb8a798f6bdce60fffe56bd29db93adf8e9777326bf291fdf04851",
+    "results/attachment1-search/tree/tree-l63-raw-pooled-n2/predictions.json": "bbc92d0b96f98a88fe74db124aaea7ec2a0f939432f5ccd497bdd81656a7da0b",
+    "results/attachment1-search/tree/tree-l63-raw-experts-n1/training.json": "ed4a1e375eeca693fcb88dd313e0b8aede5258cd722c3b8cba2f4447bbc1fd1f",
+    "results/attachment1-search/tree/tree-l63-raw-experts-n1/predictions.json": "0c15dba6cf3cdb4653161fb99e96c55289cc2794f9d8cadf72c09fa1d3a7b96e",
+    "results/attachment1-search/tree/tree-l63-raw-experts-n2/training.json": "5bea10e2edc14fcb303da348bdb198d46efa8917be449d5c0f0336e4403faa5a",
+    "results/attachment1-search/tree/tree-l63-raw-experts-n2/predictions.json": "6cbaabb9dc7007bb8aa4264bcc5269e68daa0c64a2298dbbaeb29a845157b14b",
+    "results/attachment1-search/tree/tree-l63-local-pooled-n1/training.json": "c635b3b84594fade7790f0a07fe8e42daa9ba15d2297eb38752d8982e0abffea",
+    "results/attachment1-search/tree/tree-l63-local-pooled-n1/predictions.json": "31c8be3d0aa022d7aefc9f7c7ef228f0317c98c74de6a30a8eceef38978c3e1d",
+    "results/attachment1-search/tree/tree-l63-local-pooled-n2/training.json": "5f9d3c003594381605e2902b5dbb993796f9f8efca915d4d5b2f9544ea1c6efc",
+    "results/attachment1-search/tree/tree-l63-local-pooled-n2/predictions.json": "e5944a71254a084b8e4b840001bf8ad69249c9314701f03b9d85c9b9568ef23e",
+    "results/attachment1-search/tree/tree-l63-local-experts-n1/training.json": "0c729c810f52473af574ee959f6b569ff7b8a5ce3938592e0eb3bbd45dc3c50e",
+    "results/attachment1-search/tree/tree-l63-local-experts-n1/predictions.json": "72586508d378f6c0b85f4b0eb540bbbf9504147b0c5c3686d2f958ca0794f1ee",
+    "results/attachment1-search/tree/tree-l63-local-experts-n2/training.json": "7e621221455b0f28178ca32977dea9132198d75c68f0465ce84301e0227e202f",
+    "results/attachment1-search/tree/tree-l63-local-experts-n2/predictions.json": "6bce5705a60a3b885d9f891ce64394edfb0925fb8b306b2030df330e42e713d3",
+    "results/attachment1-search/tree/tree-l63-multiscale-pooled-n1/training.json": "420d3bcf312894f5fd21a37db45cb9268a9e3e97161850c1a1a49b6c5ec704a4",
+    "results/attachment1-search/tree/tree-l63-multiscale-pooled-n1/predictions.json": "b8efe91a12970b14650aa133cc3745daf80ff482e7189ce14428e730d803de1c",
+    "results/attachment1-search/tree/tree-l63-multiscale-pooled-n2/training.json": "ba0010aa7159b140d605f943ce4267c4bc836f897cc59700f63789cc3028898f",
+    "results/attachment1-search/tree/tree-l63-multiscale-pooled-n2/predictions.json": "31c0f64e4896c4b605c83a8fd5d51c6c25631d1d59521ddf8e7f2da8acc82816",
+    "results/attachment1-search/tree/tree-l63-multiscale-experts-n1/training.json": "482c58808e4dfbc0cd268a0417079c04ef42d786f5fb7cd669839fb5ab681367",
+    "results/attachment1-search/tree/tree-l63-multiscale-experts-n1/predictions.json": "d89f62f716747ad3b75cf51649a660b8a4f0fb0e0093bb6fd8fc1e61ef104891",
+    "results/attachment1-search/tree/tree-l63-multiscale-experts-n2/training.json": "1d63a191184ad74e1fad15e2a4c3061fb36b5dbd9e317ab781ed8fc1f74d31f1",
+    "results/attachment1-search/tree/tree-l63-multiscale-experts-n2/predictions.json": "08b719a34921420d262e5da16320bbd82b97f04f7f0d706bdad5320c9e65669f",
+    "results/attachment1-search/tree/tree-l255-raw-pooled-n1/training.json": "55cec1d2e2e60fb220434ab3499393f26c98ac108f85f17128a6bc6a623bf19c",
+    "results/attachment1-search/tree/tree-l255-raw-pooled-n1/predictions.json": "12c6a226a736977056c203cef9fe0aef9cfdc6da3712112c601647bbdbafb42f",
+    "results/attachment1-search/tree/tree-l255-raw-pooled-n2/training.json": "47ebd2469a5c506b84ae43906622cedfb92c0fe7760b39b814e5586d860c2470",
+    "results/attachment1-search/tree/tree-l255-raw-pooled-n2/predictions.json": "e987b00dce99e444def6733dce29344b50855046744fedc5f276da18801870b0",
+    "results/attachment1-search/tree/tree-l255-raw-experts-n1/training.json": "1898b7f8927b84279f4d6516515b28611a3aa956d03561b4e4644d364b20b335",
+    "results/attachment1-search/tree/tree-l255-raw-experts-n1/predictions.json": "bcd13ed4911c9954925dfdb706ca81c47eb371f7df570e11364ede34ef136a99",
+    "results/attachment1-search/tree/tree-l255-raw-experts-n2/training.json": "447657eb96a99c3144c9b49eeb197212d9cdaf049704b001c82dbcbec354f89c",
+    "results/attachment1-search/tree/tree-l255-raw-experts-n2/predictions.json": "c6c9f667e9c656b84299951086564e72a16d46107c9cfbb749fb2ea05778fa90",
+    "results/attachment1-search/tree/tree-l255-local-pooled-n1/training.json": "a5a24415dd968bc6f20ee3d2a09447c8ca086bf28259e95d477dd172b3016604",
+    "results/attachment1-search/tree/tree-l255-local-pooled-n1/predictions.json": "28981911cbcc50045ce71e8c0df512b3d9db05b4029b1313b686c20b81cd16aa",
+    "results/attachment1-search/tree/tree-l255-local-pooled-n2/training.json": "a32e8ac263a66161e3803e427a1aaec9ccc8f560aac86411195478d1f44986d4",
+    "results/attachment1-search/tree/tree-l255-local-pooled-n2/predictions.json": "c13ae523317bbac362799c71e3ef491679d8fa94f44d1a199f2598fcb715fb2b",
+    "results/attachment1-search/tree/tree-l255-local-experts-n1/training.json": "b369a4fe6f8f1add403f64987cd7110c3905ac7a484b0712874b745809b27cbd",
+    "results/attachment1-search/tree/tree-l255-local-experts-n1/predictions.json": "40e47512d077a132b71a4c48693bff9ae99b4572a83042cb4e1815342551c6b2",
+    "results/attachment1-search/tree/tree-l255-local-experts-n2/training.json": "96bc8c5443a60a1343d584f90923fcaee6bb4ce6f7732ca9d6252dca99ee7c9a",
+    "results/attachment1-search/tree/tree-l255-local-experts-n2/predictions.json": "8a32a406469b3e888bcd47d6e1a31a8700c18ed882dc44414d78135114e11ee6",
+    "results/attachment1-search/tree/tree-l255-multiscale-pooled-n1/training.json": "a77e6f49ae4f7a54bdcafde494495c5d3df1530b53df32da0b296941184223c2",
+    "results/attachment1-search/tree/tree-l255-multiscale-pooled-n1/predictions.json": "2b0b11fd391674834213adb539aae8b1240e52b23fb80e79eaf9324cfb91aca7",
+    "results/attachment1-search/tree/tree-l255-multiscale-pooled-n2/training.json": "27a82ca987a739a1b00171ac690636e98ad497de498325ece47022c06efcbe31",
+    "results/attachment1-search/tree/tree-l255-multiscale-pooled-n2/predictions.json": "e2f59740127d42efc47330e74be9deacedb2b7ca70fe75f6b7851c1c1ad76a8b",
+    "results/attachment1-search/tree/tree-l255-multiscale-experts-n1/training.json": "43b915843b2eb99cb571c467e332be354fb0c5f2b360b62d6a230f6f77cb6b2f",
+    "results/attachment1-search/tree/tree-l255-multiscale-experts-n1/predictions.json": "27beb67d1311a3b398522c309636f512ff54363a3e8ac7fc051d26f1b0adbf90",
+    "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/training.json": "4ca3070fbbce7a2c809b6612b1a5022d9fab85d6db1e502961d47b33f82a873e",
+    "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/predictions.json": "919067959fd3baa13422e7188d810dfc75f345442b2fca3a40d288b13bf0e983",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261129/prediction-8.json": "7bbe049ed261a26aefd63e204652d5d338d4eb7cb023607d79766c92a0e0dff0",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261130/prediction-8.json": "7e8ce18d76acc0a065211e0a3f384e73d385d5b8d10ec15fcb6f7db4c87902ac",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261131/prediction-8.json": "266c0bb4fcc138d48c6f0a73aad51184e55b9c1dce8e52faa832d7b5c1e00a22",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261129/prediction-32.json": "c5840eb0cdead83a5dc5eb17073d38663d9797d7b8982a919f11e55184063ad5",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261130/prediction-32.json": "6abd136e695e5294d1eea52bc7698e6a40bbd2e4676690cc92aeb368fd3aaf78",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261131/prediction-32.json": "a44489a9bf73cf304b35d98bcbac7750b376f5cd80cbb6a9736c89cb324df62b",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261129/prediction-64.json": "ae9d45d2983b7450aea62802f73f8ab1746acae969b0f47f09dcf904098ed358",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261130/prediction-64.json": "eeb1bfe35f79ec734690f96e57b2f7a4013f86ecebab59545d7d7aa55460a7f0",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-cosine-s20261131/prediction-64.json": "ab9d1bd0eae1fb16ece3fc40e149c867a4af4e0158045b01eaf455736d74c005",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261129/prediction-8.json": "a893f79e6ffa54c6d929c448d22c9eab7ee9acb6a06d6ded907d2401c1401d71",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261130/prediction-8.json": "9452a4dd6e0cdd7812e6e66c6f25a96684a33886e2aaee982cdc3c133285e8a6",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261131/prediction-8.json": "b927a67dbfbcfc557af6f05abcf537bd960398b66e9407d6adc0af5b7735df90",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261129/prediction-32.json": "7b3996ff5c258639402f82949dd841896cf15d76984f0c036cd228ecca3e4ed7",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261130/prediction-32.json": "a2be22c1abba9e83e158177bf2e0ea6b82afcadbe3ea923838fbf61b6b8855df",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261131/prediction-32.json": "08da734a4102c4c97540185b8f9014cd84a6d88a3d7c6af27dfc279511a9fb24",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261129/prediction-64.json": "f08e7e3202365abe6f90f52cc0bcd919fcc596878d11e5e372766cdb643ef747",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261130/prediction-64.json": "f576a2b9eb5082957cb5caf3339eaa4afd24781588ece629a7d7942634f52090",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-fast-s20261131/prediction-64.json": "ffa61f27c7251e50434e28640df4fe7378ea1f1db2504297c755f3fdbbaafdee",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261129/prediction-8.json": "a6d8c696a8a6611536302ec0dfb04b30a159365069aa15b852b30b57a14bedfe",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261130/prediction-8.json": "258002580cca15e6a838dcfc729cacf489d4dd87fdcf4d0b477b1fcfc484377f",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261131/prediction-8.json": "8a89454ead0e5855382548fa3c264e35c35e1b4f6387960008702f13cf7b97cc",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261129/prediction-32.json": "2e5a403b7973160485b873966a336cbe1bfab9a913783153f335fd0ec4fce7e8",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261130/prediction-32.json": "6b6ca09fafa4e401d3fd39683943152db9700985e683cda39059a33c336f3464",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261131/prediction-32.json": "d192b8f0984a402b4c23108d7a5e8b46f5d5ade6c17e06c02ed2814a6e332596",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261129/prediction-64.json": "66af744e4cd84a17969048a6a50228a70913dd454a68a33a15d7bf49764afd51",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261130/prediction-64.json": "793d170631011d6b93db6f8b4fd190c3fc8ca9516097815073d2bf326eea7a07",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-focal-s20261131/prediction-64.json": "0c55a02e6eda5d29721ba803205a89ebc73bac8e0a41ba18523d9d0c1bf94cde",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261129/prediction-8.json": "7d4066566f951146685a7053d48a4dd79eeb10bdd76816f7fdc19b5952be80fb",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261130/prediction-8.json": "47cafebbb44444e3da1fb190c0ea01420a794bba198dcb2f8b1625334e1e4c5a",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261131/prediction-8.json": "4cdabaa9a4e076e114d91e874b7dad0f5f1eb6e88a074534c1bfb7201427aab8",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261129/prediction-32.json": "52a2958482362a1e3aa2d0de536d6ea2412268a65244372812f31bfc457977aa",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261130/prediction-32.json": "2912dd3b71ce104cc9cde46fded0b76ae59fea1a47fbf17d8f974d1cd3ed8de8",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261131/prediction-32.json": "1cdde13ea0f2a97e5745f8e689fd7e77b300d4a040b3338860db919cdd2c2d43",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261129/prediction-64.json": "70f4408e7a65069d93dd2ca9b97dd963be7a49e52122171cfcceb740b4cd10e3",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261130/prediction-64.json": "d894459c2bbd8eb43cb2c7ac73f99e7b2e32825f64f36fb8781f439f794dbee2",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-negative-s20261131/prediction-64.json": "ad5aa1e616c22875d4a4b3a70ff8f15c05764250c2bdf19313cfda6df34cd7a7",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261129/prediction-8.json": "ef12922cdbe420063b744cffaa8f7f21f9010693f72092c50d8b2e21da7f0c12",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261130/prediction-8.json": "a2cf2d1bb158078cd544d1f126cd0599baabaf96519ead7bf2dbbf1e6b931ba5",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261131/prediction-8.json": "e23d1764b4ff7e7d655d93da8264700c539609f5410527e5492468b3fd6cfb28",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261129/prediction-32.json": "37363b07d8e8203004b201301c617abd492e6c3aeb0bd427cfd2a291149e5d47",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261130/prediction-32.json": "e7857fa84d7b76f34edb6a6f277cf058725d70a8687f3c5f41dba60e5f7676d1",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261131/prediction-32.json": "66a61ad79fd0a3b5caab9764777fead232e9779bd4cbcb4be42ba9099f292ee6",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261129/prediction-64.json": "27e72c06e0c5998031421263b33645c4652443450fe362fe935242a2f50d372d",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261130/prediction-64.json": "1032d5e9d2bc24f696b6c9e80ef51322df727fb3646d0af812bab9be4000c985",
+    "results/attachment1-search/neural/nn-pixel_mlp_wide-constant-s20261131/prediction-64.json": "311b04bd74a78369212a6f50c3fbf7884101cc020bc3d85db12ad01ec68a8704",
+    "results/attachment1-search/neural/nn-local_cnn-cosine-s20261129/prediction-8.json": "9301636aa763af8ec12ea6110cf7c861cb26f77158f01828008035e0d410988f",
+    "results/attachment1-search/neural/nn-local_cnn-cosine-s20261130/prediction-8.json": "fbedceca803680b9e317c996e031cf596e7f41e0cbcec2690fe1d54964387225",
+    "results/attachment1-search/neural/nn-local_cnn-cosine-s20261131/prediction-8.json": "c9eee4d3f676a2db5953137086e91893fbf5882e278ba0bd83a5fae2a7127aaa",
+    "results/attachment1-search/neural/nn-local_cnn-cosine-s20261129/prediction-32.json": "8ffa89b900befc1bb08983083a62e321435de6fb2ded6e4e7eb757a3bd3aeb3f",
+    "results/attachment1-search/neural/nn-local_cnn-cosine-s20261130/prediction-32.json": "be72fadfedef32bccb9cedb1bb3e184cbcd3b0a284a77e2a9e2b1049b4f7e796",
+    "results/attachment1-search/neural/nn-local_cnn-cosine-s20261131/prediction-32.json": "f86046b06747a86ea545ab0383538ded02b20de3af9c362323d91405719cc8fa",
+    "results/attachment1-search/neural/nn-local_cnn-cosine-s20261129/prediction-64.json": "3eb5613be7ee6071546a63bf4bbe187c0f791c7d3a18396b27fefafaff70d3d0",
+    "results/attachment1-search/neural/nn-local_cnn-cosine-s20261130/prediction-64.json": "c023e30aaf585df38a5f011bfeb7555d012020083ebad26d31353695587f750f",
+    "results/attachment1-search/neural/nn-local_cnn-cosine-s20261131/prediction-64.json": "97b568fb3af33a6a19ded04b6573302d8c1a29930a314c037b857056fbc4a892",
+    "results/attachment1-search/neural/nn-local_cnn-fast-s20261129/prediction-8.json": "66e9806c2da92e67ffa6e6248a30cb725a67c2cb87a4d7ddf2f30c916cc31956",
+    "results/attachment1-search/neural/nn-local_cnn-fast-s20261130/prediction-8.json": "3765395dfff9829d39df28ea3882422259ae0176a718add24ef41a1c92b84ad5",
+    "results/attachment1-search/neural/nn-local_cnn-fast-s20261131/prediction-8.json": "0ec80deb3229681a9a1d1ff22573508353a06901a722f8476f3343dffa3901fa",
+    "results/attachment1-search/neural/nn-local_cnn-fast-s20261129/prediction-32.json": "9eb4f1b8b0f5bf567ad0e6d0e97b374a26417dd057000415c55c043e7ec2c6f8",
+    "results/attachment1-search/neural/nn-local_cnn-fast-s20261130/prediction-32.json": "14edca80bc07c3d11b3de27e782dd3ae5be325ecfdf5a4856fab49fc53a82afc",
+    "results/attachment1-search/neural/nn-local_cnn-fast-s20261131/prediction-32.json": "da9bd0a970740889195271454d21866604cb270f65bb78b35571cc763b533b44",
+    "results/attachment1-search/neural/nn-local_cnn-fast-s20261129/prediction-64.json": "85d8f4b91d0ee4c2b57de331bcfb08b25d1a6e895abec2d39d120319cf21cbe3",
+    "results/attachment1-search/neural/nn-local_cnn-fast-s20261130/prediction-64.json": "e16dcb8edb16b6a4869dc18062624b07db3d0f091ac35f29677dac478bfec4d4",
+    "results/attachment1-search/neural/nn-local_cnn-fast-s20261131/prediction-64.json": "9878371dc0a2f872c66c9389cb71252fcdbf55218f7b3db58b55a4c35e7a25d2",
+    "results/attachment1-search/neural/nn-local_cnn-focal-s20261129/prediction-8.json": "978d41e36c511711c295298e34bce25ca3e73ada237cdfd83373a24c543d22eb",
+    "results/attachment1-search/neural/nn-local_cnn-focal-s20261130/prediction-8.json": "2fb25bf42967c8d71de9139d814d9919f299c63d2f66676a778a48794967ac4a",
+    "results/attachment1-search/neural/nn-local_cnn-focal-s20261131/prediction-8.json": "ef58288b5d5e5e8baa18cf9943bb472d1cc5ada2d13963c41b364130e011e7e4",
+    "results/attachment1-search/neural/nn-local_cnn-focal-s20261129/prediction-32.json": "7d5603753cc3ae26df894122d85467a76fa73d44a4cb26fbd729948f713e677d",
+    "results/attachment1-search/neural/nn-local_cnn-focal-s20261130/prediction-32.json": "533866c01ff0e469c64d7f5a6d81f9cfc4c567b07eba17f1d959cec26e6505b3",
+    "results/attachment1-search/neural/nn-local_cnn-focal-s20261131/prediction-32.json": "a8606cb2b9af81e55c7b539eb565d767ee70755f73a9277c467a87ce430a074d",
+    "results/attachment1-search/neural/nn-local_cnn-focal-s20261129/prediction-64.json": "18808292345d126207c8290b0ef12a4df3b6e479464bfcd11b4f4ec40ff7d5eb",
+    "results/attachment1-search/neural/nn-local_cnn-focal-s20261130/prediction-64.json": "6e691c712266e83210640094f97b576a0a5bbf069405e3c67f0c0eb78c205842",
+    "results/attachment1-search/neural/nn-local_cnn-focal-s20261131/prediction-64.json": "f65236ff8053e576054691210927d41fec6f4e292db8e9c604dc6485911857d8",
+    "results/attachment1-search/neural/nn-local_cnn-negative-s20261129/prediction-8.json": "7744f8af80c86838c3bc893e4cbad698492e0b5cec519d9d1201b24848a3ee79",
+    "results/attachment1-search/neural/nn-local_cnn-negative-s20261130/prediction-8.json": "ca87466806240411fb0c7b8bab3edbe5a35d4e5f925ea9c3714576c8735f0ebb",
+    "results/attachment1-search/neural/nn-local_cnn-negative-s20261131/prediction-8.json": "4c63812a6a489a6f954fa07f2daf41d08129a496197723e24a6543d2b489bad6",
+    "results/attachment1-search/neural/nn-local_cnn-negative-s20261129/prediction-32.json": "2be2bdadd94e4528d384af7362438487004e26f52aaa47e588409d5da20fa410",
+    "results/attachment1-search/neural/nn-local_cnn-negative-s20261130/prediction-32.json": "5d4e844673fbcf2b10c28cec724fc663c8f4b15b78b004fe7f9b32e546942ed6",
+    "results/attachment1-search/neural/nn-local_cnn-negative-s20261131/prediction-32.json": "b304b038727e166b757217bea4f21f3670505debcbfe2ae211550492f70545de",
+    "results/attachment1-search/neural/nn-local_cnn-negative-s20261129/prediction-64.json": "f45a5865398bc707ea7580a5b93b7d5df75f578146f313f705a5ee2977b9a36a",
+    "results/attachment1-search/neural/nn-local_cnn-negative-s20261130/prediction-64.json": "9bcb3bfa03e216cc5780ec0d7e9e52f35554ea03a57c231a183449b88a09229f",
+    "results/attachment1-search/neural/nn-local_cnn-negative-s20261131/prediction-64.json": "e4a1d265aee18355aca578decd9483337325dc933b3f083f194cb9cc21f40fda",
+    "results/attachment1-search/neural/nn-local_cnn-constant-s20261129/prediction-8.json": "de80d3ee14252845e22f611820ee5d61f9259d36de178dca6af9f960fd190b38",
+    "results/attachment1-search/neural/nn-local_cnn-constant-s20261130/prediction-8.json": "ecc11b11c9d961f53f340bf932fc886d2df520cdacf79f3e7be4a600f2cbb6ec",
+    "results/attachment1-search/neural/nn-local_cnn-constant-s20261131/prediction-8.json": "32b40981fbf1eb129fc3d0aef143d1adfd2739e6c2509001be1a7aaf7258a88b",
+    "results/attachment1-search/neural/nn-local_cnn-constant-s20261129/prediction-32.json": "74d45e5033b793f8836ba714611f747c3e686e6930747eaeba1ce3380361d994",
+    "results/attachment1-search/neural/nn-local_cnn-constant-s20261130/prediction-32.json": "930930ab9244fd33df3010748b1b6325abcaa4821ff67cc3026fac0d8d48f736",
+    "results/attachment1-search/neural/nn-local_cnn-constant-s20261131/prediction-32.json": "16e5828f8040c0d3d3f615edec6f971f54397dba55c4666ad7f3e3d98d6903ba",
+    "results/attachment1-search/neural/nn-local_cnn-constant-s20261129/prediction-64.json": "6fd555c0304e248c3cdcfd68a0c236a4075e248a39280e33bd19d771ef50e5f0",
+    "results/attachment1-search/neural/nn-local_cnn-constant-s20261130/prediction-64.json": "fe9395fe8bf04324a5da390b44f4e3b8fa2e4bbaf5aec6c10e42ecfce135a246",
+    "results/attachment1-search/neural/nn-local_cnn-constant-s20261131/prediction-64.json": "738021fbfcf5d46b80d545a9c70feac617ace20124363442724092df50e4fffe",
+    "results/attachment1-search/neural/nn-unet_early-cosine-s20261129/prediction-8.json": "6e50fb3305a6d3c677ef1fc2c7829e6fee58351baf3126332f8abadd309f6c7c",
+    "results/attachment1-search/neural/nn-unet_early-cosine-s20261130/prediction-8.json": "387092b456f7f6286794767372caa8dd59149debeab31b5f6e7ed5cbbe5c7570",
+    "results/attachment1-search/neural/nn-unet_early-cosine-s20261131/prediction-8.json": "8fe6eb8bca370961168b1c984986b24c442ed2aaed16c228488f50498cd60eb9",
+    "results/attachment1-search/neural/nn-unet_early-cosine-s20261129/prediction-32.json": "453c753c7d4f9cacc46a7195703e71d3c01d3edc549bc75625c823b31d9dd151",
+    "results/attachment1-search/neural/nn-unet_early-cosine-s20261130/prediction-32.json": "959d1bd8d07c17003fc6246cd90c71728ef4aef994697f087892e3f6ea69121f",
+    "results/attachment1-search/neural/nn-unet_early-cosine-s20261131/prediction-32.json": "978d578632bda50e5e3196ebab2765a8850ca825e34a4b3823e3371a94fd0842",
+    "results/attachment1-search/neural/nn-unet_early-cosine-s20261129/prediction-64.json": "f5b7f585ad96ba60f3939ecce71ab91ef4ebfef1f6bd69fbcdd6fa204ef8b082",
+    "results/attachment1-search/neural/nn-unet_early-cosine-s20261130/prediction-64.json": "71b4048149117810949497de509526608ba10a187b43bddd5b14cac5ee7bdbab",
+    "results/attachment1-search/neural/nn-unet_early-cosine-s20261131/prediction-64.json": "17ac987fb93d026e7538c78aaadc3f10784059813a80983c7637411d7a5f7235",
+    "results/attachment1-search/neural/nn-unet_early-fast-s20261129/prediction-8.json": "1500b6dbcccd5ff98cac4aba793140eccffcc91fb3781c3c8634ead27905a70d",
+    "results/attachment1-search/neural/nn-unet_early-fast-s20261130/prediction-8.json": "582204dbddc3033484301411693a73523b2bf2ec17a657183a72e49d96766e87",
+    "results/attachment1-search/neural/nn-unet_early-fast-s20261131/prediction-8.json": "f4fbbebd8aca020e9ae9b78cf38d369cb77a216e8eeb6a2ee1e2c34f5d6efed1",
+    "results/attachment1-search/neural/nn-unet_early-fast-s20261129/prediction-32.json": "ef34f5e90ed8e1eff1c45de203070e23f4dcb06a2288bb422e2203d0b5cab925",
+    "results/attachment1-search/neural/nn-unet_early-fast-s20261130/prediction-32.json": "d345ca2694a874cd74ae98303f34ecbf4a401f49d004938f1b25396a0f4b553a",
+    "results/attachment1-search/neural/nn-unet_early-fast-s20261131/prediction-32.json": "6ecebd6d8a35160a1c46c657f57729893d9fb471b5a9a85775936bc02bdbbcf0",
+    "results/attachment1-search/neural/nn-unet_early-fast-s20261129/prediction-64.json": "3c5f78957cd05e8d623ef0bb5129f4ed153bccd5a8dfb0eb2278d8ff4e830ed1",
+    "results/attachment1-search/neural/nn-unet_early-fast-s20261130/prediction-64.json": "ab3f8c58a1ff7761e709e50a10cedcba1959b4439b7e1c5bed26f0d9412d681d",
+    "results/attachment1-search/neural/nn-unet_early-fast-s20261131/prediction-64.json": "b16fc356da13d1382c54636235ec6052fa4bcc86d2ef7de5c8b9233597e13be3",
+    "results/attachment1-search/neural/nn-unet_early-focal-s20261129/prediction-8.json": "7684ddb02d7a790218a1f45462fb2c9d154577f253915e1f5f38b33f8db2aab3",
+    "results/attachment1-search/neural/nn-unet_early-focal-s20261130/prediction-8.json": "0341f28e6ec0b0f1bea2694d85086cf7d4b36c29c3683ced2554be4af49ad423",
+    "results/attachment1-search/neural/nn-unet_early-focal-s20261131/prediction-8.json": "8fb2b24a8e612869499a11815129367a91f75526091937ff8ba90c8514b4f2c7",
+    "results/attachment1-search/neural/nn-unet_early-focal-s20261129/prediction-32.json": "22b937c4e5ac46c4831aa264ddef383eb12cfed141c7944e085991bea7f74434",
+    "results/attachment1-search/neural/nn-unet_early-focal-s20261130/prediction-32.json": "a96cdb77c1e10e4d33d58338f559778ef78fd825f84f4883926c85709477c64d",
+    "results/attachment1-search/neural/nn-unet_early-focal-s20261131/prediction-32.json": "a3f396162ea2b82d446a17a4116f99843b364dc5f764d2901277d317555f41ff",
+    "results/attachment1-search/neural/nn-unet_early-focal-s20261129/prediction-64.json": "4bd3688f779cfc0f881ff44e531d0a3860be131ac48d42447597b1c1941f4fa9",
+    "results/attachment1-search/neural/nn-unet_early-focal-s20261130/prediction-64.json": "31014df10441d8a8c43129e8fe48832fdb60495c9d2092e620881c546cf775d1",
+    "results/attachment1-search/neural/nn-unet_early-focal-s20261131/prediction-64.json": "6084f16f510cf4d2a646707337417b9623bcf2572a6316c5cc0b0c48b8ce8ac6",
+    "results/attachment1-search/neural/nn-unet_early-negative-s20261129/prediction-8.json": "0b9ed9ab5d4ed0200f493a02d63435aeee79cf511bd0f95c94db1ff49237323f",
+    "results/attachment1-search/neural/nn-unet_early-negative-s20261130/prediction-8.json": "2c4d7fb8217363594c61a94bbf5269a14861b9a19cefa6520160345ce78895c1",
+    "results/attachment1-search/neural/nn-unet_early-negative-s20261131/prediction-8.json": "1827243f9d8d5234277f4b34f9b77b40151fc1878bef4997b238518273724942",
+    "results/attachment1-search/neural/nn-unet_early-negative-s20261129/prediction-32.json": "5635e7cbad2d5ed9ec671fda99c5c9f9e76b01c44c3026d8723dfef0f9bb27fe",
+    "results/attachment1-search/neural/nn-unet_early-negative-s20261130/prediction-32.json": "dd4128bd7133561463b4984425a3dcf0518a13d436eccb4da82a4dfa57e75fee",
+    "results/attachment1-search/neural/nn-unet_early-negative-s20261131/prediction-32.json": "5389b12a7c1a88e056eb49fd213cfc1169fb712379866a4285bfa91033340486",
+    "results/attachment1-search/neural/nn-unet_early-negative-s20261129/prediction-64.json": "6946b1afb77dc09e1432f4a443524566b51be420d51dd67ab948d05b034f958b",
+    "results/attachment1-search/neural/nn-unet_early-negative-s20261130/prediction-64.json": "f9872d991471066ea78644d9b651d51641361345b523b3a963dfb42857b1d3ad",
+    "results/attachment1-search/neural/nn-unet_early-negative-s20261131/prediction-64.json": "31ae2d3beaa6fc77c29781a0d9a0068e0e935b71327cecebcd652de4e10e9e05",
+    "results/attachment1-search/neural/nn-unet_early-constant-s20261129/prediction-8.json": "d7f4e29416e7a81c3bdbc696375119a115c4ea8097dd4fc6a16852a7493d35b1",
+    "results/attachment1-search/neural/nn-unet_early-constant-s20261130/prediction-8.json": "419b29b2dada5e38a4e28ea8a104c329676db1c19e494c758bfa99a8af4186fb",
+    "results/attachment1-search/neural/nn-unet_early-constant-s20261131/prediction-8.json": "51e6516a04251e9d748f71934cc7036a1d4d7d85c3a96874363ec23cd3e9c3b9",
+    "results/attachment1-search/neural/nn-unet_early-constant-s20261129/prediction-32.json": "de901fc3d003526b5e300cda85d8fa6f1438a2572d1d19142db8f30185132942",
+    "results/attachment1-search/neural/nn-unet_early-constant-s20261130/prediction-32.json": "907ad90a619bf7261ac8950c838883ee65665cfa1e731dd930bb727c10272a07",
+    "results/attachment1-search/neural/nn-unet_early-constant-s20261131/prediction-32.json": "2e5d5a4521032a147f4f338c6bb82cac7c2472d7017ec438b085403c50f40191",
+    "results/attachment1-search/neural/nn-unet_early-constant-s20261129/prediction-64.json": "2ab4ae31813eddccfdfef4894e95d6908ba507709490606363d98d1b17620eed",
+    "results/attachment1-search/neural/nn-unet_early-constant-s20261130/prediction-64.json": "1d2dea1f2165e7d0ced317a39117dcd58734ec2438495792b5e49d58fc4bd558",
+    "results/attachment1-search/neural/nn-unet_early-constant-s20261131/prediction-64.json": "739b161aafb59f364b236ddb483db5c322fe9c0c064941447fede149872a9035"
+  },
+  "sealer_sha256": "85403ea6c5bebf5047ea61211cf9ccc7e44f2156b2eafbd7ed951fc4a0322267",
+  "labels_read": false,
+  "complexity_note": "Tie-break surrogate only: maximum tree leaf budget times expert count, or neural parameter count times ensemble members. Not a FLOP or speed claim."
+}

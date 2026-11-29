@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "scope": "two-real-tile-raw-optical-SAR-to-input-NPZ-reproduction",
+  "preprocessor_sha256": "8b2b434127b326c1208b03c2580f13579ba33a126c4f853c9d5cc8b8d166172a",
+  "tests_sha256": "0b4d4d7d943c9e6b219945935a1e3c4070c82a1946a57a6f35d648e26272bcaf",
+  "frozen_warp_function_sha256": "b6995584bbdb3416b93baf7aa7a51aa12122c713191a7eb37ae9436cc4377748",
+  "frozen_source_file_sha256": "be661f38434447aa54536ad3ca0d9e6e6c55a99e0c8a44786210fb4d11808f90",
+  "cache_manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "source_split_sha256": "1ead1746b8804bf65e8751318a050373ab6ec2130ebc28f52fe4e17c639a10ec",
+  "selection_rule": "first manifest dev tile in east and first manifest dev tile in west; no label-based selection",
+  "tiles": [
+    {
+      "id": 1019,
+      "region": "east",
+      "source_split": "val",
+      "grid_source": "frozen cache manifest metadata; no reference raster opened",
+      "grid_path": "results/attachment1-search/supervision/input-preprocessing-verification/east-1019-grid.json",
+      "grid_sha256": "9b7991c1bd053676d3ab9db26b79879d29e72d306c3efafce656507f5f9b35e6",
+      "output_path": "results/attachment1-search/supervision/input-preprocessing-verification/east-1019.npz",
+      "output_sha256": "aaf03cc9fc4b70f821c30551e59285f517ca9540b9d5b2123d98c1228c7afdb4",
+      "preparation_receipt_path": "results/attachment1-search/supervision/input-preprocessing-verification/east-1019.npz.receipt.json",
+      "preparation_receipt_sha256": "213c35cc06d0b98112d149a63b6b42468dd8850cc6946c6c2ea049aef938ff7b",
+      "cache_archive_path": "results/attachment1-search/cache/devtiles/1019.npz",
+      "cache_archive_sha256": "86bae4a452f1dc0088434485b9efa423de866d05af86177bb892581165ea5e00",
+      "x_exact": true,
+      "input_mask_exact": true,
+      "max_abs_x_error": 0.0,
+      "input_pixels": 65536,
+      "x_sha256": "d8b03e1fafa891b3c6496415cf9eab566e08d38a83455af9459071d811008f83",
+      "input_mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff"
+    },
+    {
+      "id": 1467,
+      "region": "west",
+      "source_split": "val",
+      "grid_source": "frozen cache manifest metadata; no reference raster opened",
+      "grid_path": "results/attachment1-search/supervision/input-preprocessing-verification/west-1467-grid.json",
+      "grid_sha256": "c775490aedefd47e9ab5ca4c87b3d1a742568bef31d6d8e9a4c37118528fe47c",
+      "output_path": "results/attachment1-search/supervision/input-preprocessing-verification/west-1467.npz",
+      "output_sha256": "0403af6cbd796f1d8ca480266cdd499402bf44be2b64c2d6afbde798da4f974c",
+      "preparation_receipt_path": "results/attachment1-search/supervision/input-preprocessing-verification/west-1467.npz.receipt.json",
+      "preparation_receipt_sha256": "d86876c84060bd5459ef90cf295159e6cf537163f86f252882b3ea819a45fea5",
+      "cache_archive_path": "results/attachment1-search/cache/devtiles/1467.npz",
+      "cache_archive_sha256": "93f8546f49cc0cdae5da3997cc9041dbceffea95b480ba7bf9c89384e5b54ae5",
+      "x_exact": true,
+      "input_mask_exact": true,
+      "max_abs_x_error": 0.0,
+      "input_pixels": 65536,
+      "x_sha256": "8c981ca27e44d22c7566c7002a05e4887c5e4391360054c2e5d6b2e7f258787a",
+      "input_mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff"
+    }
+  ],
+  "raster_files_opened": [
+    "problem/data/attachment1/tiles/optical/before_s2_1019.TIF",
+    "problem/data/attachment1/tiles/sar/after_gf3_hh_1019.TIF",
+    "problem/data/attachment1/tiles/optical/before_s2_1467.TIF",
+    "problem/data/attachment1/tiles/sar/after_gf3_hh_1467.TIF"
+  ],
+  "npz_members_read": [
+    "input_mask",
+    "x"
+  ],
+  "ground_truth_rasters_opened": false,
+  "cached_label_arrays_opened": false,
+  "prediction_performed": false,
+  "training_performed": false,
+  "all_valid_cache_constructed": false,
+  "synthetic_tests_passed": 5
+}

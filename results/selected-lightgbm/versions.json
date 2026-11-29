@@ -1,0 +1,29 @@
+{
+  "current": "v2",
+  "versions": {
+    "v1": {
+      "status": "superseded",
+      "reason": "Incorrect Python3.11 minimum corrected to3.12; attachment label1 physical semantics explicitly unconfirmed; weights/numerics unchanged",
+      "archive": "fixed-lightgbm-package.zip",
+      "archive_sha256": "c7716d8e65dae0c05f1814e288fce90142d1a2dbb92d8b467160bb3c345bd805",
+      "manifest_sha256": "479b383118a6e41ce077dc28a46a5a5f58aa90ceb97007281fa14a629ac9824f",
+      "receipt": "verification/receipt.json",
+      "receipt_sha256": "c76ac310f7373807bd412024937de45891b619b7d3bbd3a33d53cab402daaead",
+      "source_snapshots": [
+        "export_fixed_lightgbm-v1.py",
+        "verify_portability-v1.py"
+      ],
+      "preserved_unchanged": true
+    },
+    "v2": {
+      "status": "current",
+      "archive": "fixed-lightgbm-package-v2.zip",
+      "archive_sha256": "16a8a8e6095732c8d002cee7c96220e72c0daedf7d763861d8830eebe13d4ed7",
+      "manifest_sha256": "2b3e449fea3ffc4de404e18d496c6856610187f3664ae3b9c71b2fae3d104fbf",
+      "receipt": "verification-v2/receipt.json",
+      "receipt_sha256": "e5d0052d10bf17b3d56111bc93bb0f3502f9e5148a871801ef59497a0d01fdd2",
+      "delivery": "delivery-v2.json",
+      "delivery_sha256": "2edf24146533740ecc7b356635deec17170420c896db0401fada9deb41c99538"
+    }
+  }
+}

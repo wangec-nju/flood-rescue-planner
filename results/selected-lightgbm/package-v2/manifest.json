@@ -1,0 +1,298 @@
+{
+  "format": "user-fixed-lightgbm-portable-v1",
+  "candidate_id": "tree-l255-multiscale-experts-n2@1600/global",
+  "model_id": "tree-l255-multiscale-experts-n2@1600",
+  "policy": "global",
+  "thresholds": {
+    "east": 0.72,
+    "west": 0.72
+  },
+  "selection_basis": "user-fixed-selection+inner-development evidence",
+  "independent_outer_validation": false,
+  "independent_test": false,
+  "global_optimum_claimed": false,
+  "scores_calibrated": false,
+  "label_1_semantics_confirmed": false,
+  "binary_semantics": "Prediction of attachment label 1 only; all post-event water versus new inundation not verified; not Wpre/Wpost or verified new inundation",
+  "python_compatibility": {
+    "minimum": "3.12",
+    "tested": "3.14.4",
+    "tested_platform": "current Linux host",
+    "other_platform_binaries_verified": false
+  },
+  "binding": {
+    "parent_protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+    "parent_manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+    "base_bank_sha256": "807c1a64dcaedfb49d77a00fe7c1905b6c1302956d07d3d03765791f573fbf06",
+    "base_verification_sha256": "0af116bcc5fd6776e240e425e06c76d6326b91f796f25fcf404c5955795f8e1c",
+    "source_selection_sha256": "d87e2d0d26f3814e6c778476c596a8970eab9423bc3b2fa9ec99b96870b68cbc"
+  },
+  "source_evidence_files": {
+    "results/attachment1-search/banks/complete-base.json": "807c1a64dcaedfb49d77a00fe7c1905b6c1302956d07d3d03765791f573fbf06",
+    "results/attachment1-search/complete-base-verification.json": "0af116bcc5fd6776e240e425e06c76d6326b91f796f25fcf404c5955795f8e1c",
+    "results/attachment1-search/base-inner-selection.json": "d87e2d0d26f3814e6c778476c596a8970eab9423bc3b2fa9ec99b96870b68cbc",
+    "search_protocol.json": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+    "results/attachment1-search/cache/manifest.json": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+    "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/training.json": "4ca3070fbbce7a2c809b6612b1a5022d9fab85d6db1e502961d47b33f82a873e",
+    "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/predictions.json": "919067959fd3baa13422e7188d810dfc75f345442b2fca3a40d288b13bf0e983",
+    "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/sample_probs-1600.npy": "07dbf602e9166eedd5d891b7f1bb023b55587fa056544fa6cd72886c08a17242",
+    "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/east.txt": "42569c18422a202a2f546bd4854570306308f7ab942b60c1c7b1db911aeeadc6",
+    "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/west.txt": "2dcec57c10f3008b279e9558553f1b6b8e9c225e01059641ece3a7fbb3240ee2",
+    "tools/run_search_tree.py": "5118cd05535ae259b775d9ae5b32d8dcd3b841237e9425b044bf806a0037f78d",
+    "tools/verify_search_predictions.py": "f182c0eb5c64397b753e308288eb907c75be3ddba7696a7eeec9d25a83018d3e",
+    "tools/predict_search_full.py": "7d3e5d80c709048f19db19a450034004877ca4741517f71d44191c36f8efc5ce",
+    "tools/benchmark_core.py": "4997f1523ce8df52405aa97668cda6f180b6aac0c5f2dbbd524802d3f6b14dd4",
+    "tools/export_search_model.py": "99e41a578bf225a0da97fd5bda757e94cf4fc6d402f140686bcb6048fc2927d0",
+    "tools/prepare_search_input.py": "8b2b434127b326c1208b03c2580f13579ba33a126c4f853c9d5cc8b8d166172a"
+  },
+  "source_inner_choice": {
+    "candidate_id": "tree-l255-multiscale-experts-n2@1600/global",
+    "model_id": "tree-l255-multiscale-experts-n2@1600",
+    "policy": "global",
+    "complexity": 816000,
+    "metrics": {
+      "all": {
+        "area_f1": 0.7357468868334913,
+        "recall": 0.7038676245978617,
+        "fpr": 0.010948075421528636,
+        "fp_km2": 7.464634595305883,
+        "fn_km2": 10.552710416464686,
+        "signed_bias_km2": -3.088075821158803,
+        "tile_area_mae_km2": 0.060747450746430336,
+        "tile_count": 146,
+        "block_count": 14
+      },
+      "east": {
+        "area_f1": 0.8444062553173521,
+        "recall": 0.7902117509819246,
+        "fpr": 0.007271218772758881,
+        "fp_km2": 2.0697386364919774,
+        "fn_km2": 5.33246510929811,
+        "signed_bias_km2": -3.2627264728061323,
+        "tile_area_mae_km2": 0.059653219028042,
+        "tile_count": 63,
+        "block_count": 6
+      },
+      "west": {
+        "area_f1": 0.4849077294633397,
+        "recall": 0.4890523503918607,
+        "fpr": 0.013583221554376272,
+        "fp_km2": 5.394895958813906,
+        "fn_km2": 5.220245307166576,
+        "signed_bias_km2": 0.17465065164732932,
+        "tile_area_mae_km2": 0.06157801217123112,
+        "tile_count": 83,
+        "block_count": 8
+      }
+    },
+    "transfers": [
+      {
+        "calibration_folds": [
+          1,
+          2
+        ],
+        "inner_evaluation_fold": 0,
+        "thresholds": {
+          "east": 0.49,
+          "west": 0.49
+        }
+      },
+      {
+        "calibration_folds": [
+          0,
+          2
+        ],
+        "inner_evaluation_fold": 1,
+        "thresholds": {
+          "east": 0.95,
+          "west": 0.95
+        }
+      },
+      {
+        "calibration_folds": [
+          0,
+          1
+        ],
+        "inner_evaluation_fold": 2,
+        "thresholds": {
+          "east": 0.68,
+          "west": 0.68
+        }
+      }
+    ],
+    "refit_inner_thresholds": {
+      "east": 0.72,
+      "west": 0.72
+    },
+    "feasible": true,
+    "delta_west_vs_baseline": 0.12538387932746198,
+    "delta_all_vs_baseline": 0.1770042181204846
+  },
+  "models": {
+    "tree-l255-multiscale-experts-n2@1600": {
+      "kind": "tree",
+      "config": {
+        "id": "tree-l255-multiscale-experts-n2",
+        "leaves": 255,
+        "features": "multiscale",
+        "domain": "experts",
+        "negative_weight": 2,
+        "checkpoints": [
+          100,
+          400,
+          1600
+        ]
+      },
+      "epoch": 1600,
+      "files": {
+        "east": "weights/east.txt",
+        "west": "weights/west.txt"
+      }
+    }
+  },
+  "source_weights": {
+    "east": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/east.txt",
+      "sha256": "42569c18422a202a2f546bd4854570306308f7ab942b60c1c7b1db911aeeadc6",
+      "rounds": 1600,
+      "transform": "native Booster selected iteration prefix; no fitting"
+    },
+    "west": {
+      "path": "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/west.txt",
+      "sha256": "2dcec57c10f3008b279e9558553f1b6b8e9c225e01059641ece3a7fbb3240ee2",
+      "rounds": 1600,
+      "transform": "native Booster selected iteration prefix; no fitting"
+    }
+  },
+  "numeric_sources": {
+    "predict_search_full.py": {
+      "source_sha256": "7d3e5d80c709048f19db19a450034004877ca4741517f71d44191c36f8efc5ce",
+      "definitions": [
+        "require",
+        "features",
+        "predict_input"
+      ],
+      "extracted_definitions_sha256": "9399b6a3a179e08c010f15c9f9efe4a00cbf4713cc4eae6aead57a9f0f06deb6"
+    },
+    "benchmark_core.py": {
+      "source_sha256": "4997f1523ce8df52405aa97668cda6f180b6aac0c5f2dbbd524802d3f6b14dd4",
+      "definitions": [
+        "local_stats"
+      ],
+      "extracted_definitions_sha256": "333c9ac56b01830e8ba149f4d462d00a1b96e11df2fbc8ca767dc969d47d09da"
+    }
+  },
+  "exporter_sha256": "966e6986ed0d2b11ed9fa0ec11f44b6039723e030d0e6b78333f379019d13087",
+  "numeric_protocol": {
+    "data": {
+      "context_windows": [
+        3,
+        7,
+        15,
+        31
+      ],
+      "feature_columns": {
+        "raw": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "local": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "multiscale": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ]
+      }
+    }
+  },
+  "files": {
+    "requirements.txt": "4527268745508975f9cfd0851d2f207219ad8c86feca344c1fb7a77bbc2e3359",
+    "benchmark_core.py": "b4e3a4a122005a5a9cd5cef440f5fc295b24a1d32898979edcf579e4585298ed",
+    "infer.py": "3946c2b9afa23b59cc4852d6276784e2f916117ada987cb72a8c6a3f3780f236",
+    "prepare_search_input.py": "8b2b434127b326c1208b03c2580f13579ba33a126c4f853c9d5cc8b8d166172a",
+    "numeric.py": "ce8268f91a79f900abc896503bd2a0c5df340de18afc959b23cfcc3050bf9ff4",
+    "README.md": "a7cdfe71fd907d5b6873442999f774dc41e581f4d593b1216e2640bbddca4a82",
+    "weights/west.txt": "2dcec57c10f3008b279e9558553f1b6b8e9c225e01059641ece3a7fbb3240ee2",
+    "weights/east.txt": "42569c18422a202a2f546bd4854570306308f7ab942b60c1c7b1db911aeeadc6"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "lightgbm": "4.7.0",
+    "rasterio": "1.5.2"
+  },
+  "ground_truth_required": false,
+  "region_contract": "Explicit original east/west domain; no automatic Hengzhou mapping or new-area validity claim",
+  "output_contract": "uncalibrated float32 score; NaN invalid; boolean float64(score)>=0.72; False invalid"
+}

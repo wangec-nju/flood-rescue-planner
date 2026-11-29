@@ -1,0 +1,57 @@
+{
+  "fit_tiles": 571,
+  "development_tiles": 146,
+  "supervised_pixels": 292352,
+  "source_files": 2151,
+  "folds": [
+    {
+      "fold": 0,
+      "region": "east",
+      "tiles": 28,
+      "blocks": 2,
+      "positive_km2": 19.584674934702907,
+      "total_km2": 137.87611292590844
+    },
+    {
+      "fold": 0,
+      "region": "west",
+      "tiles": 15,
+      "blocks": 3,
+      "positive_km2": 2.2418255664849243,
+      "total_km2": 73.77906968072986
+    },
+    {
+      "fold": 1,
+      "region": "east",
+      "tiles": 28,
+      "blocks": 2,
+      "positive_km2": 4.963996715273384,
+      "total_km2": 137.76601998061662
+    },
+    {
+      "fold": 1,
+      "region": "west",
+      "tiles": 36,
+      "blocks": 3,
+      "positive_km2": 4.669389930301565,
+      "total_km2": 176.69017329719162
+    },
+    {
+      "fold": 2,
+      "region": "east",
+      "tiles": 7,
+      "blocks": 2,
+      "positive_km2": 1.2131592177149801,
+      "total_km2": 34.424266456089896
+    },
+    {
+      "fold": 2,
+      "region": "west",
+      "tiles": 32,
+      "blocks": 2,
+      "positive_km2": 3.290379575154178,
+      "total_km2": 156.9211223445816
+    }
+  ],
+  "manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c"
+}

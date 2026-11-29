@@ -1,0 +1,19 @@
+category,role,stored_path,bytes,sha256
+problem,official problem statement (5 pages),problem/statement/2026_APMCM_Problem_A.pdf,369432,e76027c50e49bd656dad99ff50556fa374f11c6f8687c27fae2d526979c9586f
+problem-data,"Attachment 1: 1000 triples of pre-optical, post-SAR, label",problem/data/attachment1/raw/Attachment1_Model_Training_Dataset.tar,397041664,e120bae499d868e486bdec8033db8f21ab80407d7a00d1913fafb043b5ccbff0
+template,essay format and submission rules,templates/submission-spec.pdf,82928,fd4171d3d379893351f267c2b1f78a4d347a4fe92767af765b7897ea63ef6fc5
+template,summary sheet,templates/summary-sheet.docx,19341,ea025a124a2c366da26c91ed94f20ec393145297b623300d134ad649a5d3a1b4
+template,signature control sheet,templates/control-sheet.docx,13219,4481243991499fba7a41b906f1bcb0ae15f872231c3ec9a38e43abdd2de887a4
+template-latex,LaTeX template source or sample,templates/latex/ControlSheet.pdf,79697,4ec4731d93225480e387247977a6c343f39f762087e966147324ee8857f31da3
+template-latex,LaTeX template source or sample,templates/latex/ControlSheet.tex,949,4ee85a304372f31f2b1a1effbcedcc0ce4ba57100069190c75655c81d104d89c
+template-latex,LaTeX template source or sample,templates/latex/apmcmthesis.cfg,3135,5977897c04bcdcf0e34dbd7958ddbf636cd9d2413f2250a126e8b0bbd5fc882a
+template-latex,LaTeX template source or sample,templates/latex/apmcmthesis.cls,13415,22bb5c34ee56760d2cd6af3286083e05084ea5bddf78160d8e7a4ef9b7220f26
+template-latex,LaTeX template source or sample,templates/latex/main.pdf,145153,040a9e0a002bc25d2305c72a07a7aec4890984cc085d5f794eba0d1503cc8a6e
+template-latex,LaTeX template source or sample,templates/latex/main.tex,6336,35ef7b39a32b6ddd7bf851a732644d0fba972f7d1251881489c717214b8fc5bf
+template-build,"LaTeX build artifact, reproducible",templates/latex/build/ControlSheet.aux,135,363cd38faeaed178038deac00343c99c2091da4e937b7015ac38331c30c6cc96
+template-build,"LaTeX build artifact, reproducible",templates/latex/build/ControlSheet.log,39241,cda48b92f69d41e2599487da5cd07bada621e24982a355b4a802e10da1b44a87
+template-build,"LaTeX build artifact, reproducible",templates/latex/build/ControlSheet.synctex.gz,7819,d27529548a7a6908006e93f2a0be77f70b83e90a3ba3c5af8558d6de51e14804
+template-build,"LaTeX build artifact, reproducible",templates/latex/build/apmcmthesis.log,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+template-build,"LaTeX build artifact, reproducible",templates/latex/build/main.aux,4317,778fef2dd951423f1883493d376370afeb783157d82e4a060e081d7095cf2d11
+template-build,"LaTeX build artifact, reproducible",templates/latex/build/main.log,50329,3e430cef2dcd3e9219048c3cbb6af18b04efcfcbc790eeedc349814881114ce3
+template-build,"LaTeX build artifact, reproducible",templates/latex/build/main.toc,2284,6f392d1b6d669f85a6e882cd03eee9e54158cb6000e7f1fbd0d243cbb198c258

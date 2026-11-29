@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "seed": 20261128,
+  "samples_per_train_tile": 512,
+  "threads": 4,
+  "models": ["sar_threshold", "lgb_sar", "lgb_optical", "lgb_fusion", "lgb_sar_context", "lgb_fusion_context"],
+  "tree": {"n_estimators": 100, "num_leaves": 15, "max_depth": -1, "min_child_samples": 100, "learning_rate": 0.05},
+  "context_windows": [3, 7],
+  "probability_thresholds": [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95],
+  "target": "Attachment 1 binary label, positive=1; semantic distinction between newly inundated and all post-event water remains unverified",
+  "inputs": "Uncalibrated uint8 SAR DN and four unnamed optical DN bands; no inferred spectral band identities or dB conversions",
+  "alignment": "Bilinear resampling of input arrays to label grid; footprint, finite values and explicit nodata only define input validity. Ignore automatic RGBA alpha masks because channel meaning is unverified. A common input-valid evaluation domain for all models",
+  "split": "problem/data/attachment1/split.json",
+  "selection": "Freeze hyperparameters; threshold selected on validation only, ties choose lower threshold. Primary operating point maximizes area-weighted F1; secondary minimizes mean absolute per-tile label-area error. No model or threshold tuning on test.",
+  "primary_test_exclude_ids": [1038,1093,1148,1200,1250,1301,1352,1404,1455],
+  "exclusion_reason": "Pre-fit independent metadata audit found label horizontal pixel spacing inconsistent with optical/SAR, accumulating approximately 13 input pixels across the footprint. Report 168 normal-grid test tiles as primary and all 177 as sensitivity; do not choose alignment using test accuracy.",
+  "optical_metadata_caveat": "GeoTIFF colorinterp is red/green/blue/alpha; physical band meanings and alpha provenance unconfirmed. All four stored channels are empirical DN features, not asserted spectral reflectance bands. No NDWI/NDVI computed.",
+  "primary_comparisons": ["lgb_fusion versus lgb_sar", "lgb_sar_context versus lgb_sar", "lgb_fusion_context versus lgb_fusion"],
+  "area_metrics": "WGS84 geodesic pixel areas on label grid; signed aggregate bias and per-tile absolute error both required. Relative errors undefined for zero-positive tiles; report their false-positive area separately.",
+  "uncertainty": "Paired bootstrap over retained test 0.1-degree spatial blocks, 2000 replicates, seed 20261128; conditional on this single split and training run, not event-level generalization.",
+  "prohibited_claims": ["No proof of newly inundated ground truth from an inferred pre-water mask", "No Hengzhou event accuracy from Attachment 1", "No supervised land-cover-specific accuracy without land-cover truth", "No improvement claim based only on lower aggregate signed area bias"],
+  "boundary": {"frozen": ["problem/data/attachment1/raw/**", "problem/data/attachment1/tiles/**", "problem/data/attachment1/split.json", "attachment1_protocol.json"], "outputs": ["results/attachment1-spatial/**", "docs/真实数据验证-Attachment1.md"]}
+}

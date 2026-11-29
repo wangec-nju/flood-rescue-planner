@@ -1,0 +1,106 @@
+{
+  "status": "complete",
+  "runs": [
+    {
+      "model": "lgb_small",
+      "seed": 20261128,
+      "output": "results/attachment1-structure/runs/lgb_small-s20261128",
+      "execution": "already_complete"
+    },
+    {
+      "model": "lgb_large",
+      "seed": 20261128,
+      "output": "results/attachment1-structure/runs/lgb_large-s20261128",
+      "exit_code": 0,
+      "wall_seconds": 20.086386680603027,
+      "execution": "new_run"
+    },
+    {
+      "model": "pixel_mlp_small",
+      "seed": 20261128,
+      "output": "results/attachment1-structure/runs/pixel_mlp_small-s20261128",
+      "exit_code": 0,
+      "wall_seconds": 32.81368041038513,
+      "execution": "new_run"
+    },
+    {
+      "model": "pixel_mlp_small",
+      "seed": 20261129,
+      "output": "results/attachment1-structure/runs/pixel_mlp_small-s20261129",
+      "exit_code": 0,
+      "wall_seconds": 33.56148362159729,
+      "execution": "new_run"
+    },
+    {
+      "model": "pixel_mlp_wide",
+      "seed": 20261128,
+      "output": "results/attachment1-structure/runs/pixel_mlp_wide-s20261128",
+      "exit_code": 0,
+      "wall_seconds": 87.48991847038269,
+      "execution": "new_run"
+    },
+    {
+      "model": "pixel_mlp_wide",
+      "seed": 20261129,
+      "output": "results/attachment1-structure/runs/pixel_mlp_wide-s20261129",
+      "exit_code": 0,
+      "wall_seconds": 86.99889302253723,
+      "execution": "new_run"
+    },
+    {
+      "model": "local_cnn",
+      "seed": 20261128,
+      "output": "results/attachment1-structure/runs/local_cnn-s20261128",
+      "exit_code": 0,
+      "wall_seconds": 31.127445936203003,
+      "execution": "new_run"
+    },
+    {
+      "model": "local_cnn",
+      "seed": 20261129,
+      "output": "results/attachment1-structure/runs/local_cnn-s20261129",
+      "exit_code": 0,
+      "wall_seconds": 37.1065514087677,
+      "execution": "new_run"
+    },
+    {
+      "model": "unet_early",
+      "seed": 20261128,
+      "output": "results/attachment1-structure/runs/unet_early-s20261128",
+      "exit_code": 0,
+      "wall_seconds": 57.44153928756714,
+      "execution": "new_run"
+    },
+    {
+      "model": "unet_early",
+      "seed": 20261129,
+      "output": "results/attachment1-structure/runs/unet_early-s20261129",
+      "exit_code": 0,
+      "wall_seconds": 59.7711923122406,
+      "execution": "new_run"
+    },
+    {
+      "model": "unet_splitstem",
+      "seed": 20261128,
+      "output": "results/attachment1-structure/runs/unet_splitstem-s20261128",
+      "exit_code": 0,
+      "wall_seconds": 61.703030586242676,
+      "execution": "new_run"
+    },
+    {
+      "model": "unet_splitstem",
+      "seed": 20261129,
+      "output": "results/attachment1-structure/runs/unet_splitstem-s20261129",
+      "exit_code": 0,
+      "wall_seconds": 61.011919260025024,
+      "execution": "new_run"
+    }
+  ],
+  "pinned": {
+    "structure_protocol.json": "bf6cf0c417527a4acd2c6740b0d0a0dcde2b73570783adff69d63206b52789a4",
+    "structure_split.json": "df3400f6d75c4d9810b2d80900e0c26495b344d865377f362dc3751cbbe50e0d",
+    "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+    "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+  },
+  "elapsed_seconds": 569.1260719299316
+}

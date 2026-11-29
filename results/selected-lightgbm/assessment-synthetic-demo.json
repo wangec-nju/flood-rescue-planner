@@ -1,0 +1,130 @@
+{
+  "status": "synthetic-demonstration-only",
+  "is_hengzhou_observation": false,
+  "inputs": {
+    "pre": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "post": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "valid_pre": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "valid_post": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "pixel_area_m2": [
+      3000000.0,
+      1000000.0,
+      2000000.0,
+      4000000.0
+    ]
+  },
+  "rule": {
+    "id": "H1-research-assumption",
+    "area_reference_km2": 1.0,
+    "cutoffs": [
+      0.01,
+      0.05,
+      0.15
+    ],
+    "validated_business_standard": false
+  },
+  "water_change": {
+    "total_area_km2": 10.0,
+    "observed_area_km2": 6.0,
+    "missing_area_km2": 4.0,
+    "coverage": 0.6,
+    "pre_water_observed_km2": 5.0,
+    "post_water_observed_km2": 3.0,
+    "new_observed_km2": 1.0,
+    "retreat_observed_km2": 3.0,
+    "net_observed_km2": -2.0,
+    "new_fraction_of_observed": 0.16666666666666666,
+    "new_observed_fraction_of_full": 0.1,
+    "new_missingness_range_km2": [
+      1.0,
+      5.0
+    ],
+    "net_missingness_range_km2": [
+      -6.0,
+      2.0
+    ],
+    "intensity_observed_lower": {
+      "area_km2": 1.0,
+      "ratio": 0.1,
+      "index": 0.06931471805599453,
+      "level": 3,
+      "rule_id": "H1-research-assumption",
+      "rule_is_assumption": true
+    },
+    "intensity_upper": {
+      "area_km2": 5.0,
+      "ratio": 0.5,
+      "index": 0.8958797346140275,
+      "level": 4,
+      "rule_id": "H1-research-assumption",
+      "rule_is_assumption": true
+    },
+    "possible_levels": [
+      3,
+      4
+    ],
+    "classification_error_included": false,
+    "interpretation": "Coverage bounds condition on fixed observed classifications; not statistical confidence intervals."
+  },
+  "population": {
+    "exposed_people_in_joint_observed_domain": 100.0,
+    "coverage": 0.6,
+    "missing_joint_domain_km2": 4.0,
+    "population_missing": false,
+    "whole_unit_exposure_identified": false,
+    "within_population_pixel_assumption": "uniform spatial distribution; requires sensitivity analysis",
+    "units": "people_per_pixel"
+  },
+  "ranking": {
+    "topsis": [
+      0.30901699437494745,
+      0.746724642065264,
+      null
+    ],
+    "weighted_sum": [
+      0.30000000000000004,
+      0.75,
+      null
+    ],
+    "complete_rows": [
+      true,
+      true,
+      false
+    ],
+    "out_of_anchor_cells": 0,
+    "severe_direction": "higher score is more severe",
+    "normalization": "fixed external anchors; clipping reported",
+    "missing_policy": "no score; weights unchanged"
+  },
+  "expected": {
+    "new_km2": 1,
+    "retreat_km2": 3,
+    "net_km2": -2,
+    "coverage": 0.6,
+    "exposed_known_people": 100,
+    "possible_levels": [
+      3,
+      4
+    ]
+  }
+}

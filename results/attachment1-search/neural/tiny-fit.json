@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "diagnostic_only": true,
+  "binding": {
+    "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+    "manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+    "training_hashes": {
+      "train_x.npy": "ea757d42dd4f3ec2c2f95841054eaeec413617c13f4db7d5b4bf90b2614f309c",
+      "train_targets.npy": "01ff8739a0e487b274f2bb9a49996a2e537cce1cac408ce451f1c16b10132127",
+      "train_indices.npy": "dcd116047dc33eec0461793053db5ff9cef426afbcff77b792fb9d3f6420656c"
+    },
+    "script_hashes": {
+      "search_neural_models.py": "ef24ad54b49e339c636501e3e6926ef24686239207d9666e3702b23f888b1b20",
+      "run_search_neural.py": "6352e5d0381e66a72411706ed266fabdb6b7f117e7caf9c835e45264942d2cfb",
+      "structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+    }
+  },
+  "rows": [
+    404,
+    330,
+    1023,
+    471,
+    30,
+    1100,
+    702,
+    1083,
+    801,
+    763,
+    730,
+    479,
+    578,
+    699,
+    758,
+    1059
+  ],
+  "learning": [
+    {
+      "architecture": "pixel_mlp_wide",
+      "initial_bce": 0.6486226320266724,
+      "final_bce": 0.10241362452507019,
+      "steps": 400,
+      "class_recall": {
+        "0": 0.9912137985229492,
+        "1": 0.8944281339645386
+      },
+      "seconds": 4.617373807996046
+    },
+    {
+      "architecture": "local_cnn",
+      "initial_bce": 0.7290030717849731,
+      "final_bce": 0.09927811473608017,
+      "steps": 400,
+      "class_recall": {
+        "0": 0.9886105060577393,
+        "1": 0.8895405530929565
+      },
+      "seconds": 25.89030474199535
+    },
+    {
+      "architecture": "unet_early",
+      "initial_bce": 0.659070611000061,
+      "final_bce": 0.10640443861484528,
+      "steps": 400,
+      "class_recall": {
+        "0": 0.9905629754066467,
+        "1": 0.9941349029541016
+      },
+      "seconds": 55.11087236399908
+    }
+  ]
+}

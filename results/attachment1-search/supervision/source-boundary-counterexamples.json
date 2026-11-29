@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "scope": "synthetic-supervision-source-boundary-counterexamples",
+  "verifier_sha256": "c4828e01a1b352638c2a9be69a5bf24c54811149d9caf7357632dbddac69db8d",
+  "followup_sha256": "b60aa21a0336241e2235385bfca682257f8af8f52ad7c112fdd4ad90e26bb2ac",
+  "functions_executed": ["verify_supervision_cache.check_population", "search_protocol_checker.validate_digest"],
+  "clean_fixture": "One train metadata row and one excluded test metadata row; only the train row is in the cache manifest. Accepted before mutations.",
+  "rejected_counterexamples": [
+    "test-tile-in-cache",
+    "test-source-in-manifest",
+    "mislabelled-training-role",
+    "followup-fingerprint-change"
+  ],
+  "source_files_opened": 0,
+  "training_performed": false
+}

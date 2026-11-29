@@ -1,0 +1,118 @@
+{
+  "scope": "complete-base-inner-only-family-summary",
+  "selection_sha256": "d87e2d0d26f3814e6c778476c596a8970eab9423bc3b2fa9ec99b96870b68cbc",
+  "verification_sha256": "0af116bcc5fd6776e240e425e06c76d6326b91f796f25fcf404c5955795f8e1c",
+  "bank_sha256": "807c1a64dcaedfb49d77a00fe7c1905b6c1302956d07d3d03765791f573fbf06",
+  "branches": {
+    "0": {
+      "tree": {
+        "candidate_id": "tree-l255-multiscale-experts-n2@1600/regional",
+        "feasible": true,
+        "west_f1": 0.49411446647003726,
+        "all_f1": 0.5861939184450217
+      },
+      "pixel_mlp_wide": {
+        "candidate_id": "nn-pixel_mlp_wide-fast@32/regional",
+        "feasible": true,
+        "west_f1": 0.4329383238444098,
+        "all_f1": 0.5204011360612688
+      },
+      "local_cnn": {
+        "candidate_id": "nn-local_cnn-fast@64/regional",
+        "feasible": true,
+        "west_f1": 0.4102950813311816,
+        "all_f1": 0.5014758598729832
+      },
+      "unet_early": {
+        "candidate_id": "nn-unet_early-fast@64/global",
+        "feasible": true,
+        "west_f1": 0.3390597998103646,
+        "all_f1": 0.43378822753342094
+      }
+    },
+    "1": {
+      "tree": {
+        "candidate_id": "tree-l255-multiscale-experts-n1@400/regional",
+        "feasible": true,
+        "west_f1": 0.4919614826289397,
+        "all_f1": 0.7960398447451967
+      },
+      "pixel_mlp_wide": {
+        "candidate_id": "nn-pixel_mlp_wide-fast@32/regional",
+        "feasible": true,
+        "west_f1": 0.4089809345284027,
+        "all_f1": 0.7424517322864863
+      },
+      "local_cnn": {
+        "candidate_id": "nn-local_cnn-fast@64/regional",
+        "feasible": true,
+        "west_f1": 0.3852438181564851,
+        "all_f1": 0.7389290810350846
+      },
+      "unet_early": {
+        "candidate_id": "nn-unet_early-cosine@64/regional",
+        "feasible": true,
+        "west_f1": 0.32489157913527156,
+        "all_f1": 0.7280057544836471
+      }
+    },
+    "2": {
+      "tree": {
+        "candidate_id": "tree-l255-multiscale-experts-n1@1600/regional",
+        "feasible": true,
+        "west_f1": 0.4777843169945316,
+        "all_f1": 0.7716935922264079
+      },
+      "pixel_mlp_wide": {
+        "candidate_id": "nn-pixel_mlp_wide-fast@32/regional",
+        "feasible": true,
+        "west_f1": 0.40222978854506986,
+        "all_f1": 0.729550810778631
+      },
+      "local_cnn": {
+        "candidate_id": "nn-local_cnn-fast@32/regional",
+        "feasible": true,
+        "west_f1": 0.38402319174530525,
+        "all_f1": 0.724837881990005
+      },
+      "unet_early": {
+        "candidate_id": "nn-unet_early-fast@8/regional",
+        "feasible": true,
+        "west_f1": 0.27671658175591096,
+        "all_f1": 0.6745784155386517
+      }
+    },
+    "final": {
+      "tree": {
+        "candidate_id": "tree-l255-multiscale-experts-n2@1600/global",
+        "feasible": true,
+        "west_f1": 0.4849077294633397,
+        "all_f1": 0.7357468868334913
+      },
+      "pixel_mlp_wide": {
+        "candidate_id": "nn-pixel_mlp_wide-fast@32/regional",
+        "feasible": true,
+        "west_f1": 0.4147487677930151,
+        "all_f1": 0.6938074077586883
+      },
+      "local_cnn": {
+        "candidate_id": "nn-local_cnn-fast@64/regional",
+        "feasible": true,
+        "west_f1": 0.3961690949093267,
+        "all_f1": 0.6928619750243955
+      },
+      "unet_early": {
+        "candidate_id": "nn-unet_early-constant@64/regional",
+        "feasible": true,
+        "west_f1": 0.28543673791155694,
+        "all_f1": 0.6324092497522829
+      }
+    }
+  },
+  "outer_metrics_emitted": false,
+  "limitations": [
+    "Different pipelines include different features/expert structures; not an isolated causal architecture comparison.",
+    "Best feasible rows by family are selected on seen development inner folds; not independent final performance.",
+    "All neural scores are three-seed means, not best-seed selection."
+  ]
+}

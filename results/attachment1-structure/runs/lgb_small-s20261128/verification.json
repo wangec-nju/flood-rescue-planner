@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "scope": "single_run",
+  "integrity": {
+    "status": "passed",
+    "counts": {
+      "fit": 298,
+      "excluded_original_buffer": 106,
+      "seen_outer_benchmark": 146,
+      "excluded_original_test": 177,
+      "internal_buffer": 175,
+      "internal_calibration": 98
+    },
+    "supervised_points": 152576,
+    "source_files": 1626,
+    "source_split_sha256": "1ead1746b8804bf65e8751318a050373ab6ec2130ebc28f52fe4e17c639a10ec",
+    "structure_split_sha256": "df3400f6d75c4d9810b2d80900e0c26495b344d865377f362dc3751cbbe50e0d",
+    "train_meta_sha256": "c4c7bccb247e48a6851d5bb168ce29c5cae12ff3b538532f8c4f59080d60362e",
+    "protocol_sha256": "bf6cf0c417527a4acd2c6740b0d0a0dcde2b73570783adff69d63206b52789a4"
+  },
+  "verifier_sha256": "599839810b6ea3509b272906f3566818ac577c3267e74818df4ef06f70d496e4",
+  "checker_sha256": "6015d12d7684046a867c1282851d5ede1854c119a33a1ef5f7c1d67cc3db8678",
+  "independence": "Direct boolean confusion; WGS84 polygon areas; no runner/model metrics imported.",
+  "runs": [
+    {
+      "model": "lgb_small",
+      "seed": 20261128,
+      "status": "passed",
+      "run_sha256": "74ce05cf6a5d60181091facfdc8691023454a77d90d27fd45af8dc457e45abb9",
+      "selected_thresholds": {
+        "fixed_0.5": 0.5,
+        "f1": 0.4,
+        "area_mae": 0.3
+      },
+      "metric_rows": 18,
+      "tile_rows": 732,
+      "score_files": 244,
+      "scripts": {
+        "tools/run_structure_experiment.py": "e1d12511593e4237c2ac75ced5f36b46095ef9b94dce641e02303b604e570cb8",
+        "tools/structure_models.py": "1442599e1cb17aac8e350eedb41958c64700c196cefb2469dc1a04b1b82edde4"
+      }
+    }
+  ]
+}

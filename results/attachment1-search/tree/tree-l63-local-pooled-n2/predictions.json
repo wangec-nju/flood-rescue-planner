@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "config_id": "tree-l63-local-pooled-n2",
+  "training_sha256": "5f9d3c003594381605e2902b5dbb993796f9f8efca915d4d5b2f9544ea1c6efc",
+  "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "script_sha256": "5118cd05535ae259b775d9ae5b32d8dcd3b841237e9425b044bf806a0037f78d",
+  "prediction_seconds": 13.688229879000573,
+  "scores": {
+    "100": {
+      "file": "sample_probs-100.npy",
+      "sha256": "a1562fa8bdc0532f65d8822c73973150ee4ef688479627b02940fb4b49c0ac7f"
+    },
+    "400": {
+      "file": "sample_probs-400.npy",
+      "sha256": "c9ebe20e1583cfe2761ff9950375c0c6cd64a95e6f4a16efd9526a5bfb51ab95"
+    },
+    "1600": {
+      "file": "sample_probs-1600.npy",
+      "sha256": "e3b69e393e49d8534007079afadb9a97d4a85ec82e990d946e26c37018884311"
+    }
+  },
+  "labels_read": false
+}

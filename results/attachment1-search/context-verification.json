@@ -1,0 +1,1002 @@
+{
+  "status": "passed",
+  "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "cache_manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "verifier_sha256": "d262658faba2e8775d26f0789266f68d70b2b8b4fe8874b0085caaaa25802db4",
+  "method": "direct masked float64 neighborhood reductions with np.pad symmetric; no local_stats/uniform_filter",
+  "relative_tolerance": 2e-05,
+  "absolute_tolerance": 2e-06,
+  "selected_tiles": 12,
+  "checked_points": 192,
+  "context_columns_per_point": 40,
+  "source_roles": [
+    "train",
+    "val"
+  ],
+  "original_test_read": false,
+  "records": [
+    {
+      "id": 1001,
+      "role": "train",
+      "region": "east",
+      "coordinates": [
+        [
+          0,
+          44
+        ],
+        [
+          0,
+          48
+        ],
+        [
+          34,
+          0
+        ],
+        [
+          46,
+          0
+        ],
+        [
+          47,
+          0
+        ],
+        [
+          48,
+          0
+        ],
+        [
+          255,
+          66
+        ],
+        [
+          255,
+          84
+        ],
+        [
+          16,
+          59
+        ],
+        [
+          33,
+          55
+        ],
+        [
+          48,
+          59
+        ],
+        [
+          63,
+          17
+        ],
+        [
+          203,
+          66
+        ],
+        [
+          216,
+          74
+        ],
+        [
+          228,
+          82
+        ],
+        [
+          240,
+          121
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 8,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.9194111683672475e-08
+    },
+    {
+      "id": 1223,
+      "role": "train",
+      "region": "east",
+      "coordinates": [
+        [
+          133,
+          254
+        ],
+        [
+          144,
+          254
+        ],
+        [
+          153,
+          254
+        ],
+        [
+          166,
+          254
+        ],
+        [
+          179,
+          254
+        ],
+        [
+          162,
+          253
+        ],
+        [
+          169,
+          253
+        ],
+        [
+          130,
+          252
+        ],
+        [
+          64,
+          71
+        ],
+        [
+          83,
+          113
+        ],
+        [
+          97,
+          106
+        ],
+        [
+          112,
+          85
+        ],
+        [
+          129,
+          221
+        ],
+        [
+          150,
+          219
+        ],
+        [
+          169,
+          236
+        ],
+        [
+          191,
+          209
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 0,
+        "7": 7,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.9194111683672475e-08
+    },
+    {
+      "id": 1466,
+      "role": "train",
+      "region": "east",
+      "coordinates": [
+        [
+          82,
+          0
+        ],
+        [
+          114,
+          0
+        ],
+        [
+          129,
+          255
+        ],
+        [
+          178,
+          255
+        ],
+        [
+          188,
+          255
+        ],
+        [
+          86,
+          1
+        ],
+        [
+          91,
+          1
+        ],
+        [
+          97,
+          1
+        ],
+        [
+          64,
+          26
+        ],
+        [
+          80,
+          30
+        ],
+        [
+          96,
+          52
+        ],
+        [
+          115,
+          57
+        ],
+        [
+          137,
+          211
+        ],
+        [
+          155,
+          235
+        ],
+        [
+          175,
+          211
+        ],
+        [
+          191,
+          230
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 5,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.953741284894562e-08
+    },
+    {
+      "id": 1483,
+      "role": "train",
+      "region": "west",
+      "coordinates": [
+        [
+          146,
+          0
+        ],
+        [
+          156,
+          0
+        ],
+        [
+          165,
+          0
+        ],
+        [
+          176,
+          0
+        ],
+        [
+          141,
+          1
+        ],
+        [
+          143,
+          1
+        ],
+        [
+          149,
+          1
+        ],
+        [
+          165,
+          1
+        ],
+        [
+          128,
+          28
+        ],
+        [
+          137,
+          175
+        ],
+        [
+          145,
+          57
+        ],
+        [
+          154,
+          38
+        ],
+        [
+          162,
+          152
+        ],
+        [
+          174,
+          55
+        ],
+        [
+          184,
+          16
+        ],
+        [
+          191,
+          187
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 4,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 0.0
+    },
+    {
+      "id": 1751,
+      "role": "train",
+      "region": "west",
+      "coordinates": [
+        [
+          65,
+          255
+        ],
+        [
+          80,
+          255
+        ],
+        [
+          85,
+          255
+        ],
+        [
+          255,
+          135
+        ],
+        [
+          255,
+          141
+        ],
+        [
+          255,
+          161
+        ],
+        [
+          255,
+          165
+        ],
+        [
+          255,
+          167
+        ],
+        [
+          64,
+          205
+        ],
+        [
+          81,
+          199
+        ],
+        [
+          99,
+          213
+        ],
+        [
+          114,
+          240
+        ],
+        [
+          198,
+          191
+        ],
+        [
+          212,
+          170
+        ],
+        [
+          226,
+          171
+        ],
+        [
+          240,
+          180
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 8,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.9011521962551967e-08
+    },
+    {
+      "id": 2000,
+      "role": "train",
+      "region": "west",
+      "coordinates": [
+        [
+          0,
+          210
+        ],
+        [
+          0,
+          229
+        ],
+        [
+          0,
+          249
+        ],
+        [
+          38,
+          255
+        ],
+        [
+          44,
+          255
+        ],
+        [
+          62,
+          255
+        ],
+        [
+          147,
+          0
+        ],
+        [
+          172,
+          0
+        ],
+        [
+          15,
+          192
+        ],
+        [
+          32,
+          206
+        ],
+        [
+          51,
+          226
+        ],
+        [
+          129,
+          52
+        ],
+        [
+          144,
+          36
+        ],
+        [
+          161,
+          17
+        ],
+        [
+          179,
+          25
+        ],
+        [
+          191,
+          62
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 8,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.9802322387695312e-08
+    },
+    {
+      "id": 1019,
+      "role": "val",
+      "region": "east",
+      "coordinates": [
+        [
+          0,
+          154
+        ],
+        [
+          0,
+          160
+        ],
+        [
+          0,
+          162
+        ],
+        [
+          0,
+          166
+        ],
+        [
+          0,
+          170
+        ],
+        [
+          0,
+          183
+        ],
+        [
+          0,
+          196
+        ],
+        [
+          0,
+          217
+        ],
+        [
+          15,
+          31
+        ],
+        [
+          49,
+          52
+        ],
+        [
+          80,
+          176
+        ],
+        [
+          115,
+          96
+        ],
+        [
+          149,
+          175
+        ],
+        [
+          179,
+          33
+        ],
+        [
+          208,
+          216
+        ],
+        [
+          240,
+          189
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 8,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.964726353305025e-08
+    },
+    {
+      "id": 1235,
+      "role": "val",
+      "region": "east",
+      "coordinates": [
+        [
+          0,
+          31
+        ],
+        [
+          0,
+          123
+        ],
+        [
+          0,
+          133
+        ],
+        [
+          0,
+          136
+        ],
+        [
+          0,
+          204
+        ],
+        [
+          0,
+          209
+        ],
+        [
+          0,
+          224
+        ],
+        [
+          0,
+          230
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          47,
+          239
+        ],
+        [
+          80,
+          34
+        ],
+        [
+          113,
+          192
+        ],
+        [
+          147,
+          130
+        ],
+        [
+          178,
+          218
+        ],
+        [
+          209,
+          185
+        ],
+        [
+          240,
+          229
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 8,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.9802322387695312e-08
+    },
+    {
+      "id": 1443,
+      "role": "val",
+      "region": "east",
+      "coordinates": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          71
+        ],
+        [
+          0,
+          123
+        ],
+        [
+          0,
+          184
+        ],
+        [
+          0,
+          234
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          47,
+          198
+        ],
+        [
+          83,
+          182
+        ],
+        [
+          117,
+          20
+        ],
+        [
+          149,
+          225
+        ],
+        [
+          180,
+          67
+        ],
+        [
+          212,
+          63
+        ],
+        [
+          240,
+          184
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 8,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.9194111683672475e-08
+    },
+    {
+      "id": 1467,
+      "role": "val",
+      "region": "west",
+      "coordinates": [
+        [
+          0,
+          51
+        ],
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          70
+        ],
+        [
+          0,
+          125
+        ],
+        [
+          0,
+          129
+        ],
+        [
+          0,
+          200
+        ],
+        [
+          0,
+          214
+        ],
+        [
+          0,
+          229
+        ],
+        [
+          15,
+          69
+        ],
+        [
+          47,
+          153
+        ],
+        [
+          78,
+          203
+        ],
+        [
+          110,
+          228
+        ],
+        [
+          142,
+          228
+        ],
+        [
+          172,
+          133
+        ],
+        [
+          206,
+          191
+        ],
+        [
+          240,
+          238
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 8,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.9802322387695312e-08
+    },
+    {
+      "id": 1735,
+      "role": "val",
+      "region": "west",
+      "coordinates": [
+        [
+          0,
+          19
+        ],
+        [
+          0,
+          39
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          123
+        ],
+        [
+          0,
+          138
+        ],
+        [
+          0,
+          208
+        ],
+        [
+          0,
+          220
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          46,
+          203
+        ],
+        [
+          81,
+          161
+        ],
+        [
+          114,
+          30
+        ],
+        [
+          144,
+          38
+        ],
+        [
+          178,
+          92
+        ],
+        [
+          208,
+          209
+        ],
+        [
+          240,
+          226
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 8,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.4636586548609785e-08
+    },
+    {
+      "id": 1998,
+      "role": "val",
+      "region": "west",
+      "coordinates": [
+        [
+          0,
+          22
+        ],
+        [
+          0,
+          63
+        ],
+        [
+          0,
+          74
+        ],
+        [
+          0,
+          76
+        ],
+        [
+          0,
+          190
+        ],
+        [
+          0,
+          253
+        ],
+        [
+          10,
+          255
+        ],
+        [
+          34,
+          255
+        ],
+        [
+          15,
+          70
+        ],
+        [
+          45,
+          15
+        ],
+        [
+          77,
+          86
+        ],
+        [
+          111,
+          159
+        ],
+        [
+          145,
+          160
+        ],
+        [
+          176,
+          18
+        ],
+        [
+          208,
+          26
+        ],
+        [
+          240,
+          176
+        ]
+      ],
+      "checked_points": 16,
+      "boundary_points": 8,
+      "interior_points": 8,
+      "reflected_neighborhood_points": {
+        "3": 8,
+        "7": 8,
+        "15": 8,
+        "31": 8
+      },
+      "max_absolute_feature_error": 2.710429736207942e-08
+    }
+  ],
+  "mutation_counterexample": {
+    "status": "rejected",
+    "mutation": "add 0.05 to one cached context-mean feature in memory",
+    "tile": 1001,
+    "feature_column": 5,
+    "error": "context feature mismatch",
+    "files_modified": false
+  },
+  "limitations": [
+    "Deterministic spot-check of 3 tiles per region and role, not exhaustive checking of every cached feature."
+  ]
+}

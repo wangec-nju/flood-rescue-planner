@@ -1,0 +1,6 @@
+{
+ "schema":1,"id":"persistent-search-validation","title":"持续模型搜索的空间嵌套选择与固定候选量尺","root_hint":".",
+ "detect":{"primitive":"exists","path":"search_protocol.json"},
+ "claims":[{"id":"nested-search-guard","layer":"E3","category":"broken-trace","statement":"搜索协议和候选库冻结；571训练瓦片与146开发瓦片隔离；原测试影像禁止进入；每训练瓦片512唯一监督点；内层阈值拟合拒绝外折标签且分支准入不串用。","probe":{"primitive":"all","of":[{"primitive":"exists","path":"search_protocol.json"},{"primitive":"run","cmd":"/home/ojuis/flood-rescue-planner/.venv/bin/python -m unittest discover -s tools -p test_search_protocol_checker.py -v","expect_exit":0,"timeout_ms":30000}]},"expect":{"op":"is_true"},"falsifier":"移除冻结协议使断言失败；单元反例还实际注入外折标签访问、测试混入、监督重复及分支污染。"}],
+ "falsification":{"copy_scope":["tools/search_protocol_checker.py","tools/test_search_protocol_checker.py","search_protocol.json"],"mutations":[{"primitive":"remove","path":"search_protocol.json"}],"expect_fail":["nested-search-guard"],"expect_pass":[]}
+}

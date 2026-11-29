@@ -1,0 +1,25 @@
+{
+  "status": "prepared",
+  "training_tiles": 571,
+  "parent_supervised_points": 292352,
+  "supervised_points_by_budget": {
+    "2048": 1169408,
+    "8192": 4677632,
+    "32768": 18710528
+  },
+  "additional_points_by_budget": {
+    "2048": 877056,
+    "8192": 4385280,
+    "32768": 18418176
+  },
+  "all_valid_training_points": 37387520,
+  "total_cores": 9136,
+  "empty_valid_cores": 0,
+  "features_shape": [
+    18710528,
+    45
+  ],
+  "manifest_sha256": "4b9fefdeb60b1002bcb70c96e40fc80e1091c643ecd3707cf44d9a48c4dac94a",
+  "followup_sha256": "b60aa21a0336241e2235385bfca682257f8af8f52ad7c112fdd4ad90e26bb2ac",
+  "training_performed": false
+}

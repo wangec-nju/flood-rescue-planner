@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "supervision-search-validation",
+  "title": "监督量及覆盖实验的可执行数据与训练契约",
+  "root_hint": ".",
+  "detect": {"primitive":"exists","path":"search_supervision_followup.json"},
+  "claims": [{
+    "id": "supervision-data-and-training-contract",
+    "layer": "E3",
+    "category": "broken-trace",
+    "statement": "追加实验声明存在；监督点严格嵌套且保留父512；训练/开发来源隔离；密集和稀疏坐标、有效域、空batch、优化器恢复及分支准入均有实际拒绝反例。",
+    "probe": {"primitive":"all","of":[
+      {"primitive":"exists","path":"search_supervision_followup.json"},
+      {"primitive":"run","cmd":"/home/ojuis/flood-rescue-planner/.venv/bin/python tools/verify_supervision_cache.py --self-test","expect_exit":0,"timeout_ms":30000},
+      {"primitive":"run","cmd":"/home/ojuis/flood-rescue-planner/.venv/bin/python -m unittest discover -s tools -p test_supervision_neural.py -v","expect_exit":0,"timeout_ms":30000},
+      {"primitive":"run","cmd":"/home/ojuis/flood-rescue-planner/.venv/bin/python -m unittest discover -s tools -p test_supervision_tree.py -v","expect_exit":0,"timeout_ms":30000},
+      {"primitive":"run","cmd":"/home/ojuis/flood-rescue-planner/.venv/bin/python -m unittest discover -s tools -p test_admit_supervision_search.py -v","expect_exit":0,"timeout_ms":30000}
+    ]},
+    "expect":{"op":"is_true"},
+    "falsifier":"移除追加协议须使断言失败；测试内部另实际执行重复点、顺序/坐标错位、错误掩码、来源和准入篡改等反例。"
+  }],
+  "falsification": {
+    "copy_scope": ["search_protocol.json","search_supervision_followup.json","tools/search_protocol_checker.py","tools/verify_supervision_cache.py","tools/prepare_supervision_cache.py","tools/run_supervision_tree.py","tools/test_supervision_tree.py","tools/run_supervision_neural.py","tools/test_supervision_neural.py","tools/search_neural_models.py","tools/run_search_neural.py","tools/structure_models.py","tools/admit_supervision_search.py","tools/test_admit_supervision_search.py"],
+    "mutations":[{"primitive":"remove","path":"search_supervision_followup.json"}],
+    "expect_fail":["supervision-data-and-training-contract"],
+    "expect_pass":[]
+  }
+}

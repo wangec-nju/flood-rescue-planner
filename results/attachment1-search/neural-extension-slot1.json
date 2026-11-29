@@ -1,0 +1,27 @@
+{
+  "status": "running",
+  "completed": [
+    {
+      "config": "nn-pixel_mlp_wide-fast",
+      "seed": 20261130
+    },
+    {
+      "config": "nn-local_cnn-fast",
+      "seed": 20261129
+    },
+    {
+      "config": "nn-local_cnn-fast",
+      "seed": 20261131
+    },
+    {
+      "config": "nn-unet_early-cosine",
+      "seed": 20261130
+    },
+    {
+      "config": "nn-unet_early-fast",
+      "seed": 20261129
+    }
+  ],
+  "total_tasks": 7,
+  "admission_sha256": "03d9b44df007dd3beea6f52b879ad3479c6b6f65b0087c616445fbdf39efe626"
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Label-shape denominator check, not geophysical land-cover attribution",
+  "regions": {
+    "east": {
+      "positive_km2": 19.83163611477072,
+      "positive_within2px_of_negative_km2": 8.753770362684216,
+      "negative_km2": 334.4309241407826,
+      "negative_within2px_of_positive_km2": 11.504501913055556,
+      "positive_boundary_fraction": 0.4414043456638636,
+      "negative_boundary_fraction": 0.03440023359865071
+    },
+    "west": {
+      "positive_km2": 9.522762287807177,
+      "positive_within2px_of_negative_km2": 7.023015446919105,
+      "negative_km2": 461.60662470981254,
+      "negative_within2px_of_positive_km2": 12.491395761397241,
+      "positive_boundary_fraction": 0.737497717013401,
+      "negative_boundary_fraction": 0.02706069430708434
+    }
+  }
+}

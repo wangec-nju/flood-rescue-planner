@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "scope": "two-raw-reproduced-tiles-plus-synthetic-mask-portability",
+  "candidate_id": "tree-l255-multiscale-experts-n2@1600/global",
+  "selection_basis": "user-fixed-selection+inner-development evidence",
+  "thresholds": {
+    "east": 0.72,
+    "west": 0.72
+  },
+  "package_manifest_sha256": "479b383118a6e41ce077dc28a46a5a5f58aa90ceb97007281fa14a629ac9824f",
+  "checksum_inventory_sha256": "5db7ab1163d51d08804223e56b64a8bec90ff550f3d75b6b915bf6d403c154ef",
+  "verification_script_sha256": "734e13123eec40515ad7f359b5fc971bc7861b7de31a478864ca7c4ad87d4f20",
+  "exporter_sha256": "6dad2cf353f58157357d03c2e43ac3348e5ea6e5772aa4999405b41be749df6c",
+  "source_predictor_sha256": "7d3e5d80c709048f19db19a450034004877ca4741517f71d44191c36f8efc5ce",
+  "source_preprocessing_verification_sha256": "5b70024ebbbdc85f4830646f714e6bc026991f520ea76e61e1b9d8eedaf377ed",
+  "actual_models": {
+    "east": "42569c18422a202a2f546bd4854570306308f7ab942b60c1c7b1db911aeeadc6",
+    "west": "2dcec57c10f3008b279e9558553f1b6b8e9c225e01059641ece3a7fbb3240ee2"
+  },
+  "records": [
+    {
+      "id": 1019,
+      "region": "east",
+      "input_kind": "raw-reproduced",
+      "valid_pixels": 65536,
+      "invalid_pixels": 0,
+      "input_sha256": "aaf03cc9fc4b70f821c30551e59285f517ca9540b9d5b2123d98c1228c7afdb4",
+      "reference_probability_sha256": "38e6d1127bd102313f6056108a875cd39731e925095c3d441f246e905065c1f0",
+      "reference_binary_sha256": "26e28be39d3b513c2a755ac0ff9344ff3df31f57d7e146917fdcb89c5d84bbc7",
+      "package_output_sha256": "cc285c77c93a6edcca5dbf83b375f7a327c6632207676c5863e5dfe2b18704b6",
+      "relocated_output_sha256": "cc285c77c93a6edcca5dbf83b375f7a327c6632207676c5863e5dfe2b18704b6",
+      "probability_exact": true,
+      "binary_exact": true,
+      "invalid_exact": true,
+      "max_abs_score_error": 0.0,
+      "isolated_python": true,
+      "relocated_bundle_and_inputs": true
+    },
+    {
+      "id": 1019,
+      "region": "east",
+      "input_kind": "synthetic-input-mask-hole",
+      "valid_pixels": 65280,
+      "invalid_pixels": 256,
+      "input_sha256": "4caa129242e48c4d52d9f2657c4a7da0143c632ae94048f8dd948bac319c9785",
+      "reference_probability_sha256": "c6da14cb39485b3ed201bfb3e7f262e2d8d55e43858b9620b7eb06cf635e0646",
+      "reference_binary_sha256": "9f976afc435ce9648fd8cb43e0a6e3f9c742c0334740cd2b76cb7755e2c2c1e0",
+      "package_output_sha256": "b7886f73125b7cd3e6750e8fe52658b3990664dac71583ec0a3bbb47da769b4c",
+      "relocated_output_sha256": "b7886f73125b7cd3e6750e8fe52658b3990664dac71583ec0a3bbb47da769b4c",
+      "probability_exact": true,
+      "binary_exact": true,
+      "invalid_exact": true,
+      "max_abs_score_error": 0.0,
+      "isolated_python": true,
+      "relocated_bundle_and_inputs": true
+    },
+    {
+      "id": 1467,
+      "region": "west",
+      "input_kind": "raw-reproduced",
+      "valid_pixels": 65536,
+      "invalid_pixels": 0,
+      "input_sha256": "0403af6cbd796f1d8ca480266cdd499402bf44be2b64c2d6afbde798da4f974c",
+      "reference_probability_sha256": "ee46444492d620535778f4eef5cdc4c5d51744117f10924adb1c7fceea0029e5",
+      "reference_binary_sha256": "dabe77d76698376824af737e28a02a5e520602fb165e71b96da510d1ab7849b1",
+      "package_output_sha256": "006516cd22c872ad19ff6da498a73990bba6c033b5a2ddc78cd07f2d3470a5a8",
+      "relocated_output_sha256": "006516cd22c872ad19ff6da498a73990bba6c033b5a2ddc78cd07f2d3470a5a8",
+      "probability_exact": true,
+      "binary_exact": true,
+      "invalid_exact": true,
+      "max_abs_score_error": 0.0,
+      "isolated_python": true,
+      "relocated_bundle_and_inputs": true
+    }
+  ],
+  "npz_member_allowlist_observed": [
+    "binary",
+    "input_mask",
+    "probability",
+    "x"
+  ],
+  "tamper_rejected": true,
+  "training_performed": false,
+  "label_arrays_opened": false,
+  "gt_rasters_opened": false,
+  "predictive_accuracy_evaluated": false,
+  "independent_outer_validation": false,
+  "scores_calibrated": false,
+  "limitations": "Numerical reproducibility only; two real masks are all-valid, so invalid-domain behavior additionally checked with explicitly synthetic mask holes."
+}

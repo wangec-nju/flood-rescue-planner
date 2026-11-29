@@ -1,0 +1,60 @@
+{
+  "status": "user-fixed-model-and-q234-solutions-delivered",
+  "goal_id": "goal-40468b40-c48d-4a92-aa8e-1f7dd836ac2d",
+  "goal_revision": 2,
+  "completed": [
+    "Initial NNslot1:22/22, job bash-8b515933f93e40c0 collected exit0; both queues45/45 fully done.",
+    "Complete base bank153 sealed SHA807c1a64dcaedfb49d77a00fe7c1905b6c1302956d07d3d03765791f573fbf06 and all candidates fixed-point independently verified maximumerror1.7881393432617188e-7; base-inner-selection and base-family-summary saved, no outer scores.",
+    "Initial neural slot0:23/23 tasks including all sample predictions; managed job bash-cdad180406f248b4 collected exit0.",
+    "36 tree configs/108 checkpoints; independent numeric spot verification max_error0",
+    "Tree-family inner selection, no outer metrics",
+    "Two physical 511leaf/3200 tree extension trajectories with sample predictions",
+    "Supervision cache2048/8192/32768:1169408/4677632/18710528 points; original292352 preserved; all1713 train sources independently checked",
+    "Supervision neural/tree instruments:25 synthetic tests, source/input gates and real parent-input equivalence passed",
+    "Supervision admission generator:7 synthetic tests passed",
+    "evolve_method supervision definition: baseline pass and actual remove-protocol falsifier pass; managed evolve_run unavailable because target is unregistered",
+    "Full-pixel parent-library prediction/evaluation/independent boolean verifier prepared;7 synthetic evaluator tests passed; not executed on real data"
+  ],
+  "protocol_sha256": "421ebac55e5a1c84a27e82cb0aac19a861b1ae45d5ad5ab38f54d1b840b550b9",
+  "parent_manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c",
+  "followup_protocol_sha256": "b60aa21a0336241e2235385bfca682257f8af8f52ad7c112fdd4ad90e26bb2ac",
+  "followup_manifest_sha256": "4b9fefdeb60b1002bcb70c96e40fc80e1091c643ecd3707cf44d9a48c4dac94a",
+  "supervision_neural_runner_sha256": "30df0b07e8c8cc94bca0c516f32239f66718d6aa06ed7aee902aab80711e4f32",
+  "supervision_tree_runner_sha256": "8c38c5a5fdc34fa2571c87d6292f82c17e8a2e7bb741d5b4a9e5776b09e304eb",
+  "boundaries": "Original177 test and106 buffer remain unread in this search. No outer performance from this new study has been emitted. Per-branch admission must stay separate even when physical fits are shared. All former protocols/training runners/models remain immutable.",
+  "cancelled_jobs": {
+    "bash-8d23e77886a94468": "run_search_after_neural.py is now at STEP4 running15 admitted128epoch continuations (5recipes x3seeds) in2 slots. Both initial queues finished;153 bank sealed, independently verified maxerror1.788e-7, base inner selection complete. Next seals/verifies extensions and ensembles and creates supervision admissions. Do not launch another copy.",
+    "bash-da713d5137df4181": "run_search_after_admission.py --await-admissions; waits via kernel events for BOTH same-selection supervision admissions, then dynamically runs max2 trial slots, seals supervision bank, independently verifies numeric sample predictions, performs inner selection and budget diagnostics. Stops BEFORE outer evaluation for review of further-budget signals. Do not launch another copy."
+  },
+  "active_jobs": {},
+  "superseded_search_next_steps": [
+    "Collect both remaining long-running jobs; diagnose any nonzero gate without blessing it or overwriting failed evidence.",
+    "Read complete inner rankings and compute budget/seed/saturation diagnostics. diagnose_search_budgets.py is implemented: tree-family real288 comparisons done, winner-config400to1600 gains branch0 +.01611,branch1 -.00484,branch2 +.01138,final+.00623. Conditional block intervals do not correct winner-selection uncertainty.",
+    "The admission-waiting controller will run supervision trials automatically with max2 compute slots. Do NOT launch a duplicate queue. Actual follow-up fits were still waiting on parent completion at this checkpoint.",
+    "Supervision bank sealer, numeric sample verifier, unified full predictor, full evaluator and independent Boolean full verifier are implemented and synthetic-tested. 64 integration tests plus10 independent full-verifier tests and3 budget tests passed. No actual supervision bank/full evaluation yet.",
+    "Before outer evaluation run diagnose_supervision_frontier.py --selection results/attachment1-search/supervision/inner-selection.json --verification results/attachment1-search/supervision/prediction-verification.json --output results/attachment1-search/supervision/frontier.json. It compares best checkpoint/policy at8192 vs32768, not a fixed checkpoint, with3synthetic tests passed. Gain>=.005 signals all-valid fits requiring separate cache/admission; conditional CI allowing+.01 is inconclusive.",
+    "Wrapper/sealer compatibility audited with real wrapper/sealer/checker code in temporary fixture,18 child commands mocked, no real fits. Receipt wrapper-compatibility-audit.json passed. If128 training is interrupted, preserve partial checkpoint/log/receipt before explicit recovery; restarting wrapper with run-extension status running intentionally refuses, it cannot silently resume.",
+    "Conditional all-valid cache tool is prepared: tools/prepare_all_valid_cache.py --build, SHA2eda08cf3ca949e162548b72b412052fb04a431e4be0721044f0e88f7121382d.8toy tests independently rerun and passed. NO actual build/fit yet. It preserves all32768 coordinates/features and extends the same permutation to every valid training pixel; output all-valid-cache remains conditional-unadmitted. Run only after frontier signal, then independently verify and create explicit branch fit admission; existing32768 trainer cannot silently consume all-valid cache.",
+    "NEW required context-MLP probe before final outer evaluation: DRAFT and helpers now pass10tests independently rerun, including same-recipe wrong-parent/missing-branch/ref-arm identity counterexamples. Current DRAFT SHA4b466428bae473c6d485f68a95cbe16ecbf6a6b056da0547832745240e255da9; train-equivalence-verification-v3.json binds it and verifies all292352 raw5/label points and4own-branch MLP identities. Still DRAFT, no trainer or training admission. Next implement/validate separate admit/train/seal/verify using integration-audit.md; freeze protocol then regenerate equivalence receipt before fitting. Keep all archived v1/v2 evidence. Read context-mlp/integration-audit.md for full adapter plan; old family/full provenance gates intentionally reject new kind and must not be monkeypatched. Based on complete-base own-branch best MLP fast, compare original512-point raw-pooled reference with3new arms (multiscale45 pooled,raw5 experts,multiscale45 experts),3seeds/8,32,64; no fits/admission yet. Keep original pipelines frozen; wait for slots and audited source/branch/input equivalence before training. New family needs independent unified-bank/full/eval/verify/export adapter; old p2 full predictor intentionally rejects it. Do not report final best without including this probe and its required budget review.",
+    "Completed base-budget-diagnostics.json:408 adjacent comparisons,122 further-budget signals; base-factor-contrasts-v2.json:2592 matched tree contrasts. Use v2 only; initial checker failed missing-grid mutation, fixed Cartesian coverage and3tests passed. Effects are descriptive over correlated tested settings, not independent replications. Final branch domain median +.037971, raw->multiscale +.031963,63->255 median -.001441 but winner-context +.038034.",
+    "Perform full-pixel inner reranking and heldout spatial procedure evaluation, then independent direct Boolean metric verification and block uncertainty.",
+    "After independent full verification run report_search_spatial_uncertainty.py --evaluation E --verification V --verification-sha256 <recorded digest> --output JSON [--markdown MD]. Prepared with10synthetic tests independently rerun:2000paired draws of14blocks stratified east6/west8, area-weighted F1 and tile-weighted area MAE,3outer folds; conditions on fitted/selected OOF procedure and does not restore data independence.",
+    "Read-only training-cost/coverage snapshots: summarize_search_training.py --output NEWPATH. Latest training-snapshot-round3-v2.json recorded41 initial fits complete (15MLP,15CNN,11U-Net),2running,2notstarted; optimization epoch wall times only, no dev labels/no selection. Extension pending count remains unknown until admission.",
+    "Portable inference input contract checked against all146 real cached x/input_mask arrays; export-input-contract-verification.json passed with source hashes, normalized float32/zero-outside domains, no label arrays/predictions. Standalone tools/prepare_search_input.py is ready with5tests independently rerun. Real east1019/west1467 raw optical/SAR reproduction exactly equals cache (maxerror0), independently rechecked outputs; receipt supervision/input-preprocessing-verification/verification.json. No GT rasters/label arrays opened. Ship this portable preprocessor alongside final model package; requires explicit JSON grid. plot_search_oof_cases.py is ready with9synthetic tests independently rerun passed. Run only AFTER real full verification, then inspect rendered PNGs before claiming visual quality; no real figures yet. It uses original-fold models/thresholds and fixed worst-FP/worst-FN/median-reference-area rules, never final weights for OOF.",
+    "Choose and package the final all-development fitted model separately from OOF procedure scores; deliver report only when required searches/checks finish. No global-optimality or pristine-independent-test claim. export_search_model.py is prepared;6synthetic tests independently rerun passed, including source workspace deletion and isolated relocated inference with native tree/3seedNN/ensemble. No actual model exported. Select only verified final branch, then export and numerically recheck real bundle before delivery."
+  ],
+  "user_fixed_choice": {
+    "model_id": "tree-l255-multiscale-experts-n2@1600",
+    "policy": "global",
+    "thresholds": {
+      "east": 0.72,
+      "west": 0.72
+    },
+    "reason": "用户明确按此选型推进并完善Q2/Q3/Q4",
+    "search_saturation_claimed": false
+  },
+  "next_steps": [
+    "No automatic resumption of model search. Target-area acquisition/application is a separate future task requiring actual compatible imagery and reference/exposure data."
+  ],
+  "delivery": "results/selected-lightgbm/solution-delivery.json"
+}

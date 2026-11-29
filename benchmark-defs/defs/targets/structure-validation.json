@@ -1,0 +1,9 @@
+{
+ "schema":1,
+ "id":"structure-validation",
+ "title":"结构对照实验的空间与相同监督预算量尺",
+ "root_hint":".",
+ "detect":{"primitive":"exists","path":"structure_protocol.json"},
+ "claims":[{"id":"structure-guard","layer":"E3","category":"broken-trace","statement":"结构对照拥有冻结几何划分；原测试瓦片不参与训练和评价；分区无交叠且满足缓冲；每训练瓦片512个唯一监督点，所有模型预算相同；反例测试会拒绝空间泄漏和重复监督。","probe":{"primitive":"all","of":[{"primitive":"exists","path":"structure_split.json"},{"primitive":"run","cmd":"/home/ojuis/flood-rescue-planner/.venv/bin/python -m unittest discover -s tools -p test_structure_protocol.py -v","expect_exit":0,"timeout_ms":30000}]},"expect":{"op":"is_true"},"falsifier":"删除冻结空间划分后断言必须失败；单元测试还实际注入测试集混入、空间重叠和重复监督等反例。"}],
+ "falsification":{"copy_scope":["tools/check_structure_protocol.py","tools/test_structure_protocol.py","tools/verify_structure_experiment.py","structure_protocol.json","structure_split.json"],"mutations":[{"primitive":"remove","path":"structure_split.json"}],"expect_fail":["structure-guard"],"expect_pass":[]}
+}
