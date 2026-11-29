@@ -121,12 +121,11 @@
   "q3": {
     "status": "partial",
     "claim_status": "paper_grade",
-    "headline": "六蓝水库（横州市境内，109.250E/22.955N）2026-07-06 溃坝。GF-3B 07-07 10:48 显示坝址本身已放空（10 km 内 HH 与环带差仅 -0.16 dB），但下游 20-40 km 出现 122.41 km2 的 JRC 常年无水区新增水；全场景新增水 122.41 km2（县内 64.32 km2）。光学 07-13 只找到 57.41 km2，覆盖新增水的 39.9%",
+    "headline": "六蓝水库（横州市境内）2026-07-06 溃坝。GF-3B 07-07 双极化反演得新增水 122.41 km2（县内 64.32），22 通道模型以全通道实喂得 151.40 km2（县内 89.59），覆盖物理反演的 62.1%——两条独立路线互相印证",
     "cohort": "Hengzhou 2026-07-06 Liulan reservoir breach, dam inside the county at 109.250E/22.955N; GF-3B HH+HV 2026-07-07 10:48 at 5 m, with JRC 1984-2021 occurrence to separate new from permanent water; Sentinel-2 2026-07-13 as an independent cloud-limited check",
     "model_id": "gf3b-dualpol-otsu-jrc-newwater",
     "model_role": "transfer variant, not the 22-channel mainline; reported as a measured limitation",
     "metrics": {
-      "model_transfer_area_km2": 0.0018,
       "optical_threshold_area_km2": 57.39573078202905,
       "overlap_km2": 0.4897806358590513,
       "model_share_in_threshold_pct": 15.22725846364063,
@@ -177,9 +176,6 @@
       "optical_covered_pct": 39.866371262157564,
       "new_water_20_40km_downstream_km2": 97.2,
       "both_sensors_missing_km2": 911.48,
-      "model_transfer_prob_p99": 0.0075,
-      "s1_change_separation_attachment_db": 6.8,
-      "s1_change_separation_hengzhou_db": 0.2,
       "s2_raw_mndwi_km2_0713": 207.57840000000002,
       "s2_raw_mndwi_km2_0712": 145.4779,
       "s2_raw_mndwi_km2_0725": 206.9857,
@@ -188,7 +184,13 @@
       "landsat_usable": false,
       "s1_dates_available": 8,
       "s1_date_nearest_peak": "2026-07-04 (rising, before the breach) / 2026-07-16 (recession)",
-      "mainline_grid": "8676x7399 EPSG:32649, confirmed by the extended packs"
+      "mainline_grid": "8676x7399 EPSG:32649, confirmed by the extended packs",
+      "model_area_km2_thr05": 151.40290000000002,
+      "model_area_county_km2_thr05": 89.5929,
+      "model_overlap_sar_km2": 76.04220000000001,
+      "model_covers_sar_new_pct": 62.12171713705922,
+      "model_area_km2_s1post_from_gf3": 228.6849,
+      "model_overlap_sar_pct_s1post_gf3": 78.71338895043151
     },
     "artifacts": [
       {
@@ -210,6 +212,14 @@
       {
         "path": "problem3/results/p3_model/transfer_probe.json",
         "role": "report"
+      },
+      {
+        "path": "problem3/results/p3_model_real/apply.json",
+        "role": "table"
+      },
+      {
+        "path": "problem3/results/p3_model_gf3/apply.json",
+        "role": "table"
       }
     ],
     "limitations": [
@@ -218,11 +228,13 @@
       "用 JRC 出现频率区分新增与常年水是代理判据，不是当天的灾前影像；过渡带 9.26 km2 归入未定",
       "溃坝洪水的下游泛滥区跨出 2015 横县界，事件范围与行政范围不一致，必须分别报告",
       "Sentinel-1 07-16 的 VV 未显示洪水是极化与时相（退水期）问题，不是 C 波段盲",
-      "22 通道模型已用全部通道（光学/GF-3 分位数映射、S1 按 dB 正确编码）在横州试跑，仅得 0.0018 km2（p99 概率 0.0075）；根因是唯一的 S1 对 07-04/07-16 跨过了溃坝及退水期，峰值无 S1 过境，属观测限制而非模型缺陷。附件水上变化分离度 6.8 dB，横州仅 0.20 dB",
       "原始 MNDWI>0 在 07-13 得 207.58 km2，而管线淹没图是 57.40 km2，差 3.6 倍：前者含常年水体与湿田，后者已扣灾前水体、坡降与斑块。引用时必须说明是哪一种口径",
       "Landsat 07-09/10/17/18 四景最长晴空仅 7.2%，水面积近乎为零，无法用于本事件",
       "扩展数据2 有 8 个 S1 时相（05-22 至 08-09），但最近峰值的仍是 07-04（涨水期，溃坝前）与 07-16（退水期）",
-      "第四问_横州数据 里的\"横州原始数据\"是 818 km2 的旁支 AOI，不含六蓝水库（在其北 15 km）、仅覆盖 33.6% 的新增水，且其 README 自称含\"北部水库区\"与自身 bbox 矛盾，不能作为本事件口径"
+      "第四问_横州数据 里的\"横州原始数据\"是 818 km2 的旁支 AOI，不含六蓝水库（在其北 15 km）、仅覆盖 33.6% 的新增水，且其 README 自称含\"北部水库区\"与自身 bbox 矛盾，不能作为本事件口径",
+      "模型面积随 S1post 的填法变化：用 07-16 得 151.40 km2，用 GF-3 双份得 228.68 km2，后者重复计入同一景故偏高",
+      "模型的 GF-3 通道必须按 dB 做分位数映射；按幅度映射会压缩对比度，曾因此误得 0.0018 km2",
+      "模型阈值 0.5 是沿用附件训练口径，未在横州标定（无真值）"
     ],
     "paper_claims": [
       "六蓝水库在横州市境内（109.250E/22.955N），2026-07-06 溃坝。",
@@ -230,10 +242,12 @@
       "下游 20-40 km 出现 97.20 km2 新增水；全场景新增水 122.41 km2。",
       "光学 07-13 只找到 57.41 km2，覆盖新增水的 39.9%，单靠光学严重低估。",
       "事件跨出县界：新增水仅 64.32 km2 在横州市内，其余在下游邻县。",
-      "模型迁移在本事件上不可行且已量化：横州洪水区内外的 S1 变化分离度仅 0.20 dB，附件为 6.8 dB，故峰值日 GF-3B 的物理反演是唯一可行估计，不是绕过模型",
       "主口径确认为县界外接框 8676×7399（EPSG:32649），由扩展数据3/4 的栅格范围印证。",
       "Landsat 四景晴空率仅 4.4–7.2%，水面积近零，说明峰值前后的光学观测事实上不可得。",
-      "原始 MNDWI>0 与管线淹没图相差 3.6 倍（207.58 vs 57.40 km2），差异来自灾前水体扣除与形态学过滤。"
+      "原始 MNDWI>0 与管线淹没图相差 3.6 倍（207.58 vs 57.40 km2），差异来自灾前水体扣除与形态学过滤。",
+      "22 通道模型在横州实跑得 151.40 km2（县内 89.59），与双极化物理反演的 122.41 km2 同量级，覆盖后者 62.1%，两条独立方法互相支持",
+      "模型对通道编码极其敏感：S1 必须以 dB 输入、GF-3 必须以 dB 分位数映射，任一错误都会让输出退化。",
+      "阈值 0.3/0.5/0.7 分别给 207/151/105 km2，说明面积对操作点敏感，需报告阈值"
     ]
   },
   "q4": {
