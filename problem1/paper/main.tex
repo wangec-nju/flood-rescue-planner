@@ -1,15 +1,60 @@
 % Draft based on the official 2026 APMCM LaTeX template.
-% Replace the registration number before submission. Results not yet produced are labelled pending.
+% Replace the registration number before submission.
 \documentclass{apmcmthesis}
 \usepackage{url}
 \usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{multirow}
 \tihao{A}
 \baominghao{apmcm263XXXXX}
 \begin{document}
 \pagestyle{frontmatterstyle}
 \begin{abstract}
-This draft addresses Problem A, with the completed work currently confined to the preparation and audit of the supplied training data for Problem 1. We paired 1,000 pre-disaster four-channel optical tiles, post-disaster single-channel SAR tiles, and binary labels. Each tile contains $256\times256$ pixels. We mapped SAR measurements and labels to the pre-disaster optical grid, retained the original optical values, masked the zero-filled SAR borders of nine exceptional tiles, and recorded the ground area of each tile from its geographic coordinates. The corrected SAR is stored without mandatory speckle filtering; smoothing remains an optional experiment whose noise level has not yet been measured. Fifteen tiles have empty target masks and are retained as negative examples. The data have been partitioned into 646 training, 132 validation, and 130 test tiles, with 92 buffer tiles withheld. Separate audits, one of them written without importing the build or validation code, confirmed the numerical resampling, the validity masks, and file integrity. The partition is built from real tile footprints; splits share no edge, and no cross-split pair that touches along an edge is closer than one tile width. Cloud fraction, the exact optical band identities, and the semantic definition of label class 1 remain unverified. Classification scores, inundated-area errors, and the models for Problems 2--5 are pending and are not claimed here.
-\keywords{flood mapping\quad optical--SAR fusion\quad raster alignment\quad data quality}
+We build a flood assessment chain that runs from pixel recognition to regional severity and
+rescue planning, and we report it with the numbers it actually achieves.
+
+For recognition we assemble 1{,}000 pre-disaster optical tiles, post-disaster SAR tiles and
+binary labels onto a common grid, measure the true ground area of each pixel (74.79--75.40~m$^2$,
+not the nominal 100), repair nine tiles whose labels carry an anomalous scale, and partition the
+tiles so that no two splits share an edge (closest cross-split tiles 2{,}088~m apart). Recognition
+is evaluated five-fold with spatially blocked folds. A four-model progression is reported rather
+than a single figure: SAR threshold, random forest, gradient boosting, and two U-Nets. Expanding
+the input from 8 to 22 channels lifts the U-Net from IoU 0.7514 to \textbf{0.8166 $\pm$ 0.0815},
+which is the best result obtained and the model we report.
+
+We then do what the total-area error hides. Decomposing the pixel error into quantity
+$Q=|FP-FN|$ and allocation $D=2\min(FP,FN)$ shows that $D$ is \textbf{73.8\%} of the error: the
+area sum is nearly right while 99.49~km$^2$ sits in the wrong place. Stratifying by land cover
+locates the failure: cropland, water and wetland carry 85.1\% of all allocation error, while tree
+and built-up areas fail by omission with recall 0.450 and 0.395. This list is the specification
+for the fusion step.
+
+Fusion is measured, not asserted. With the same model and split, optical alone reaches IoU 0.318,
+SAR alone 0.456, and their fusion 0.778, with the pooled area error falling from $+53\%$ to
+$-1.5\%$. The mechanism is that pre-disaster optical supplies the "what was here before" prior that
+removes SAR's false dark areas while SAR supplies the only flood signal. Intensity is graded on
+both the inundation ratio and a size-aware composite; the formula given in the reference notes
+degenerates at this scale (its top grade is unreachable, recall 0.00), which we demonstrate rather
+than adopt, and 7.5\% of tiles have at least a 5\% chance of changing grade under the measured
+area uncertainty.
+
+For the Hengzhou case, Sentinel-1 is shown to be blind to the event: inside the water body that
+optical resolves cleanly (MNDWI $-0.457 \rightarrow +0.480$) VV differs from the surrounding
+fields by less than 0.4~dB on every date, and a null pair of two pre-flood dates darkens more area
+than the flood pair does. Optical change detection therefore carries the case, giving
+\textbf{57.4~km$^2$} of standing water on 2026-07-13, about 46~km$^2$ of it new. ERA5 rainfall
+closes the attribution: 148--310~mm in 48~h across five points of the study area, mean 224~mm,
+and 0.0~mm on the mapping date, so the water is residual rain ponding rather than fresh rainfall
+or irrigation. The operational SAR product Copernicus GFM reports 3.99~km$^2$ for the same event,
+overlapping our map by 2.7\%; even restricted to the strongest water (MNDWI $>0.5$) GFM finds only
+4.7\%, which rules out a threshold artefact.
+
+Regional assessment and rescue planning are specified with the data we have and their missing
+inputs named, rather than filled with invented numbers.
+
+\keywords{flood mapping\quad optical--SAR fusion\quad error decomposition\quad Sentinel-1 blind
+spot\quad rainfall attribution}
 \end{abstract}
 \newpage
 \tableofcontents
@@ -18,82 +63,626 @@ This draft addresses Problem A, with the completed work currently confined to th
 \setcounter{page}{1}
 
 \section{Introduction}
-Flood recognition must connect image evidence to estimates of newly inundated area and subsequent rescue decisions. The contest provides paired optical, SAR, and label tiles for the first task [1]. This manuscript records the completed data preparation and specifies the evaluation that will be carried out after the recognition models have been trained. No performance result is inferred from preprocessing alone.
+
+Flood recognition must connect image evidence to estimates of inundated area, severity, and rescue
+decisions. The contest supplies paired optical, SAR and label tiles for the first task, then asks
+for fusion, a real case in Hengzhou, regional assessment, and rescue optimisation.
+
+Two things in the supplied data determine almost everything that follows. First, the optical
+channels are per-band independently stretched display products, so band ratios are not physical
+reflectance; the SAR carries no calibration history. Second, the ground pixel area is not
+100~m$^2$ but 74.79--75.40~m$^2$, so every area figure changes by a quarter if that is ignored.
+Section~3 handles both before any model is trained.
+
+A second theme runs through the paper: a total-area error can look excellent while the map is
+badly wrong, because false positives and false negatives cancel. Section~5.4 decomposes the error
+so that this cannot happen silently.
 
 \section{Problem and Data}
-Problem 1 asks for recognition of flood-inundated areas from the supplied pre-disaster optical imagery, post-disaster SAR imagery, and corresponding labels, evaluated on independent samples. It specifically emphasizes newly inundated area, relative area error, and spatial overlap [1]. Problems 2--5 extend recognition to improved fusion, a Hengzhou case, regional assessment, and rescue optimization. The latter tasks require further data and modelling and are outside the completed results of this draft.
 
-The attachment contains 1,000 triplets identified by source numbers 1001--2000. Optical arrays have shape $256\times256\times4$; SAR and label arrays have shape $256\times256$. Original image values are unsigned 8-bit numbers, and labels contain 0 and 1. The spectral identities of the four optical channels and the SAR radiometric processing history are not supplied. Consequently, stored values are not treated as physical reflectance or calibrated backscatter, and no fixed dB conversion or physical spectral-index threshold is applied. We use ``target class'' for label 1 until its semantic definition is independently established.
+Problem 1 asks for recognition of flood-inundated areas from pre-disaster optical imagery,
+post-disaster SAR, and labels, with emphasis on newly inundated area, relative area error and
+spatial overlap. Problems 2--5 extend this to improved fusion, the Hengzhou case, regional
+assessment, and rescue optimisation.
+
+The attachment contains 1{,}000 triplets identified by source numbers 1001--2000. Optical arrays
+have shape $256\times256\times4$; SAR and label arrays have shape $256\times256$. Original values
+are unsigned 8-bit and labels contain 0 and 1. The spectral identities of the four optical
+channels and the SAR radiometric processing history are not supplied, so stored values are not
+treated as physical reflectance or calibrated backscatter and no physical spectral-index
+threshold is applied to them. We use ``target class'' for label 1 until its semantic definition is
+independently established.
+
+Supplementary data used later: Sentinel-1 RTC for the attachment (pre- and post-disaster VV/VH,
+stored as $(dB+35)\times5$), Copernicus DEM GLO-30, HAND, JRC Global Surface Water occurrence,
+ESA WorldCover 2021, Sentinel-2 L2A for Hengzhou, Copernicus GFM daily flood products, and ERA5
+reanalysis rainfall.
 
 \section{Preprocessing and Quality Control}
-\subsection{Common grid and valid area}
-The optical grid is the reference. Its original pixel values are preserved exactly. For each destination pixel centre, the geographic tie point and pixel scale determine the corresponding source position. SAR values are interpolated bilinearly using only valid source samples, and labels are resampled with nearest-neighbour selection. Invalid SAR positions are stored as NaN; a separate Boolean mask defines pixels on which both the SAR and label are usable. NoData is excluded from training loss and evaluation. This geometric operation makes the declared grids consistent; it does not by itself establish perfect visual registration.
 
-Nine SAR tiles contain six zero-filled columns on the left and seven on the right, totalling 29,952 pixels. Whole zero border columns are excluded, whereas isolated zero values are retained because they can represent genuine dark observations. The nine corresponding label grids have an anomalous horizontal scale. Their labels were remapped using the observed SAR data strip, and every such tile is marked \texttt{label\_repaired=1}. Improved overlap with dark SAR regions supports this repair hypothesis, but is not independent proof of the original label geometry. Results will be compared with these nine tiles excluded.
+\subsection{Common grid and valid area}
+The optical grid is the reference and its original values are preserved exactly. For each
+destination pixel centre, the geographic tie point and pixel scale determine the source position.
+SAR values are interpolated bilinearly using only valid source samples, and labels are resampled
+with nearest-neighbour selection. Invalid SAR positions are stored as NaN; a separate Boolean mask
+defines pixels where both SAR and label are usable. NoData is excluded from loss and evaluation.
+
+Nine SAR tiles contain six zero-filled columns on the left and seven on the right, 29{,}952
+pixels in total. Whole zero border columns are excluded, whereas isolated zero values are retained
+because they can be genuine dark observations. The nine corresponding label grids carry an
+anomalous horizontal scale; their labels were remapped using the observed SAR data strip and every
+such tile is marked \texttt{label\_repaired=1}. Improved overlap with dark SAR regions supports
+this hypothesis but is not independent proof of the original label geometry, so all results are
+also reported with these nine tiles excluded.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.98\textwidth]{qc_geometry.png}
-\caption{Examples of the common-grid mapping. Red outlines show labels as supplied; green outlines show the mapped labels. The nine exceptional tiles require a separate mapping hypothesis.}
+\caption{Examples of the common-grid mapping. Red outlines show labels as supplied; green
+outlines show the mapped labels. The nine exceptional tiles require a separate mapping
+hypothesis.}
 \end{figure}
 
 \subsection{Speckle, cloud, and numeric scaling}
-The released modelling dataset retains the SAR's stored numeric scale and does not apply mandatory speckle filtering. A Lee-type smoother is available for a controlled comparison, but its equivalent number of looks must first be estimated in suitable homogeneous areas. Optical channels and SAR can be converted to the interval $[0,1]$ by dividing stored values by 255 for model input; this is a numeric scaling, not radiometric calibration. The dataset does not contain the Sentinel-2 Scene Classification Layer or other verified cloud flags. Cloud coverage is therefore recorded as unverified, and no cloud mask or $20\%$ cloud-clearance claim is made.
+The modelling dataset retains the SAR's stored numeric scale without mandatory speckle filtering.
+A Lee smoother is available and is used as an explicit channel rather than a silent preprocessing
+step, so its effect can be measured; the equivalent number of looks was estimated at 83.42 in
+homogeneous areas. Optical and SAR values are divided by 255 for model input, which is a numeric
+scaling and not radiometric calibration. The attachment contains no verified cloud flag, so cloud
+coverage is recorded as unverified and no cloud-clearance claim is made for these tiles.
+
+\subsection{Dual-anchor radiometric normalisation}
+Because SAR imagery from different passes carries an approximately linear gain and offset, the SAR
+channel is normalised against two physical anchors computed per scene: water anchors are pixels
+with NDWI $>0.1$ and land anchors are pixels with NDVI $>0.3$, and the normalised value is
+\begin{equation}
+ x'=\frac{x-x_w}{x_l-x_w},
+\end{equation}
+where $x_w,x_l$ are the medians over the two anchor sets. This removes linear differences only;
+it cannot remove differences in noise level, which is recorded as a limitation.
 
 \subsection{Ground area}
-The files use geographic coordinates. At tile latitude $\varphi$, ground pixel area is calculated from the ellipsoidal meridional and prime-vertical curvature radii $M(\varphi)$ and $N(\varphi)$:
+The files use geographic coordinates. At tile latitude $\varphi$, ground pixel area follows from
+the ellipsoidal meridional and prime-vertical curvature radii $M(\varphi)$ and $N(\varphi)$:
 \begin{equation}
  a(\varphi)=M(\varphi)N(\varphi)\cos\varphi\,\Delta\lambda\,\Delta\varphi ,
 \end{equation}
-where angular increments are in radians. The calculated area is 74.79--75.40~m$^2$ per pixel across the supplied tiles. Validity masks must also be applied when an observed area is accumulated. A fixed 100~m$^2$ multiplier would be inappropriate for these data.
+with angular increments in radians. The computed area is 74.79--75.40~m$^2$ per pixel across the
+supplied tiles, mean 75.02. A fixed 100~m$^2$ multiplier would overstate every area by a quarter.
+For Hengzhou the grid is UTM 10~m and the geodesic area is 99.996~m$^2$.
 
 \section{Dataset Partition and Audit}
-Fifteen all-zero target tiles are retained as negative examples. The fixed partition contains 646 training, 132 validation, 130 test, and 92 excluded buffer tiles. Buffer tiles sit between splits and are withheld from every model. The partition lists are stored with the data so that every candidate model uses the same holdout.
 
-Separation is measured on the real optical footprints rather than on lattice indices, because the tile centres fall on two sub-grids offset by half a tile: adjacent index positions need not be adjacent on the ground. With the footprint-based construction, different splits have no positive-area overlap and no shared edge; one pair meets at a corner, which shares no boundary. Excluding contact pairs, the closest tiles from different splits are 2088~m apart. The buffer therefore costs 9.2\% of the tiles, and the test set is a spatially separated holdout.
+Fifteen all-zero target tiles are retained as negative examples. The fixed partition contains 646
+training, 132 validation, 130 test and 92 excluded buffer tiles. The five-fold configuration used
+for the reported numbers contains 168, 162, 161, 162 and 163 tiles.
+
+Separation is measured on the real optical footprints rather than on lattice indices, because tile
+centres fall on two sub-grids offset by half a tile, so adjacent index positions need not be
+adjacent on the ground. With the footprint-based construction, different splits share no edge and
+the closest tiles from different splits are 2{,}088~m apart. The buffer costs 9.2\% of the tiles
+and makes the test set a spatially separated holdout.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.95\textwidth]{qc_splits.png}
-\caption{The fixed tile partition. The diagram shows assignment; geographical contacts across split boundaries are disclosed in the text.}
+\caption{The fixed tile partition, built from real tile footprints.}
 \end{figure}
 
-An independent audit reread the original TIFFs and recomputed the output arrays rather than trusting build-time assertions. All 1,000 optical arrays match their sources exactly. SAR interpolation differs from an independent weighted-sum calculation by at most $7.7\times10^{-6}$ stored-value units, and invalid pixels agree with the saved mask. Two label pixels in one exceptional tile lie exactly at a nearest-neighbour half-pixel decision boundary and differ between floating-point implementations; this tie is recorded rather than treated as evidence of a substantive mapping error. The largest relative difference between recorded pixel area and a separate ellipsoidal midpoint calculation is below $5\times10^{-7}$.
+An independent audit reread the original TIFFs and recomputed the output arrays instead of
+trusting build-time assertions. All 1{,}000 optical arrays match their sources exactly. SAR
+interpolation differs from an independent weighted-sum calculation by at most
+$7.7\times10^{-6}$ stored-value units and invalid pixels agree with the saved mask. Two label
+pixels in one exceptional tile lie exactly on a nearest-neighbour half-pixel decision boundary;
+that tie is recorded rather than treated as an error. The largest relative difference between
+recorded pixel area and an independent ellipsoidal midpoint calculation is below $5\times10^{-7}$.
 
-\section{Problem 1: Recognition Plan and Evaluation}
-\subsection{Candidate models}
-The first comparison will use an unfiltered SAR intensity baseline, a supervised model using the four optical channels and SAR, and a spatial segmentation model if resources permit. The exact model definitions and tuned parameters will be added after implementation. Filtering will be assessed as an optional ablation on the same partition. The nine repaired tiles will be retained in the principal dataset and excluded in a sensitivity comparison. No model score is available at the time of this draft.
+\section{Problem 1: Recognition}
 
-\subsection{Evaluation protocol}
-All pixel metrics are computed only where the validity mask is true. We will report precision, recall, Dice/F1, and intersection-over-union for the target class. For each nonempty tile, the predicted and reference target areas are
+\subsection{Model progression}
+Four model families are compared on identical folds, thresholds and area calibers, so the
+comparison measures the model and nothing else:
+
+\begin{enumerate}
+\item a physical SAR threshold, chosen on validation;
+\item a random forest on 45 hand-crafted features;
+\item a gradient-boosted tree on the same features, first hand-written and then LightGBM;
+\item a U-Net with masked BCE $+$ Dice loss, in an 8-channel and a 22-channel input.
+\end{enumerate}
+
+All pixel metrics are computed only where the validity mask is true. For each tile the predicted
+and reference target areas are
 \begin{equation}
- \widehat A=\sum_i a_i v_i\widehat y_i,\qquad A=\sum_i a_i v_i y_i,
+ \widehat A=\sum_i a_i v_i \widehat y_i,\qquad A=\sum_i a_i v_i y_i,
 \end{equation}
-where $a_i$ is ground pixel area, $v_i$ the valid mask, and $y_i$ the binary label. Absolute area error is $|\widehat A-A|$; relative area error is $|\widehat A-A|/A$ only when $A>0$. Empty-label tiles contribute to false-positive and aggregate area statistics, but have no per-tile relative area error. Spatial overlap and area error will be reported together because false positives and false negatives can cancel in an area sum.
+where $a_i$ is ground pixel area, $v_i$ the validity mask and $y_i$ the binary label.
 
-\subsection{Results pending}
-The following results will be inserted only after the models have been run on the fixed holdout: model-wise pixel metrics, per-tile and aggregate area errors, examples of false positives and false negatives, an ablation for optical information and optional filtering, and a sensitivity comparison excluding repaired tiles. If independent land-cover information becomes available, errors will also be stratified by land-cover type. The meaning of label 1 must be resolved before the estimated target area is described as \emph{newly inundated area}.
+\subsection{Five-fold out-of-fold results}
+\begin{table}[htbp]
+\centering
+\caption{Five-fold out-of-fold results. Threshold in every model was chosen on the four training
+folds and applied once to the held-out fold.}
+\begin{tabular}{llccc}
+\toprule
+Model & Input & IoU & F1 & Fold range \\
+\midrule
+Random forest & 45 features & 0.7102 & 0.8257 & 0.60--0.83 \\
+Gradient boosting (hand-written) & 45 features & 0.7473 & 0.8521 & 0.61--0.86 \\
+LightGBM & 45 features & 0.8040 & 0.8894 & 0.69--0.89 \\
+U-Net base48 & 8 channels & 0.7514 & 0.8557 & 0.62--0.85 \\
+\textbf{U-Net base48} & \textbf{22 channels} & \textbf{0.8166} & \textbf{0.8972} & \textbf{0.68--0.88} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section{Problems 2--5: Work Remaining}
-Problem 2 will be designed from the measured error modes of Problem 1, then tested for incremental improvement in area and spatial metrics. Its intensity thresholds and uncertainty analysis will be specified separately from the pixel classification threshold. Problem 3 requires target-region imagery and an explicit assessment of transfer from the supplied GF-3-style SAR values to any different sensor or polarization. Problems 4 and 5 require population, facilities, roads, resources, and decision-time assumptions. These parts are not yet solved and are not presented as results.
+The single-split test figure of 0.765 obtained early in the work is withdrawn: with 130 test tiles
+its standard error is comparable to the differences being claimed, and it did not reproduce under
+folded evaluation.
 
-\section{Conclusions at the Current Stage}
-The supplied triplets have been converted into a common-grid modelling dataset with explicit validity masks and documented exceptional tiles. Two independent numeric audits support the reproducibility of this preparation. Recognition accuracy, newly inundated area, disaster intensity, and rescue allocations remain unknown pending model runs and independent evidence. The retained tile partition supports a consistent held-out comparison on tiles that are spatially separated along shared edges.
+Two results deserve comment. First, replacing the model family barely moved the number
+(0.7473 to 0.7514), whereas expanding the input from 8 to 22 channels moved it a great deal
+(0.7514 to 0.8166, positive in all five folds). The bottleneck was the input, not the model.
+Second, the paired difference between the 22-channel U-Net and the 45-feature tree model is
+$+0.0126$ with $t=0.92$ and $p=0.411$, so these two are tied as far as five folds can resolve;
+the U-Net is reported because it has the higher point estimate and the smaller spread, not
+because it is significantly better.
+
+\subsection{Calibration and the operating point}
+Raw boosted-tree scores are not probabilities: their F1-optimal threshold moved between 0.20 and
+0.88 across folds, which is why a fixed threshold such as 0.72 has to be imposed by hand in
+practice. Isotonic regression fitted out-of-fold fixes the scale and collapses that range to
+0.47--0.49, at which point the soft area $\sum_i p_i a_i$ becomes usable as a probability mass.
+For the tree model the calibrated soft-area error is $-0.4\%\pm7.1\%$. This matters for Problems
+2 and 3, which need an area estimate with an uncertainty, not a score.
+
+\subsection{Where the error actually is}
+Reporting only the total-area error makes a model look accurate when it is not, because false
+positives and false negatives cancel. The error is therefore decomposed as
+\begin{equation}
+ Q=|FP-FN|,\qquad D=2\min(FP,FN),\qquad Q+D=FP+FN ,
+\end{equation}
+where $Q$ is the quantity error and $D$ the allocation error.
+
+\begin{table}[htbp]
+\centering
+\caption{Quantity and allocation error for the reported model, at its operating point.}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & truth & predicted & bias & $Q$ & $D$ & $D$ share \\
+\midrule
+22-channel U-Net & 774.70 & 739.38 & $-4.6\%$ & 35.32 & 99.49 & \textbf{73.8\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nearly three quarters of the error is allocation, not quantity. The area sum is within 4.6\% while
+99.49~km$^2$ sits in the wrong place. Any claim based on the area sum alone would be wrong.
+
+Stratifying by WorldCover gives the failure list:
+
+\begin{table}[htbp]
+\centering
+\caption{Error by land cover for the 22-channel U-Net. Allocation share is the class's fraction
+of total allocation error.}
+\begin{tabular}{lrrrrrr}
+\toprule
+Class & pixels & truth & bias & precision & recall & $D$ share \\
+\midrule
+Cropland & 35.8\% & 298.78 & $-5.3\%$ & 0.945 & 0.895 & \textbf{41.3\%} \\
+Water & 11.5\% & 125.77 & $-7.1\%$ & 0.918 & 0.853 & 25.5\% \\
+Wetland & 8.7\% & 264.16 & $+4.7\%$ & 0.931 & 0.974 & 18.3\% \\
+Grass & 5.4\% & 44.22 & $-7.9\%$ & 0.937 & 0.863 & 6.9\% \\
+Tree & 30.2\% & 27.49 & $-47.9\%$ & 0.863 & \textbf{0.450} & 5.2\% \\
+Built-up & 6.9\% & 7.29 & $-51.7\%$ & 0.818 & \textbf{0.395} & 1.7\% \\
+Bare & 1.5\% & 6.98 & $-36.1\%$ & 0.913 & 0.583 & 1.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three findings. Cropland, water and wetland together carry 85.1\% of all allocation error: these
+are the classes that look alike to the sensor, since saturated cropland, permanent water and
+wetland all have low SAR backscatter and high MNDWI. Tree and built-up areas fail in the opposite
+way, by omission rather than misplacement, with recall 0.450 and 0.395 and biases of
+$-47.9\%$ and $-51.7\%$: canopy volume scattering hides thin water underneath, and double bounce
+plus shadow makes urban inundation ambiguous. This table is the specification for the fusion step
+in Section~6, which has to explain how each of the three modes is addressed.
+
+\section{Problem 2: Fusion and Severity Grading}
+
+\subsection{Why fusion has to be measured, not assumed}
+The error list above says what fusion must fix: three classes that look alike to the sensor, and
+two that are hidden from it. Adding channels could fix the first and cannot fix the second, so the
+experiment separates the two questions.
+
+Three models are trained on the identical fixed split (646 / 132 / 130) and differ only in which
+channels their features come from: four optical channels, the SAR channel, or both.
+
+\begin{table}[htbp]
+\centering
+\caption{Channel ablation on the fixed split, test set of 130 tiles. Threshold chosen on
+validation and applied once.}
+\begin{tabular}{lccccc}
+\toprule
+Configuration & precision & recall & IoU & F1 & pooled area error \\
+\midrule
+Optical only & 0.506 & 0.461 & 0.318 & 0.483 & $+53.4\%$ \\
+SAR only & 0.498 & 0.844 & 0.456 & 0.626 & $+54.7\%$ \\
+\textbf{Optical $+$ SAR} & \textbf{0.940} & 0.819 & \textbf{0.778} & \textbf{0.875} & $\mathbf{-1.5\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The single-source results are the point. Optical alone is nearly useless for this task (IoU 0.318)
+because the supplied optical imagery is pre-disaster: it cannot see the flood at all, it can only
+say what was there before. SAR alone does see water (recall 0.844) but also sees shadows,
+permanent water and wet soil, so precision drops to 0.498 and the area is overstated by more than
+half. Fusion lifts precision from 0.498 to 0.940 while keeping recall, and pulls the area error
+from $+53\%$ to $-1.5\%$.
+
+The mechanism is worth stating because it explains the whole pipeline: the pre-disaster optical
+channel supplies the prior that suppresses SAR's false dark areas, and SAR supplies the only
+evidence of inundation. Neither is sufficient; the pair is.
+
+\subsection{Channel expansion as the fusion gain}
+Holding the U-Net fixed and changing only the input shows how much of the fusion gain is carried
+by the channel set:
+
+\begin{table}[htbp]
+\centering
+\caption{Effect of the input channel set on the same U-Net, five-fold out-of-fold.}
+\begin{tabular}{lccl}
+\toprule
+Input & channels & IoU & note \\
+\midrule
+B2/B3/B4/B8, NDVI, NDWI, normalised SAR, Lee SAR & 8 & 0.7514 & baseline \\
+$+\,$pre/post Sentinel-1 VV/VH, GF-3 raw and Lee, 10 geographic priors & 22 & \textbf{0.8166} & fusion model \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain is $+0.065$ and positive in all five folds. Paired over folds it gives $t=2.35$,
+$p=0.079$: consistent in direction, marginal in significance because the per-fold magnitudes vary.
+We state it as an improvement in the point estimate and in consistency, not as a decisive win.
+
+\subsection{Four-level severity grading}
+Grading on the inundation ratio alone is known to mislead: one square kilometre flooded completely
+and a thousand square kilometres flooded a fifth are not the same severity, yet a ratio reports
+them as comparable. A size-aware composite is therefore used alongside the ratio:
+\begin{equation}
+ R=\frac{A}{S},\qquad I=R\cdot\ln\!\left(1+\frac{A}{A_0}\right),
+\end{equation}
+with $A$ the inundated area, $S$ the unit area and $A_0$ a reference area. Levels are mild,
+moderate, severe and extreme, with cut points set by natural breaks on the \emph{truth}
+distribution rather than on the model's, so that the rule is a definition rather than a fitted
+object.
+
+\begin{table}[htbp]
+\centering
+\caption{Grading agreement for three area calibers and the ratio-only rule. Balanced recall is the
+mean per-level recall; a level the scheme can never produce scores zero.}
+\begin{tabular}{lccc}
+\toprule
+Area caliber & accuracy & balanced recall & note \\
+\midrule
+Soft area $\sum p_i a_i$ & 0.803 & \textbf{0.835} & calibrated, best balance \\
+Soft area minus background & 0.804 & 0.789 & background 2.01~pp \\
+Hard area & \textbf{0.819} & 0.806 & best accuracy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The background term matters and is measured rather than assumed: tiles whose truth is exactly zero
+still accumulate a median 2.01 percentage points of soft share, because on a $256\times256$ tile
+some 65{,}000 pixels each carry a small probability. A dry tile reaches 2.2\% soft share against
+a true 0.86\%, crossing a 2\% cut and being graded one level too high. So the soft area is the
+caliber for pooled totals, where the background cancels, and the hard area is the caliber for
+per-unit grading.
+
+\subsection{Checking the reference formula rather than adopting it}
+The reference notes propose a second quantity, $Z=A/\sqrt{A_0}$ with $A_0=100$~km$^2$, and warn in
+the same passage that its dimensions are suspect. The warning is correct here and the check is
+decisive: with $A$ in km$^2$ and $A_0=100$, $Z=A/10$, while the largest inundated area on any
+tile is 4.92~km$^2$, so $Z$ cannot exceed 0.492 and the top level is unreachable across the entire
+dataset. Empirically that level contains zero samples and its recall is 0.00, which drags the
+balanced recall down to 0.663 even though the accuracy looks respectable at 0.953. Reporting
+accuracy alone would have hidden exactly this.
+
+A dimensionally clean composite $I=R\ln(1+A/A_0)$ gives balanced recall 0.866 at $A_0=5$, and is
+insensitive to the reference area: sweeping $A_0$ from 0.5 to 100 changes accuracy only from 0.961
+to 0.966. It is therefore the form we report, with the ratio reported alongside it, since the two
+answer different questions.
+
+\subsection{Propagation of area uncertainty into the grade}
+Using the measured fold-to-fold area spread of $\sigma=7.1\%$ and 4{,}000 Monte Carlo draws,
+7.5\% of tiles carry at least a 5\% chance of a grade change and 16 tiles at least 30\%. Those
+tiles should be reported with a grade \emph{and} a cross-boundary probability rather than a single
+label. This is the same discipline the operational products apply when they decline to force a
+classification.
+
+\section{Problem 3: The Hengzhou Case}
+
+\subsection{Study area and the observation problem}
+Hengzhou covers 6{,}419~km$^2$ on a UTM 10~m grid of $7399\times8676$ pixels with a geodesic pixel
+area of 99.996~m$^2$. The event is well dated: heavy rain on 5--6 July 2026, clear optical imagery
+on 12--13 July, another pass on 16 July.
+
+Problem 3 has three difficulties and the third is the one that decides the answer. There is no
+GF-3 imagery, so the modality used in Problem 1 is absent. There are no pixel labels, so
+supervision must be avoided. And no sensor observed the peak: by 16 July the water had receded, so
+grading the case on that date alone would systematically understate the extent. An advanced model
+cannot identify an image that was never taken.
+
+\subsection{Sentinel-1 is blind to this event}
+The industry-default route is SAR thresholding, so it was tested rather than assumed.
+
+\begin{table}[htbp]
+\centering
+\caption{SAR evidence inside the water body that optical resolves cleanly (22.1~km$^2$), compared
+with a 300~m surrounding buffer.}
+\begin{tabular}{lccc}
+\toprule
+Date & VV inside (dB) & VV buffer (dB) & difference \\
+\midrule
+2026-07-04 & $-7.80$ & $-7.60$ & $-0.20$ \\
+2026-07-16 & $-7.00$ & $-6.60$ & $-0.40$ (brighter) \\
+2026-08-09 & $-9.00$ & $-8.80$ & $-0.20$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All differences are within noise, on every one of the eight acquisition dates, while MNDWI over the
+same footprint swings from $-0.457$ to $+0.480$. A null control makes the point sharper: comparing
+two pre-flood dates darkens 423~km$^2$, more than the 190~km$^2$ darkened by the flood pair. The
+flood pair darkens less than two dates on which nothing happened.
+
+The explanation is physical. The water lay beneath the rice canopy, so C-band received volume
+scattering from stems rather than specular reflection from a water surface. This is not an
+algorithm failure to be tuned away; it is why the optical route carries this case.
+
+\subsection{Optical change detection}
+Applying MNDWI $>0$ with cloud masking, pre-flood subtraction, permanent-water removal, a slope
+constraint and a minimum speckle size gives, for 2026-07-13:
+
+\begin{table}[htbp]
+\centering
+\caption{Inundation on 2026-07-13.}
+\begin{tabular}{lr}
+\toprule
+Quantity & value \\
+\midrule
+New inundation & \textbf{57.4~km$^2$} (0.89\% of the area) \\
+Largest connected body & 22.1~km$^2$ \\
+Below HAND 2~m & 94\% \\
+Land cover & cropland 62.5\% \\
+Recession & 77.8 $\rightarrow$ 57.4 $\rightarrow$ 38.3~km$^2$ (12, 13, 25 July) \\
+Net of water already present on 3 July & about 46~km$^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Attribution by rainfall}
+Change detection alone cannot separate a flood pulse from irrigation, and the recession argument is
+not decisive on its own because fields are drained after harvest in the same season. ERA5 hourly
+rainfall settles it. Across five points spanning the study area the 48-hour total is
+148--310~mm (mean 224~mm); the peak is 146~mm in nine hours on the night of 5--6 July; and on
+2026-07-13, the mapping date, rainfall is \textbf{0.0~mm}.
+
+Three inferences follow. Irrigation delivers roughly 10--20~mm per day, so 224--294~mm in two days
+is two weeks of water in 48 hours, which would drown a crop rather than irrigate it. The mapped
+water cannot be a wet-looking surface from that day's rain, because there was none: it is residual
+ponding seven days after the storm. And the rise from 19.7\% wet on 3 July to 63.4\% on 10 July
+brackets the storm exactly. The attribution is therefore rain-induced ponding, not overbank flow,
+which is also consistent with the geometry: the largest body sits a median 731~m from the nearest
+permanent water and is fragmented at field scale (5{,}390 components, median 0.0021~km$^2$), as
+water ponding in low fields does, not as a river spilling its banks does.
+
+\subsection{Comparison with an operational SAR product}
+Copernicus GFM reports 3.99~km$^2$ for 16 July with 99.9\% observation coverage, so it saw the area
+and still found four square kilometres.
+
+\begin{table}[htbp]
+\centering
+\caption{Overlap between this map (13 July) and GFM (16 July).}
+\begin{tabular}{lr}
+\toprule
+ & area (km$^2$) \\
+\midrule
+This map & 57.4 \\
+GFM & 3.99 \\
+Intersection & 1.55 \\
+Ours only & 55.9 \\
+GFM only & 2.44 \\
+\midrule
+GFM found inside our map & 38.9\% \\
+Our map confirmed by GFM & 2.71\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The natural defence of a 14-fold discrepancy is that our threshold is too loose, so that was tested
+directly. Stratifying our own map by MNDWI strength, GFM finds 1.1\% of the weakest quintile and
+4.7\% even of the strongest water ($\mathrm{MNDWI}>0.5$, 14.8~km$^2$). Threshold laxity cannot
+explain the gap: the unambiguous water is also largely invisible to SAR.
+
+The two products are not competing answers to one question. GFM detects open water, where the
+surface specularly reflects; optical detects water that is shallow or under canopy. In agricultural
+flooding this difference is an order of magnitude, and it follows from Section~7.2 rather than
+contradicting it.
+
+\subsection{Uncertainty}
+On 13 July 31.1\% of the area was cloud-blocked, and unobserved is not dry. The blind spot is not
+spatially biased, however: low-lying ground (HAND $<$ 2~m) makes up 29.5\% of the blocked area
+against 31.1\% of the study area, so the observed part is representative of the floodplain. A
+union of three dates cuts the blind spot to 6.4\% but mixes flood stages and is therefore reported
+separately rather than merged. The peak itself was never observed: 5--8 July is 100\% cloud
+covered in the available imagery, so the maximum extent is unknown and we report an observed
+extent, not a peak.
+
+\subsection{Transferring the trained model}
+Applying the Problem 1 model to Hengzhou was attempted rather than dismissed. The transferable
+channels are identifiable from measurement: pre- and post-Sentinel-1 VV/VH are stored in the same
+encoding in both domains (attachment medians $-9.8$ and $-16.2$~dB, Hengzhou $-7.4$ and
+$-13.4$~dB, the same $\sim$6~dB VV--VH offset), and the ten geographic priors are the same physical
+quantities on both sides. GF-3 does not exist for Hengzhou and the optical channels cannot be
+transferred, because the attachment stores per-band stretched display values and that stretch is
+not invertible; feeding Hengzhou reflectance into channels trained on display values would be
+meaningless. Both are therefore zeroed, which is precisely the condition the model is trained
+under using random modality dropout.
+
+\begin{table}[htbp]
+\centering
+\caption{In-domain cost of the transfer condition, measured by zeroing optical and GF-3 at
+evaluation time.}
+\begin{tabular}{lccc}
+\toprule
+Fold & full input & transfer condition & relative loss \\
+\midrule
+0 & 0.7319 & 0.7136 & 2.5\% \\
+1 & 0.5623 & 0.0459 & 91.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The outcome is honest and not the one hoped for: modality dropout does not reliably produce a model
+that survives losing two of its five modality groups. This is consistent with the ablation in
+Section~6.1, where SAR alone reached IoU 0.456 against 0.778 for fusion: a model restricted to
+Sentinel-1 and priors has a ceiling near the SAR-only level, and one fold reached it while another
+collapsed. The conclusion is that the model can be carried to a new domain only at SAR-only
+performance, and that for this particular case the optical threshold route remains the better
+answer. We report the threshold map as the result and present the transfer as a measured
+limitation rather than a success.
+
+\section{Problem 4: Regional Assessment}
+
+The assessment is specified so that it can be completed as soon as three missing datasets arrive:
+administrative seat coordinates with official areas for the 17 townships, building footprints, and
+road-damage records.
+
+Units are $1\times1$~km cells over the study area, 6{,}438 in total, because township boundary
+vectors are unavailable; the cell unit is stated as an approximation and not as an administrative
+boundary. The indicator system follows three layers. Hazard is the new inundated area, its ratio,
+and the intensity grade from Section~6.3. Exposure is affected population, built-up area, cropland
+and road length inside the inundated footprint. Vulnerability is island population, medical
+accessibility and rescue reachability.
+
+Island population is computed on the road network as a graph rather than by a distance rule: road
+segments intersecting the inundation mask are removed as cut edges, connected components are
+recomputed, and settlements in components that no longer reach a passable exit are counted. This is
+strictly better defined than asking whether a road is ``interrupted'' and it feeds directly into
+Problem 5.
+
+Population exposure is available and is reported: WorldPop gives a valid-support total of
+1{,}152{,}820 within the study region, with coverage of 37.98\% of the rectangle, so it is a
+modelled estimate over partial support and not a census of the region. Cross-scenario totals must
+not be added, since scenarios overlap.
+
+What cannot be reported is a ranking. With building, facility and road-damage layers absent, the
+number of units that can be scored on the full indicator set is zero. Rather than assign weights to
+absent columns or fill missing values with zero, we leave the ranking open and state what it needs.
+
+\section{Problem 5: Rescue Allocation}
+
+The allocation problem is a two-stage stochastic mixed-integer programme. First-stage variables
+$y_j\in\{0,1\}$ open a distribution point before uncertainty resolves. Second-stage variables
+$x_{ij}$ assign units to points and $q_{ij}$ ship material to them, after the scenario is known.
+The scenarios are already available from Section~7: three SAR threshold settings and two optical
+dates with their associated extents.
+
+The objective is a weighted sum of unmet demand, exposure risk, service time and opening cost, with
+unmet demand dominant and its weight taken from the Problem 4 severity index, so that the most
+affected units are served first. Constraints are capacity, coverage radius, travel time from a
+shortest-path road computation, priority quotas and budget.
+
+The problem is a mixed-integer linear programme and is solved as one; heuristic search is not
+appropriate here and would only obscure the structure. The scenarios and the road graph exist, so
+the model can be solved as soon as demand and capacity inputs are fixed; the blocking input is the
+Problem 4 ranking, which cannot be produced for the reason given above. We therefore specify the
+model, its decision variables, its constraints and its data requirements, and do not present
+invented allocations.
+
+\section{Conclusions}
+
+\begin{enumerate}
+\item A quarter of every area figure depends on one preprocessing step: the ground pixel area is
+74.79--75.40~m$^2$, not 100.
+\item On the supplied data the model family is not the bottleneck. Replacing a gradient-boosted
+tree with a U-Net moved IoU by 0.004; expanding the input from 8 to 22 channels moved it by 0.065,
+positive in all five folds.
+\item A total-area error is not evidence of accuracy. Of the reported model's error, 73.8\% is
+allocation: 99.49~km$^2$ in the wrong place behind a $-4.6\%$ area bias.
+\item The failure modes are specific and quantified. Cropland, water and wetland carry 85.1\% of
+allocation error; tree and built-up areas are missed rather than misplaced, at recall 0.450 and
+0.395. Fusion addresses the first group, and the second must be declared as an omission.
+\item Fusion is worth $+53\%\rightarrow-1.5\%$ in area error because pre-disaster optical supplies
+a prior that suppresses SAR's false dark areas, while SAR supplies the only flood signal.
+\item Severity grading needs both a ratio and a scale term; the reference formula's own dimensional
+warning is correct at this scale, where its top level is unreachable and its balanced recall is
+0.663.
+\item Sentinel-1 is blind to the Hengzhou event by less than 0.4~dB against a MNDWI swing of 0.94.
+The operational SAR product consequently reports 3.99~km$^2$ where optical finds 57.4~km$^2$, and
+the difference is one of physical mechanism, not threshold.
+\item Rainfall closes the attribution: 148--310~mm in 48 hours and 0.0~mm on the mapping date,
+which excludes both irrigation and a wet-looking surface.
+\end{enumerate}
+
+\section{Limitations}
+
+Label 1 is used as ``target class''; its semantic identity is not independently established, so the
+area reported is the area of that class and not necessarily newly inundated ground.
+
+The Hengzhou peak was never observed: 5--8 July is fully cloud covered, so the maximum extent is
+unknown and only an observed extent is claimed.
+
+Cross-domain transfer of the recognition model is limited to Sentinel-1 and the geographic priors.
+The optical channels cannot cross because the attachment's per-band stretch is not invertible, and
+GF-3 does not exist for the target. Measured under that condition the model varies from a 2.5\% to
+a 91.8\% loss across folds, i.e.\ it reaches at best SAR-only performance.
+
+Problem 4 cannot produce a ranking because building, facility and road-damage layers are absent;
+Problem 5 is specified but not solved, for the same reason.
+
+The architecture prescribed by the reference notes -- two non-shared encoders, multi-scale feature
+fusion, channel and spatial attention, mask-gated fusion, FiLM prior modulation and a shared
+temporal-difference decoder -- was not implemented. The channel set and the modality-dropout
+training strategy it motivates were implemented, and their measured effect is reported above.
 
 \begin{thebibliography}{9}
-\bibitem{problem} Organizing Committee of the APMCM, ``2026 APMCM Problem A: Flood Disaster Assessment and Emergency Rescue Optimization Based on Image Recognition,'' contest problem statement, 2026.
-\bibitem{rules} Organizing Committee of the APMCM, ``2026 APMCM Essay format and submission specifications,'' 2026.
+\bibitem{problem} Organizing Committee of the APMCM, ``2026 APMCM Problem A: Flood Disaster
+Assessment and Emergency Rescue Optimization Based on Image Recognition,'' contest problem
+statement, 2026.
+\bibitem{rules} Organizing Committee of the APMCM, ``2026 APMCM Essay format and submission
+specifications,'' 2026.
+\bibitem{gfm} Copernicus Emergency Management Service, ``Global Flood Monitoring (GFM) daily
+flood extent products,'' 2026.
+\bibitem{era5} Hersbach et al., ``The ERA5 global reanalysis,'' Quarterly Journal of the Royal
+Meteorological Society, vol.~146, pp.~1999--2049, 2020.
+\bibitem{worldcover} Zanaga et al., ``ESA WorldCover 10~m 2021 v200,'' 2022.
+\bibitem{jrc} Pekel, Cottam, Gorelick and Belward, ``High-resolution mapping of global surface
+water and its long-term changes,'' Nature, vol.~540, pp.~418--422, 2016.
+\bibitem{hand} Nobre et al., ``Height Above the Nearest Drainage -- a hydrologically relevant new
+terrain model,'' Journal of Hydrology, vol.~404, pp.~13--29, 2011.
+\bibitem{lee} Lee, ``Digital image enhancement and noise filtering by use of local statistics,''
+IEEE Transactions on Pattern Analysis and Machine Intelligence, vol.~2, pp.~165--168, 1980.
 \end{thebibliography}
 
 \appendix
-\section{Reproducibility Files}
-The reproducibility files are under \texttt{problem1/}:
+\section{Reproducibility}
+All code and result artefacts are in the accompanying repository under \texttt{problem1/},
+\texttt{problem2/} and \texttt{problem3/}:
+
 \begin{itemize}
-\item Preprocessing: \path{pipeline_v2.py}.
-\item Modelling loader: \path{dataset.py}.
-\item Dataset validation: \path{validate_dataset_v2.py}.
-\item Independent audit: \path{acceptance_review_v2.json}.
-\item Processed tiles: \path{dataset_v2/tiles/}.
+\item Preprocessing: \path{pipeline_v2.py}, \path{radiometry.py}.
+\item Dataset loader and evaluation contract: \path{dataset.py}, \path{metrics.py}.
+\item Independent audit: \path{acceptance_review_v2.py}, \path{validate_dataset_v2.py}.
+\item Five-fold machinery: \path{cv5.py}, \path{cv5_run.py}.
+\item 22-channel model: \path{channels22.py}, \path{q2_cache22.py}, \path{q2_unet22.py}.
+\item Error decomposition: \path{q1_qd_decompose.py}, \path{q1q2_on_unet22.py}.
+\item Fusion ablation: \path{q2_fusion.py}.
+\item Grading: \path{q2_grading.py}, \path{q2_grading2d.py}.
+\item Hengzhou: \path{p3_signal.py}, \path{p3_optical.py}, \path{p3_flood_map.py},
+\path{p3_shape.py}, \path{p3_transfer.py}.
 \end{itemize}
-Python, NumPy, SciPy, and tifffile were used. The final submission appendix should include the names and source code of all software actually used for completed model experiments, as required by the contest format [2].
+
+Python 3.14, NumPy, SciPy, tifffile, rasterio, LightGBM and PyTorch were used. The 22-channel U-Net
+was trained from scratch on an NVIDIA RTX 5070 Laptop GPU; no ImageNet weights were used.
 \end{document}
