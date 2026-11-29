@@ -1,0 +1,35 @@
+{
+  "pixel_area_m2": {
+    "median": 99.9960465208353,
+    "min": 99.99604183034572,
+    "max": 99.99605124847085
+  },
+  "floodplain_km2": 1917.5082099144581,
+  "pairs": [
+    {
+      "pair": "reference -> 07-16 (flood)",
+      "median_db": 0.0,
+      "dark_3db_share_pct": 9.93,
+      "dark_3db_km2": 190.4,
+      "dark_5db_km2": 53.7,
+      "biggest_blob_km2": 1.4
+    },
+    {
+      "pair": "reference -> 07-28 (post)",
+      "median_db": -1.0,
+      "dark_3db_share_pct": 20.03,
+      "dark_3db_km2": 384.1,
+      "dark_5db_km2": 123.2,
+      "biggest_blob_km2": 1.7
+    },
+    {
+      "pair": "05-22 -> 06-03 (null pair, both pre-flood)",
+      "median_db": -1.0,
+      "dark_3db_share_pct": 22.04,
+      "dark_3db_km2": 422.6,
+      "dark_5db_km2": 127.6,
+      "biggest_blob_km2": 0.3
+    }
+  ],
+  "note": "null pair is two pre-flood dates; any flood-pair excess over it is signal that cannot be explained by seasonal change alone"
+}

@@ -1,0 +1,157 @@
+{
+  "aoi_km2": 6419.1,
+  "pre_observed_km2": 6402.8,
+  "pixel_area_m2": 99.996,
+  "primary_date": "2026-07-13",
+  "thresholds": {
+    "0.0": {
+      "2026-07-12": {
+        "observed_km2": 2016.0,
+        "unobserved_km2": 4403.1,
+        "water_km2": 145.4,
+        "new_raw_km2": 81.5,
+        "new_clean_km2": 77.8,
+        "largest_blob_km2": 32.4,
+        "new_share_of_aoi_pct": 1.21
+      },
+      "2026-07-13": {
+        "observed_km2": 4420.2,
+        "unobserved_km2": 1998.9,
+        "water_km2": 207.0,
+        "new_raw_km2": 64.5,
+        "new_clean_km2": 57.4,
+        "largest_blob_km2": 22.1,
+        "new_share_of_aoi_pct": 0.89
+      },
+      "2026-07-25": {
+        "observed_km2": 4099.3,
+        "unobserved_km2": 2319.9,
+        "water_km2": 205.0,
+        "new_raw_km2": 47.1,
+        "new_clean_km2": 38.3,
+        "largest_blob_km2": 0.2,
+        "new_share_of_aoi_pct": 0.6
+      }
+    },
+    "0.1": {
+      "2026-07-12": {
+        "observed_km2": 2016.0,
+        "unobserved_km2": 4403.1,
+        "water_km2": 129.9,
+        "new_raw_km2": 71.6,
+        "new_clean_km2": 69.4,
+        "largest_blob_km2": 22.3,
+        "new_share_of_aoi_pct": 1.08
+      },
+      "2026-07-13": {
+        "observed_km2": 4420.2,
+        "unobserved_km2": 1998.9,
+        "water_km2": 174.4,
+        "new_raw_km2": 51.7,
+        "new_clean_km2": 46.5,
+        "largest_blob_km2": 20.2,
+        "new_share_of_aoi_pct": 0.72
+      },
+      "2026-07-25": {
+        "observed_km2": 4099.3,
+        "unobserved_km2": 2319.9,
+        "water_km2": 157.9,
+        "new_raw_km2": 30.2,
+        "new_clean_km2": 24.2,
+        "largest_blob_km2": 0.1,
+        "new_share_of_aoi_pct": 0.38
+      }
+    },
+    "0.2": {
+      "2026-07-12": {
+        "observed_km2": 2016.0,
+        "unobserved_km2": 4403.1,
+        "water_km2": 118.9,
+        "new_raw_km2": 64.6,
+        "new_clean_km2": 63.1,
+        "largest_blob_km2": 21.2,
+        "new_share_of_aoi_pct": 0.98
+      },
+      "2026-07-13": {
+        "observed_km2": 4420.2,
+        "unobserved_km2": 1998.9,
+        "water_km2": 146.0,
+        "new_raw_km2": 41.9,
+        "new_clean_km2": 38.1,
+        "largest_blob_km2": 13.7,
+        "new_share_of_aoi_pct": 0.59
+      },
+      "2026-07-25": {
+        "observed_km2": 4099.3,
+        "unobserved_km2": 2319.9,
+        "water_km2": 121.8,
+        "new_raw_km2": 18.1,
+        "new_clean_km2": 14.3,
+        "largest_blob_km2": 0.1,
+        "new_share_of_aoi_pct": 0.22
+      }
+    },
+    "0.3": {
+      "2026-07-12": {
+        "observed_km2": 2016.0,
+        "unobserved_km2": 4403.1,
+        "water_km2": 110.0,
+        "new_raw_km2": 59.2,
+        "new_clean_km2": 58.0,
+        "largest_blob_km2": 20.0,
+        "new_share_of_aoi_pct": 0.9
+      },
+      "2026-07-13": {
+        "observed_km2": 4420.2,
+        "unobserved_km2": 1998.9,
+        "water_km2": 119.4,
+        "new_raw_km2": 33.5,
+        "new_clean_km2": 30.8,
+        "largest_blob_km2": 12.1,
+        "new_share_of_aoi_pct": 0.48
+      },
+      "2026-07-25": {
+        "observed_km2": 4099.3,
+        "unobserved_km2": 2319.9,
+        "water_km2": 95.3,
+        "new_raw_km2": 10.1,
+        "new_clean_km2": 7.8,
+        "largest_blob_km2": 0.1,
+        "new_share_of_aoi_pct": 0.12
+      }
+    }
+  },
+  "map": {
+    "date": "2026-07-13",
+    "threshold": 0.0,
+    "area_km2": 57.4,
+    "share_of_aoi_pct": 0.89,
+    "largest_blob_km2": 22.1,
+    "hand_lt2_km2": 53.91,
+    "hand_2_5_km2": 2.06,
+    "hand_5_10_km2": 1.02,
+    "hand_gt10_km2": 0.4,
+    "landcover_pct": {
+      "农田": 62.5,
+      "树": 16.1,
+      "草": 10.2,
+      "水体": 6.1,
+      "裸地": 4.0,
+      "建成区": 0.9,
+      "0": 0.2,
+      "20": 0.0
+    },
+    "excluded_permanent_water_km2": 0.0,
+    "excluded_steep_km2": 0.0,
+    "cloud_blocked_km2": 1998.9
+  },
+  "constraint_effect_km2": {
+    "step0_raw_new_water": 87.0,
+    "step1_minus_permanent_water": 80.6,
+    "step2_minus_steep_ground": 64.5,
+    "step3_minus_specks": 57.4,
+    "lost_to_permanent_water": 6.4,
+    "lost_to_steep_ground": 16.0,
+    "lost_to_speckle_filter": 7.1
+  }
+}
