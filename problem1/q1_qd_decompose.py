@@ -18,6 +18,7 @@ protocol is applied to U-Net so the comparison is like for like.
 """
 from pathlib import Path
 import json
+import sys
 
 import numpy as np
 import pandas as pd
@@ -28,6 +29,9 @@ CV45 = ROOT / 'results' / 'gbdt45_cv'
 OUT = ROOT / 'results' / 'q1_qd'
 OUT.mkdir(parents=True, exist_ok=True)
 EXT = next(ROOT.parent.glob('*扩展数据1*')) / '支撑材料' / 'work' / 'cache' / 'att1_ext_raw.npz'
+
+# which model supplies the stratified table: '45feat' (5-channel tree) or 'unet' (8-channel U-Net)
+PRIMARY = sys.argv[1] if len(sys.argv) > 1 else '45feat'
 
 NAMES = {10: '树', 20: '灌木', 30: '草', 40: '农田', 50: '建成区', 60: '裸地',
          70: '雪', 80: '水体', 90: '湿地', 95: '红树林', 100: '苔藓'}
@@ -109,9 +113,9 @@ def main():
               % (name, r['true_km2'], r['pred_km2'], r['bias_pct'],
                  r['Q_km2'], r['D_km2'], r['total_err_km2'], r['D_share_pct']))
 
-    print('\n=== 按土地覆盖分层（45 维主模型）===')
-    y, p, c = models['45feat']
-    thr = report['45feat']['threshold']
+    print('\n=== 按土地覆盖分层（{PRIMARY}）===')
+    y, p, c = models[PRIMARY]
+    thr = report[PRIMARY]['threshold']
     pred = p >= thr
     rows = []
     for cls in sorted(set(np.unique(c).tolist())):
@@ -138,7 +142,7 @@ def main():
     fp_rows = sorted(rows, key=lambda r: -r['fp_km2'])
     print(f'  误检最多：' + '、'.join(f"{r['class']} {r['fp_km2']:.2f}" for r in fp_rows[:3]))
 
-    (OUT / 'qd.json').write_text(json.dumps(
+    (OUT / f'qd_{PRIMARY}.json').write_text(json.dumps(
         {'pixel_area_m2': area,
          'note': 'Q = |FP-FN| 总量误差; D = 2*min(FP,FN) 错位误差; Q+D = FP+FN',
          'overall': report, 'by_class': rows}, indent=2, ensure_ascii=False), encoding='utf-8')
