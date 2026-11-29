@@ -1,0 +1,823 @@
+{
+  "status": "complete",
+  "root": "/home/ojuis/flood-rescue-planner",
+  "policy": {
+    "skipped_dirs": [
+      ".cache",
+      ".git",
+      ".ipynb_checkpoints",
+      ".pytest_cache",
+      ".upstream",
+      ".venv",
+      "__pycache__",
+      "node_modules"
+    ],
+    "note": "sizes are the on-disk byte counts; Git objects are compressed and not counted"
+  },
+  "totals": {
+    "disk_files": 11111,
+    "disk_apparent_bytes": 14008182611,
+    "disk_allocated_bytes": 13171130368,
+    "tracked_files": 2837,
+    "tracked_present": 1408,
+    "tracked_absent": 1429,
+    "untracked_files": 9703,
+    "untracked_apparent_bytes": 13694983383
+  },
+  "sparse_files": [
+    {
+      "path": "results/hengzhou-upstream/release-hengzhou-v1/s2-pre-header-only.sparse-probe.tif",
+      "apparent_mib": 826.3,
+      "allocated_mib": 0.13
+    }
+  ],
+  "by_type_disk": {
+    "archive": {
+      "files": 4,
+      "bytes": 94353498,
+      "allocated": 94359552,
+      "mib": 89.98
+    },
+    "array_cache": {
+      "files": 3912,
+      "bytes": 6469609953,
+      "allocated": 6478049280,
+      "mib": 6169.9
+    },
+    "build_artifact": {
+      "files": 45,
+      "bytes": 232049,
+      "allocated": 368640,
+      "mib": 0.22
+    },
+    "code": {
+      "files": 194,
+      "bytes": 1919771,
+      "allocated": 2347008,
+      "mib": 1.83
+    },
+    "document": {
+      "files": 55,
+      "bytes": 550125,
+      "allocated": 663552,
+      "mib": 0.52
+    },
+    "environment": {
+      "files": 8,
+      "bytes": 16552,
+      "allocated": 24576,
+      "mib": 0.02
+    },
+    "figure": {
+      "files": 26,
+      "bytes": 16106238,
+      "allocated": 16154624,
+      "mib": 15.36
+    },
+    "imagery_raster": {
+      "files": 5591,
+      "bytes": 4857015925,
+      "allocated": 4007886848,
+      "mib": 4632.01
+    },
+    "log_or_text": {
+      "files": 11,
+      "bytes": 879762,
+      "allocated": 909312,
+      "mib": 0.84
+    },
+    "model_weights": {
+      "files": 71,
+      "bytes": 1432828976,
+      "allocated": 1432973312,
+      "mib": 1366.45
+    },
+    "official_statement": {
+      "files": 18,
+      "bytes": 1340857,
+      "allocated": 1384448,
+      "mib": 1.28
+    },
+    "other": {
+      "files": 162,
+      "bytes": 133157638,
+      "allocated": 133529600,
+      "mib": 126.99
+    },
+    "paper_pdf": {
+      "files": 24,
+      "bytes": 154539908,
+      "allocated": 154591232,
+      "mib": 147.38
+    },
+    "paper_text": {
+      "files": 24,
+      "bytes": 1665295,
+      "allocated": 1720320,
+      "mib": 1.59
+    },
+    "receipt_json": {
+      "files": 833,
+      "bytes": 61405271,
+      "allocated": 63336448,
+      "mib": 58.56
+    },
+    "tabular_result": {
+      "files": 133,
+      "bytes": 782560793,
+      "allocated": 782831616,
+      "mib": 746.31
+    }
+  },
+  "by_type_tracked": {
+    "archive": {
+      "files": 2,
+      "bytes": 59248565,
+      "allocated": 59252736,
+      "mib": 56.5
+    },
+    "array_cache": {
+      "files": 249,
+      "bytes": 63585311,
+      "allocated": 64081920,
+      "mib": 60.64
+    },
+    "code": {
+      "files": 177,
+      "bytes": 1820811,
+      "allocated": 2207744,
+      "mib": 1.74
+    },
+    "document": {
+      "files": 44,
+      "bytes": 472015,
+      "allocated": 565248,
+      "mib": 0.45
+    },
+    "environment": {
+      "files": 2,
+      "bytes": 16550,
+      "allocated": 20480,
+      "mib": 0.02
+    },
+    "figure": {
+      "files": 21,
+      "bytes": 13400530,
+      "allocated": 13443072,
+      "mib": 12.78
+    },
+    "imagery_raster": {
+      "files": 196,
+      "bytes": 44525148,
+      "allocated": 44912640,
+      "mib": 42.46
+    },
+    "log_or_text": {
+      "files": 6,
+      "bytes": 10306,
+      "allocated": 32768,
+      "mib": 0.01
+    },
+    "official_statement": {
+      "files": 17,
+      "bytes": 1333038,
+      "allocated": 1376256,
+      "mib": 1.27
+    },
+    "other": {
+      "files": 5,
+      "bytes": 12346,
+      "allocated": 24576,
+      "mib": 0.01
+    },
+    "receipt_json": {
+      "files": 601,
+      "bytes": 40298866,
+      "allocated": 41709568,
+      "mib": 38.43
+    },
+    "tabular_result": {
+      "files": 88,
+      "bytes": 88475742,
+      "allocated": 88641536,
+      "mib": 84.38
+    }
+  },
+  "by_top_dir": {
+    "results": {
+      "files": 7629,
+      "bytes": 11527130435,
+      "allocated": 10678206464,
+      "mib": 10993.13
+    },
+    "data": {
+      "files": 139,
+      "bytes": 1523623504,
+      "allocated": 1523912704,
+      "mib": 1453.04
+    },
+    "problem": {
+      "files": 3011,
+      "bytes": 794771759,
+      "allocated": 805609472,
+      "mib": 757.95
+    },
+    "papers": {
+      "files": 53,
+      "bytes": 156222854,
+      "allocated": 156340224,
+      "mib": 148.99
+    },
+    "problem3": {
+      "files": 19,
+      "bytes": 2645483,
+      "allocated": 2699264,
+      "mib": 2.52
+    },
+    "tools": {
+      "files": 157,
+      "bytes": 1651028,
+      "allocated": 1982464,
+      "mib": 1.57
+    },
+    ".": {
+      "files": 25,
+      "bytes": 763191,
+      "allocated": 823296,
+      "mib": 0.73
+    },
+    "templates": {
+      "files": 17,
+      "bytes": 472772,
+      "allocated": 512000,
+      "mib": 0.45
+    },
+    "2026 APMCM 论文提交规范、论文模板、承诺书": {
+      "files": 16,
+      "bytes": 468298,
+      "allocated": 503808,
+      "mib": 0.45
+    },
+    "docs": {
+      "files": 27,
+      "bytes": 330426,
+      "allocated": 389120,
+      "mib": 0.32
+    },
+    "tests": {
+      "files": 11,
+      "bytes": 92977,
+      "allocated": 122880,
+      "mib": 0.09
+    },
+    "benchmark-defs": {
+      "files": 5,
+      "bytes": 7320,
+      "allocated": 20480,
+      "mib": 0.01
+    },
+    "scripts": {
+      "files": 2,
+      "bytes": 2564,
+      "allocated": 8192,
+      "mib": 0.0
+    }
+  },
+  "largest_files": [
+    {
+      "path": "results/attachment1-search/supervision/cache/train_features.npy",
+      "bytes": 3367895168,
+      "mib": 3211.88
+    },
+    {
+      "path": "data/hengzhou/s2_pre_mosaic.tif",
+      "bytes": 866458616,
+      "mib": 826.32
+    },
+    {
+      "path": "results/hengzhou-upstream/release-hengzhou-v1-root/files/s2_pre_mosaic.tif",
+      "bytes": 866458616,
+      "mib": 826.32
+    },
+    {
+      "path": "results/attachment1-search/supervision/cache/full_train_x.npy",
+      "bytes": 748421248,
+      "mib": 713.75
+    },
+    {
+      "path": "problem/data/attachment1/raw/Attachment1_Model_Training_Dataset.tar",
+      "bytes": 397041664,
+      "mib": 378.65
+    },
+    {
+      "path": "results/attachment1-search/cache/train_x.npy",
+      "bytes": 374210688,
+      "mib": 356.88
+    },
+    {
+      "path": "results/attachment1-structure/data-cache/train_x.npy",
+      "bytes": 195297408,
+      "mib": 186.25
+    },
+    {
+      "path": "data/hengzhou/static_slope.tif",
+      "bytes": 195155250,
+      "mib": 186.11
+    },
+    {
+      "path": "results/hengzhou-upstream/release-hengzhou-v1-root/files/static_slope.tif",
+      "bytes": 195155250,
+      "mib": 186.11
+    },
+    {
+      "path": "data/hengzhou/static_hand.tif",
+      "bytes": 191760493,
+      "mib": 182.88
+    },
+    {
+      "path": "results/hengzhou-upstream/release-hengzhou-v1-root/files/static_hand.tif",
+      "bytes": 191760493,
+      "mib": 182.88
+    },
+    {
+      "path": "data/hengzhou/static_dem.tif",
+      "bytes": 157130482,
+      "mib": 149.85
+    },
+    {
+      "path": "results/hengzhou-upstream/release-hengzhou-v1-root/files/static_dem.tif",
+      "bytes": 157130482,
+      "mib": 149.85
+    },
+    {
+      "path": "results/attachment1-search/supervision/cache/train_indices.npy",
+      "bytes": 149684352,
+      "mib": 142.75
+    },
+    {
+      "path": "results/hengzhou-upstream/q4-v1/indicator_table.csv",
+      "bytes": 110683561,
+      "mib": 105.56
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "bytes": 866458616,
+      "mib": 826.3,
+      "copies": 2,
+      "wasted_mib": 826.3,
+      "paths": [
+        "data/hengzhou/s2_pre_mosaic.tif",
+        "results/hengzhou-upstream/release-hengzhou-v1-root/files/s2_pre_mosaic.tif"
+      ]
+    },
+    {
+      "bytes": 195155250,
+      "mib": 186.1,
+      "copies": 2,
+      "wasted_mib": 186.1,
+      "paths": [
+        "data/hengzhou/static_slope.tif",
+        "results/hengzhou-upstream/release-hengzhou-v1-root/files/static_slope.tif"
+      ]
+    },
+    {
+      "bytes": 191760493,
+      "mib": 182.9,
+      "copies": 2,
+      "wasted_mib": 182.9,
+      "paths": [
+        "data/hengzhou/static_hand.tif",
+        "results/hengzhou-upstream/release-hengzhou-v1-root/files/static_hand.tif"
+      ]
+    },
+    {
+      "bytes": 157130482,
+      "mib": 149.9,
+      "copies": 2,
+      "wasted_mib": 149.9,
+      "paths": [
+        "data/hengzhou/static_dem.tif",
+        "results/hengzhou-upstream/release-hengzhou-v1-root/files/static_dem.tif"
+      ]
+    },
+    {
+      "bytes": 106732186,
+      "mib": 101.8,
+      "copies": 3,
+      "wasted_mib": 203.6,
+      "paths": [
+        "results/hengzhou-upstream/q4-v1/unit_scores.csv",
+        "results/hengzhou-q234-v2/q4/unit_scores.csv",
+        "results/hengzhou-q234-classified-v2/q4/unit_scores.csv"
+      ]
+    },
+    {
+      "bytes": 43658505,
+      "mib": 41.6,
+      "copies": 3,
+      "wasted_mib": 83.3,
+      "paths": [
+        "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/east.txt",
+        "results/selected-lightgbm/package/weights/east.txt",
+        "results/selected-lightgbm/package-v2/weights/east.txt"
+      ]
+    },
+    {
+      "bytes": 37549305,
+      "mib": 35.8,
+      "copies": 3,
+      "wasted_mib": 71.6,
+      "paths": [
+        "results/attachment1-search/tree/tree-l255-multiscale-experts-n2/west.txt",
+        "results/selected-lightgbm/package/weights/west.txt",
+        "results/selected-lightgbm/package-v2/weights/west.txt"
+      ]
+    },
+    {
+      "bytes": 37421184,
+      "mib": 35.7,
+      "copies": 2,
+      "wasted_mib": 35.7,
+      "paths": [
+        "results/attachment1-search/supervision/cache/full_train_input_mask.npy",
+        "results/attachment1-search/supervision/cache/full_train_valid.npy"
+      ]
+    }
+  ],
+  "duplicate_wasted_mib": 1739.4,
+  "tracked_but_absent": [
+    "data/hengzhou/README.md",
+    "data/hengzhou/benchmarks/gfm/daily/gfm_flood_2026-07-04.tif",
+    "data/hengzhou/benchmarks/gfm/daily/gfm_flood_2026-07-16.tif",
+    "data/hengzhou/benchmarks/gfm/daily/gfm_flood_2026-07-28.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104858_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104858_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104858_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104858_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104923_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104923_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104923_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104923_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104948_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104948_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104948_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104948_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T105013_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T105013_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T105013_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T105013_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-10/ENSEMBLE_FLOOD_20260710T104842_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-10/ENSEMBLE_FLOOD_20260710T104842_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-10/ENSEMBLE_FLOOD_20260710T104842_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-10/ENSEMBLE_FLOOD_20260710T104842_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104122_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104122_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104122_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104122_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104147_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104147_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104147_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104147_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105710_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105710_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105710_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105710_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105735_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105735_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105735_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105735_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105800_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105800_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105800_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105800_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-22/ENSEMBLE_FLOOD_20260722T104843_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-22/ENSEMBLE_FLOOD_20260722T104843_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-22/ENSEMBLE_FLOOD_20260722T104843_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-22/ENSEMBLE_FLOOD_20260722T104843_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104123_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104123_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104123_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104123_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104148_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104148_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104148_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104148_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104859_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104859_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104859_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104859_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104924_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104924_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104924_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104924_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104949_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104949_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104949_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104949_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T105014_VV_AS020M_E057N021T3_advisory_flags.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T105014_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T105014_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T105014_VV_AS020M_E057N021T3_exclusion_mask.tif",
+    "data/hengzhou/benchmarks/gfm/scenes/reference/ENSEMBLE_FLOOD_20260728T105014_VV_AS020M_E057N021T3_reference_water_mask.tif",
+    "data/hengzhou/catalogs/2026-06_to_08/README.md",
+    "data/hengzhou/catalogs/2026-06_to_08/asf_s1_grid.json",
+    "data/hengzhou/catalogs/2026-06_to_08/cdse_s1grd_grid.json",
+    "data/hengzhou/catalogs/2026-06_to_08/cdse_s2_grid.json",
+    "data/hengzhou/catalogs/2026-06_to_08/coverage.json",
+    "data/hengzhou/catalogs/2026-06_to_08/ems_activations_page.json",
+    "data/hengzhou/catalogs/2026-06_to_08/ems_recent_activations.json",
+    "data/hengzhou/catalogs/2026-06_to_08/es_s2_grid.json",
+    "data/hengzhou/catalogs/2026-06_to_08/gfm_daily_stats.json",
+    "data/hengzhou/catalogs/2026-06_to_08/gfm_grid.json",
+    "data/hengzhou/catalogs/2026-06_to_08/pc_s1rtc_grid.json",
+    "data/hengzhou/catalogs/2026-06_to_08/pc_s2_grid.json",
+    "data/hengzhou/catalogs/2026-06_to_08/s2_pre_clear_union.json",
+    "data/hengzhou/exposure/medical/hengzhou_medical_facilities.csv",
+    "data/hengzhou/exposure/population/hengzhou_worldpop_2026_100m.tif",
+    "data/hengzhou/grid.json",
+    "data/hengzhou/infrastructure/roads/roadgraph.pkl",
+    "data/hengzhou/observations/landsat/ls_2026-07-09_125044.tif",
+    "data/hengzhou/observations/landsat/ls_2026-07-09_125045.tif",
+    "data/hengzhou/observations/landsat/ls_2026-07-10_124044.tif",
+    "data/hengzhou/observations/landsat/ls_2026-07-10_124045.tif",
+    "data/hengzhou/observations/landsat/ls_2026-07-17_125044.tif",
+    "data/hengzhou/observations/landsat/ls_2026-07-17_125045.tif",
+    "data/hengzhou/observations/landsat/ls_2026-07-18_124044.tif",
+    "data/hengzhou/observations/landsat/ls_2026-07-18_124045.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-05-22_vh.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-05-22_vv.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-06-03_vh.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-06-03_vv.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-06-15_vh.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-06-15_vv.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-06-27_vh.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-06-27_vv.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-07-04_vh.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-07-04_vv.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-07-16_vh.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-07-16_vv.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-07-28_vh.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-07-28_vv.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-08-09_vh.tif",
+    "data/hengzhou/observations/sentinel1/s1_2026-08-09_vv.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZK_20260703_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZK_20260703_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZK_20260703_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZL_20260703_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZL_20260703_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZL_20260703_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBE_20260703_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBE_20260703_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBE_20260703_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBF_20260703_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBF_20260703_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBF_20260703_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCE_20260703_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCE_20260703_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCE_20260703_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCF_20260703_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCF_20260703_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCF_20260703_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZK_20260705_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZK_20260705_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZK_20260705_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZL_20260705_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZL_20260705_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZL_20260705_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBE_20260705_1_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBE_20260705_1_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBE_20260705_1_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBF_20260705_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBF_20260705_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBF_20260705_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCE_20260705_1_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCE_20260705_1_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCE_20260705_1_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCF_20260705_1_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCF_20260705_1_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCF_20260705_1_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCE_20260705_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCE_20260705_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCE_20260705_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCF_20260705_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCF_20260705_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCF_20260705_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZK_20260708_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZK_20260708_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZK_20260708_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZL_20260708_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZL_20260708_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZL_20260708_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBE_20260708_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBE_20260708_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBE_20260708_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBF_20260708_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBF_20260708_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBF_20260708_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCE_20260708_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCE_20260708_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCE_20260708_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCF_20260708_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCF_20260708_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCF_20260708_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCE_20260710_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCE_20260710_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCE_20260710_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCF_20260710_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCF_20260710_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCF_20260710_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-09/S2C_49QCE_20260809_0_L2A_green.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-09/S2C_49QCE_20260809_0_L2A_nir.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-09/S2C_49QCE_20260809_0_L2A_swir16.tif",
+    "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-09/S2C_49QCF_20260809_0_L2A_green.tif"
+  ],
+  "tracked_but_absent_count": 1429,
+  "ignored_examples": [
+    ".cache/",
+    ".upstream/",
+    ".venv/",
+    "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/ControlSheet.aux",
+    "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/ControlSheet.log",
+    "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/ControlSheet.synctex.gz",
+    "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/apmcmthesis.log",
+    "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/main.aux",
+    "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/main.log",
+    "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/main.toc",
+    "data/hengzhou.source-link",
+    "data/hengzhou/s2_pre_mosaic.tif",
+    "data/hengzhou/static_dem.tif",
+    "data/hengzhou/static_hand.tif",
+    "data/hengzhou/static_slope.tif",
+    "data/sen1floods11/",
+    "papers/",
+    "problem/data/",
+    "problem/samples/sample_1001_river_and_fields.png",
+    "problem/samples/sample_1488_fully_flooded_fields.png",
+    "results/attachment1-attribution/uniform_samples.npz",
+    "results/attachment1-search/.worker-0.lock",
+    "results/attachment1-search/.worker-1.lock",
+    "results/attachment1-search/banks/tree-base.json",
+    "results/attachment1-search/cache/",
+    "results/attachment1-search/context-mlp/context_mlp_models-v2.py",
+    "results/attachment1-search/context-mlp/test_context_mlp_models-v2.py",
+    "results/attachment1-search/ensembles/nn-local_cnn-constant@32.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-constant@64.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-constant@8.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-cosine@32.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-cosine@64.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-cosine@8.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-fast@32.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-fast@64.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-fast@8.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-focal@32.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-focal@64.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-focal@8.npy",
+    "results/attachment1-search/ensembles/nn-local_cnn-negative@32.npy"
+  ],
+  "ignored_count": 6027,
+  "per_type_examples": {
+    "archive": [
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/ControlSheet.synctex.gz",
+      "results/hengzhou-q234-results-v2.zip",
+      "results/selected-lightgbm/fixed-lightgbm-package-v2.zip",
+      "results/selected-lightgbm/fixed-lightgbm-package.zip"
+    ],
+    "array_cache": [
+      "results/attachment1-attribution/uniform_samples.npz",
+      "results/attachment1-landcover-area-v1/predictions/1019.npz",
+      "results/attachment1-landcover-area-v1/predictions/1020.npz",
+      "results/attachment1-landcover-area-v1/predictions/1021.npz",
+      "results/attachment1-landcover-area-v1/predictions/1022.npz",
+      "results/attachment1-landcover-area-v1/predictions/1023.npz"
+    ],
+    "build_artifact": [
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/ControlSheet.aux",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/ControlSheet.log",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/apmcmthesis.log",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/main.aux",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/main.log",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/main.toc"
+    ],
+    "code": [
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/ControlSheet.tex",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/main.tex",
+      "_upload_assets.py",
+      "problem3/p3_cloud.py",
+      "problem3/p3_common.py",
+      "problem3/p3_compare.py"
+    ],
+    "document": [
+      "APMCM2026-A-思路文档.md",
+      "DATA_EXTERNAL.md",
+      "KNOWN_ISSUES.md",
+      "README.md",
+      "TEAM_BRIEF.md",
+      "UPSTREAM_HANDOFF.md"
+    ],
+    "environment": [
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/apmcmthesis.cfg",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/apmcmthesis.cls",
+      "results/attachment1-search/.worker-0.lock",
+      "results/attachment1-search/.worker-1.lock",
+      "results/attachment1-search/neural/.worker-0.lock",
+      "results/attachment1-search/neural/.worker-1.lock"
+    ],
+    "figure": [
+      "problem/samples/sample_1001_river_and_fields.png",
+      "problem/samples/sample_1488_fully_flooded_fields.png",
+      "problem3/results/p3_flood/fig_flood_map.png",
+      "results/attachment1-attribution/diagnostic.png",
+      "results/attachment1-error-geometry/failure_examples.png",
+      "results/attachment1-landcover-report-v1/landcover-area-errors.png"
+    ],
+    "imagery_raster": [
+      "data/hengzhou/s2_pre_mosaic.tif",
+      "data/hengzhou/static_dem.tif",
+      "data/hengzhou/static_hand.tif",
+      "data/hengzhou/static_slope.tif",
+      "data/sen1floods11/LabelHand/Bolivia_103757_LabelHand.tif",
+      "data/sen1floods11/LabelHand/Bolivia_195474_LabelHand.tif"
+    ],
+    "log_or_text": [
+      "problem/derived-text/problem-a.txt",
+      "requirements-attachment1.lock.txt",
+      "requirements-benchmark.lock.txt",
+      "requirements-hengzhou.lock.txt",
+      "requirements-structure.lock.txt",
+      "requirements.txt"
+    ],
+    "model_weights": [
+      "results/attachment1-search/tree-extensions/tree-ext-l511-multiscale-experts-n1/east.txt",
+      "results/attachment1-search/tree-extensions/tree-ext-l511-multiscale-experts-n1/west.txt",
+      "results/attachment1-search/tree-extensions/tree-ext-l511-multiscale-experts-n2/east.txt",
+      "results/attachment1-search/tree-extensions/tree-ext-l511-multiscale-experts-n2/west.txt",
+      "results/attachment1-search/tree/tree-l15-local-experts-n1/east.txt",
+      "results/attachment1-search/tree/tree-l15-local-experts-n1/west.txt"
+    ],
+    "official_statement": [
+      "2026 APMCM 论文提交规范、论文模板、承诺书/2026 APMCM Control Sheet.docx",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/2026 APMCM Essay format and submission specifications.pdf",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/2026 APMCM Summary Sheet.docx",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/ControlSheet.pdf",
+      "2026 APMCM 论文提交规范、论文模板、承诺书/APMCM LaTeX 模板/main.pdf",
+      "2026年第十六届APMCM亚太地区大学生数学建模竞赛参赛纪律和论文提交方式说明.pdf"
+    ],
+    "other": [
+      ".gitattributes",
+      ".gitignore",
+      "results/attachment1-search/neural/nn-local_cnn-constant-s20261129/checkpoint-32.pt",
+      "results/attachment1-search/neural/nn-local_cnn-constant-s20261129/checkpoint-64.pt",
+      "results/attachment1-search/neural/nn-local_cnn-constant-s20261129/checkpoint-8.pt",
+      "results/attachment1-search/neural/nn-local_cnn-constant-s20261130/checkpoint-32.pt"
+    ],
+    "paper_pdf": [
+      "papers/q1/blockcv_2019.pdf",
+      "papers/q1/qadi_2022.pdf",
+      "papers/q1/sar_preprocess_eval_2025.pdf",
+      "papers/q1/urban_sar_floods_2024.pdf",
+      "papers/q2/film_2018.pdf",
+      "papers/q2/flora_2026.pdf"
+    ],
+    "paper_text": [
+      "papers/txt/q1__blockcv_2019.txt",
+      "papers/txt/q1__qadi_2022.txt",
+      "papers/txt/q1__sar_preprocess_eval_2025.txt",
+      "papers/txt/q1__urban_sar_floods_2024.txt",
+      "papers/txt/q2__film_2018.txt",
+      "papers/txt/q2__flora_2026.txt"
+    ],
+    "receipt_json": [
+      "attachment1-evaluator.definition.json",
+      "attachment1_protocol.json",
+      "benchmark-defs/defs/targets/attachment1-validation.json",
+      "benchmark-defs/defs/targets/flood-benchmark-evaluator.json",
+      "benchmark-defs/defs/targets/persistent-search-validation.json",
+      "benchmark-defs/defs/targets/structure-validation.json"
+    ],
+    "tabular_result": [
+      "MATERIALS.csv",
+      "problem/data/attachment1/metadata-v2.csv",
+      "problem/data/attachment1/tile_index.csv",
+      "results/attachment1-attribution/calibration.csv",
+      "results/attachment1-attribution/continuous_sample_oracle.csv",
+      "results/attachment1-attribution/fusion_test_tiles.csv"
+    ]
+  }
+}
