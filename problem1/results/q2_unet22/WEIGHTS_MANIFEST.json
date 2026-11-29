@@ -1,0 +1,68 @@
+{
+  "model": "22-channel U-Net, base48, depth4",
+  "protocol": "22 channels; U-Net base48 depth4; masked BCE + 0.5*Dice; 40 epochs; all four training folds (648 tiles, same budget as the tree model); fixed threshold 0.5; five-fold OOF",
+  "five_fold_oof": {
+    "iou_mean": 0.8177954360325623,
+    "iou_sd": 0.08306788604344557,
+    "f1_mean": 0.8978551993329941,
+    "f1_sd": 0.05230255252064444,
+    "per_fold": [
+      {
+        "fold": 0,
+        "iou": 0.8880508704550728,
+        "f1": 0.9407065078082645
+      },
+      {
+        "fold": 1,
+        "iou": 0.8056179135902579,
+        "f1": 0.8923459470873125
+      },
+      {
+        "fold": 2,
+        "iou": 0.8274070736734361,
+        "f1": 0.9055531037320441
+      },
+      {
+        "fold": 3,
+        "iou": 0.683617078842823,
+        "f1": 0.812081425679863
+      },
+      {
+        "fold": 4,
+        "iou": 0.8842842436012216,
+        "f1": 0.938589012357486
+      }
+    ]
+  },
+  "channels": "problem1/channels22.py NAMES22 (6 optical, 4 S1, 2 GF-3, 10 priors)",
+  "input": "(1, 22, 256, 256) float32, values as produced by channels22.build",
+  "state_dict": "float16 tensors, load with {k: v.float() for k, v in sd.items()}",
+  "threshold": 0.5,
+  "weights": [
+    {
+      "file": "model_fold0.pt",
+      "bytes": 34992131,
+      "sha256": "fb7f1a675073a4934e9d6068963795605bbc2ffb461b55b6b8dd4ff14edca97c"
+    },
+    {
+      "file": "model_fold1.pt",
+      "bytes": 34992131,
+      "sha256": "f376fc3d5356bc8ad2a07ba45ca5f7de2c39860259b870072c02ebf132295151"
+    },
+    {
+      "file": "model_fold2.pt",
+      "bytes": 34992131,
+      "sha256": "87c758153b866e4d850cad4b340224fc64307c34be058692434c54722ddaf3e9"
+    },
+    {
+      "file": "model_fold3.pt",
+      "bytes": 34992131,
+      "sha256": "dfb3aab3d4799df1d3159b4a97681db54977f91dd1e87dd906af2ec92f194322"
+    },
+    {
+      "file": "model_fold4.pt",
+      "bytes": 34992131,
+      "sha256": "7b48560154ed7ed6e8c5354ea5e97c5338436f695a1b6ebae3dad1673e488a02"
+    }
+  ]
+}

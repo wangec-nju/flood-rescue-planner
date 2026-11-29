@@ -69,10 +69,10 @@
       "fusion_area_error_pct": -1.5,
       "optical_only_iou": 0.318,
       "sar_only_iou": 0.456,
-      "iou_mean": 0.8166051282465846,
-      "iou_sd": 0.08151509337693412,
-      "f1_mean": 0.8971942507165143,
-      "f1_sd": 0.05158914617420676,
+      "iou_mean": 0.8177954360325623,
+      "iou_sd": 0.08306788604344557,
+      "f1_mean": 0.8978551993329941,
+      "f1_sd": 0.05230255252064444,
       "channel_gain_iou": 0.0652,
       "paired_delta_vs_8ch": 0.0652,
       "paired_p_vs_8ch": 0.079,
@@ -84,7 +84,8 @@
       "allocation_share": 0.738,
       "allocation_reduction_pct": 44.2,
       "iou_8ch": 0.7514,
-      "iou_22ch": 0.8166
+      "iou_22ch": 0.8177954360325623,
+      "weights_release": "unet22-v1"
     },
     "artifacts": [
       {
@@ -98,6 +99,10 @@
       {
         "path": "problem1/paper/main.tex",
         "role": "report"
+      },
+      {
+        "path": "problem1/results/q2_unet22/WEIGHTS_MANIFEST.json",
+        "role": "model"
       }
     ],
     "limitations": [
