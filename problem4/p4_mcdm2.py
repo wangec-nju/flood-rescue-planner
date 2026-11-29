@@ -170,10 +170,19 @@ def main():
     n = len(Q)
     dq = Q[order_q[1]] - Q[order_q[0]]
     accept_advantage = dq >= 1.0 / (n - 1)
-    accept_stability = (S[order_q[0]] <= S[order_q[1]]) or (R[order_q[0]] <= R[order_q[1]])
+    # VIKOR's second test is that the alternative ranked first by Q must ALSO be ranked first by S
+    # or by R over the whole set. Comparing it with the runner-up instead -- "is rank1 better than
+    # rank2 on S?" -- asks a far weaker question, almost always passes, and hides a real
+    # disagreement about which unit is worst.
+    s_opt, r_opt = int(np.argmin(S)), int(np.argmin(R))
+    accept_stability = (s_opt == order_q[0]) or (r_opt == order_q[0])
     print(f'  VIKOR 检验: 优势阈值 1/(n-1)={1/(n-1):.2e}, 实际 ΔQ={dq:.2e} -> '
           f'{"通过" if accept_advantage else "未通过"}')
-    print(f'  稳定性检验（首位在 S 或 R 上也最优）: {"通过" if accept_stability else "未通过"}')
+    print(f'  稳定性检验（首位须为全局 S 或 R 最小）: {"通过" if accept_stability else "未通过"}')
+    print(f'    Q 首位 {sub.unit_id[order_q[0]]}  S 最优 {sub.unit_id[s_opt]}  '
+          f'R 最优 {sub.unit_id[r_opt]}')
+    vikor_ids = {'q_first': str(sub.unit_id[order_q[0]]), 's_opt': str(sub.unit_id[s_opt]),
+                 'r_opt': str(sub.unit_id[r_opt])}
 
     # Monte Carlo on the combined weights, tracking both rankings
     rng = np.random.default_rng(0)
@@ -215,6 +224,8 @@ def main():
                    'game_theory': comb, 'n_units': int(n), 'n_mc': N_MC,
                    'spearman_topsis_vikor': rho, 'top20_overlap': overlap,
                    'vikor_accept_advantage': bool(accept_advantage),
+               'vikor_ids': vikor_ids,
+                   'vikor_ids': vikor_ids,
                    'vikor_accept_stability': bool(accept_stability),
                    'n_stable_top20': n_stable,
                    'median_rank_span': float(sub.rank_span.median()),

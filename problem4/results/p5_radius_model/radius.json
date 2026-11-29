@@ -1,0 +1,46 @@
+{
+  "variant": "model",
+  "n_units": 1633,
+  "n_candidates": 12,
+  "demand_total": 33936.50417172484,
+  "edges_cut": 399,
+  "curve": [
+    {
+      "radius_km": 10,
+      "reachable_pct": 46.72,
+      "unreachable_units": 1241
+    },
+    {
+      "radius_km": 15,
+      "reachable_pct": 54.09,
+      "unreachable_units": 1029
+    },
+    {
+      "radius_km": 20,
+      "reachable_pct": 55.93,
+      "unreachable_units": 911
+    },
+    {
+      "radius_km": 25,
+      "reachable_pct": 56.91,
+      "unreachable_units": 852
+    },
+    {
+      "radius_km": 30,
+      "reachable_pct": 61.5,
+      "unreachable_units": 779
+    },
+    {
+      "radius_km": 40,
+      "reachable_pct": 70.23,
+      "unreachable_units": 677
+    },
+    {
+      "radius_km": 60,
+      "reachable_pct": 79.63,
+      "unreachable_units": 486
+    }
+  ],
+  "note": "ceiling with all candidates open, so it bounds any siting plan at that radius; reachability can never exceed it by adding depots",
+  "why_recomputed": "the 25 km figure previously quoted (86.6%) came from the GF-3 mask; reachability depends on where the demand is, so it must be recomputed for each mask"
+}

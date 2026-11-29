@@ -6,7 +6,7 @@
   "spearman": 0.9708844337818476,
   "top20_overlap": 19,
   "vikor_accept_advantage": true,
-  "vikor_accept_stability": true,
+  "vikor_accept_stability": false,
   "n_stable_top20": 11,
   "median_rank_span": 535.1999999999999,
   "top10": [

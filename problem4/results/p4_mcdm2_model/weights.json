@@ -133,7 +133,12 @@
   "spearman_topsis_vikor": 0.9708844337818476,
   "top20_overlap": 19,
   "vikor_accept_advantage": true,
-  "vikor_accept_stability": true,
+  "vikor_ids": {
+    "q_first": "u50048",
+    "s_opt": "u26061",
+    "r_opt": "u36057"
+  },
+  "vikor_accept_stability": false,
   "n_stable_top20": 11,
   "median_rank_span": 535.1999999999999,
   "caveats": [
