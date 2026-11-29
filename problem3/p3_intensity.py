@@ -6,23 +6,24 @@ Hengzhou's 1 km cells barely discriminates: a 1 km cell with A <= 1 km2 gives R 
 I <= 1*ln(1.2) = 0.182, so only the lowest cut is ever reachable.
 
 That is a scale mismatch, not a finding about Hengzhou. The honest output is three things:
-  * the continuous intensity distribution, which is scale-free and is the real answer;
+  * the continuous intensity distribution on the chosen grid;
   * the naive transfer of the attachment cuts, reported to show the degeneration;
   * cut points re-derived on the target grid, which is what a defensible grading needs.
 
 A0 is rescaled with the unit: at 1 km2 units, A0 = 5 km2 would make the log term almost flat, so the
-adapted version uses A0 = 0.5 km2 (a fifth of the cell), keeping A/A0 in the same 0-2 range the
-attachment saw.
+adapted version uses A0 = 0.5 km2 (half the nominal cell area), giving a local intensity index.
 """
 from pathlib import Path
 import json
-import sys
 
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import PowerNorm
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT.parent / 'problem1'))
 
 
 def jenks(values, k=4, max_n=600):
@@ -65,13 +66,12 @@ def main():
     I_att = R * np.log1p(A / A0_ATT)
     I_unit = R * np.log1p(A / A0_UNIT)
 
-    print('=== 连续强度 I（尺度无关，是真正的答案）===')
+    print('=== 连续强度 I（按所选格网计算）===')
     for name, I in (('A0=5 (附件尺度)', I_att), ('A0=0.5 (格网尺度)', I_unit)):
         q = np.percentile(I, [50, 75, 90, 95, 99, 100])
         print(f'  {name:18s} p50 {q[0]:.4f}  p75 {q[1]:.4f}  p90 {q[2]:.4f}  '
               f'p95 {q[3]:.4f}  p99 {q[4]:.4f}  max {q[5]:.4f}')
-    print(f'  最大可能值 (A<=1, A0=5) = {1*np.log1p(1/5):.4f} < 第一切点 {ATT_CUTS[0]:.4f}? '
-          f'{1*np.log1p(1/5) < ATT_CUTS[0]}')
+    print(f'  A<=1 的理论上限 {np.log1p(1 / A0_ATT):.4f}，第二切点 {ATT_CUTS[1]:.4f}')
 
     print('\n=== 直接套用附件切点（展示退化）===')
     g_att = np.searchsorted(ATT_CUTS, I_att, side='right')
@@ -113,7 +113,7 @@ def main():
                                   for p in (50, 75, 90, 95, 99, 100)},
         'flooded_intensity_deciles': [round(float(x), 4) for x in dec],
         'note': ('the attachment cut points do not transfer to 1 km cells: A<=1 caps I at 0.182, '
-                 'below even the first cut, so 3448 of 3450 cells land in the lowest level. '
+                 'below the second cut. In this run 3448 of 3450 cells fall in the lowest level. '
                  'That is a scale artefact, not a statement about Hengzhou severity.'),
         'recommendation': ('report the continuous intensity distribution as the answer, and if a '
                            'grading is required, re-derive cuts on the target grid rather than '
@@ -121,6 +121,24 @@ def main():
     }
     (OUT / 'intensity.json').write_text(json.dumps(out, indent=2, ensure_ascii=False),
                                         encoding='utf-8')
+    rows, cols = u['row'].to_numpy(int), u['col'].to_numpy(int)
+    grid = np.full((rows.max() + 1, cols.max() + 1), np.nan)
+    grid[rows, cols] = I_unit
+    x0 = float((u.cx - (cols + .5) * 1000).iloc[0]) / 1000
+    y1 = float((u.cy + (rows + .5) * 1000).iloc[0]) / 1000
+    extent = (x0, x0 + grid.shape[1], y1 - grid.shape[0], y1)
+    fig, ax = plt.subplots(figsize=(6.5, 4.4), layout='constrained')
+    ax.imshow(np.where(np.isnan(grid), np.nan, 1), extent=extent, origin='upper',
+              interpolation='none', cmap='Greys', vmin=0, vmax=8)
+    img = ax.imshow(np.ma.masked_where(~np.isfinite(grid) | (grid <= 0), grid),
+                    extent=extent, origin='upper', interpolation='none', cmap='YlOrRd',
+                    norm=PowerNorm(gamma=.45, vmin=0, vmax=float(I_unit.max())))
+    bar = fig.colorbar(img, ax=ax, fraction=.04, pad=.03,
+                       ticks=[0, .01, .05, .1, .25, .5, .7])
+    bar.set_label('Composite intensity')
+    ax.set(xlabel='UTM 49N easting (km)', ylabel='UTM 49N northing (km)')
+    fig.savefig(ROOT.parent / 'problem1/paper/figures/fig_q3_intensity.pdf')
+    plt.close(fig)
     print(f'\n写入 {OUT}')
 
 

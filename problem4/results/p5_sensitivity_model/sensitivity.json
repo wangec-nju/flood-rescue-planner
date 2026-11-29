@@ -1,0 +1,63 @@
+{
+  "defaults": {
+    "capacity": 20000.0,
+    "fleet": 20000.0,
+    "min_samples": 3,
+    "radius_km": 15.0,
+    "budget": 6
+  },
+  "edge_cut": [
+    {
+      "min_samples": 1,
+      "edges_cut": 1522,
+      "components": 1397,
+      "island_units": 2572,
+      "island_population": 676733.06,
+      "coverage_pct": 36.68
+    },
+    {
+      "min_samples": 3,
+      "edges_cut": 399,
+      "components": 328,
+      "island_units": 588,
+      "island_population": 157687.65,
+      "coverage_pct": 53.58
+    },
+    {
+      "min_samples": 5,
+      "edges_cut": 164,
+      "components": 127,
+      "island_units": 317,
+      "island_population": 83521.07,
+      "coverage_pct": 58.09
+    }
+  ],
+  "capacity": [
+    {
+      "capacity": 10000.0,
+      "coverage_pct": 53.58
+    },
+    {
+      "capacity": 20000.0,
+      "coverage_pct": 53.58
+    },
+    {
+      "capacity": 40000.0,
+      "coverage_pct": 53.58
+    }
+  ],
+  "fleet": [
+    {
+      "fleet": 10000.0,
+      "coverage_pct": 53.58
+    },
+    {
+      "fleet": 20000.0,
+      "coverage_pct": 53.58
+    },
+    {
+      "fleet": 40000.0,
+      "coverage_pct": 53.58
+    }
+  ]
+}

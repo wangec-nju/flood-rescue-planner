@@ -384,6 +384,9 @@ predictions move from one field to the next or extend along patch boundaries. Fo
 cover and built-up land, inspect omitted areas first. Canopy scattering and urban double
 bounce are possible explanations for weak dark-water contrast. The land-cover overlay
 does not identify which of these mechanisms caused any individual error.
+In the area diagnostic, cropland false positives cover 39.49~km$^2$ and false
+negatives 27.08~km$^2$, giving a net overestimate of 12.41~km$^2$.
+Built-up areas show a net underestimate of 1.10~km$^2$.
 
 \section{Problem 2: Fusion and Severity Grading}
 
@@ -585,6 +588,8 @@ in the post-event Sentinel-1 slots.~\mbox{\textit{[AI-assisted]}}
 At the attachment operating threshold of 0.5, the model maps
 \Result{q3.model_area_km2_thr05}~km$^2$ across the grid and
 \Result{q3.model_area_county_km2_thr05}~km$^2$ inside the reference city boundary.
+This is \Result{q3.model_share_of_aoi_pct}\% of the full analysis rectangle and
+\Result{q3.model_share_of_county_pct}\% of the full reference city area, respectively.
 Its intersection with the GF-3B threshold map is \Result{q3.model_overlap_sar_km2}~km$^2$,
 or \Result{q3.model_covers_sar_new_pct}\% of that threshold map. This is a directional
 agreement measure between two maps that share the 7 July radar scene. The regional
@@ -599,6 +604,30 @@ The 13 July optical valid footprint is used with the GF-3B footprint to identify
 \Result{q3.unobserved_county_km2}~km$^2$ inside the city where neither observation is
 valid. Inundation status in this area is unknown.}
 \label{fig_q3_compare}
+\end{figure}
+
+\subsection{Inundation intensity in Hengzhou}
+We evaluated the composite $I=R\ln(1+A/A_0)$ on the 3,450 retained one-kilometre
+cells. With the attachment's $A_0=5$~km$^2$, a fully inundated one-square-kilometre
+cell reaches only \Result{q3.intensity_max_at_1km}, below the second cut (0.3373).
+The attachment cuts assign 3,448, 2, 0 and 0 cells to the four grades.
+
+For local comparison we set $A_0=0.5$~km$^2$, half the nominal cell area.
+Figure~\ref{fig_q3_intensity} shows the continuous index. Across the retained grid,
+its 90th and 99th percentiles are \Result{q3.intensity_percentiles.90} and
+\Result{q3.intensity_percentiles.99}. Its maximum is \Result{q3.intensity_percentiles.100}.
+Jenks natural breaks estimated from 600 quantiles of the inundated cells give local cuts
+of \Result{q3.intensity_unit_scale_cuts}. Applying the cuts to all retained cells gives
+3,327, 79, 33 and 11 cells, with dry cells included in the lowest class. These levels
+describe relative intensity within Hengzhou at this grid scale.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.76\linewidth]{figures/fig_q3_intensity.pdf}
+\caption{Continuous composite inundation intensity on the Hengzhou assessment grid
+with a reference area of 0.5 square kilometres. Grey cells have zero mapped intensity. The colour scale
+expands differences among small positive values.}
+\label{fig_q3_intensity}
 \end{figure}
 
 \section{Problem 4: Regional Assessment}
@@ -622,6 +651,10 @@ people, \Result{q4.buildings_in_flood} building footprints and
 exposure to the mapped extent. Across the retained grid, 22 cells contain recorded medical
 or shelter facilities. Eleven of those cells also intersect the candidate flood mask.
 Facility locations are aggregated by cell, so this identifies co-location at grid scale.
+Intersecting the cropland layer with the model mask gives
+\Result{q4.cropland_in_flood_km2}~km$^2$ of inundated cropland out of
+\Result{q4.cropland_total_km2}~km$^2$ in the retained cells (5.0\%).
+The ranking uses total cropland area.
 
 \subsection{Road-network isolation}
 
@@ -658,7 +691,7 @@ H & Flood intensity proxy & + & 0.1332 & 0.1238 & 0.1276 \\
 E & Population exposure proxy & + & 0.0584 & 0.1074 & 0.0874 \\
 E & Intersecting buildings & + & 0.0339 & 0.0966 & 0.0710 \\
 E & Intersecting road length & + & 0.0225 & 0.1168 & 0.0783 \\
-E & Inundated cropland area & + & 0.0584 & 0.0357 & 0.0450 \\
+E & Cropland area within cell & + & 0.0584 & 0.0357 & 0.0450 \\
 E & Recorded medical and shelter facilities & + & 0.0508 & 0.2898 & 0.1923 \\
 V & Mean HAND in flooded pixels & − & 0.1113 & 0.0004 & 0.0457 \\
 V & Distance to the nearest medical facility & + & 0.0617 & 0.0066 & 0.0291 \\
@@ -700,11 +733,12 @@ grid cell, and roads outside it may fail.
 \section{Problem 5: Rescue Allocation}
 
 \subsection{Two-stage siting and distribution}
-We select the supply-point siting and allocation task. In the preparedness stage,
-before the inundation extent is known, a binary decision $y_j$ opens candidate point $j$.
-Once an observed extent is available, scenario-specific decisions $x_{ijs}$ assign the
-fraction of demand at grid $i$ served by point $j$. Supply quantity is
-$q_{ijs}=d_{is}x_{ijs}$, where $d_{is}$ is the scenario demand proxy. The optimisation
+We select supply-point siting and allocation. After the current flood map is
+available, a binary decision $y_j$ opens candidate point $j$ before the applicable
+demand scenario is known. Scenario-specific decisions $x_{ijs}$ then assign the
+fraction of demand at grid $i$ served by point $j$. Baseline demand is the grid
+population multiplied by its mapped inundated fraction, expressed in person-equivalents.
+Delivered quantity is $q_{ijs}=d_{is}x_{ijs}$, where $d_{is}$ is the scenario demand proxy. The optimisation
 penalises unmet demand, distance-based transport and time proxies, and opening costs.
 Coverage fractions cannot exceed one. Open points face capacity and transport limits.
 The road-network service radius and a priority quota on reachable high-ranked cells
@@ -774,6 +808,27 @@ served-fraction-weighted distance is \Result{q5.mean_distance_km}~km, computed a
 This reporting measure divides by total assigned fractions. The objective's distance
 term divides by the fixed number $N$ of possible pairs. The plan depends on the assumed
 capacity, fleet, budget and closure rule.~\mbox{\textit{[AI-assisted]}}
+
+Table~\ref{tab_q5_delivery} gives the scenario totals. The sparse 16 July detection
+scenario has positive demand and receives no shipments. The supporting archive includes
+\path{delivery_plan.csv} (\Result{q5.delivery_plan_rows} shipment records by depot and
+cell) and \path{unmet.csv} (\Result{q5.unmet_rows} records of unmet demand).
+Quantities are rounded for export.
+
+\begin{table}[htbp]
+\centering
+\caption{Delivery and unmet demand by scenario, rounded to whole person-equivalents.}
+\label{tab_q5_delivery}
+\begin{tabular}{lrrr}
+\toprule
+Scenario & Demand & Delivered & Unmet \\
+\midrule
+U-Net baseline & 33,798 & 18,119 & 15,679 \\
+Reduced demand (60\% of baseline) & 20,279 & 10,871 & 9,408 \\
+16 July flood monitoring & 32 & 0 & 32 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[htbp]
 \centering

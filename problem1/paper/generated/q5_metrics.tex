@@ -6,7 +6,7 @@ n\_depots\_opened & 6 \\
 expected\_coverage\_pct & 53.58 \\
 worst\_scenario\_pct & 90.76 \\
 baseline\_single\_best\_pct & 43.16 \\
-improvement\_pp & 64.83 \\
+improvement\_pp & 10.42 \\
 n\_scenarios & 3 \\
 n\_candidates & 12 \\
 radius\_km & 15 \\
@@ -38,8 +38,8 @@ priority\_pool & 50 \\
 priority\_reachable & 17 \\
 priority\_unreachable\_with\_demand & 31 \\
 priority\_zero\_demand & 2 \\
-decision\_stage\_1 & open depots y\_j (binary), fixed before the extent is known \\
-decision\_stage\_2 & allocation x\_ij and quantity q\_ij per scenario, after the extent is observed \\
+decision\_stage\_1 & fix depot openings after observing the current flood map and before resolving the demand scenario \\
+decision\_stage\_2 & allocate quantities once the applicable demand scenario is known, conditional on the current cut graph \\
 capacity\_per\_depot & 2e+04 \\
 fleet\_limit\_per\_depot & 2e+04 \\
 budget\_depots & 6 \\
@@ -51,5 +51,12 @@ unmet\_rows & 1491 \\
 per\_scenario\_shipped & optical\_county=1.812e+04; optical\_receded\_60pct=1.087e+04; gfm\_0716\_county=0 \\
 per\_scenario\_unmet & optical\_county=1.568e+04; optical\_receded\_60pct=9408; gfm\_0716\_county=32.04 \\
 demand\_definition & grid population x inundated fraction of that grid cell; a proxy, not a measured count of affected people \\
+coverage\_k1\_pct & 36.68 \\
+coverage\_k3\_pct & 53.58 \\
+coverage\_k5\_pct & 58.09 \\
+coverage\_vs\_capacity & 10000=53.58; 20000=53.58; 40000=53.58 \\
+coverage\_vs\_fleet & 10000=53.58; 20000=53.58; 40000=53.58 \\
+capacity\_binding & False \\
+fleet\_binding & False \\
 \hline
 \end{tabular}

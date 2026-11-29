@@ -53,10 +53,14 @@ PAPER_METRICS = {
         "water_appeared_km2": ".2f", "water_disappeared_km2": ".2f",
         "common_domain_km2": ",.2f", "share_of_county_pct": ".3f",
         "share_of_aoi_pct": ".3f", "unobserved_county_km2": ".2f",
+        "model_share_of_county_pct": ".3f", "model_share_of_aoi_pct": ".3f",
+        "intensity_percentiles.90": ".4f", "intensity_percentiles.99": ".4f",
+        "intensity_percentiles.100": ".4f", "intensity_max_at_1km": ".4f",
+        "intensity_unit_scale_cuts": "cuts",
     },
     "q4": {
         "n_units": ",.0f", "n_units_with_flood": ",.0f", "n_indicators": ".0f",
-        "flood_km2": ".2f",
+        "flood_km2": ".2f", "cropland_total_km2": ".2f", "cropland_in_flood_km2": ".2f",
         "pop_in_flood_proxy": ",.0f", "buildings_in_flood": ",.0f",
         "road_km_in_flood": ".2f", "edges_cut_by_flood": ",.0f",
         "island_population": ",.0f", "island_share_pct": ".2f",
@@ -77,7 +81,7 @@ PAPER_METRICS = {
         "capacity_per_depot": ",.0f", "fleet_limit_per_depot": ",.0f",
         "budget_depots": ".0f", "objective_weights.unmet": ".2f",
         "objective_weights.risk": ".2f", "objective_weights.time": ".2f",
-        "objective_weights.open": ".2f",
+        "objective_weights.open": ".2f", "delivery_plan_rows": ",.0f", "unmet_rows": ",.0f",
     },
 }
 TOP_LEVEL = (

@@ -79,6 +79,7 @@ def main():
     floodpx_block = bsum(flood & county)
     wc = C.read_static('wc').astype(np.int16)
     crop_block = bsum((wc == 40) & county) * RES * RES / 1e6
+    crop_flood_block = bsum((wc == 40) & county & flood) * RES * RES / 1e6
     wet_block = bsum((wc == 90) & county) * RES * RES / 1e6
 
     print('房屋形心 ...', flush=True)
@@ -197,6 +198,7 @@ def main():
         'hand_mean_flood': np.where(floodpx_block[idx] > 0,
                                     hand_block[idx] / np.maximum(floodpx_block[idx], 1.0), np.nan),
         'cropland_km2': crop_block[idx],
+        'cropland_in_flood_km2': crop_flood_block[idx],
         'wetland_km2': wet_block[idx],
         'pop': pop_block[idx],
         'buildings': bld_block[idx],

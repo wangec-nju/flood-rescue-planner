@@ -46,6 +46,6 @@
     0.0086,
     0.0319
   ],
-  "note": "the attachment cut points do not transfer to 1 km cells: A<=1 caps I at 0.182, below even the first cut, so 3448 of 3450 cells land in the lowest level. That is a scale artefact, not a statement about Hengzhou severity.",
+  "note": "the attachment cut points do not transfer to 1 km cells: A<=1 caps I at 0.182, below the second cut. In this run 3448 of 3450 cells fall in the lowest level. That is a scale artefact, not a statement about Hengzhou severity.",
   "recommendation": "report the continuous intensity distribution as the answer, and if a grading is required, re-derive cuts on the target grid rather than transferring them"
 }
