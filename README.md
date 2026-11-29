@@ -13,14 +13,29 @@
 ## 当前工作
 
 - **Q1 土地覆盖误差**：`docs/土地覆盖误检漏检与面积估计-Q1.md`。
-- **Q4/Q5 多情景重构**：`docs/Q4-Q5-重构版-多情景.md`。七个候选情景互相矛盾（O13 与 C2 排序 Spearman 0.547），改为集合分级与样本平均随机分配；因主线 22 通道 U-Net 尚无横州产物，输出标注 `provisional_dry_run`。
+- **Q3 迁移实测**：`problem3/results/p3_transfer/results.json`。24 通道 dropout 变体报 `3.22 km²`，与光学候选 `57.4 km²` 只重叠 `0.49 km²`；这是实测限制，不是主线成功。
+- **Q4/Q5 多情景重构**：`docs/Q4-Q5-重构版-多情景.md`。七个候选情景互相矛盾（O13 与 C2 排序 Spearman 0.547），改为集合分级与样本平均随机分配；P3 迁移只有聚合面积、概率栅格未入库，输出仍标注 `provisional_dry_run`。
 - **数据资产盘点**：`docs/数据资产清单.md`，按类型与用途列出全仓文件、体积与重复。
 - **横州数据与 Q2–Q4**：`docs/横州Q2-Q4实测与复现.md`、`docs/横州数据接入与运行.md`。
-- **Q3 光学主路径**：`problem3/README.md`、`problem3/REPORT.md`。
+- **Q3 光学候选与迁移对照**：`problem3/README.md`、`problem3/REPORT.md`。
 - **数据来源与限制**：`DATA_EXTERNAL.md`、`problem1/results/q2_unet22/README.md`。
 
 Q3 目前没有横州像素级真值。云量、SAR 失效和目标域标签缺失都限制了可直接报告的精度，
 不能把 Q1/Q2 的源域分数当作 Q3 精度。
+
+## 论文交付
+
+- 固定章节、数字纪律和图表命名：`PAPER_CONTRACT.md`。
+- Q1–Q5 结果接口、缺测语义和示例：`contracts/README.md`。
+- 论文主文件：`problem1/paper/main.tex`；编译方式见 `problem1/paper/README_COMPILE.md`。
+- 提交前校验并生成论文表：
+
+```bash
+python contracts/validate_bundle.py contracts/result_bundle.json --check-paths
+python contracts/validate_bundle.py contracts/result_bundle.json --emit-tex problem1/paper/generated
+```
+
+论文中的结果数字只能来自 `contracts/result_bundle.json`，不能从旧 README、聊天记录或截图抄写。
 
 ## 官方材料
 

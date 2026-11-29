@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-29T23:30:00+08:00",
+  "mainline_model": {
+    "name": "22-channel U-Net",
+    "path": "problem1/q2_unet22.py",
+    "cohort": "Attachment 1 five-fold OOF, 648 training tiles/fold, threshold 0.5",
+    "threshold": 0.5
+  },
+  "data_policy": {
+    "q1_official_only": true,
+    "external_sources_documented": true,
+    "assumptions_separated": true
+  },
+  "q1": {
+    "status": "complete",
+    "claim_status": "paper_grade",
+    "headline": "22 通道 U-Net 五折 IoU 0.8166；总面积偏差 -4.6%，但 73.8% 的误差是空间错分而不是面积总量。",
+    "cohort": "Attachment 1 five-fold OOF, 22-channel U-Net, reported operating point",
+    "metrics": {
+      "iou_mean": 0.8166051282465846,
+      "f1_mean": 0.8971942507165143,
+      "truth_area_km2": 774.70,
+      "predicted_area_km2": 739.38,
+      "area_bias_pct": -4.6,
+      "quantity_error_km2": 35.32,
+      "allocation_error_km2": 99.49,
+      "allocation_share": 0.738,
+      "ground_pixel_area_m2": "74.79-75.40",
+      "cropland_allocation_share": 0.413,
+      "water_allocation_share": 0.255,
+      "wetland_allocation_share": 0.183,
+      "tree_recall": 0.450,
+      "builtup_recall": 0.395
+    },
+    "artifacts": [
+      {"path": "problem1/results/q2_unet22/results.json", "role": "table"},
+      {"path": "problem1/paper/main.tex", "role": "report"}
+    ],
+    "limitations": [
+      "标签语义没有被独立确认，报告的是标签目标类面积，不必然是新增淹没。",
+      "73.8% 的误差是空间错分，不能只用总面积偏差判断模型好坏。"
+    ],
+    "paper_claims": [
+      "Q1 使用官方 Attachment 1，不替换为外部数据。",
+      "22 通道 U-Net 五折 IoU 0.8166、F1 0.8972。",
+      "总面积偏差 -4.6%，但空间错分 99.49 km2，占误差 73.8%。"
+    ]
+  },
+  "q2": {
+    "status": "complete",
+    "claim_status": "paper_grade",
+    "headline": "光学+SAR 融合将 IoU 从 0.318/0.456 提到 0.778，面积误差从 +53% 降到 -1.5%；22 通道 U-Net 点估计 0.8166，但相对树模型不显著。",
+    "cohort": "Attachment 1 fixed split 646/132/130 for ablation; five-fold OOF for channel expansion",
+    "metrics": {
+      "fusion_iou": 0.778,
+      "fusion_f1": 0.875,
+      "fusion_precision": 0.940,
+      "fusion_recall": 0.819,
+      "fusion_area_error_pct": -1.5,
+      "optical_only_iou": 0.318,
+      "sar_only_iou": 0.456,
+      "iou_mean": 0.8166051282465846,
+      "iou_sd": 0.08151509337693412,
+      "f1_mean": 0.8971942507165143,
+      "f1_sd": 0.05158914617420676,
+      "channel_gain_iou": 0.0652,
+      "paired_delta_vs_8ch": 0.0652,
+      "paired_p_vs_8ch": 0.079,
+      "paired_delta_vs_gbdt45": 0.0126,
+      "paired_p_vs_gbdt45": 0.411,
+      "severity_balanced_recall": 0.866,
+      "grade_change_prob_5pct": 0.075
+    },
+    "artifacts": [
+      {"path": "problem1/results/q2_unet22/README.md", "role": "report"},
+      {"path": "problem1/results/q2_unet22/results.json", "role": "table"},
+      {"path": "problem1/paper/main.tex", "role": "report"}
+    ],
+    "limitations": [
+      "22 通道 U-Net 相对 45 维 LightGBM 的 +0.0126 在五折上不显著。",
+      "光学通道是拉伸显示值，NDVI/NDWI 不是物理指数。",
+      "融合增益来自固定划分，不能与五折点估计混成同一队列。"
+    ],
+    "paper_claims": [
+      "光学+SAR 融合 IoU 0.778，面积误差 -1.5%。",
+      "22 通道 U-Net 五折 IoU 0.8166 ± 0.0815，F1 0.8972。",
+      "相对 45 维 LightGBM 的 +0.0126 不能宣称显著优势。",
+      "严重度分级的平衡召回为 0.866；7.5% 的瓦片有至少 5% 概率跨级。"
+    ]
+  },
+  "q3": {
+    "status": "partial",
+    "claim_status": "paper_grade",
+    "headline": "24 通道 dropout 迁移变体在横州仅报 3.22 km2，与光学候选 57.4 km2 只重叠 0.49 km2；这是实测限制，不是主线上线成功。",
+    "cohort": "Hengzhou 2026-07-04 to 2026-07-16, transfer variant with optical and GF-3 zeroed, no target ground truth",
+    "model_id": "24ch-dropout-transfer-variant",
+    "model_role": "transfer variant, not the 22-channel mainline; reported as a measured limitation",
+    "metrics": {
+      "model_transfer_area_km2": 3.2164728603546107,
+      "optical_threshold_area_km2": 57.39573078202905,
+      "overlap_km2": 0.4897806358590513,
+      "model_share_in_threshold_pct": 15.22725846364063,
+      "threshold_covered_pct": 0.8533398376250043,
+      "per_model_spread_km2": 8.856049864071258,
+      "n_components": 1261,
+      "threshold": 0.5,
+      "pre_date": "2026-07-04",
+      "post_date": "2026-07-16",
+      "ground_truth": null
+    },
+    "artifacts": [
+      {"path": "problem3/results/p3_transfer/results.json", "role": "table"},
+      {"path": "problem3/REPORT.md", "role": "report"}
+    ],
+    "limitations": [
+      "迁移变体不是 22 通道主线模型，不能把两者指标合并。",
+      "两折横州面积 10.32 与 1.46 km2，相差 8.86 km2，结果只能作指示。",
+      "峰值云量 100%，07-13 约 31.1% 的 AOI 不可观测。",
+      "没有横州像素级真值。"
+    ],
+    "paper_claims": [
+      "光学候选范围约 57.4 km2，迁移 SAR 路径约 3.22 km2，二者只重叠 0.49 km2。",
+      "该差异说明 C 波段 SAR 主要看到开阔水面，不能证明光学图错误或迁移模型已验证。"
+    ]
+  },
+  "q4": {
+    "status": "partial",
+    "claim_status": "provisional_dry_run",
+    "paper_use": "methods_or_limitations_only",
+    "headline": "Q4 已做七情景集合分级，但 P3 迁移只有聚合面积、没有逐格概率栅格，当前只能作为 provisional dry run。",
+    "cohort": "Hengzhou 1 km grid, seven candidate scenarios, provisional",
+    "model_id": "legacy-frozen-lightgbm ensemble",
+    "metrics": {
+      "n_units": 6438,
+      "n_scored": 4485,
+      "scenario_count": 7,
+      "class_counts": {"low": 2242, "medium": 1346, "high": 672, "extreme": 225},
+      "median_grade_retention": 0.571,
+      "full_agreement_fraction": 0.018,
+      "population_support": 0.2798,
+      "missing_layers": ["buildings", "shelters", "complete hospital coordinates"]
+    },
+    "artifacts": [
+      {"path": "docs/Q4-Q5-重构版-多情景.md", "role": "report"},
+      {"path": "tools/q45_robust.py", "role": "model"},
+      {"path": "results/q45-robust-v1/summary.json", "role": "table"},
+      {"path": "results/q45-robust-v1/figures/q45_ensemble.png", "role": "figure"},
+      {"path": "results/q45-robust-v1/q4_robust.csv", "role": "table"}
+    ],
+    "limitations": [
+      "当前输入不是主线 22 通道 U-Net 的横州产物，claim_status 只能是 provisional_dry_run。",
+      "P3 迁移只有聚合面积，概率栅格 prob_hengzhou.npy 未入库，无法逐格绑定。",
+      "建筑、避难所容量和完整医院坐标缺失，不能作为真实灾情排名。",
+      "七情景完全一致的单元仅 1.8%，单情景等级不稳定。"
+    ],
+    "paper_claims": [
+      "单情景等级约有一半在换情景后不成立，必须报告等级保持率。",
+      "当前 Q4 数字只能进入方法演示和限制，不能作为论文结论。"
+    ]
+  },
+  "q5": {
+    "status": "partial",
+    "claim_status": "provisional_dry_run",
+    "paper_use": "methods_or_limitations_only",
+    "headline": "Q5 已建立七情景样本平均随机分配模型；稳健方案平均覆盖 52.9%，最差情景 19.1%，但缺逐格概率栅格，仍是 provisional dry run。",
+    "cohort": "Hengzhou road graph, seven candidate scenarios, SAA allocation, provisional",
+    "model_id": "legacy-frozen-lightgbm ensemble",
+    "metrics": {
+      "task": "emergency supply allocation",
+      "objective": "maximize served demand under road and supply constraints",
+      "scenario_count": 7,
+      "supply_assumption": 1930.5,
+      "supply_fraction": 0.5,
+      "depot_node": 12632,
+      "mean_coverage": 0.5290,
+      "worst_scenario_coverage": 0.1912,
+      "equal_share_mean_coverage": 0.5177,
+      "best_single_scenario_mean_coverage": 0.4986,
+      "best_single_scenario_worst_coverage": 0.0509,
+      "delta_vs_best_baseline": 0.0112,
+      "scenario_only": true
+    },
+    "artifacts": [
+      {"path": "docs/Q4-Q5-重构版-多情景.md", "role": "report"},
+      {"path": "tools/q45_robust.py", "role": "model"},
+      {"path": "results/q45-robust-v1/summary.json", "role": "table"},
+      {"path": "results/q45-robust-v1/q5_allocation.csv", "role": "table"}
+    ],
+    "limitations": [
+      "当前输入不是主线 22 通道 U-Net 的横州产物，不能作为论文结论。",
+      "出发点节点 12632、车辆和供给量是假设。",
+      "封路是情景，不是核实断路。"
+    ],
+    "paper_claims": [
+      "单情景最优计划换情景后会崩塌，C1 计划最差只剩 0.84% 覆盖。",
+      "跨情景规划的收益不大但更稳；论文必须同时报告平均和最差情景。"
+    ]
+  },
+  "paper": {
+    "title": "基于多源遥感与冻结迁移模型的横州洪涝识别、评估与物资调度",
+    "keywords": ["遥感洪水识别", "U-Net", "跨域迁移", "灾情评估", "物资分配"],
+    "figures": [],
+    "tables": [],
+    "draft_path": "problem1/paper/main.tex",
+    "compile_command": "xelatex main.tex && xelatex main.tex"
+  }
+}

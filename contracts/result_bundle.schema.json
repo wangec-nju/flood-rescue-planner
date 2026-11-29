@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "APMCM 2026 A result bundle",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "mainline_model",
+    "data_policy",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "paper"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "generated_at": {"type": "string"},
+    "mainline_model": {
+      "type": "object",
+      "required": ["name", "path", "cohort"],
+      "properties": {
+        "name": {"type": "string"},
+        "path": {"type": "string"},
+        "cohort": {"type": "string"},
+        "threshold": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "data_policy": {
+      "type": "object",
+      "required": ["q1_official_only", "external_sources_documented", "assumptions_separated"],
+      "properties": {
+        "q1_official_only": {"type": "boolean"},
+        "external_sources_documented": {"type": "boolean"},
+        "assumptions_separated": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    },
+    "q1": {"$ref": "#/$defs/question"},
+    "q2": {"$ref": "#/$defs/question"},
+    "q3": {"$ref": "#/$defs/question"},
+    "q4": {"$ref": "#/$defs/question"},
+    "q5": {"$ref": "#/$defs/question"},
+    "paper": {
+      "type": "object",
+      "required": ["title", "keywords", "figures", "tables"],
+      "properties": {
+        "title": {"type": "string"},
+        "keywords": {"type": "array", "items": {"type": "string"}},
+        "figures": {"type": "array", "items": {"type": "string"}},
+        "tables": {"type": "array", "items": {"type": "string"}},
+        "draft_path": {"type": "string"},
+        "compile_command": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": ["status", "claim_status", "headline", "cohort", "metrics", "artifacts", "limitations", "paper_claims"],
+      "properties": {
+        "status": {"enum": ["complete", "partial", "blocked", "not_started"]},
+        "claim_status": {"enum": ["paper_grade", "provisional_dry_run", "diagnostic_only", "blocked"]},
+        "headline": {"type": "string"},
+        "cohort": {"type": "string"},
+        "model_id": {"type": "string"},
+        "model_role": {"type": "string"},
+        "paper_use": {"enum": ["results", "methods_or_limitations_only", "not_in_paper"]},
+        "metrics": {"type": "object"},
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "role"],
+            "properties": {
+              "path": {"type": "string"},
+              "role": {"enum": ["figure", "table", "raster", "model", "report"]},
+              "sha256": {"type": "string"}
+            },
+            "additionalProperties": true
+          }
+        },
+        "limitations": {"type": "array", "items": {"type": "string"}},
+        "paper_claims": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    }
+  }
+}
