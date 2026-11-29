@@ -1,0 +1,2432 @@
+{
+  "roads": {
+    "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/roadgraph/roadgraph_numeric.npz",
+    "sha256": "46c3a4e68bfe796e3915304de97d149592543cbf18dc21554e701f593e04f656"
+  },
+  "grid": {
+    "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/grid.json",
+    "sha256": "1a424c591ba0f444cdc44c6cd0a78b6dbf48f200abcdf281a63a46429868bd95",
+    "value": {
+      "crs": "EPSG:32649",
+      "x0": 272290.0,
+      "y0": 2486780.0,
+      "x1": 359050.0,
+      "y1": 2560770.0,
+      "W": 8676,
+      "H": 7399
+    }
+  },
+  "semantics": {
+    "sar_codes": {
+      "255": "no observation",
+      "0": "dry class",
+      "1": "persistent candidate",
+      "2": "new dark candidate",
+      "3": "retreat candidate"
+    },
+    "s2_codes": {
+      "255": "no observation",
+      "0": "other",
+      "1": "water candidate"
+    },
+    "shift_definition": "sample raster[row+dr,col+dc], same dr/dc applied to every sample; all nine offsets in {-1,0,1} squared",
+    "range_definition": "minimum and maximum of counts across exactly the listed nine shifts; not confidence intervals or probabilistic bounds",
+    "coverage_partition": "no samples, nonempty no observations, partial coverage, complete coverage are disjoint and exhaustive",
+    "no_hit_with_missing": "nonempty edges only; excludes no-sample edges; cannot be treated as negative",
+    "csv_missing": "blank candidate count/fraction when zero observations; numeric zero only when observed without hits",
+    "candidate_hit_decision": "true=observed a hit; false=all original samples observed with no hit; blank=unknown",
+    "sampling": "original records preserved, including duplicate pixels; counts are neither unique geometry nor lengths"
+  },
+  "limitations": [
+    "Candidate raster classes are not verified flooding, road damage, closure or passability.",
+    "No length, direction, field5, connectivity or reachability inference.",
+    "Out-of-bounds and nodata samples are unobserved, never clipped or counted as negatives.",
+    "Only agreement with declared projected grid geometry is checked; no independent CRS or geolocation validation.",
+    "The nine shifts do not encompass every possible registration error.",
+    "Do not multiply sampling record counts by pixel size to estimate flooded road length."
+  ],
+  "rasters": [
+    {
+      "kind": "sar",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif",
+      "sha256": "163ba597f1348aa29db132e4ee6e7455f206f6ee401a7cfacf669cb5146dd389",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "width": 8676,
+        "height": 7399,
+        "nodata": 255.0,
+        "dtype": "uint8",
+        "geometry_check": "matches declared projected grid; no independent geodetic validation"
+      },
+      "metrics": {
+        "post_water_candidate": {
+          "candidate_codes": [
+            1,
+            2
+          ],
+          "baseline_counts": {
+            "total_edges": 40810,
+            "edges_without_samples": 164,
+            "edges_no_observations_nonempty": 0,
+            "edges_partial_coverage": 0,
+            "edges_complete_coverage": 40646,
+            "edges_with_candidate_hit": 2,
+            "edges_fully_observed_without_hit": 40644,
+            "edges_without_hit_with_missing_coverage": 0,
+            "sample_records": 167373,
+            "observed_sample_records": 167373,
+            "missing_sample_records": 0,
+            "out_of_bounds_sample_records": 0,
+            "candidate_hit_sample_records": 2
+          },
+          "scenarios": [
+            {
+              "dr": -1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 1,
+                "edges_fully_observed_without_hit": 40630,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 1
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 0,
+                "edges_fully_observed_without_hit": 40646,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 0
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 1,
+                "edges_fully_observed_without_hit": 40645,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 1
+              }
+            },
+            {
+              "dr": 0,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 3,
+                "edges_fully_observed_without_hit": 40628,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 4
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 2,
+                "edges_fully_observed_without_hit": 40644,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 2
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 2,
+                "edges_fully_observed_without_hit": 40644,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 2
+              }
+            },
+            {
+              "dr": 1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 1,
+                "edges_fully_observed_without_hit": 40630,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 1
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 1,
+                "edges_fully_observed_without_hit": 40645,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 1
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 2,
+                "edges_fully_observed_without_hit": 40644,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 2
+              }
+            }
+          ],
+          "nine_shift_count_ranges": {
+            "total_edges": {
+              "min": 40810,
+              "max": 40810
+            },
+            "edges_without_samples": {
+              "min": 164,
+              "max": 164
+            },
+            "edges_no_observations_nonempty": {
+              "min": 0,
+              "max": 8
+            },
+            "edges_partial_coverage": {
+              "min": 0,
+              "max": 7
+            },
+            "edges_complete_coverage": {
+              "min": 40631,
+              "max": 40646
+            },
+            "edges_with_candidate_hit": {
+              "min": 0,
+              "max": 3
+            },
+            "edges_fully_observed_without_hit": {
+              "min": 40628,
+              "max": 40646
+            },
+            "edges_without_hit_with_missing_coverage": {
+              "min": 0,
+              "max": 15
+            },
+            "sample_records": {
+              "min": 167373,
+              "max": 167373
+            },
+            "observed_sample_records": {
+              "min": 167348,
+              "max": 167373
+            },
+            "missing_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "out_of_bounds_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "candidate_hit_sample_records": {
+              "min": 0,
+              "max": 4
+            }
+          }
+        },
+        "new_dark_candidate": {
+          "candidate_codes": [
+            2
+          ],
+          "baseline_counts": {
+            "total_edges": 40810,
+            "edges_without_samples": 164,
+            "edges_no_observations_nonempty": 0,
+            "edges_partial_coverage": 0,
+            "edges_complete_coverage": 40646,
+            "edges_with_candidate_hit": 2,
+            "edges_fully_observed_without_hit": 40644,
+            "edges_without_hit_with_missing_coverage": 0,
+            "sample_records": 167373,
+            "observed_sample_records": 167373,
+            "missing_sample_records": 0,
+            "out_of_bounds_sample_records": 0,
+            "candidate_hit_sample_records": 2
+          },
+          "scenarios": [
+            {
+              "dr": -1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 1,
+                "edges_fully_observed_without_hit": 40630,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 1
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 0,
+                "edges_fully_observed_without_hit": 40646,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 0
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 1,
+                "edges_fully_observed_without_hit": 40645,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 1
+              }
+            },
+            {
+              "dr": 0,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 3,
+                "edges_fully_observed_without_hit": 40628,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 4
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 2,
+                "edges_fully_observed_without_hit": 40644,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 2
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 2,
+                "edges_fully_observed_without_hit": 40644,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 2
+              }
+            },
+            {
+              "dr": 1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 1,
+                "edges_fully_observed_without_hit": 40630,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 1
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 1,
+                "edges_fully_observed_without_hit": 40645,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 1
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 2,
+                "edges_fully_observed_without_hit": 40644,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 2
+              }
+            }
+          ],
+          "nine_shift_count_ranges": {
+            "total_edges": {
+              "min": 40810,
+              "max": 40810
+            },
+            "edges_without_samples": {
+              "min": 164,
+              "max": 164
+            },
+            "edges_no_observations_nonempty": {
+              "min": 0,
+              "max": 8
+            },
+            "edges_partial_coverage": {
+              "min": 0,
+              "max": 7
+            },
+            "edges_complete_coverage": {
+              "min": 40631,
+              "max": 40646
+            },
+            "edges_with_candidate_hit": {
+              "min": 0,
+              "max": 3
+            },
+            "edges_fully_observed_without_hit": {
+              "min": 40628,
+              "max": 40646
+            },
+            "edges_without_hit_with_missing_coverage": {
+              "min": 0,
+              "max": 15
+            },
+            "sample_records": {
+              "min": 167373,
+              "max": 167373
+            },
+            "observed_sample_records": {
+              "min": 167348,
+              "max": 167373
+            },
+            "missing_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "out_of_bounds_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "candidate_hit_sample_records": {
+              "min": 0,
+              "max": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "sar",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+      "sha256": "885086532e47c63378b78585819976ff3356a5eb7a61fa0a2d82575bb80255b5",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "width": 8676,
+        "height": 7399,
+        "nodata": 255.0,
+        "dtype": "uint8",
+        "geometry_check": "matches declared projected grid; no independent geodetic validation"
+      },
+      "metrics": {
+        "post_water_candidate": {
+          "candidate_codes": [
+            1,
+            2
+          ],
+          "baseline_counts": {
+            "total_edges": 40810,
+            "edges_without_samples": 164,
+            "edges_no_observations_nonempty": 0,
+            "edges_partial_coverage": 0,
+            "edges_complete_coverage": 40646,
+            "edges_with_candidate_hit": 16,
+            "edges_fully_observed_without_hit": 40630,
+            "edges_without_hit_with_missing_coverage": 0,
+            "sample_records": 167373,
+            "observed_sample_records": 167373,
+            "missing_sample_records": 0,
+            "out_of_bounds_sample_records": 0,
+            "candidate_hit_sample_records": 18
+          },
+          "scenarios": [
+            {
+              "dr": -1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 29,
+                "edges_fully_observed_without_hit": 40602,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 31
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 10,
+                "edges_fully_observed_without_hit": 40636,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 10
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 16,
+                "edges_fully_observed_without_hit": 40630,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 17
+              }
+            },
+            {
+              "dr": 0,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 28,
+                "edges_fully_observed_without_hit": 40603,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 32
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 16,
+                "edges_fully_observed_without_hit": 40630,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 18
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 25,
+                "edges_fully_observed_without_hit": 40621,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 27
+              }
+            },
+            {
+              "dr": 1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 41,
+                "edges_fully_observed_without_hit": 40590,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 50
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 21,
+                "edges_fully_observed_without_hit": 40625,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 26
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 29,
+                "edges_fully_observed_without_hit": 40617,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 34
+              }
+            }
+          ],
+          "nine_shift_count_ranges": {
+            "total_edges": {
+              "min": 40810,
+              "max": 40810
+            },
+            "edges_without_samples": {
+              "min": 164,
+              "max": 164
+            },
+            "edges_no_observations_nonempty": {
+              "min": 0,
+              "max": 8
+            },
+            "edges_partial_coverage": {
+              "min": 0,
+              "max": 7
+            },
+            "edges_complete_coverage": {
+              "min": 40631,
+              "max": 40646
+            },
+            "edges_with_candidate_hit": {
+              "min": 10,
+              "max": 41
+            },
+            "edges_fully_observed_without_hit": {
+              "min": 40590,
+              "max": 40636
+            },
+            "edges_without_hit_with_missing_coverage": {
+              "min": 0,
+              "max": 15
+            },
+            "sample_records": {
+              "min": 167373,
+              "max": 167373
+            },
+            "observed_sample_records": {
+              "min": 167348,
+              "max": 167373
+            },
+            "missing_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "out_of_bounds_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "candidate_hit_sample_records": {
+              "min": 10,
+              "max": 50
+            }
+          }
+        },
+        "new_dark_candidate": {
+          "candidate_codes": [
+            2
+          ],
+          "baseline_counts": {
+            "total_edges": 40810,
+            "edges_without_samples": 164,
+            "edges_no_observations_nonempty": 0,
+            "edges_partial_coverage": 0,
+            "edges_complete_coverage": 40646,
+            "edges_with_candidate_hit": 13,
+            "edges_fully_observed_without_hit": 40633,
+            "edges_without_hit_with_missing_coverage": 0,
+            "sample_records": 167373,
+            "observed_sample_records": 167373,
+            "missing_sample_records": 0,
+            "out_of_bounds_sample_records": 0,
+            "candidate_hit_sample_records": 15
+          },
+          "scenarios": [
+            {
+              "dr": -1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 29,
+                "edges_fully_observed_without_hit": 40602,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 31
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 9,
+                "edges_fully_observed_without_hit": 40637,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 9
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 16,
+                "edges_fully_observed_without_hit": 40630,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 16
+              }
+            },
+            {
+              "dr": 0,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 27,
+                "edges_fully_observed_without_hit": 40604,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 31
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 13,
+                "edges_fully_observed_without_hit": 40633,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 15
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 25,
+                "edges_fully_observed_without_hit": 40621,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 26
+              }
+            },
+            {
+              "dr": 1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 36,
+                "edges_fully_observed_without_hit": 40595,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 41
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 20,
+                "edges_fully_observed_without_hit": 40626,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 24
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 28,
+                "edges_fully_observed_without_hit": 40618,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 33
+              }
+            }
+          ],
+          "nine_shift_count_ranges": {
+            "total_edges": {
+              "min": 40810,
+              "max": 40810
+            },
+            "edges_without_samples": {
+              "min": 164,
+              "max": 164
+            },
+            "edges_no_observations_nonempty": {
+              "min": 0,
+              "max": 8
+            },
+            "edges_partial_coverage": {
+              "min": 0,
+              "max": 7
+            },
+            "edges_complete_coverage": {
+              "min": 40631,
+              "max": 40646
+            },
+            "edges_with_candidate_hit": {
+              "min": 9,
+              "max": 36
+            },
+            "edges_fully_observed_without_hit": {
+              "min": 40595,
+              "max": 40637
+            },
+            "edges_without_hit_with_missing_coverage": {
+              "min": 0,
+              "max": 15
+            },
+            "sample_records": {
+              "min": 167373,
+              "max": 167373
+            },
+            "observed_sample_records": {
+              "min": 167348,
+              "max": 167373
+            },
+            "missing_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "out_of_bounds_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "candidate_hit_sample_records": {
+              "min": 9,
+              "max": 41
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "sar",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif",
+      "sha256": "0567fbb8413d4d58cabb74dcadd7043b1d691495d77e269e081feea6242f2d4d",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "width": 8676,
+        "height": 7399,
+        "nodata": 255.0,
+        "dtype": "uint8",
+        "geometry_check": "matches declared projected grid; no independent geodetic validation"
+      },
+      "metrics": {
+        "post_water_candidate": {
+          "candidate_codes": [
+            1,
+            2
+          ],
+          "baseline_counts": {
+            "total_edges": 40810,
+            "edges_without_samples": 164,
+            "edges_no_observations_nonempty": 0,
+            "edges_partial_coverage": 0,
+            "edges_complete_coverage": 40646,
+            "edges_with_candidate_hit": 207,
+            "edges_fully_observed_without_hit": 40439,
+            "edges_without_hit_with_missing_coverage": 0,
+            "sample_records": 167373,
+            "observed_sample_records": 167373,
+            "missing_sample_records": 0,
+            "out_of_bounds_sample_records": 0,
+            "candidate_hit_sample_records": 252
+          },
+          "scenarios": [
+            {
+              "dr": -1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 257,
+                "edges_fully_observed_without_hit": 40374,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 326
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 189,
+                "edges_fully_observed_without_hit": 40457,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 238
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 219,
+                "edges_fully_observed_without_hit": 40427,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 279
+              }
+            },
+            {
+              "dr": 0,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 280,
+                "edges_fully_observed_without_hit": 40351,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 355
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 207,
+                "edges_fully_observed_without_hit": 40439,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 252
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 224,
+                "edges_fully_observed_without_hit": 40422,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 283
+              }
+            },
+            {
+              "dr": 1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 317,
+                "edges_fully_observed_without_hit": 40314,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 423
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 271,
+                "edges_fully_observed_without_hit": 40375,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 352
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 256,
+                "edges_fully_observed_without_hit": 40390,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 330
+              }
+            }
+          ],
+          "nine_shift_count_ranges": {
+            "total_edges": {
+              "min": 40810,
+              "max": 40810
+            },
+            "edges_without_samples": {
+              "min": 164,
+              "max": 164
+            },
+            "edges_no_observations_nonempty": {
+              "min": 0,
+              "max": 8
+            },
+            "edges_partial_coverage": {
+              "min": 0,
+              "max": 7
+            },
+            "edges_complete_coverage": {
+              "min": 40631,
+              "max": 40646
+            },
+            "edges_with_candidate_hit": {
+              "min": 189,
+              "max": 317
+            },
+            "edges_fully_observed_without_hit": {
+              "min": 40314,
+              "max": 40457
+            },
+            "edges_without_hit_with_missing_coverage": {
+              "min": 0,
+              "max": 15
+            },
+            "sample_records": {
+              "min": 167373,
+              "max": 167373
+            },
+            "observed_sample_records": {
+              "min": 167348,
+              "max": 167373
+            },
+            "missing_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "out_of_bounds_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "candidate_hit_sample_records": {
+              "min": 238,
+              "max": 423
+            }
+          }
+        },
+        "new_dark_candidate": {
+          "candidate_codes": [
+            2
+          ],
+          "baseline_counts": {
+            "total_edges": 40810,
+            "edges_without_samples": 164,
+            "edges_no_observations_nonempty": 0,
+            "edges_partial_coverage": 0,
+            "edges_complete_coverage": 40646,
+            "edges_with_candidate_hit": 179,
+            "edges_fully_observed_without_hit": 40467,
+            "edges_without_hit_with_missing_coverage": 0,
+            "sample_records": 167373,
+            "observed_sample_records": 167373,
+            "missing_sample_records": 0,
+            "out_of_bounds_sample_records": 0,
+            "candidate_hit_sample_records": 211
+          },
+          "scenarios": [
+            {
+              "dr": -1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 236,
+                "edges_fully_observed_without_hit": 40395,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 285
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 172,
+                "edges_fully_observed_without_hit": 40474,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 205
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 202,
+                "edges_fully_observed_without_hit": 40444,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 246
+              }
+            },
+            {
+              "dr": 0,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 252,
+                "edges_fully_observed_without_hit": 40379,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 305
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 179,
+                "edges_fully_observed_without_hit": 40467,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 211
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 209,
+                "edges_fully_observed_without_hit": 40437,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 250
+              }
+            },
+            {
+              "dr": 1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 8,
+                "edges_partial_coverage": 7,
+                "edges_complete_coverage": 40631,
+                "edges_with_candidate_hit": 288,
+                "edges_fully_observed_without_hit": 40343,
+                "edges_without_hit_with_missing_coverage": 15,
+                "sample_records": 167373,
+                "observed_sample_records": 167348,
+                "missing_sample_records": 25,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 358
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 244,
+                "edges_fully_observed_without_hit": 40402,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 305
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 0,
+                "edges_partial_coverage": 0,
+                "edges_complete_coverage": 40646,
+                "edges_with_candidate_hit": 233,
+                "edges_fully_observed_without_hit": 40413,
+                "edges_without_hit_with_missing_coverage": 0,
+                "sample_records": 167373,
+                "observed_sample_records": 167373,
+                "missing_sample_records": 0,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 287
+              }
+            }
+          ],
+          "nine_shift_count_ranges": {
+            "total_edges": {
+              "min": 40810,
+              "max": 40810
+            },
+            "edges_without_samples": {
+              "min": 164,
+              "max": 164
+            },
+            "edges_no_observations_nonempty": {
+              "min": 0,
+              "max": 8
+            },
+            "edges_partial_coverage": {
+              "min": 0,
+              "max": 7
+            },
+            "edges_complete_coverage": {
+              "min": 40631,
+              "max": 40646
+            },
+            "edges_with_candidate_hit": {
+              "min": 172,
+              "max": 288
+            },
+            "edges_fully_observed_without_hit": {
+              "min": 40343,
+              "max": 40474
+            },
+            "edges_without_hit_with_missing_coverage": {
+              "min": 0,
+              "max": 15
+            },
+            "sample_records": {
+              "min": 167373,
+              "max": 167373
+            },
+            "observed_sample_records": {
+              "min": 167348,
+              "max": 167373
+            },
+            "missing_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "out_of_bounds_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "candidate_hit_sample_records": {
+              "min": 205,
+              "max": 358
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "s2",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/s2_2026-07-12_candidate.tif",
+      "sha256": "9fada54b3242cccbd923f2634ca157e208259e0c997171828a104612053477bc",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "width": 8676,
+        "height": 7399,
+        "nodata": 255.0,
+        "dtype": "uint8",
+        "geometry_check": "matches declared projected grid; no independent geodetic validation"
+      },
+      "metrics": {
+        "water_candidate": {
+          "candidate_codes": [
+            1
+          ],
+          "baseline_counts": {
+            "total_edges": 40810,
+            "edges_without_samples": 164,
+            "edges_no_observations_nonempty": 33108,
+            "edges_partial_coverage": 1121,
+            "edges_complete_coverage": 6417,
+            "edges_with_candidate_hit": 148,
+            "edges_fully_observed_without_hit": 6310,
+            "edges_without_hit_with_missing_coverage": 34188,
+            "sample_records": 167373,
+            "observed_sample_records": 35655,
+            "missing_sample_records": 131718,
+            "out_of_bounds_sample_records": 0,
+            "candidate_hit_sample_records": 582
+          },
+          "scenarios": [
+            {
+              "dr": -1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 33065,
+                "edges_partial_coverage": 1128,
+                "edges_complete_coverage": 6453,
+                "edges_with_candidate_hit": 188,
+                "edges_fully_observed_without_hit": 6311,
+                "edges_without_hit_with_missing_coverage": 34147,
+                "sample_records": 167373,
+                "observed_sample_records": 35855,
+                "missing_sample_records": 131518,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 655
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 33091,
+                "edges_partial_coverage": 1133,
+                "edges_complete_coverage": 6422,
+                "edges_with_candidate_hit": 172,
+                "edges_fully_observed_without_hit": 6287,
+                "edges_without_hit_with_missing_coverage": 34187,
+                "sample_records": 167373,
+                "observed_sample_records": 35761,
+                "missing_sample_records": 131612,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 619
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 33054,
+                "edges_partial_coverage": 1125,
+                "edges_complete_coverage": 6467,
+                "edges_with_candidate_hit": 175,
+                "edges_fully_observed_without_hit": 6325,
+                "edges_without_hit_with_missing_coverage": 34146,
+                "sample_records": 167373,
+                "observed_sample_records": 35885,
+                "missing_sample_records": 131488,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 639
+              }
+            },
+            {
+              "dr": 0,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 33090,
+                "edges_partial_coverage": 1121,
+                "edges_complete_coverage": 6435,
+                "edges_with_candidate_hit": 178,
+                "edges_fully_observed_without_hit": 6305,
+                "edges_without_hit_with_missing_coverage": 34163,
+                "sample_records": 167373,
+                "observed_sample_records": 35738,
+                "missing_sample_records": 131635,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 634
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 33108,
+                "edges_partial_coverage": 1121,
+                "edges_complete_coverage": 6417,
+                "edges_with_candidate_hit": 148,
+                "edges_fully_observed_without_hit": 6310,
+                "edges_without_hit_with_missing_coverage": 34188,
+                "sample_records": 167373,
+                "observed_sample_records": 35655,
+                "missing_sample_records": 131718,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 582
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 33067,
+                "edges_partial_coverage": 1124,
+                "edges_complete_coverage": 6455,
+                "edges_with_candidate_hit": 158,
+                "edges_fully_observed_without_hit": 6338,
+                "edges_without_hit_with_missing_coverage": 34150,
+                "sample_records": 167373,
+                "observed_sample_records": 35773,
+                "missing_sample_records": 131600,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 615
+              }
+            },
+            {
+              "dr": 1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 33076,
+                "edges_partial_coverage": 1125,
+                "edges_complete_coverage": 6445,
+                "edges_with_candidate_hit": 190,
+                "edges_fully_observed_without_hit": 6302,
+                "edges_without_hit_with_missing_coverage": 34154,
+                "sample_records": 167373,
+                "observed_sample_records": 35805,
+                "missing_sample_records": 131568,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 679
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 33077,
+                "edges_partial_coverage": 1150,
+                "edges_complete_coverage": 6419,
+                "edges_with_candidate_hit": 168,
+                "edges_fully_observed_without_hit": 6293,
+                "edges_without_hit_with_missing_coverage": 34185,
+                "sample_records": 167373,
+                "observed_sample_records": 35742,
+                "missing_sample_records": 131631,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 634
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 33053,
+                "edges_partial_coverage": 1145,
+                "edges_complete_coverage": 6448,
+                "edges_with_candidate_hit": 175,
+                "edges_fully_observed_without_hit": 6314,
+                "edges_without_hit_with_missing_coverage": 34157,
+                "sample_records": 167373,
+                "observed_sample_records": 35827,
+                "missing_sample_records": 131546,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 648
+              }
+            }
+          ],
+          "nine_shift_count_ranges": {
+            "total_edges": {
+              "min": 40810,
+              "max": 40810
+            },
+            "edges_without_samples": {
+              "min": 164,
+              "max": 164
+            },
+            "edges_no_observations_nonempty": {
+              "min": 33053,
+              "max": 33108
+            },
+            "edges_partial_coverage": {
+              "min": 1121,
+              "max": 1150
+            },
+            "edges_complete_coverage": {
+              "min": 6417,
+              "max": 6467
+            },
+            "edges_with_candidate_hit": {
+              "min": 148,
+              "max": 190
+            },
+            "edges_fully_observed_without_hit": {
+              "min": 6287,
+              "max": 6338
+            },
+            "edges_without_hit_with_missing_coverage": {
+              "min": 34146,
+              "max": 34188
+            },
+            "sample_records": {
+              "min": 167373,
+              "max": 167373
+            },
+            "observed_sample_records": {
+              "min": 35655,
+              "max": 35885
+            },
+            "missing_sample_records": {
+              "min": 131488,
+              "max": 131718
+            },
+            "out_of_bounds_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "candidate_hit_sample_records": {
+              "min": 582,
+              "max": 679
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "s2",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/s2_2026-07-13_candidate.tif",
+      "sha256": "64f91e4bf63eae24f249d39e583b309e40520bee4d74f2892a451ec6bc4b53d9",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "width": 8676,
+        "height": 7399,
+        "nodata": 255.0,
+        "dtype": "uint8",
+        "geometry_check": "matches declared projected grid; no independent geodetic validation"
+      },
+      "metrics": {
+        "water_candidate": {
+          "candidate_codes": [
+            1
+          ],
+          "baseline_counts": {
+            "total_edges": 40810,
+            "edges_without_samples": 164,
+            "edges_no_observations_nonempty": 11915,
+            "edges_partial_coverage": 1751,
+            "edges_complete_coverage": 26980,
+            "edges_with_candidate_hit": 134,
+            "edges_fully_observed_without_hit": 26856,
+            "edges_without_hit_with_missing_coverage": 13656,
+            "sample_records": 167373,
+            "observed_sample_records": 112871,
+            "missing_sample_records": 54502,
+            "out_of_bounds_sample_records": 0,
+            "candidate_hit_sample_records": 325
+          },
+          "scenarios": [
+            {
+              "dr": -1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11878,
+                "edges_partial_coverage": 1848,
+                "edges_complete_coverage": 26920,
+                "edges_with_candidate_hit": 286,
+                "edges_fully_observed_without_hit": 26667,
+                "edges_without_hit_with_missing_coverage": 13693,
+                "sample_records": 167373,
+                "observed_sample_records": 112995,
+                "missing_sample_records": 54378,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 590
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11881,
+                "edges_partial_coverage": 1812,
+                "edges_complete_coverage": 26953,
+                "edges_with_candidate_hit": 266,
+                "edges_fully_observed_without_hit": 26717,
+                "edges_without_hit_with_missing_coverage": 13663,
+                "sample_records": 167373,
+                "observed_sample_records": 113038,
+                "missing_sample_records": 54335,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 577
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11819,
+                "edges_partial_coverage": 1875,
+                "edges_complete_coverage": 26952,
+                "edges_with_candidate_hit": 325,
+                "edges_fully_observed_without_hit": 26659,
+                "edges_without_hit_with_missing_coverage": 13662,
+                "sample_records": 167373,
+                "observed_sample_records": 113161,
+                "missing_sample_records": 54212,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 665
+              }
+            },
+            {
+              "dr": 0,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11911,
+                "edges_partial_coverage": 1785,
+                "edges_complete_coverage": 26950,
+                "edges_with_candidate_hit": 180,
+                "edges_fully_observed_without_hit": 26794,
+                "edges_without_hit_with_missing_coverage": 13672,
+                "sample_records": 167373,
+                "observed_sample_records": 112859,
+                "missing_sample_records": 54514,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 356
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11915,
+                "edges_partial_coverage": 1751,
+                "edges_complete_coverage": 26980,
+                "edges_with_candidate_hit": 134,
+                "edges_fully_observed_without_hit": 26856,
+                "edges_without_hit_with_missing_coverage": 13656,
+                "sample_records": 167373,
+                "observed_sample_records": 112871,
+                "missing_sample_records": 54502,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 325
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11867,
+                "edges_partial_coverage": 1804,
+                "edges_complete_coverage": 26975,
+                "edges_with_candidate_hit": 185,
+                "edges_fully_observed_without_hit": 26807,
+                "edges_without_hit_with_missing_coverage": 13654,
+                "sample_records": 167373,
+                "observed_sample_records": 112981,
+                "missing_sample_records": 54392,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 407
+              }
+            },
+            {
+              "dr": 1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11882,
+                "edges_partial_coverage": 1772,
+                "edges_complete_coverage": 26992,
+                "edges_with_candidate_hit": 138,
+                "edges_fully_observed_without_hit": 26880,
+                "edges_without_hit_with_missing_coverage": 13628,
+                "sample_records": 167373,
+                "observed_sample_records": 112901,
+                "missing_sample_records": 54472,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 265
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11883,
+                "edges_partial_coverage": 1753,
+                "edges_complete_coverage": 27010,
+                "edges_with_candidate_hit": 79,
+                "edges_fully_observed_without_hit": 26939,
+                "edges_without_hit_with_missing_coverage": 13628,
+                "sample_records": 167373,
+                "observed_sample_records": 112872,
+                "missing_sample_records": 54501,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 219
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11879,
+                "edges_partial_coverage": 1759,
+                "edges_complete_coverage": 27008,
+                "edges_with_candidate_hit": 105,
+                "edges_fully_observed_without_hit": 26912,
+                "edges_without_hit_with_missing_coverage": 13629,
+                "sample_records": 167373,
+                "observed_sample_records": 112916,
+                "missing_sample_records": 54457,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 272
+              }
+            }
+          ],
+          "nine_shift_count_ranges": {
+            "total_edges": {
+              "min": 40810,
+              "max": 40810
+            },
+            "edges_without_samples": {
+              "min": 164,
+              "max": 164
+            },
+            "edges_no_observations_nonempty": {
+              "min": 11819,
+              "max": 11915
+            },
+            "edges_partial_coverage": {
+              "min": 1751,
+              "max": 1875
+            },
+            "edges_complete_coverage": {
+              "min": 26920,
+              "max": 27010
+            },
+            "edges_with_candidate_hit": {
+              "min": 79,
+              "max": 325
+            },
+            "edges_fully_observed_without_hit": {
+              "min": 26659,
+              "max": 26939
+            },
+            "edges_without_hit_with_missing_coverage": {
+              "min": 13628,
+              "max": 13693
+            },
+            "sample_records": {
+              "min": 167373,
+              "max": 167373
+            },
+            "observed_sample_records": {
+              "min": 112859,
+              "max": 113161
+            },
+            "missing_sample_records": {
+              "min": 54212,
+              "max": 54514
+            },
+            "out_of_bounds_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "candidate_hit_sample_records": {
+              "min": 219,
+              "max": 665
+            }
+          }
+        }
+      }
+    },
+    {
+      "kind": "s2",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/s2_2026-07-25_candidate.tif",
+      "sha256": "baf60b4659e9b65f7a39341aab5a18f9f61e17ad440eec1394b6b042ecb6fda3",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "width": 8676,
+        "height": 7399,
+        "nodata": 255.0,
+        "dtype": "uint8",
+        "geometry_check": "matches declared projected grid; no independent geodetic validation"
+      },
+      "metrics": {
+        "water_candidate": {
+          "candidate_codes": [
+            1
+          ],
+          "baseline_counts": {
+            "total_edges": 40810,
+            "edges_without_samples": 164,
+            "edges_no_observations_nonempty": 11751,
+            "edges_partial_coverage": 2193,
+            "edges_complete_coverage": 26702,
+            "edges_with_candidate_hit": 79,
+            "edges_fully_observed_without_hit": 26629,
+            "edges_without_hit_with_missing_coverage": 13938,
+            "sample_records": 167373,
+            "observed_sample_records": 115666,
+            "missing_sample_records": 51707,
+            "out_of_bounds_sample_records": 0,
+            "candidate_hit_sample_records": 209
+          },
+          "scenarios": [
+            {
+              "dr": -1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11707,
+                "edges_partial_coverage": 2228,
+                "edges_complete_coverage": 26711,
+                "edges_with_candidate_hit": 143,
+                "edges_fully_observed_without_hit": 26583,
+                "edges_without_hit_with_missing_coverage": 13920,
+                "sample_records": 167373,
+                "observed_sample_records": 115869,
+                "missing_sample_records": 51504,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 324
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11729,
+                "edges_partial_coverage": 2216,
+                "edges_complete_coverage": 26701,
+                "edges_with_candidate_hit": 103,
+                "edges_fully_observed_without_hit": 26606,
+                "edges_without_hit_with_missing_coverage": 13937,
+                "sample_records": 167373,
+                "observed_sample_records": 115803,
+                "missing_sample_records": 51570,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 280
+              }
+            },
+            {
+              "dr": -1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11789,
+                "edges_partial_coverage": 2202,
+                "edges_complete_coverage": 26655,
+                "edges_with_candidate_hit": 134,
+                "edges_fully_observed_without_hit": 26535,
+                "edges_without_hit_with_missing_coverage": 13977,
+                "sample_records": 167373,
+                "observed_sample_records": 115720,
+                "missing_sample_records": 51653,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 364
+              }
+            },
+            {
+              "dr": 0,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11727,
+                "edges_partial_coverage": 2211,
+                "edges_complete_coverage": 26708,
+                "edges_with_candidate_hit": 142,
+                "edges_fully_observed_without_hit": 26577,
+                "edges_without_hit_with_missing_coverage": 13927,
+                "sample_records": 167373,
+                "observed_sample_records": 115779,
+                "missing_sample_records": 51594,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 285
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11751,
+                "edges_partial_coverage": 2193,
+                "edges_complete_coverage": 26702,
+                "edges_with_candidate_hit": 79,
+                "edges_fully_observed_without_hit": 26629,
+                "edges_without_hit_with_missing_coverage": 13938,
+                "sample_records": 167373,
+                "observed_sample_records": 115666,
+                "missing_sample_records": 51707,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 209
+              }
+            },
+            {
+              "dr": 0,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11817,
+                "edges_partial_coverage": 2178,
+                "edges_complete_coverage": 26651,
+                "edges_with_candidate_hit": 94,
+                "edges_fully_observed_without_hit": 26570,
+                "edges_without_hit_with_missing_coverage": 13982,
+                "sample_records": 167373,
+                "observed_sample_records": 115581,
+                "missing_sample_records": 51792,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 264
+              }
+            },
+            {
+              "dr": 1,
+              "dc": -1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11764,
+                "edges_partial_coverage": 2212,
+                "edges_complete_coverage": 26670,
+                "edges_with_candidate_hit": 175,
+                "edges_fully_observed_without_hit": 26514,
+                "edges_without_hit_with_missing_coverage": 13957,
+                "sample_records": 167373,
+                "observed_sample_records": 115689,
+                "missing_sample_records": 51684,
+                "out_of_bounds_sample_records": 25,
+                "candidate_hit_sample_records": 357
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 0,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11792,
+                "edges_partial_coverage": 2189,
+                "edges_complete_coverage": 26665,
+                "edges_with_candidate_hit": 133,
+                "edges_fully_observed_without_hit": 26540,
+                "edges_without_hit_with_missing_coverage": 13973,
+                "sample_records": 167373,
+                "observed_sample_records": 115613,
+                "missing_sample_records": 51760,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 268
+              }
+            },
+            {
+              "dr": 1,
+              "dc": 1,
+              "counts": {
+                "total_edges": 40810,
+                "edges_without_samples": 164,
+                "edges_no_observations_nonempty": 11846,
+                "edges_partial_coverage": 2220,
+                "edges_complete_coverage": 26580,
+                "edges_with_candidate_hit": 131,
+                "edges_fully_observed_without_hit": 26459,
+                "edges_without_hit_with_missing_coverage": 14056,
+                "sample_records": 167373,
+                "observed_sample_records": 115516,
+                "missing_sample_records": 51857,
+                "out_of_bounds_sample_records": 0,
+                "candidate_hit_sample_records": 312
+              }
+            }
+          ],
+          "nine_shift_count_ranges": {
+            "total_edges": {
+              "min": 40810,
+              "max": 40810
+            },
+            "edges_without_samples": {
+              "min": 164,
+              "max": 164
+            },
+            "edges_no_observations_nonempty": {
+              "min": 11707,
+              "max": 11846
+            },
+            "edges_partial_coverage": {
+              "min": 2178,
+              "max": 2228
+            },
+            "edges_complete_coverage": {
+              "min": 26580,
+              "max": 26711
+            },
+            "edges_with_candidate_hit": {
+              "min": 79,
+              "max": 175
+            },
+            "edges_fully_observed_without_hit": {
+              "min": 26459,
+              "max": 26629
+            },
+            "edges_without_hit_with_missing_coverage": {
+              "min": 13920,
+              "max": 14056
+            },
+            "sample_records": {
+              "min": 167373,
+              "max": 167373
+            },
+            "observed_sample_records": {
+              "min": 115516,
+              "max": 115869
+            },
+            "missing_sample_records": {
+              "min": 51504,
+              "max": 51857
+            },
+            "out_of_bounds_sample_records": {
+              "min": 0,
+              "max": 25
+            },
+            "candidate_hit_sample_records": {
+              "min": 209,
+              "max": 364
+            }
+          }
+        }
+      }
+    }
+  ]
+}

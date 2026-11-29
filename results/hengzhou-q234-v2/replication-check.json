@@ -1,0 +1,35 @@
+{
+  "status": "passed_byte_identical_numeric_tables",
+  "comparisons": [
+    {
+      "original": "results/hengzhou-upstream/q23-v1/regions.csv",
+      "full_pipeline": "results/hengzhou-q234-v2/q23/regions.csv",
+      "sha256": "aeb0625a3c08831ee789ba45f77125bb905a6d1d4c6a779fa02f84adfe4681eb",
+      "byte_identical": true
+    },
+    {
+      "original": "results/hengzhou-upstream/q23-v1/region_scenarios.csv",
+      "full_pipeline": "results/hengzhou-q234-v2/q23/region_scenarios.csv",
+      "sha256": "0603f3ba11e5142d2f5c8209b1f915d23590810787cff82b9a18fcec7cadfd77",
+      "byte_identical": true
+    },
+    {
+      "original": "results/hengzhou-upstream/q23-v1/region_fusion_agreement.csv",
+      "full_pipeline": "results/hengzhou-q234-v2/q23/region_fusion_agreement.csv",
+      "sha256": "896b8a3f2638c2a0f8882369e2dbd19e04e243e72ca11d0688243c981949de11",
+      "byte_identical": true
+    },
+    {
+      "original": "results/hengzhou-upstream/q23-v1/region_sensitivity.csv",
+      "full_pipeline": "results/hengzhou-q234-v2/q23/region_sensitivity.csv",
+      "sha256": "52da3c7825e8ef6086aff438b4ddb1e019765d7119ac36042a9ac415a214a627",
+      "byte_identical": true
+    },
+    {
+      "original": "results/hengzhou-upstream/population-on-unvalidated-candidates.grid-1km.csv",
+      "full_pipeline": "results/hengzhou-q234-v2/population-on-unvalidated-candidates.grid-1km.csv",
+      "sha256": "78fa341c35c99d1af719d21b1720f2d1070e97d3b21065da5b2d30e7c900598a",
+      "byte_identical": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+scenario,region_id,known_new_extent_population_estimate,population_complete,severity_topsis,severity_weighted_sum,route_closure,accessibility,facility_operation,new_isolated_people,medical_delay_minutes,evacuation_demand_people,supply_demand,interpretation
+synthetic_new_extent,R000C000,0.0,True,0.0,0.0,unverified,unverified,unverified,,,,,"candidate exposure estimate; not victims, evacuees or validated rescue demand; do not multiply population by score"
+synthetic_new_extent,R000C001,25.0,True,0.25,0.25,unverified,unverified,unverified,,,,,"candidate exposure estimate; not victims, evacuees or validated rescue demand; do not multiply population by score"
+synthetic_new_extent,R000C002,75.0,True,0.75,0.7499999999999999,unverified,unverified,unverified,,,,,"candidate exposure estimate; not victims, evacuees or validated rescue demand; do not multiply population by score"
+synthetic_new_extent,R000C003,75.0,True,0.75,0.7499999999999999,unverified,unverified,unverified,,,,,"candidate exposure estimate; not victims, evacuees or validated rescue demand; do not multiply population by score"
+synthetic_new_extent,R000C004,90.0,True,0.5940766151930333,0.525,unverified,unverified,unverified,,,,,"candidate exposure estimate; not victims, evacuees or validated rescue demand; do not multiply population by score"

@@ -1,0 +1,466 @@
+{
+  "title": "提供基线与后期的水体候选差异",
+  "status": "completed_unvalidated",
+  "unvalidated": true,
+  "noGT": true,
+  "noeventfloodattribution": true,
+  "source_model_used": null,
+  "training_performed": false,
+  "provenance": {
+    "git_source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+    "git_commit_scope": "DOY and earlier candidate provenance only; Release assets are separately bound by asset ID and SHA256",
+    "audit_manifest_sha256": "7ad43d995b2c3e5f22955e288c89e32b4bb52c563a6c067fc8323b553b417fc2",
+    "audit_manifest_path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/audit/manifest.json",
+    "candidate_verification_receipt_sha256": "6f0164050b1fc9ab2f306c4cb8402c23dcb01b0b3006159a3764ecc553e6192b",
+    "candidate_verification_receipt_path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidate-verification.json",
+    "candidate_verification_scope": "all-output-pixel histograms plus selected source-window recomputation; not exhaustive source recomputation",
+    "candidate_diagnostics_sha256": "01f13d73050bcb1b138757321f9f683d6f6e376c31a6433804838c7b7a7971ab",
+    "input_sha256": {
+      "grid.json": "1a424c591ba0f444cdc44c6cd0a78b6dbf48f200abcdf281a63a46429868bd95",
+      "s2_pre_doy.tif": "ff33b89242e51c74b01533697436779d18e086ab0a343b6510ccd510e463419d",
+      "s2_2026-07-13_candidate.tif": "64f91e4bf63eae24f249d39e583b309e40520bee4d74f2892a451ec6bc4b53d9",
+      "s2_2026-07-25_candidate.tif": "baf60b4659e9b65f7a39341aab5a18f9f61e17ad440eec1394b6b042ecb6fda3"
+    },
+    "release_assets": {
+      "s2_pre_mosaic.tif": {
+        "asset_id": 807620378,
+        "sha256": "1cbc64c170e3b5da3ae00962363d1b8ec95ce01fe15c1988ffa9f702f464023e",
+        "bytes": 866458616,
+        "receipt_sha256": "d89dfdf0a432daa6aa773a78e9fa24b3ed2cc852fb7b0ba86f69208f8697bbf3",
+        "receipt_path": "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/s2_pre_mosaic.tif.receipt.json",
+        "asset_url": "https://github.com/wangec-nju/flood-rescue-planner/releases/download/hengzhou-v1/s2_pre_mosaic.tif",
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/files/s2_pre_mosaic.tif"
+      },
+      "static_dem.tif": {
+        "asset_id": 807631001,
+        "sha256": "3efe194f7cfc02dcc93bc6545e4a3d2b22776ace3be56b79c6ff8808027bdd9d",
+        "bytes": 157130482,
+        "receipt_sha256": "8102c14b55815ac9765084d6dc303815c86167bd3e9a784ede01f31d38d17325",
+        "receipt_path": "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/static_dem.tif.receipt.json",
+        "asset_url": "https://github.com/wangec-nju/flood-rescue-planner/releases/download/hengzhou-v1/static_dem.tif",
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/files/static_dem.tif"
+      },
+      "static_slope.tif": {
+        "asset_id": 807628694,
+        "sha256": "ef1d1f28e7b41f05966cc32f91fa630717288139a6971c6995c4c8c16a54f88a",
+        "bytes": 195155250,
+        "receipt_sha256": "74dae1d4baafc7345c12ab2b47223aab10e19171dc4eadd38cb0f2e739fcb856",
+        "receipt_path": "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/static_slope.tif.receipt.json",
+        "asset_url": "https://github.com/wangec-nju/flood-rescue-planner/releases/download/hengzhou-v1/static_slope.tif",
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/files/static_slope.tif"
+      },
+      "static_hand.tif": {
+        "asset_id": 807630038,
+        "sha256": "2996b1e66347563ecd87e80479eec861bf47616faab405ae365e21f51eabc5c7",
+        "bytes": 191760493,
+        "receipt_sha256": "23d7cad51696d33ecddd6e5e3d04b1e3fbaa32f80ac0d467df2feff347eb03f4",
+        "receipt_path": "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/static_hand.tif.receipt.json",
+        "asset_url": "https://github.com/wangec-nju/flood-rescue-planner/releases/download/hengzhou-v1/static_hand.tif",
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/files/static_hand.tif"
+      }
+    },
+    "tool_sha256": "431f4cc7b4a7938de1a75123c2585d8203fcd13acdf0435fc2816bae2da45db5"
+  },
+  "source_hashes_rechecked_after_processing": true,
+  "grid": {
+    "crs": "EPSG:32649",
+    "x0": 272290.0,
+    "y0": 2486780.0,
+    "x1": 359050.0,
+    "y1": 2560770.0,
+    "W": 8676,
+    "H": 7399
+  },
+  "grid_pixels": 64193724,
+  "grid_projected_km2": 6419.3724,
+  "area_basis": "100 m2 projected grid cell; not exact equal-area/geodesic area and not administrative city extent",
+  "window_rows": 128,
+  "actual_baseline_header": {
+    "dtypes": [
+      "uint16",
+      "uint16",
+      "uint16",
+      "uint16",
+      "uint16",
+      "uint16"
+    ],
+    "count": 6,
+    "crs": "EPSG:32649",
+    "transform": [
+      10.0,
+      0.0,
+      272290.0,
+      0.0,
+      -10.0,
+      2560770.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "descriptions": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "B11",
+      "B12"
+    ],
+    "scales": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shape": [
+      7399,
+      8676
+    ],
+    "nodata_repr": "0.0",
+    "dtype_matches_documented_uint16": true
+  },
+  "declared_band_order": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12"
+  ],
+  "band_mapping_basis": "repository declaration B02/B03/B04/B08/B11/B12 only; scene IDs/calibration not independently authenticated",
+  "index_rule": "MNDWI=(B03-B11)/(B03+B11); NDWI=(B03-B08)/(B03+B08); candidate both >0",
+  "radiometry": "Ratios use actual stored values with float64 arithmetic. Common positive multiplicative scale cancels; no assumption that float32 proves physical reflectance calibration.",
+  "validity_rule": "All six GDAL masks valid; all six finite and nonnegative; DOY GDAL-valid and >0; both denominators >0; both indices finite within [-1,1]. Zero reflectance may be valid.",
+  "baseline_native_domain": {
+    "total": {
+      "pixels": 64193724,
+      "projected_grid_km2": 6419.3724
+    },
+    "all_six_gdal_valid": {
+      "pixels": 64027482,
+      "projected_grid_km2": 6402.7482
+    },
+    "invalid_any_nonfinite": {
+      "pixels": 0,
+      "projected_grid_km2": 0.0
+    },
+    "invalid_any_negative": {
+      "pixels": 0,
+      "projected_grid_km2": 0.0
+    },
+    "doy_positive_and_masked_valid": {
+      "pixels": 64030050,
+      "projected_grid_km2": 6403.005
+    },
+    "eligible_before_denominators": {
+      "pixels": 64027482,
+      "projected_grid_km2": 6402.7482
+    },
+    "eligible_invalid_denominator": {
+      "pixels": 0,
+      "projected_grid_km2": 0.0
+    },
+    "mndwi_outside_physical_range": {
+      "pixels": 0,
+      "projected_grid_km2": 0.0
+    },
+    "ndwi_outside_physical_range": {
+      "pixels": 0,
+      "projected_grid_km2": 0.0
+    },
+    "either_index_outside_physical_range": {
+      "pixels": 0,
+      "projected_grid_km2": 0.0
+    },
+    "valid": {
+      "pixels": 64027482,
+      "projected_grid_km2": 6402.7482
+    },
+    "unknown": {
+      "pixels": 166242,
+      "projected_grid_km2": 16.6242
+    },
+    "candidate": {
+      "pixels": 1675183,
+      "projected_grid_km2": 167.5183
+    },
+    "valid_with_any_zero_reflectance": {
+      "pixels": 0,
+      "projected_grid_km2": 0.0
+    },
+    "valid_doy_outside_91_184_if_calendar_2026": {
+      "pixels": 0,
+      "projected_grid_km2": 0.0
+    }
+  },
+  "baseline_count_note": "Invalid-condition counts can overlap; only valid + unknown is a partition.",
+  "doy": {
+    "counts": {
+      "total": {
+        "pixels": 64193724,
+        "projected_grid_km2": 6419.3724
+      },
+      "gdal_valid": {
+        "pixels": 64030050,
+        "projected_grid_km2": 6403.005
+      },
+      "zero_raw": {
+        "pixels": 163674,
+        "projected_grid_km2": 16.3674
+      },
+      "positive_gdal_valid": {
+        "pixels": 64030050,
+        "projected_grid_km2": 6403.005
+      },
+      "outside_91_184_if_calendar_2026": {
+        "pixels": 0,
+        "projected_grid_km2": 0.0
+      }
+    },
+    "observed_positive_min": 93,
+    "observed_positive_max": 151,
+    "positive_histogram": {
+      "93": 466070,
+      "94": 61046654,
+      "99": 2026940,
+      "151": 490386
+    },
+    "calendar_interpretation": "2026 Jan1=1 would put declared Apr1-Jul3 window at DOY91..184. Out-of-window positives are reported, not silently removed.",
+    "conditional_window_conflict": false,
+    "independently_authenticated_dates": false,
+    "missing_provenance": [
+      "sceneIDs",
+      "day-of-year epoch/origin convention",
+      "independent year/acquisition verification"
+    ]
+  },
+  "later_dates": "Jul13/Jul25 2026 are repository declarations; not independently authenticated acquisition dates",
+  "transition_codes": {
+    "0": "noncandidate both",
+    "1": "persistent candidate",
+    "2": "gain candidate",
+    "3": "retreat candidate",
+    "255": "unknown"
+  },
+  "transition_domain": "Per-date intersection of valid provided baseline and later candidate mask; unknown is not dry",
+  "transitions": {
+    "2026-07-13": {
+      "dry": {
+        "pixels": 41895214,
+        "projected_grid_km2": 4189.5214
+      },
+      "persistent": {
+        "pixels": 1035710,
+        "projected_grid_km2": 103.571
+      },
+      "gain": {
+        "pixels": 523159,
+        "projected_grid_km2": 52.3159
+      },
+      "retreat": {
+        "pixels": 122751,
+        "projected_grid_km2": 12.2751
+      },
+      "unknown": {
+        "pixels": 20616890,
+        "projected_grid_km2": 2061.689
+      },
+      "common_valid": {
+        "pixels": 43576834,
+        "projected_grid_km2": 4357.6834
+      },
+      "baseline_candidate_common": {
+        "pixels": 1158461,
+        "projected_grid_km2": 115.8461
+      },
+      "later_candidate_common": {
+        "pixels": 1558869,
+        "projected_grid_km2": 155.8869
+      },
+      "net": {
+        "pixels": 400408,
+        "projected_grid_km2": 40.0408
+      }
+    },
+    "2026-07-25": {
+      "dry": {
+        "pixels": 38917977,
+        "projected_grid_km2": 3891.7977
+      },
+      "persistent": {
+        "pixels": 1110481,
+        "projected_grid_km2": 111.0481
+      },
+      "gain": {
+        "pixels": 215074,
+        "projected_grid_km2": 21.5074
+      },
+      "retreat": {
+        "pixels": 102906,
+        "projected_grid_km2": 10.2906
+      },
+      "unknown": {
+        "pixels": 23847286,
+        "projected_grid_km2": 2384.7286
+      },
+      "common_valid": {
+        "pixels": 40346438,
+        "projected_grid_km2": 4034.6438
+      },
+      "baseline_candidate_common": {
+        "pixels": 1213387,
+        "projected_grid_km2": 121.3387
+      },
+      "later_candidate_common": {
+        "pixels": 1325555,
+        "projected_grid_km2": 132.5555
+      },
+      "net": {
+        "pixels": 112168,
+        "projected_grid_km2": 11.2168
+      }
+    }
+  },
+  "terrain_gain_strata": {
+    "2026-07-13": {
+      "dem": {
+        "le50_m": {
+          "pixels": 266150,
+          "projected_grid_km2": 26.615
+        },
+        "gt50_le200_m": {
+          "pixels": 255016,
+          "projected_grid_km2": 25.5016
+        },
+        "gt200_m": {
+          "pixels": 1993,
+          "projected_grid_km2": 0.1993
+        },
+        "unknown_or_invalid": {
+          "pixels": 0,
+          "projected_grid_km2": 0.0
+        }
+      },
+      "slope": {
+        "le5_deg": {
+          "pixels": 425950,
+          "projected_grid_km2": 42.595
+        },
+        "gt5_le15_deg": {
+          "pixels": 87981,
+          "projected_grid_km2": 8.7981
+        },
+        "gt15_deg": {
+          "pixels": 9228,
+          "projected_grid_km2": 0.9228
+        },
+        "unknown_or_invalid": {
+          "pixels": 0,
+          "projected_grid_km2": 0.0
+        }
+      },
+      "hand": {
+        "le2_m": {
+          "pixels": 452482,
+          "projected_grid_km2": 45.2482
+        },
+        "gt2_le10_m": {
+          "pixels": 57545,
+          "projected_grid_km2": 5.7545
+        },
+        "gt10_m": {
+          "pixels": 13132,
+          "projected_grid_km2": 1.3132
+        },
+        "unknown_or_invalid": {
+          "pixels": 0,
+          "projected_grid_km2": 0.0
+        }
+      }
+    },
+    "2026-07-25": {
+      "dem": {
+        "le50_m": {
+          "pixels": 40647,
+          "projected_grid_km2": 4.0647
+        },
+        "gt50_le200_m": {
+          "pixels": 173873,
+          "projected_grid_km2": 17.3873
+        },
+        "gt200_m": {
+          "pixels": 554,
+          "projected_grid_km2": 0.0554
+        },
+        "unknown_or_invalid": {
+          "pixels": 0,
+          "projected_grid_km2": 0.0
+        }
+      },
+      "slope": {
+        "le5_deg": {
+          "pixels": 166387,
+          "projected_grid_km2": 16.6387
+        },
+        "gt5_le15_deg": {
+          "pixels": 45206,
+          "projected_grid_km2": 4.5206
+        },
+        "gt15_deg": {
+          "pixels": 3481,
+          "projected_grid_km2": 0.3481
+        },
+        "unknown_or_invalid": {
+          "pixels": 0,
+          "projected_grid_km2": 0.0
+        }
+      },
+      "hand": {
+        "le2_m": {
+          "pixels": 184684,
+          "projected_grid_km2": 18.4684
+        },
+        "gt2_le10_m": {
+          "pixels": 23919,
+          "projected_grid_km2": 2.3919
+        },
+        "gt10_m": {
+          "pixels": 6471,
+          "projected_grid_km2": 0.6471
+        },
+        "unknown_or_invalid": {
+          "pixels": 0,
+          "projected_grid_km2": 0.0
+        }
+      }
+    }
+  },
+  "terrain_enabled": true,
+  "terrain_note": "Description of gain candidates only; no terrain/forest hard exclusion. DEM/HAND units metres, slope degrees from repository declaration.",
+  "outputs": {
+    "2026-07-13": {
+      "file": "provided_baseline_to_s2_2026-07-13_candidate_change.tif",
+      "sha256": "251be98ea1d83dff06370db4f5e8514b296550c209f660a1092cb5b096174393"
+    },
+    "2026-07-25": {
+      "file": "provided_baseline_to_s2_2026-07-25_candidate_change.tif",
+      "sha256": "56861ec69eb10d48e36790a930af34515d8346cd581b99e35adf273265271c6a"
+    }
+  },
+  "limitations": [
+    "Baseline temporal origin and scene identities unverified; this is not an independently certified pre-event scene.",
+    "Differences are water-candidate changes, not confirmed flood extent or July6 event attribution.",
+    "Receipt verification proves byte consistency with supplied records, not label accuracy or acquisition dates.",
+    "Prior candidate verifier checks histograms and sampled windows, not every source-to-output pixel.",
+    "No fixed LightGBM application, no new training, no population/route/administrative conclusions."
+  ]
+}

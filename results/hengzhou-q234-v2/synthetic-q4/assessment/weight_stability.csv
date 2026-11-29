@@ -1,0 +1,6 @@
+scenario,region_id,unique_weight_scenario_count,scored_count,missing_score_count,best_ordinal_rank,worst_ordinal_rank,top_k,topk_definite_frequency,topk_possible_frequency,frequency_basis,eligible_cohort_count
+synthetic_new_extent,R000C000,21,21,0,5,5,2,0.0,0.0,"listed distinct preference scenarios, fixed eligible cohort; not probability or CI",5
+synthetic_new_extent,R000C001,21,21,0,4,4,2,0.0,0.0,"listed distinct preference scenarios, fixed eligible cohort; not probability or CI",5
+synthetic_new_extent,R000C002,21,21,0,1,2,2,1.0,1.0,"listed distinct preference scenarios, fixed eligible cohort; not probability or CI",5
+synthetic_new_extent,R000C003,21,21,0,1,2,2,1.0,1.0,"listed distinct preference scenarios, fixed eligible cohort; not probability or CI",5
+synthetic_new_extent,R000C004,21,21,0,3,3,2,0.0,0.0,"listed distinct preference scenarios, fixed eligible cohort; not probability or CI",5

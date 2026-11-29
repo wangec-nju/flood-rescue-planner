@@ -1,0 +1,6 @@
+# Actual Q2-Q4 run: CPython3.14.4 on Linux; independent of the fixed model package.
+numpy==2.5.5
+rasterio==1.5.2
+pyproj==3.8.0
+shapely==2.1.2
+matplotlib==3.11.2

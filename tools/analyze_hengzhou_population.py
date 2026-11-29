@@ -17,6 +17,15 @@ TARGET_SHAPE = (7399, 8676)
 TARGET_TRANSFORM = Affine(10, 0, 272290, 0, -10, 2560770)
 
 
+def kind_spec(kind, binary_new=False):
+    """Class contracts: S2 single-date water is not a temporal-new observation."""
+    if kind in ('sar', 'transition'):
+        return {'class_meanings': {'0':'neither-period candidate', '1':'persistent candidate', '2':'new candidate', '3':'retreated candidate', '255':'unknown classification'}, 'candidate_codes':[1,2], 'noncandidate_codes':[0,3], 'new_candidate_code':2, 'new_candidate_semantics':'code2 baseline-to-later transition; unvalidated'}
+    if kind in ('s2', 'binary'):
+        return {'class_meanings': {'0':'other observed', '1':'candidate', '255':'unknown classification'}, 'candidate_codes':[1], 'noncandidate_codes':[0], 'new_candidate_code':1 if kind=='binary' and binary_new else None, 'new_candidate_semantics':'explicit caller-supplied binary new-candidate mask; temporal provenance must be established by caller' if kind=='binary' and binary_new else 'not available: a binary/single-date candidate does not establish new inundation'}
+    raise ValueError('kind must be sar, s2, transition or binary')
+
+
 def polygons_for_cells(rows, cols, transform, transformer, segments=4):
     """Each edge has segments straight pieces; 1/2/4 => 4/8/16 vertices."""
     if segments < 1:
@@ -87,9 +96,12 @@ def overlap_batch(polygons, counts, maps, shape, transform, grid_accumulator=Non
         for k, image in enumerate(maps):
             labels = image.reshape(-1)[fine]
             if grid_accumulator is not None:
-                candidate = np.isin(labels, [1,2] if g['kinds'][k]=='sar' else [1])
+                spec = kind_spec(g['kinds'][k])
+                candidate = np.isin(labels, spec['candidate_codes'])
                 group = np.where(labels==255, 2, np.where(candidate, 0, 1))
                 g['classes'][k] += np.bincount(group*g['size']+grid_id, weights=weight_mass, minlength=3*g['size']).reshape(3,g['size'])
+                if 'new_people' in g and g['new_codes'][k] is not None:
+                    g['new_people'][k] += np.bincount(grid_id, weights=weight_mass*(labels==g['new_codes'][k]), minlength=g['size'])
             masses[k] = np.bincount(labels, weights=weight_mass, minlength=256)
             coverage[k] = np.bincount(labels, weights=cross, minlength=256)
     error = np.abs(allocated-inside)
@@ -102,9 +114,8 @@ def overlap_batch(polygons, counts, maps, shape, transform, grid_accumulator=Non
 
 
 def validate_map(image, kind):
-    if kind not in ('sar', 's2'):
-        raise ValueError('kind must be sar or s2')
-    allowed = [0, 1, 2, 3, 255] if kind == 'sar' else [0, 1, 255]
+    spec = kind_spec(kind)
+    allowed = [int(c) for c in spec['class_meanings']]
     if image.dtype != np.uint8 or not np.all(np.isin(image, allowed)):
         raise ValueError(f'invalid {kind} dtype or class codes')
 
@@ -117,7 +128,26 @@ def file_sha256(path):
     return h.hexdigest()
 
 
-def analyze(population, candidates, output, batch_size=256, grid_csv=None):
+def reject_sidecars(path, dataset=None):
+    path = Path(path).resolve()
+    companions = [Path(str(path)+suffix) for suffix in ('.aux.xml','.msk','.ovr')]
+    companions += [path.with_suffix(ext) for ext in ('.tfw','.tifw','.wld','.aux','.xml')]
+    found = [str(p) for p in companions if p.exists()]
+    if dataset is not None:
+        found += [p for p in dataset.files if Path(p).resolve()!=path]
+    if found:
+        raise ValueError(f'external raster sidecar not allowed: {found}')
+
+
+def verify_bound_inputs(bindings, raster_paths):
+    for path in raster_paths:
+        reject_sidecars(path)
+    for path, expected in bindings.items():
+        if file_sha256(path)!=expected:
+            raise ValueError(f'input/tool changed during computation: {path}')
+
+
+def analyze(population, candidates, output, batch_size=256, grid_csv=None, binary_new_paths=()):
     output = Path(output)
     grid_csv = Path(grid_csv) if grid_csv else output.with_suffix('.grid-1km.csv')
     if output.resolve() == grid_csv.resolve():
@@ -128,10 +158,22 @@ def analyze(population, candidates, output, batch_size=256, grid_csv=None):
     if not 1 <= batch_size <= 512:
         raise ValueError('batch-size must be 1..512')
     started = time.monotonic()
+    binary_new_paths = {Path(path).resolve() for path in binary_new_paths}
+    binary_inputs = {Path(path).resolve() for kind,path in candidates if kind=='binary'}
+    if not binary_new_paths.issubset(binary_inputs):
+        raise ValueError('--binary-new paths must each match a binary candidate input')
     maps, details = [], []
+    raster_paths = {Path(population).resolve(), *(Path(path).resolve() for _,path in candidates)}
+    for path in raster_paths:
+        reject_sidecars(path)
+    tool_path = Path(__file__).resolve()
+    bindings = {str(path):file_sha256(path) for path in raster_paths | {tool_path}}
     pixel_area = abs(TARGET_TRANSFORM.a*TARGET_TRANSFORM.e)
     for kind, path in candidates:
         with rasterio.open(path) as ds:
+            reject_sidecars(path, ds)
+            if ds.driver!='GTiff':
+                raise ValueError('only self-contained GeoTIFF inputs allowed')
             if ds.count != 1 or ds.crs != rasterio.crs.CRS.from_epsg(32649) or ds.shape != TARGET_SHAPE or ds.transform != TARGET_TRANSFORM:
                 raise ValueError(f'candidate grid/count mismatch: {path}')
             if ds.nodata not in (None, 255):
@@ -139,21 +181,31 @@ def analyze(population, candidates, output, batch_size=256, grid_csv=None):
             image = ds.read(1)
             if np.any((ds.read_masks(1) == 0) & (image != 255)):
                 raise ValueError(f'masked candidate pixels are not encoded 255: {path}')
+        if file_sha256(path)!=bindings[str(Path(path).resolve())]:
+            raise ValueError(f'input/tool changed during read: {path}')
         validate_map(image, kind)
         maps.append(image)
-        details.append({'kind': kind, 'path': str(path), 'sha256': file_sha256(path), 'class_total_area_m2': np.bincount(image.ravel(), minlength=256).astype(float)*pixel_area})
+        explicitly_new = kind=='binary' and Path(path).resolve() in binary_new_paths
+        spec = kind_spec(kind, explicitly_new)
+        details.append({'map_id':f'map_{len(maps):02d}', 'kind': kind, 'path': str(path), 'sha256': bindings[str(Path(path).resolve())], 'exposure_scope':'new_extent' if explicitly_new else 'post_extent', **spec, 'class_total_area_m2': np.bincount(image.ravel(), minlength=256).astype(float)*pixel_area})
     if not maps:
         raise ValueError('at least one candidate required')
     gh, gw = ((TARGET_SHAPE[0]+99)//100, (TARGET_SHAPE[1]+99)//100)
-    grid = {'width':gw, 'size':gh*gw, 'kinds':[d['kind'] for d in details], 'people':np.zeros(gh*gw), 'support':np.zeros(gh*gw), 'classes':np.zeros((len(maps),3,gh*gw))}
+    grid = {'width':gw, 'size':gh*gw, 'kinds':[d['kind'] for d in details], 'people':np.zeros(gh*gw), 'support':np.zeros(gh*gw), 'classes':np.zeros((len(maps),3,gh*gw)), 'new_codes':[d['new_candidate_code'] for d in details], 'new_people':np.zeros((len(maps),gh*gw))}
     with rasterio.open(population) as ds:
+        reject_sidecars(population, ds)
+        if ds.driver!='GTiff':
+            raise ValueError('only self-contained GeoTIFF inputs allowed')
         tags = ds.tags()
+        population_header = {'driver':ds.driver,'crs':str(ds.crs),'shape':list(ds.shape),'affine':list(ds.transform)[:6],'count':ds.count,'dtype':list(ds.dtypes),'nodata':ds.nodata,'scales':list(ds.scales),'offsets':list(ds.offsets),'band_units':list(ds.units),'declared_units':tags.get('UNITS'),'declared_year':tags.get('YEAR')}
         if ds.count != 1 or ds.crs is None or ds.scales != (1.0,) or ds.offsets != (0.0,):
             raise ValueError('unsupported population band/crs/scale/offset')
         units = tags.get('UNITS', '').lower()
         if units != 'people per cell':
             raise ValueError('population must explicitly declare UNITS=people per cell')
         data = ds.read(1, masked=True)
+        if file_sha256(population)!=bindings[str(Path(population).resolve())]:
+            raise ValueError('input/tool changed during population read')
         rows, cols = np.nonzero(~np.ma.getmaskarray(data))
         counts = np.asarray(data.data[rows, cols], dtype=float)
         if not counts.size or np.any(counts < 0) or np.any(~np.isfinite(counts)):
@@ -186,17 +238,18 @@ def analyze(population, candidates, output, batch_size=256, grid_csv=None):
         total = float(counts.sum())
         result_maps = []
         for k, detail in enumerate(details):
-            kind = detail['kind']; codes = (0,1,2,3,255) if kind == 'sar' else (0,1,255)
-            candidate_codes = (1,2) if kind == 'sar' else (1,)
-            noncandidate_codes = (0,3) if kind == 'sar' else (0,)
+            kind = detail['kind']; codes = [int(c) for c in detail['class_meanings']]
+            candidate_codes = detail['candidate_codes']
+            noncandidate_codes = detail['noncandidate_codes']
+            new_code = detail['new_candidate_code']
             missing = detail.pop('class_total_area_m2')-area[k]
             if np.min(missing) < -0.01:
                 raise ValueError('known population area exceeds class area')
             residual = total-(float(mass[k].sum())+outside)
             if abs(residual) > max(1e-6, total*1e-9):
                 raise ValueError(f'global conservation failed {residual}')
-            result_maps.append({**detail, 'known_observed_candidate_people': float(mass[k][list(candidate_codes)].sum()), 'known_observed_noncandidate_people': float(mass[k][list(noncandidate_codes)].sum()), 'known_unknown_classification_people': float(mass[k][255]), 'sar_new_dark_code2_people': float(mass[k][2]) if kind=='sar' else None, 'outside_roi_known_people': outside, 'conservation_residual_people': residual, 'by_class': {str(c): {'known_source_people': float(mass[k][c]), 'known_population_support_area_m2': float(area[k][c]), 'unknown_population_area_m2': float(max(0., missing[c]))} for c in codes}})
-        result = {'label': 'population-on-unvalidated-candidates', 'not_observed_disaster_victims': True, 'assumptions': ['estimated people per source cell', 'uniform population within each source cell in EPSG:32649 projected area', '16-vertex projected cell approximation', 'no zero filling of missing population', 'candidate dates/sensors are separate; do not sum as unique people'], 'population': {'path': str(population), 'sha256': file_sha256(population), 'tags': tags, 'valid_source_cells': len(counts), 'all_source_known_people': total}, 'target': {'crs':'EPSG:32649','shape':list(TARGET_SHAPE),'affine':list(TARGET_TRANSFORM)[:6], 'roi_area_m2': roi_area, 'known_population_support_area_m2':support, 'unknown_population_area_m2':max(0.,roi_area-support), 'outside_source_footprint_area_m2': max(0.,roi_area-footprint_overlap), 'footprint_approximation_segments_per_edge':256}, 'convergence':convergence, 'max_per_cell_intersection_area_residual_m2':max_error, 'maps': result_maps, 'versions': {'numpy':np.__version__, 'rasterio':rasterio.__version__, 'shapely':shapely.__version__}, 'elapsed_seconds':time.monotonic()-started}
+            result_maps.append({**detail, 'known_observed_candidate_people': float(mass[k][list(candidate_codes)].sum()), 'known_observed_noncandidate_people': float(mass[k][list(noncandidate_codes)].sum()), 'known_unknown_classification_people': float(mass[k][255]), 'known_new_candidate_people':float(mass[k][new_code]) if new_code is not None else None, 'sar_new_dark_code2_people': float(mass[k][2]) if kind=='sar' else None, 'outside_roi_known_people': outside, 'conservation_residual_people': residual, 'by_class': {str(c): {'known_source_people': float(mass[k][c]), 'known_population_support_area_m2': float(area[k][c]), 'unknown_population_area_m2': float(max(0., missing[c]))} for c in codes}})
+        result = {'label': 'population-on-unvalidated-candidates', 'not_observed_disaster_victims': True, 'assumptions': ['estimated people per source cell', 'uniform population within each source cell in EPSG:32649 projected area', '16-vertex projected cell approximation', 'no zero filling of missing population', 'candidate dates/sensors are separate; do not sum as unique people'], 'population': {'path': str(population), 'sha256': bindings[str(Path(population).resolve())], 'header':population_header, 'tags': tags, 'valid_source_cells': len(counts), 'all_source_known_people': total}, 'target': {'crs':'EPSG:32649','shape':list(TARGET_SHAPE),'affine':list(TARGET_TRANSFORM)[:6], 'roi_area_m2': roi_area, 'known_population_support_area_m2':support, 'unknown_population_area_m2':max(0.,roi_area-support), 'outside_source_footprint_area_m2': max(0.,roi_area-footprint_overlap), 'footprint_approximation_segments_per_edge':256}, 'convergence':convergence, 'max_per_cell_intersection_area_residual_m2':max_error, 'maps': result_maps, 'versions': {'numpy':np.__version__, 'rasterio':rasterio.__version__, 'shapely':shapely.__version__}, 'elapsed_seconds':time.monotonic()-started}
     # Group all 100x100 fine cells; edge cells keep their actual clipped area.
     import csv
     gr, gc = np.divmod(np.arange(grid['size']), gw)
@@ -213,8 +266,17 @@ def analyze(population, candidates, output, batch_size=256, grid_csv=None):
         expected = [item['known_observed_candidate_people'],item['known_observed_noncandidate_people'],item['known_unknown_classification_people']]
         if np.max(np.abs(grid['classes'][k].sum(axis=1)-expected))>tolerance:
             raise ValueError('grid class totals disagree with global totals')
+        if item['known_new_candidate_people'] is not None:
+            new_residual = float(grid['new_people'][k].sum()-item['known_new_candidate_people'])
+            if abs(new_residual)>tolerance or np.any(grid['new_people'][k]-grid['classes'][k,0]>tolerance):
+                raise ValueError('grid new-candidate mass disagrees with global total or exceeds candidate mass')
+            item['grid_new_candidate_sum_residual_people'] = new_residual
+        else:
+            item['grid_new_candidate_sum_residual_people'] = None
     base_fields=['cell_id','grid_row','grid_col','xmin','ymax','cell_area_m2','known_population_support_area_m2','population_coverage_fraction','unknown_population_area_m2','known_source_people','population_status']
-    map_fields=[f'map_{k+1:02d}_{name}' for k in range(len(maps)) for name in ('known_candidate_people','known_noncandidate_people','known_unknown_classification_people')]
+    map_fields=[f'map_{k+1:02d}_{name}' for k in range(len(maps)) for name in ('known_candidate_people','known_noncandidate_people','known_unknown_classification_people','known_new_candidate_people')]
+    verify_bound_inputs(bindings, raster_paths)
+    result['provenance']={'tool_path':str(tool_path),'tool_sha256':bindings[str(tool_path)],'input_sha256_before_and_after':bindings,'input_checks':'before reads, immediately after each array read, after computation before output','external_raster_sidecars':'rejected','concurrent_mutation_policy':'abort on changed bytes or newly discovered sidecars'}
     grid_csv.parent.mkdir(parents=True,exist_ok=True)
     with grid_csv.open('x',newline='') as f:
         writer=csv.writer(f);writer.writerow(base_fields+map_fields)
@@ -223,9 +285,16 @@ def analyze(population, candidates, output, batch_size=256, grid_csv=None):
             supported=grid['support'][i]>1e-6
             status='unknown' if not supported else ('partial' if unknown_area[i]>0.01 else 'complete')
             row=[f'R{gr[i]:03d}C{gc[i]:03d}',int(gr[i]),int(gc[i]),TARGET_TRANSFORM.c+gc[i]*100*TARGET_TRANSFORM.a,TARGET_TRANSFORM.f+gr[i]*100*TARGET_TRANSFORM.e,float(grid_area[i]),float(grid['support'][i]),float(grid['support'][i]/grid_area[i]),float(max(0.,unknown_area[i])),float(grid['people'][i]) if supported else '',status]
-            row += [float(grid['classes'][k,j,i]) if supported else '' for k in range(len(maps)) for j in range(3)]
+            for k in range(len(maps)):
+                row += [float(grid['classes'][k,j,i]) if supported else '' for j in range(3)]
+                row.append(float(grid['new_people'][k,i]) if supported and grid['new_codes'][k] is not None else '')
             writer.writerow(row)
     result['research_grid']={'csv_path':str(grid_csv),'cell_size_fine_pixels':100,'shape':[gh,gw],'cell_count':grid['size'],'population_blank_means':'no known population support; not zero population','partial_population_means':'known-source conditional estimate only; unknown population not filled','map_columns':{f'map_{k+1:02d}':details[k]['path'] for k in range(len(maps))},'global_conservation_residual_people':grid_residual,'max_per_grid_class_partition_residual_people':float(per_grid_error),'known_support_area_sum_m2':float(grid['support'].sum())}
+    result['research_grid']['csv_sha256'] = file_sha256(grid_csv)
+    result['research_grid']['schema_version'] = 2
+    result['research_grid']['unit_id'] = {'column':'cell_id','template':'R{grid_row:03d}C{grid_col:03d}','zero_based':True,'row_direction':'north_to_south','col_direction':'west_to_east'}
+    result['research_grid']['map_metadata'] = {d['map_id']:{key:d[key] for key in ('path','sha256','kind','exposure_scope','class_meanings','candidate_codes','noncandidate_codes','new_candidate_code','new_candidate_semantics')} for d in details}
+    result['research_grid']['new_candidate_column_semantics'] = 'subset of known_candidate_people, never add to the three-way population partition; blank means not temporally defined or no known population support'
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open('x') as f:
         f.write(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
@@ -235,7 +304,8 @@ def analyze(population, candidates, output, batch_size=256, grid_csv=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--population', required=True)
-    p.add_argument('--candidate', action='append', required=True, metavar='sar:PATH|s2:PATH')
+    p.add_argument('--candidate', action='append', required=True, metavar='KIND:PATH', help='kind: sar, s2, transition, binary')
+    p.add_argument('--binary-new', action='append', default=[], metavar='PATH', help='explicitly declare a binary input as temporal new_extent; repeat for each fusion new-candidate map')
     p.add_argument('--output', required=True)
     p.add_argument('--batch-size', type=int, default=256)
     p.add_argument('--grid-csv', help='default: OUTPUT with .grid-1km.csv suffix')
@@ -243,10 +313,10 @@ def main():
     candidates = []
     for value in args.candidate:
         kind, sep, path = value.partition(':')
-        if not sep or kind not in ('sar','s2') or not path:
-            p.error('--candidate must be sar:PATH or s2:PATH')
+        if not sep or kind not in ('sar','s2','transition','binary') or not path:
+            p.error('--candidate must be KIND:PATH with kind sar, s2, transition or binary')
         candidates.append((kind, Path(path)))
-    analyze(Path(args.population), candidates, Path(args.output), args.batch_size, args.grid_csv)
+    analyze(Path(args.population), candidates, Path(args.output), args.batch_size, args.grid_csv, args.binary_new)
 
 
 if __name__ == '__main__':

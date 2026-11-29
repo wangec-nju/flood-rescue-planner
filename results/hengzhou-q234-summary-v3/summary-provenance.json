@@ -1,0 +1,26 @@
+{
+  "status": "derived_from_completed_real_run",
+  "source_sha256": {
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/execution-receipt.json": "43affc51c4a720e54fd9989c42d23d7c7f4145023d3f3d45e135b253eea6ffca",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/q23/report.json": "7d4ab84e7355e4ee34d8019f511a6f1172a644648d438df1541ad126e40c8c8e",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/q23/region_scenarios.csv": "0603f3ba11e5142d2f5c8209b1f915d23590810787cff82b9a18fcec7cadfd77",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/population-on-unvalidated-candidates.json": "dc1f3c0b09781f2afa2a9c502ab7ca28de4c0923209973033c1225be22321db3",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/population-on-unvalidated-candidates.grid-1km.csv": "78fa341c35c99d1af719d21b1720f2d1070e97d3b21065da5b2d30e7c900598a",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/q4/report.json": "6d5e9b63e176ebf3b6563585f8d6ebce621f9198d1b47eb476259c5589b8e6de",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/road-samples/road_sample_candidates.json": "90d182cc8b1b3c73b3ab636868d5f1e059c9f1ef1cb0c1d2cd008eaf513a6a7c",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/diagnostics.json": "01f13d73050bcb1b138757321f9f683d6f6e376c31a6433804838c7b7a7971ab",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/q4/unit_scores.csv": "12a6bbcb23a2fa886c04ecb377ebbc3ff0049c6e8587620fbe1ceaaa94e084ab",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/q4/indicator_table.csv": "acc03ca43f7f02a3af1e84c254de879294670729810b508254822297b205d995"
+  },
+  "tool_sha256": "a6fb1c97e7544b6f92b3cc549298e30723f2ad41bc5f104d7937ee4e27b62723",
+  "new_flood_inference_performed": false,
+  "outputs_sha256": {
+    "indicator_table.csv.gz": "c933481421a335d0f02c6aff80f2c057ba25d25c4144df88dc9fd8ad1fa7b9d3",
+    "overview.png": "1879bfc73869debc65734de4adbc32c1400c9a8dbe5b9a78cc8c06c5f719a6ed",
+    "road-sampling-summary.csv": "11f70afb5de943db38b04927b964654879ab908865dab81cc8fb9e889e28125f",
+    "unit_scores.csv.gz": "df020372e3e9efc58db994d8e6a7eb13f3717c70534f50dceb737388ecb2b430",
+    "scenario-summary.csv": "9e0d0e1b2db1720c5dd0589a896fa1a6a22c302727f416cd0aa9408ebf37a21b",
+    "h1-level-counts.csv": "853998c37088d4c5c5474b9fbed754dc2af0f192270c5e203f9c6c3404b88989",
+    "README.md": "24e095cf7b049e5ce9065a63cf2f574cec5e1c6230788b705cbec36ddd22b84f"
+  }
+}

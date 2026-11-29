@@ -1,0 +1,422 @@
+{
+  "source": "/home/ojuis/flood-rescue-planner/data/hengzhou/roadgraph.pkl",
+  "sha256": "e580eec04dcaf080c20875cee66bbf5da4038f1fc2f599eee26a4c8637a56a97",
+  "bytes": 5792383,
+  "decoder": "pickletools data-only interpreter; no pickle deserialization",
+  "opcode_counts": {
+    "PROTO": 1,
+    "FRAME": 80,
+    "EMPTY_DICT": 1,
+    "MEMOIZE": 532461,
+    "MARK": 122475,
+    "SHORT_BINUNICODE": 2240,
+    "STACK_GLOBAL": 3,
+    "BININT1": 245404,
+    "TUPLE1": 163241,
+    "SHORT_BINBYTES": 81234,
+    "TUPLE3": 81623,
+    "REDUCE": 81623,
+    "BININT2": 81084,
+    "TUPLE2": 1,
+    "BINGET": 326509,
+    "NEWFALSE": 121848,
+    "NEWTRUE": 587,
+    "NONE": 6,
+    "BININT": 4,
+    "TUPLE": 122433,
+    "BUILD": 81623,
+    "BINBYTES": 61,
+    "EMPTY_LIST": 1,
+    "BINFLOAT": 81620,
+    "LONG_BINGET": 38880,
+    "APPENDS": 41,
+    "SETITEMS": 1,
+    "STOP": 1
+  },
+  "status": "extracted",
+  "globals": [
+    "numpy._core.multiarray._reconstruct",
+    "numpy.dtype",
+    "numpy.ndarray"
+  ],
+  "structure": {
+    "nodes": {
+      "type": "ndarray",
+      "shape": [
+        40030,
+        2
+      ],
+      "dtype": "float64",
+      "sample": [
+        282758.0,
+        2530665.0,
+        282954.0,
+        2530861.0,
+        283158.0,
+        2531062.0,
+        283276.0,
+        2531178.0
+      ]
+    },
+    "edges": {
+      "type": "list",
+      "length": 40810,
+      "first": [
+        {
+          "type": "tuple",
+          "length": 8,
+          "first": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "tuple",
+          "length": 8,
+          "first": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  "grid": {
+    "source": "/home/ojuis/flood-rescue-planner/data/hengzhou/grid.json",
+    "sha256": "1a424c591ba0f444cdc44c6cd0a78b6dbf48f200abcdf281a63a46429868bd95",
+    "value": {
+      "crs": "EPSG:32649",
+      "x0": 272290.0,
+      "y0": 2486780.0,
+      "x1": 359050.0,
+      "y1": 2560770.0,
+      "W": 8676,
+      "H": 7399
+    }
+  },
+  "graph": {
+    "counts": {
+      "nodes": 40030,
+      "edges": 40810,
+      "sample_pixels": 167373,
+      "empty_sample_edges": 164,
+      "unique_sample_pixels": 124822
+    },
+    "duplicates": {
+      "node_coordinate_rows": 0,
+      "ordered_endpoint_pairs": 0,
+      "unordered_endpoint_pairs": 0,
+      "repeated_sample_pixels_within_edges": 704
+    },
+    "checks": {
+      "invalid_endpoint_indices": 0,
+      "self_loops": 0,
+      "node_xy_outside_grid": 175,
+      "sample_pixels_outside_grid": 0,
+      "sampling_endpoints_checked": 40646,
+      "sample_start_exact_node_rowcol_matches": 36648,
+      "sample_end_exact_node_rowcol_matches": 36657,
+      "sample_endpoint_max_pixel_error": 28,
+      "endpoint_error_by_location": {
+        "start_inside_grid": {
+          "count": 40638,
+          "exact_matches": 36648,
+          "within_one_pixel": 40638,
+          "max_pixel_error": 1,
+          "max_axis_pixel_error_histogram": {
+            "0": 36648,
+            "1": 3990
+          }
+        },
+        "start_outside_grid": {
+          "count": 8,
+          "exact_matches": 0,
+          "within_one_pixel": 4,
+          "max_pixel_error": 28,
+          "max_axis_pixel_error_histogram": {
+            "1": 4,
+            "6": 3,
+            "28": 1
+          }
+        },
+        "end_inside_grid": {
+          "count": 40637,
+          "exact_matches": 36657,
+          "within_one_pixel": 40637,
+          "max_pixel_error": 1,
+          "max_axis_pixel_error_histogram": {
+            "0": 36657,
+            "1": 3980
+          }
+        },
+        "end_outside_grid": {
+          "count": 9,
+          "exact_matches": 0,
+          "within_one_pixel": 4,
+          "max_pixel_error": 24,
+          "max_axis_pixel_error_histogram": {
+            "1": 4,
+            "2": 1,
+            "5": 1,
+            "6": 1,
+            "20": 1,
+            "24": 1
+          }
+        }
+      },
+      "edge_max_endpoint_pixel_error_histogram": {
+        "0": 33083,
+        "1": 7554,
+        "2": 1,
+        "5": 1,
+        "6": 4,
+        "20": 1,
+        "24": 1,
+        "28": 1
+      },
+      "edge_ids_endpoint_error_gt1": [
+        716,
+        1375,
+        1843,
+        10411,
+        10529,
+        20401,
+        20423,
+        20673,
+        20692
+      ],
+      "empty_sample_edge_ids": [
+        717,
+        718,
+        719,
+        720,
+        721,
+        722,
+        723,
+        724,
+        725,
+        726,
+        727,
+        728,
+        729,
+        730,
+        731,
+        732,
+        733,
+        734,
+        735,
+        736,
+        737,
+        738,
+        1376,
+        1377,
+        1378,
+        1379,
+        1380,
+        1381,
+        1382,
+        1840,
+        1841,
+        1842,
+        10412,
+        10413,
+        10414,
+        10415,
+        10416,
+        10417,
+        10418,
+        10419,
+        10420,
+        10421,
+        10422,
+        10423,
+        10424,
+        10425,
+        10426,
+        10427,
+        10428,
+        10429,
+        10430,
+        10431,
+        10432,
+        10433,
+        10434,
+        10435,
+        10436,
+        10437,
+        10438,
+        10439,
+        10440,
+        10441,
+        10442,
+        10443,
+        10444,
+        10445,
+        10446,
+        10447,
+        10448,
+        10449,
+        10450,
+        10451,
+        10452,
+        10453,
+        10454,
+        10455,
+        10456,
+        10457,
+        10458,
+        10459,
+        10460,
+        10461,
+        10462,
+        10463,
+        10464,
+        10465,
+        10466,
+        10467,
+        10468,
+        10469,
+        10470,
+        10471,
+        10472,
+        10473,
+        10474,
+        10475,
+        10476,
+        10477,
+        10478,
+        10479,
+        10480,
+        10481,
+        10482,
+        10507,
+        10508,
+        10509,
+        10510,
+        10511,
+        10512,
+        10513,
+        10514,
+        10515,
+        10516,
+        10517,
+        10518,
+        10519,
+        10520,
+        10521,
+        10522,
+        10523,
+        10524,
+        10525,
+        10526,
+        10527,
+        10528,
+        20402,
+        20403,
+        20404,
+        20405,
+        20406,
+        20407,
+        20408,
+        20409,
+        20410,
+        20411,
+        20412,
+        20413,
+        20414,
+        20415,
+        20416,
+        20417,
+        20418,
+        20419,
+        20420,
+        20421,
+        20422,
+        20674,
+        20675,
+        20676,
+        20677,
+        20678,
+        20679,
+        20680,
+        20681,
+        20682,
+        20683,
+        20684,
+        20685,
+        20686,
+        20687,
+        20688,
+        20689,
+        20690,
+        20691
+      ],
+      "field2_vs_endpoint_euclidean_max_abs_error": 1.3006286741394106,
+      "negative_field2_count": 0,
+      "negative_field3_count": 0
+    },
+    "bounds": {
+      "node_xy_min": [
+        266894.0,
+        2480316.0
+      ],
+      "node_xy_max": [
+        358871.0,
+        2559007.0
+      ],
+      "sample_row_min_max": [
+        176,
+        7397
+      ],
+      "sample_col_min_max": [
+        0,
+        8658
+      ]
+    },
+    "coordinate_evidence": {
+      "crs": "EPSG:32649",
+      "crs_status": "declared by companion grid.json; pickle has no CRS metadata; no independent geodetic validation",
+      "xy_status": "interpreted as projected x,y; check bounds and endpoint agreement below",
+      "rowcol_status": "edge field6=row, field7=column tested against floor((y1-y)/dy), floor((x-x0)/dx)",
+      "resolution_xy": [
+        10.0,
+        10.0
+      ],
+      "index_origin": "zero-based interpretation tested against grid bounds",
+      "field2": "numeric; comparison to endpoint Euclidean distance supplied, source unit/meaning not explicitly documented",
+      "field3": "numeric; semantics not documented, preserved without interpretation",
+      "field4": "road-class strings observed",
+      "field5": "boolean; semantics not documented, preserved without interpretation"
+    },
+    "road_class_counts": {
+      "motorway": 4823,
+      "trunk": 1387,
+      "secondary": 5050,
+      "primary": 1350,
+      "residential": 4854,
+      "tertiary": 9704,
+      "service": 1966,
+      "unclassified": 10596,
+      "track": 1069,
+      "living_street": 11
+    },
+    "limitations": [
+      "No flood, road closure, travel direction, connectivity or reachability inference.",
+      "Endpoint agreement supports row/column interpretation; it does not validate original OSM geometry or acquisition time."
+    ],
+    "export_schema": {
+      "nodes_xy": "(N,2), node id equals row index",
+      "edges_uv": "(E,2), original endpoint order",
+      "edge_fields_2_3": "(E,2), original numeric attributes",
+      "edge_field5": "(E,), original boolean",
+      "sample_offsets": "(E+1,), edge i samples are [offset[i]:offset[i+1]]",
+      "sample_rows": "(S,), original edge field6",
+      "sample_cols": "(S,), original edge field7",
+      "edge_field4.json": "E strings in original edge order"
+    },
+    "exports": {
+      "roadgraph_numeric.npz": "46c3a4e68bfe796e3915304de97d149592543cbf18dc21554e701f593e04f656",
+      "edge_field4.json": "1dc63100e6824c8ec8efe7ee9edbdffc17b6f973241f20fdbbc6d9cfb4e88965"
+    }
+  }
+}

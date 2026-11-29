@@ -84,3 +84,17 @@ Desktop.ini
 !/results/attachment1-structure/report/*.png
 !templates/**/*.png
 !templates/**/*.jpg
+
+# Publish the completed Q2-Q4 run; preserve failed/draft runs locally.
+/results/hengzhou-q234-v1/
+/results/hengzhou-q234-summary-v1/
+/results/hengzhou-q234-summary-v2/
+/results/hengzhou-q234-v2/q4/unit_scores.csv
+/results/hengzhou-q234-v2/q4/indicator_table.csv
+!/results/hengzhou-q234-v2/candidates/*.tif
+!/results/hengzhou-q234-v2/optical-baseline/*.tif
+!/results/hengzhou-q234-v2/q23/*.tif
+!/results/hengzhou-q234-v2/roadgraph/roadgraph_numeric.npz
+!/results/hengzhou-q234-summary-v3/*.png
+!/results/hengzhou-q234-summary-v3/*.csv.gz
+!/results/hengzhou-q234-results-v2.zip

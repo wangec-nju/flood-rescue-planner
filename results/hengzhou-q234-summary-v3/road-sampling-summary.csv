@@ -1,0 +1,10 @@
+map,metric,edge_hits_no_shift,edge_hits_min_9shifts,edge_hits_max_9shifts,edges_without_samples,edges_partial_coverage,edges_without_observations
+sar_2026-07-04_to_2026-07-16_C1.tif,post_water_candidate,2,0,3,164,0,0
+sar_2026-07-04_to_2026-07-16_C1.tif,new_dark_candidate,2,0,3,164,0,0
+sar_2026-07-04_to_2026-07-16_C2.tif,post_water_candidate,16,10,41,164,0,0
+sar_2026-07-04_to_2026-07-16_C2.tif,new_dark_candidate,13,9,36,164,0,0
+sar_2026-07-04_to_2026-07-16_C3.tif,post_water_candidate,207,189,317,164,0,0
+sar_2026-07-04_to_2026-07-16_C3.tif,new_dark_candidate,179,172,288,164,0,0
+s2_2026-07-12_candidate.tif,water_candidate,148,148,190,164,1121,33108
+s2_2026-07-13_candidate.tif,water_candidate,134,79,325,164,1751,11915
+s2_2026-07-25_candidate.tif,water_candidate,79,79,175,164,2193,11751

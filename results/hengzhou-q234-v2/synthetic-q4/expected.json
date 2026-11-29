@@ -1,0 +1,64 @@
+{
+  "is_synthetic": true,
+  "not_hengzhou_observations": true,
+  "first_four_normalized_vectors": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75
+    ],
+    [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75
+    ]
+  ],
+  "first_four_expected_weighted_sum_and_topsis": [
+    0.0,
+    0.25,
+    0.75,
+    0.75
+  ],
+  "equal_units": [
+    "R000C002",
+    "R000C003"
+  ],
+  "fifth_normalized_vector": [
+    0.5,
+    0.5,
+    0.9,
+    0.1,
+    0.0,
+    0.0,
+    0.8
+  ],
+  "fifth_reference_weighted_sum": 0.525,
+  "formally_scored_count": 5,
+  "rerun_command": ".venv/bin/python tools/assess_hengzhou_q4.py --q23-dir results/hengzhou-upstream/q4-synthetic-complete/q23 --exposures results/hengzhou-upstream/q4-synthetic-complete/exposures.csv --config results/hengzhou-upstream/q4-synthetic-complete/config.json --output NEW_OUTPUT_DIRECTORY"
+}

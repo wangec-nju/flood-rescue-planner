@@ -1,0 +1,124 @@
+{
+  "file": "ls_2026-07-09_125045.tif",
+  "bytes": 380141,
+  "width": 8676,
+  "height": 7399,
+  "count": 3,
+  "crs": "EPSG:32649",
+  "transform": [
+    10.0,
+    0.0,
+    272290.0,
+    0.0,
+    -10.0,
+    2560770.0
+  ],
+  "nodata": 0.0,
+  "nodata_repr": "0.0",
+  "descriptions": [
+    "MNDWI",
+    "NDWI",
+    "QAclass"
+  ],
+  "scales": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "offsets": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "tags": {
+    "AREA_OR_POINT": "Area"
+  },
+  "matches_declared_grid": true,
+  "bands": [
+    {
+      "band": 1,
+      "dtype": "uint8",
+      "zero": 63075294,
+      "finite": 64193724,
+      "mask_valid": 1118430,
+      "min": 144.0,
+      "max": 176.0,
+      "noninteger": 0,
+      "histogram_nonzero_bins": {
+        "0": 63075294,
+        "144": 55,
+        "145": 233,
+        "146": 847,
+        "147": 630,
+        "148": 603,
+        "149": 2737,
+        "150": 12438,
+        "151": 19195,
+        "152": 18573,
+        "153": 16665,
+        "154": 13709,
+        "155": 21431,
+        "156": 34775,
+        "157": 45568,
+        "158": 53730,
+        "159": 58029,
+        "160": 52178,
+        "161": 53353,
+        "162": 57466,
+        "163": 59601,
+        "164": 65111,
+        "165": 73360,
+        "166": 87439,
+        "167": 63651,
+        "168": 96136,
+        "169": 58546,
+        "170": 31636,
+        "171": 25169,
+        "172": 28695,
+        "173": 24975,
+        "174": 21881,
+        "175": 18336,
+        "176": 1679
+      }
+    },
+    {
+      "band": 2,
+      "dtype": "uint8",
+      "zero": 63075294,
+      "finite": 64193724,
+      "mask_valid": 1118430,
+      "min": 100.0,
+      "max": 104.0,
+      "noninteger": 0,
+      "histogram_nonzero_bins": {
+        "0": 63075294,
+        "100": 3852,
+        "101": 208116,
+        "102": 515869,
+        "103": 387719,
+        "104": 2874
+      }
+    },
+    {
+      "band": 3,
+      "dtype": "uint8",
+      "zero": 63075294,
+      "finite": 64193724,
+      "mask_valid": 1118430,
+      "min": 3.0,
+      "max": 3.0,
+      "noninteger": 0,
+      "histogram_nonzero_bins": {
+        "0": 63075294,
+        "3": 1118430
+      }
+    }
+  ],
+  "gdal_all_band_valid_pixels": 1118430,
+  "clear_quality_pixels": 0,
+  "optical_water_candidate_pixels": 0,
+  "index_code_outside_1_201": 0,
+  "water_rule": "both MNDWI>0 and NDWI>0; conservative quality; not validated flood labels",
+  "sha256": "d785c42ee127554b8d342a40acb7d06b6bd182069b84c2768a138a4714499fbc",
+  "git_blob_sha1": "6b4dcd9d487cb9776c72c782eaaa4725df227eb8"
+}

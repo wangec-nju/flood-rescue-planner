@@ -1,0 +1,28 @@
+{
+  "status": "passed_zip_crc_and_all_content_sha256",
+  "archive": "results/hengzhou-q234-results-v2.zip",
+  "bytes": 24150994,
+  "sha256": "d4162d1bcc9049a8be3a72282555ab89f5e4c9597bf8473f40b7fa92d893e782",
+  "file_count": 130,
+  "source_files": [
+    "analyze_hengzhou_candidates.py",
+    "analyze_hengzhou_optical_baseline.py",
+    "analyze_hengzhou_population.py",
+    "analyze_hengzhou_road_samples.py",
+    "assess_hengzhou_q23.py",
+    "assess_hengzhou_q4.py",
+    "audit_hengzhou_rasters.py",
+    "audit_hengzhou_snapshot.py",
+    "fetch_hengzhou_release.py",
+    "flood_assessment_core.py",
+    "hengzhou_population_independent_geometry.py",
+    "inspect_hengzhou_roadgraph.py",
+    "run_hengzhou_q234.py",
+    "summarize_hengzhou_q234.py",
+    "verify_hengzhou_candidates.py",
+    "verify_hengzhou_optical_baseline.py",
+    "verify_hengzhou_population.py",
+    "verify_hengzhou_q4_outputs.py"
+  ],
+  "raw_inputs_included": false
+}

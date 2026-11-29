@@ -1,0 +1,18 @@
+{
+  "is_synthetic": true,
+  "grid": {
+    "crs": "EPSG:32649",
+    "x0": 0.0,
+    "x1": 5000.0,
+    "y0": 0.0,
+    "y1": 1000.0,
+    "W": 500,
+    "H": 100
+  },
+  "scenarios": {
+    "synthetic_new_extent": {
+      "scenario_kind": "synthetic",
+      "scenario_metric": "new_candidate"
+    }
+  }
+}

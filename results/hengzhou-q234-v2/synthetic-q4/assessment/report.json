@@ -1,0 +1,354 @@
+{
+  "status": "q4_computed_with_explicit_missingness",
+  "unit_count": 5,
+  "unit_scenario_count": 5,
+  "formally_scored_count": 5,
+  "unscored_count": 0,
+  "inputs_sha256": {
+    "results/hengzhou-upstream/q4-synthetic-complete/q23/regions.csv": "a8123db6f3fc321a6ac7b30a614c9c53a7bc66d84d2f692b39bb8f87130ae714",
+    "results/hengzhou-upstream/q4-synthetic-complete/q23/region_scenarios.csv": "47fa68af8e2da789c144c4d470b4b1925d1d129cb2ec546eebe4ae1a12992a74",
+    "results/hengzhou-upstream/q4-synthetic-complete/q23/report.json": "33ef11add990846a5768b45031f1163f28091d579812c461f05bdd9b8e545690",
+    "results/hengzhou-upstream/q4-synthetic-complete/config.json": "b69713b3a3a47d9848e343b74cadc15183abd1dc55d0670cf3059aec9c7e894e",
+    "results/hengzhou-upstream/q4-synthetic-complete/exposures.csv": "ba65057be0d1fd6b580a16f25679eea692cb6579817dd794dbc93ff9f03b8ade"
+  },
+  "tool_sha256": "f792aad399ee7e17cdf0efa3c96f216838f97b8b0b28585bbe117bd862364b48",
+  "numerical_core_sha256": "dbfdb27500fe52988fa69138cb6f4882f9546d461812cbbcc1f6cd1a90740111",
+  "configuration": {
+    "normalization_version": "synthetic-fixed-anchor-v1",
+    "predeclared": true,
+    "anchor_declaration": "Replace null upper values using external evidence before looking at rankings.",
+    "anchors": {
+      "new_area_m2": {
+        "lower": 0.0,
+        "upper": 1000000.0,
+        "unit": "m2",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor",
+        "direction": "higher_severity"
+      },
+      "new_ratio": {
+        "lower": 0.0,
+        "upper": 1.0,
+        "unit": "ratio",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor",
+        "direction": "higher_severity"
+      },
+      "population_exposed_people": {
+        "lower": 0.0,
+        "upper": 100.0,
+        "unit": "people",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor",
+        "direction": "higher_severity"
+      },
+      "building_exposed_m2": {
+        "lower": 0.0,
+        "upper": 1000000.0,
+        "unit": "m2",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor",
+        "direction": "higher_severity"
+      },
+      "hospital_exposed_count": {
+        "lower": 0.0,
+        "upper": 4.0,
+        "unit": "count",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor",
+        "direction": "higher_severity"
+      },
+      "shelter_exposed_count": {
+        "lower": 0.0,
+        "upper": 4.0,
+        "unit": "count",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor",
+        "direction": "higher_severity"
+      },
+      "road_exposed_m": {
+        "lower": 0.0,
+        "upper": 1000.0,
+        "unit": "m",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor",
+        "direction": "higher_severity"
+      }
+    },
+    "minimum_core_coverage": 1.0,
+    "minimum_population_coverage": 1.0,
+    "minimum_asset_coverage": 1.0,
+    "tie_tolerance": 1e-10,
+    "top_k": 2,
+    "generate_weight_sensitivity": true,
+    "weight_scenarios": {},
+    "notes": "Reference weights fixed at .20,.20,.30,.15,.05,.05,.05. No missingness reweighting. Full formal scores require complete support even if a minimum threshold is lowered.",
+    "validated_anchors": {
+      "new_area_m2": {
+        "lower": 0.0,
+        "upper": 1000000.0,
+        "unit": "m2",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor"
+      },
+      "new_ratio": {
+        "lower": 0.0,
+        "upper": 1.0,
+        "unit": "ratio",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor"
+      },
+      "population_exposed_people": {
+        "lower": 0.0,
+        "upper": 100.0,
+        "unit": "people",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor"
+      },
+      "building_exposed_m2": {
+        "lower": 0.0,
+        "upper": 1000000.0,
+        "unit": "m2",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor"
+      },
+      "hospital_exposed_count": {
+        "lower": 0.0,
+        "upper": 4.0,
+        "unit": "count",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor"
+      },
+      "shelter_exposed_count": {
+        "lower": 0.0,
+        "upper": 4.0,
+        "unit": "count",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor"
+      },
+      "road_exposed_m": {
+        "lower": 0.0,
+        "upper": 1000.0,
+        "unit": "m",
+        "source": "synthetic test declaration; not a Hengzhou empirical anchor"
+      }
+    },
+    "anchor_gaps": []
+  },
+  "weight_scenarios": {
+    "reference": {
+      "new_area_m2": 0.2,
+      "new_ratio": 0.2,
+      "population_exposed_people": 0.3,
+      "building_exposed_m2": 0.15,
+      "hospital_exposed_count": 0.05,
+      "shelter_exposed_count": 0.05,
+      "road_exposed_m": 0.05
+    },
+    "new_area_m2_x0.8": {
+      "new_area_m2": 0.16666666666666666,
+      "new_ratio": 0.20833333333333331,
+      "population_exposed_people": 0.31249999999999994,
+      "building_exposed_m2": 0.15624999999999997,
+      "hospital_exposed_count": 0.05208333333333333,
+      "shelter_exposed_count": 0.05208333333333333,
+      "road_exposed_m": 0.05208333333333333
+    },
+    "new_area_m2_x1.2": {
+      "new_area_m2": 0.23076923076923075,
+      "new_ratio": 0.19230769230769232,
+      "population_exposed_people": 0.28846153846153844,
+      "building_exposed_m2": 0.14423076923076922,
+      "hospital_exposed_count": 0.04807692307692308,
+      "shelter_exposed_count": 0.04807692307692308,
+      "road_exposed_m": 0.04807692307692308
+    },
+    "new_ratio_x0.8": {
+      "new_area_m2": 0.20833333333333331,
+      "new_ratio": 0.16666666666666666,
+      "population_exposed_people": 0.31249999999999994,
+      "building_exposed_m2": 0.15624999999999997,
+      "hospital_exposed_count": 0.05208333333333333,
+      "shelter_exposed_count": 0.05208333333333333,
+      "road_exposed_m": 0.05208333333333333
+    },
+    "new_ratio_x1.2": {
+      "new_area_m2": 0.19230769230769232,
+      "new_ratio": 0.23076923076923075,
+      "population_exposed_people": 0.28846153846153844,
+      "building_exposed_m2": 0.14423076923076922,
+      "hospital_exposed_count": 0.04807692307692308,
+      "shelter_exposed_count": 0.04807692307692308,
+      "road_exposed_m": 0.04807692307692308
+    },
+    "population_exposed_people_x0.8": {
+      "new_area_m2": 0.21276595744680848,
+      "new_ratio": 0.21276595744680848,
+      "population_exposed_people": 0.25531914893617014,
+      "building_exposed_m2": 0.15957446808510634,
+      "hospital_exposed_count": 0.05319148936170212,
+      "shelter_exposed_count": 0.05319148936170212,
+      "road_exposed_m": 0.05319148936170212
+    },
+    "population_exposed_people_x1.2": {
+      "new_area_m2": 0.18867924528301888,
+      "new_ratio": 0.18867924528301888,
+      "population_exposed_people": 0.33962264150943394,
+      "building_exposed_m2": 0.14150943396226415,
+      "hospital_exposed_count": 0.04716981132075472,
+      "shelter_exposed_count": 0.04716981132075472,
+      "road_exposed_m": 0.04716981132075472
+    },
+    "building_exposed_m2_x0.8": {
+      "new_area_m2": 0.20618556701030927,
+      "new_ratio": 0.20618556701030927,
+      "population_exposed_people": 0.3092783505154639,
+      "building_exposed_m2": 0.12371134020618556,
+      "hospital_exposed_count": 0.05154639175257732,
+      "shelter_exposed_count": 0.05154639175257732,
+      "road_exposed_m": 0.05154639175257732
+    },
+    "building_exposed_m2_x1.2": {
+      "new_area_m2": 0.1941747572815534,
+      "new_ratio": 0.1941747572815534,
+      "population_exposed_people": 0.2912621359223301,
+      "building_exposed_m2": 0.17475728155339804,
+      "hospital_exposed_count": 0.04854368932038835,
+      "shelter_exposed_count": 0.04854368932038835,
+      "road_exposed_m": 0.04854368932038835
+    },
+    "hospital_exposed_count_x0.8": {
+      "new_area_m2": 0.20202020202020202,
+      "new_ratio": 0.20202020202020202,
+      "population_exposed_people": 0.303030303030303,
+      "building_exposed_m2": 0.1515151515151515,
+      "hospital_exposed_count": 0.04040404040404041,
+      "shelter_exposed_count": 0.050505050505050504,
+      "road_exposed_m": 0.050505050505050504
+    },
+    "hospital_exposed_count_x1.2": {
+      "new_area_m2": 0.19801980198019803,
+      "new_ratio": 0.19801980198019803,
+      "population_exposed_people": 0.297029702970297,
+      "building_exposed_m2": 0.1485148514851485,
+      "hospital_exposed_count": 0.0594059405940594,
+      "shelter_exposed_count": 0.04950495049504951,
+      "road_exposed_m": 0.04950495049504951
+    },
+    "shelter_exposed_count_x0.8": {
+      "new_area_m2": 0.20202020202020202,
+      "new_ratio": 0.20202020202020202,
+      "population_exposed_people": 0.303030303030303,
+      "building_exposed_m2": 0.1515151515151515,
+      "hospital_exposed_count": 0.050505050505050504,
+      "shelter_exposed_count": 0.04040404040404041,
+      "road_exposed_m": 0.050505050505050504
+    },
+    "shelter_exposed_count_x1.2": {
+      "new_area_m2": 0.19801980198019803,
+      "new_ratio": 0.19801980198019803,
+      "population_exposed_people": 0.297029702970297,
+      "building_exposed_m2": 0.1485148514851485,
+      "hospital_exposed_count": 0.04950495049504951,
+      "shelter_exposed_count": 0.0594059405940594,
+      "road_exposed_m": 0.04950495049504951
+    },
+    "road_exposed_m_x0.8": {
+      "new_area_m2": 0.20202020202020202,
+      "new_ratio": 0.20202020202020202,
+      "population_exposed_people": 0.303030303030303,
+      "building_exposed_m2": 0.1515151515151515,
+      "hospital_exposed_count": 0.050505050505050504,
+      "shelter_exposed_count": 0.050505050505050504,
+      "road_exposed_m": 0.04040404040404041
+    },
+    "road_exposed_m_x1.2": {
+      "new_area_m2": 0.19801980198019803,
+      "new_ratio": 0.19801980198019803,
+      "population_exposed_people": 0.297029702970297,
+      "building_exposed_m2": 0.1485148514851485,
+      "hospital_exposed_count": 0.04950495049504951,
+      "shelter_exposed_count": 0.04950495049504951,
+      "road_exposed_m": 0.0594059405940594
+    },
+    "H_group_x0.8": {
+      "new_area_m2": 0.17391304347826086,
+      "new_ratio": 0.17391304347826086,
+      "population_exposed_people": 0.326086956521739,
+      "building_exposed_m2": 0.1630434782608695,
+      "hospital_exposed_count": 0.054347826086956506,
+      "shelter_exposed_count": 0.054347826086956506,
+      "road_exposed_m": 0.054347826086956506
+    },
+    "H_group_x1.2": {
+      "new_area_m2": 0.2222222222222222,
+      "new_ratio": 0.2222222222222222,
+      "population_exposed_people": 0.27777777777777773,
+      "building_exposed_m2": 0.13888888888888887,
+      "hospital_exposed_count": 0.046296296296296294,
+      "shelter_exposed_count": 0.046296296296296294,
+      "road_exposed_m": 0.046296296296296294
+    },
+    "E_group_x0.8": {
+      "new_area_m2": 0.21978021978021975,
+      "new_ratio": 0.21978021978021975,
+      "population_exposed_people": 0.2637362637362637,
+      "building_exposed_m2": 0.13186813186813184,
+      "hospital_exposed_count": 0.05494505494505494,
+      "shelter_exposed_count": 0.05494505494505494,
+      "road_exposed_m": 0.05494505494505494
+    },
+    "E_group_x1.2": {
+      "new_area_m2": 0.1834862385321101,
+      "new_ratio": 0.1834862385321101,
+      "population_exposed_people": 0.33027522935779813,
+      "building_exposed_m2": 0.16513761467889906,
+      "hospital_exposed_count": 0.045871559633027525,
+      "shelter_exposed_count": 0.045871559633027525,
+      "road_exposed_m": 0.045871559633027525
+    },
+    "K_group_x0.8": {
+      "new_area_m2": 0.20618556701030927,
+      "new_ratio": 0.20618556701030927,
+      "population_exposed_people": 0.3092783505154639,
+      "building_exposed_m2": 0.15463917525773194,
+      "hospital_exposed_count": 0.04123711340206186,
+      "shelter_exposed_count": 0.04123711340206186,
+      "road_exposed_m": 0.04123711340206186
+    },
+    "K_group_x1.2": {
+      "new_area_m2": 0.1941747572815534,
+      "new_ratio": 0.1941747572815534,
+      "population_exposed_people": 0.2912621359223301,
+      "building_exposed_m2": 0.14563106796116504,
+      "hospital_exposed_count": 0.058252427184466014,
+      "shelter_exposed_count": 0.058252427184466014,
+      "road_exposed_m": 0.058252427184466014
+    }
+  },
+  "formal_indicator_order": [
+    "new_area_m2",
+    "new_ratio",
+    "population_exposed_people",
+    "building_exposed_m2",
+    "hospital_exposed_count",
+    "shelter_exposed_count",
+    "road_exposed_m"
+  ],
+  "reference_weights": [
+    0.2,
+    0.2,
+    0.3,
+    0.15,
+    0.05,
+    0.05,
+    0.05
+  ],
+  "normalization": "fixed declared anchors; all seven required; out-of-anchor rows rejected before numerical core; no clipping or missingness reweighting",
+  "ranking": "descending severity; tolerance-based dense ties and ordinal intervals; same eligible cohort across weight scenarios",
+  "weight_stability": "per water scenario only; fixed anchors/roster/column set; preference frequencies, not probabilities or confidence intervals; weight_scores contains eligible rows only, unscored units retain explicit missing_score_count in weight_stability and NA in unit_scores",
+  "source_support_limits": [
+    "Research grid is not official township boundaries or complete administrative-city coverage.",
+    "Water candidates/H1 remain conditional research assumptions, not validated flood truth.",
+    "Population estimates are known-source conditional exposures, not observed victims.",
+    "Externally supplied exposures are preaggregated declarations; GIS intersection/deduplication is not performed by this tool.",
+    "Sampling-point road hits are never converted into road length.",
+    "Route closure, accessibility, facility operation, evacuation and supply demand remain unverified or NA.",
+    "A/R both retained per requested seven-indicator reference; they are redundant on equal-area units and H1 is not weighted again.",
+    "Absent anchors yield explicit NA formal scores; unknown sources/coverage never become zero."
+  ],
+  "outputs": {
+    "indicator_table.csv": "3d98008095d2f2ada9d7f9e290bdbff17ffbeae9ea34f5818db30b5d44623025",
+    "q5_interface.csv": "55c123ac2aa3b8fb6124ae44109efad4d324568667e2f3405ac5d1507da627fc",
+    "unit_scores.csv": "3fb623781936724fdfe48d98b49eab391a91d28878986a930862ad6c7b083741",
+    "weight_scores.csv": "143e1c2746d34c5b106066d4e64d297855d67157f1fa0f69b13b13723bfe1815",
+    "weight_stability.csv": "1995a79be78ba5fe5a498545d53f72952edf379d38cdec86b1ee15611012e6b0"
+  }
+}

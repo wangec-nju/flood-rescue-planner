@@ -1,0 +1,46 @@
+{
+  "file": "static_occ.tif",
+  "bytes": 14674425,
+  "width": 8676,
+  "height": 7399,
+  "count": 1,
+  "crs": "EPSG:32649",
+  "transform": [
+    10.0,
+    0.0,
+    272290.0,
+    0.0,
+    -10.0,
+    2560770.0
+  ],
+  "nodata": null,
+  "nodata_repr": "None",
+  "descriptions": [
+    null
+  ],
+  "scales": [
+    1.0
+  ],
+  "offsets": [
+    0.0
+  ],
+  "tags": {
+    "AREA_OR_POINT": "Area"
+  },
+  "matches_declared_grid": true,
+  "bands": [
+    {
+      "band": 1,
+      "dtype": "float32",
+      "zero": 60360080,
+      "finite": 64193724,
+      "mask_valid": 64193724,
+      "min": 0.0,
+      "max": 98.79651641845703,
+      "noninteger": 3818384
+    }
+  ],
+  "gdal_all_band_valid_pixels": 64193724,
+  "sha256": "e5e2a0b16886e299c3868b91cdb5ab612692157a0b96a0dedf690c262be79915",
+  "git_blob_sha1": "a870863aebd100d26f77e1a106101923ee4c1557"
+}
