@@ -3,6 +3,7 @@ import importlib.util
 import unittest
 from pathlib import Path
 
+import json
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,6 +112,39 @@ class Closure(unittest.TestCase):
                 ds.write(arr, 1)
             closed = q45.closed_edges(graph, path)
         self.assertEqual(closed.tolist(), [True, False])
+
+
+class UpstreamBinding(unittest.TestCase):
+    """The retraining failure mode: new candidate rasters, stale population grid."""
+
+    def _fixture(self, tmp, scenario_sha, map_sha):
+        run = Path(tmp)
+        (run / 'q23').mkdir(exist_ok=True)
+        (run / 'q23/report.json').write_text(json.dumps({'scenarios': {
+            'O13': {'expected_sha': scenario_sha}}}))
+        (run / 'population-on-unvalidated-candidates.json').write_text(json.dumps({'maps': [
+            {'map_id': 'map_07', 'sha256': map_sha, 'path': 'x.tif'}]}))
+        return run
+
+    def test_binding_is_by_hash_not_by_position(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            run = self._fixture(tmp, 'aaa', 'bbb')
+            with self.assertRaises(q45.UpstreamSchemaError):
+                q45.bind_scenarios(run)          # hashes disagree
+            run2 = self._fixture(tmp, 'aaa', 'aaa')
+            self.assertEqual(q45.bind_scenarios(run2), {'O13': 'map_07'})
+
+    def test_missing_upstream_file_names_the_path(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(q45.UpstreamSchemaError, 'missing upstream product'):
+                q45.bind_scenarios(Path(tmp))
+
+    def test_schema_change_is_reported_column_by_column(self):
+        rows = [{'region_id': 'R1', 'scenario': 'O13'}]
+        with self.assertRaisesRegex(q45.UpstreamSchemaError, 'new_area_km2'):
+            q45.require_columns(rows, 'fixture')
 
 
 if __name__ == '__main__':

@@ -25,8 +25,10 @@ from scipy.sparse.csgraph import dijkstra
 from scipy.stats import kendalltau, spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT / 'results/hengzhou-q234-v2'
-SCENARIOS = {'O13': 'map_07', 'C2': 'map_02', 'fusion_consensus': 'map_09'}
+DEFAULT_RUN = 'results/hengzhou-q234-v2'
+DEFAULT_SCENARIOS = ('O13', 'C2', 'fusion_consensus')
+REQUIRED_COLUMNS = ('region_id', 'scenario', 'new_area_km2', 'new_fraction_full',
+                    'h1_index_lower', 'h1_index_upper', 'coverage', 'observed_area_km2')
 GRADE_QUANTILES = (0.50, 0.80, 0.95)   # predeclared convention, not a validated standard
 WEIGHT_SCHEMES = {'entropy': None, 'equal': (1 / 3, 1 / 3, 1 / 3), 'prior': (0.4, 0.3, 0.3)}
 
@@ -91,20 +93,67 @@ def gini(values):
     return float(2 * (np.arange(1, n + 1) * v).sum() / (n * v.sum()) - (n + 1) / n)
 
 
-def load_inputs():
-    regions = {r['region_id']: r for r in read_csv(RUN / 'q23/regions.csv')}
+class UpstreamSchemaError(RuntimeError):
+    """Raised when the upstream Q3/population products no longer match this consumer."""
+
+
+def bind_scenarios(run):
+    """Bind each candidate scenario to its population column by raster content hash.
+
+    The population grid names its columns map_01..map_10 and its metadata records a SHA-256
+    per map; the Q3 report records the SHA-256 of every candidate raster. Matching on the hash
+    means a retrained upstream run re-binds automatically, and a population grid that was not
+    regenerated fails loudly instead of silently pairing the wrong column.
+    """
+    report = run / 'q23/report.json'
+    popjson = run / 'population-on-unvalidated-candidates.json'
+    for path in (report, popjson):
+        if not path.exists():
+            raise UpstreamSchemaError(f'missing upstream product: {path}')
+    scenarios = json.loads(report.read_text()).get('scenarios')
+    maps = json.loads(popjson.read_text()).get('maps')
+    if not isinstance(scenarios, dict) or not isinstance(maps, list):
+        raise UpstreamSchemaError('q23 report or population metadata has an unexpected shape')
+    by_sha = {m.get('sha256'): m.get('map_id') for m in maps if m.get('sha256')}
+    bound, unmatched = {}, []
+    for name, meta in scenarios.items():
+        sha = meta.get('expected_sha') or meta.get('output_sha256')
+        column = by_sha.get(sha)
+        if column is None:
+            unmatched.append(name)
+        else:
+            bound[name] = column
+    if unmatched:
+        raise UpstreamSchemaError(
+            'no population column matches the candidate raster hash for: '
+            + ', '.join(sorted(unmatched))
+            + '. Regenerate results/hengzhou-q234-v2 population products after retraining; '
+              'do not reuse the previous grid.')
+    return bound
+
+
+def require_columns(rows, label):
+    if not rows:
+        raise UpstreamSchemaError(f'{label} is empty')
+    missing = [c for c in REQUIRED_COLUMNS if c not in rows[0]]
+    if missing:
+        raise UpstreamSchemaError(f'{label} is missing columns: ' + ', '.join(missing))
+
+
+def load_inputs(run):
+    regions = {r['region_id']: r for r in read_csv(run / 'q23/regions.csv')}
     population = {r['cell_id']: r for r in
-                  read_csv(RUN / 'population-on-unvalidated-candidates.grid-1km.csv')}
-    meta = json.loads((RUN / 'population-on-unvalidated-candidates.json').read_text())
+                  read_csv(run / 'population-on-unvalidated-candidates.grid-1km.csv')}
+    meta = json.loads((run / 'population-on-unvalidated-candidates.json').read_text())
     scenarios = {}
-    for row in read_csv(RUN / 'q23/region_scenarios.csv'):
+    for row in read_csv(run / 'q23/region_scenarios.csv'):
         scenarios.setdefault(row['scenario'], {})[row['region_id']] = row
     return regions, population, meta, scenarios
 
 
-def cells_for(scenario, regions, population, scenarios):
+def cells_for(scenario, regions, population, scenarios, bound):
     """Per-cell indicators; missing population stays None instead of being imputed."""
-    table, map_id = scenarios[scenario], SCENARIOS[scenario]
+    table, map_id = scenarios[scenario], bound[scenario]
     out = []
     for rid, region in regions.items():
         row = table[rid]
@@ -149,10 +198,12 @@ def score(cells, weights=None, use_people=True):
     return dict(idx=idx, score=topsis(z, w), weights=w)
 
 
-def build_q4(regions, population, scenarios):
+def build_q4(regions, population, scenarios, bound):
     packs = {}
-    for scenario in SCENARIOS:
-        cells = cells_for(scenario, regions, population, scenarios)
+    for scenario in bound:
+        if scenario not in scenarios:
+            raise UpstreamSchemaError(f'scenario {scenario} missing from region_scenarios.csv')
+        cells = cells_for(scenario, regions, population, scenarios, bound)
         full, area = score(cells), score(cells, use_people=False)
         if full is None:
             raise ValueError(f'no scored cohort for {scenario}')
@@ -207,8 +258,8 @@ def stability(packs):
     return out
 
 
-def load_graph():
-    z = np.load(RUN / 'roadgraph/roadgraph_numeric.npz', allow_pickle=True)
+def load_graph(run):
+    z = np.load(run / 'roadgraph/roadgraph_numeric.npz', allow_pickle=True)
     return dict(nodes=z['nodes_xy'], edges=z['edges_uv'], minutes=z['edge_fields_2_3'][:, 1],
                 rows=z['sample_rows'], cols=z['sample_cols'], offsets=z['sample_offsets'])
 
@@ -281,13 +332,14 @@ def allocate(demand, supply, policy='max_volume', alpha=0.0, times=None):
 
 
 def build_q5(packs, scenario='O13', kit_ratio=1.0, supply_fraction=0.5, closure=True,
-             policy='max_volume'):
-    graph = load_graph()
+             policy='max_volume', bound=None, run=None):
+    run = Path(run) if run is not None else ROOT / DEFAULT_RUN
+    graph = load_graph(run)
     cells = [c for c in packs[scenario]['cells'] if c['people_known'] and c['people'] > 0]
     demand = np.array([c['people'] * kit_ratio for c in cells])
     xy = np.array([[(c['x_min'] + c['x_max']) / 2, (c['y_min'] + c['y_max']) / 2] for c in cells])
     depot = int(nearest_node(graph, np.array([np.average(xy, axis=0, weights=demand)]))[0])
-    closed = closed_edges(graph, ROOT / raster_path(scenario)) if closure else None
+    closed = closed_edges(graph, ROOT / raster_path(scenario, bound, run)) if closure else None
     times = travel_minutes(graph, depot, closed)
     cell_time = times[nearest_node(graph, xy)]
     reachable = np.isfinite(cell_time)
@@ -312,21 +364,21 @@ def build_q5(packs, scenario='O13', kit_ratio=1.0, supply_fraction=0.5, closure=
                 if plan.sum() > 0 else None)
 
 
-def raster_path(scenario):
-    map_id = SCENARIOS[scenario]
-    meta = json.loads((RUN / 'population-on-unvalidated-candidates.json').read_text())
+def raster_path(scenario, bound, run):
+    map_id = bound[scenario]
+    meta = json.loads((run / 'population-on-unvalidated-candidates.json').read_text())
     for m in meta['maps']:
         if m['map_id'] == map_id:
             return m['path'].replace(str(ROOT) + '/', '')
     raise KeyError(map_id)
 
 
-def frontier(packs, scenario='O13', fractions=(0.2, 0.4, 0.6, 0.8)):
+def frontier(packs, scenario='O13', fractions=(0.2, 0.4, 0.6, 0.8), bound=None, run=None):
     """Same volume, two policies: fill what you can versus equalise the worst cell."""
     rows = []
     for f in fractions:
         for policy in ('max_volume', 'min_time', 'min_shortfall'):
-            base = build_q5(packs, scenario, supply_fraction=f, policy=policy)
+            base = build_q5(packs, scenario, supply_fraction=f, policy=policy, bound=bound, run=run)
             rows.append(dict(scenario=scenario, policy=policy, supply_fraction=f,
                              demand_servable_people=base['reachable_demand'],
                              demand_unreachable_people=base['unreachable_demand'],
@@ -339,19 +391,32 @@ def frontier(packs, scenario='O13', fractions=(0.2, 0.4, 0.6, 0.8)):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--run', default=DEFAULT_RUN, help='upstream Q3/population result directory')
     ap.add_argument('--output', default='results/q45-framework-v1')
+    ap.add_argument('--scenarios', default=','.join(DEFAULT_SCENARIOS),
+                    help='comma separated; each must bind to a population column by raster hash')
     args = ap.parse_args()
+    run = (ROOT / args.run).resolve()
     out = ROOT / args.output
     if out.exists():
         raise ValueError('refuse to overwrite')
-    inputs = [RUN / 'q23/region_scenarios.csv', RUN / 'q23/regions.csv',
-              RUN / 'population-on-unvalidated-candidates.grid-1km.csv',
-              RUN / 'population-on-unvalidated-candidates.json',
-              RUN / 'roadgraph/roadgraph_numeric.npz', Path(__file__)]
+
+    bound_all = bind_scenarios(run)
+    wanted = [s.strip() for s in args.scenarios.split(',') if s.strip()]
+    missing = [s for s in wanted if s not in bound_all]
+    if missing:
+        raise UpstreamSchemaError('scenarios not found upstream: ' + ', '.join(missing))
+    bound = {s: bound_all[s] for s in wanted}
+
+    inputs = [run / 'q23/region_scenarios.csv', run / 'q23/regions.csv',
+              run / 'population-on-unvalidated-candidates.grid-1km.csv',
+              run / 'population-on-unvalidated-candidates.json', run / 'q23/report.json',
+              run / 'roadgraph/roadgraph_numeric.npz', Path(__file__)]
     before = {str(p.relative_to(ROOT)): sha(p) for p in inputs}
 
-    regions, population, _, scenarios = load_inputs()
-    packs = build_q4(regions, population, scenarios)
+    regions, population, _, scenarios = load_inputs(run)
+    require_columns(read_csv(run / 'q23/region_scenarios.csv'), 'q23/region_scenarios.csv')
+    packs = build_q4(regions, population, scenarios, bound)
     stab = stability(packs)
     out.mkdir(parents=True)
 
@@ -375,8 +440,8 @@ def main():
             new_area_scored_km2=float(sum(c['new_area_km2'] for c in scored)),
             people_scored=float(sum(c['people'] for c in scored)))
 
-    q5 = build_q5(packs)
-    rows = frontier(packs)
+    q5 = build_q5(packs, wanted[0], bound=bound, run=run)
+    rows = frontier(packs, wanted[0], bound=bound, run=run)
     with open(out / 'q5_allocation.csv', 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['region_id', 'people', 'demand_kits', 'allocated_kits', 'coverage_ratio',
@@ -388,7 +453,8 @@ def main():
         w.writeheader(); w.writerows(rows)
 
     after = {str(p.relative_to(ROOT)): sha(p) for p in inputs}
-    receipt = dict(status='complete', scenario_definition=SCENARIOS,
+    receipt = dict(status='complete', upstream_run=args.run,
+                   bound_scenarios={k: v for k, v in bound.items()},
                    scope='Unvalidated Q3 candidates on the fixed 1-km grid; population support '
                          '27.98%; travel times from the extracted road graph with declared closure scenario.',
                    q4=summary, stability=stab,
