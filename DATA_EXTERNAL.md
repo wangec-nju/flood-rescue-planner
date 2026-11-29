@@ -1,43 +1,15 @@
 # 外部数据清单与核验结果
 
-本文件记录**不在 git 里**的外部数据：放在哪、什么格式、怎么解码、我核过什么、哪里有坑。
-数据本体约 3.3 GB，走网盘/移动硬盘分发，不要提交进仓库。
+本文件记录横州和附件切片的外部数据来源、本地位置与核验结果。
 
-> 结论先给：**横州（问题三）的数据已齐**，可离线完成；**附件切片的静态图层可用**；
-> **附件切片的 Sentinel-1 时间对不上，先别当"灾后影像"用**（见 §2.2）。
+## 0. 横州数据入口
 
----
+GitHub 上的横州文件已按观测影像、静态图层、人口与医疗设施、路网、模型预测、GFM 对照和场景目录分类。目录说明、编码和读取示例见 [横州数据索引](data/hengzhou/README.md)，新增影像的时间窗与覆盖核验见 [补充检索记录](data/hengzhou/catalogs/2026-06_to_08/README.md)。
 
-## 0. 横州数据的存放方式（2026-11 更新）
+4 个大文件仍由 [`hengzhou-v1` Release](https://github.com/wangec-nju/flood-rescue-planner/releases/tag/hengzhou-v1) 提供。下载后保留原文件名：
 
-横州 47 个数据文件、2.38 GB 已按 GitHub 的单文件 100 MB 限制拆成两处：
-
-| 位置 | 内容 | 获取方式 |
-|---|---|---|
-| **仓库内** `data/hengzhou/` | **43 个文件 / 1.06 GB** —— S1 八期 16 个、S2 灾中灾后 14 个、S2 日序、Landsat 8 个、`static_occ`/`static_wc`、`roadgraph.pkl`、`grid.json` | `git clone` 即得 |
-| **Release `hengzhou-v1`** | **4 个超大文件 / 1.31 GB** | 见下 |
-
-Release 附件（下载后放进 `data/hengzhou/`，文件名不要改）：
-
-| 文件 | 体积 | 内容 |
-|---|---|---|
-| `s2_pre_mosaic.tif` | 866 MB | S2 灾前晴空合成，6 波段含 B11/B12 |
-| `static_slope.tif` | 195 MB | 坡度 |
-| `static_hand.tif` | 192 MB | HAND |
-| `static_dem.tif` | 157 MB | 高程 |
-
-```bash
-BASE=https://github.com/wangec-nju/flood-rescue-planner/releases/download/hengzhou-v1
-cd data/hengzhou
-for f in s2_pre_mosaic.tif static_slope.tif static_hand.tif static_dem.tif; do
-  curl -L -O "$BASE/$f"
-done
-```
-
-数据格式、编码规则、读取示例与使用前的四条注意事项见
-[`data/hengzhou/README.md`](data/hengzhou/README.md)。
-
----
+- `s2_pre_mosaic.tif` 放入 `data/hengzhou/observations/sentinel2/support_package/`。
+- `static_dem.tif`、`static_slope.tif`、`static_hand.tif` 放入 `data/hengzhou/reference/static/`。
 
 ## 1 目录位置
 
@@ -167,7 +139,7 @@ s1v = tf.imread('hengzhou1/支撑材料/work/hz/s1_2026-07-16_vv.tif')
 vv_db = np.where(s1v > 0, s1v / 5.0 - 35.0, np.nan)
 
 mndwi = tf.imread('hengzhou1/支撑材料/work/hz/s2_2026-07-13_49QCE.tif')[..., 0]
-mndwi = np.where(mndwi > 0, mndwi / 100.0 - 101.0, np.nan)    # 指数×100+101
+mndwi = np.where(mndwi > 0, (mndwi.astype(np.float32) - 101.0) / 100.0, np.nan)    # 指数×100+101
 
 with open('hengzhou1/支撑材料/work/hz/roadgraph.pkl', 'rb') as f:
     road = pickle.load(f)

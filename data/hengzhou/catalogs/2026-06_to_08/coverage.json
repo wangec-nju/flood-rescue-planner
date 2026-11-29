@@ -1,0 +1,86 @@
+{
+  "s2_clear_scl_4_5_6": {
+    "2026-06-25": {
+      "files": 2,
+      "coverage": 0.4435862210758476,
+      "selected_fraction": 6.230296686728222e-08
+    },
+    "2026-06-28": {
+      "files": 6,
+      "coverage": 0.9908567904003589,
+      "selected_fraction": 0.010583031163944026
+    },
+    "2026-06-30": {
+      "files": 2,
+      "coverage": 0.444423510647577,
+      "selected_fraction": 8.784718328286794e-06
+    },
+    "2026-07-03": {
+      "files": 6,
+      "coverage": 0.9902426077529812,
+      "selected_fraction": 0.26879238159321145
+    },
+    "2026-07-05": {
+      "files": 8,
+      "coverage": 0.9997919703936301,
+      "selected_fraction": 0.0
+    },
+    "2026-07-08": {
+      "files": 6,
+      "coverage": 0.9905803521363687,
+      "selected_fraction": 0.0
+    },
+    "2026-07-10": {
+      "files": 2,
+      "coverage": 0.45101728284300896,
+      "selected_fraction": 0.11461565299739573
+    },
+    "2026-08-09": {
+      "files": 2,
+      "coverage": 0.4504072121914446,
+      "selected_fraction": 0.4326280637483957
+    },
+    "2026-08-12": {
+      "files": 6,
+      "coverage": 0.9887225399673533,
+      "selected_fraction": 0.8817579405131273
+    }
+  },
+  "gfm_observed_flood": {
+    "2026-07-10": {
+      "files": 1,
+      "coverage": 0.0,
+      "selected_fraction": 0.0
+    },
+    "2026-07-11": {
+      "files": 1,
+      "coverage": 0.0,
+      "selected_fraction": 0.0
+    },
+    "2026-07-16": {
+      "files": 4,
+      "coverage": 0.9988715063611329,
+      "selected_fraction": 0.0006214720945011402
+    },
+    "2026-07-21": {
+      "files": 3,
+      "coverage": 0.0,
+      "selected_fraction": 0.0
+    },
+    "2026-07-22": {
+      "files": 1,
+      "coverage": 0.0,
+      "selected_fraction": 0.0
+    },
+    "2026-07-23": {
+      "files": 2,
+      "coverage": 0.0,
+      "selected_fraction": 0.0
+    },
+    "2026-07-28": {
+      "files": 4,
+      "coverage": 0.9988388596064944,
+      "selected_fraction": 0.00020734427373431523
+    }
+  }
+}
