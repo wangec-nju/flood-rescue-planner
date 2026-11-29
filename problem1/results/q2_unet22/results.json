@@ -1,0 +1,74 @@
+{
+  "protocol": "22 channels; U-Net base48 depth4; masked BCE + 0.5*Dice; 40 epochs; all four training folds (648 tiles, same budget as the tree model); fixed threshold 0.5; five-fold OOF",
+  "per_fold": [
+    {
+      "fold": 0,
+      "train_tiles": 648,
+      "test_tiles": 168,
+      "threshold": 0.5,
+      "test_iou": 0.877814586563767,
+      "test_f1": 0.934932120396497,
+      "precision": 0.9229077579626264,
+      "recall": 0.9472739445222829,
+      "diag_best_iou": 0.8847082809785751,
+      "diag_best_thr": 0.7199999999999998,
+      "sec": 657.9
+    },
+    {
+      "fold": 1,
+      "train_tiles": 654,
+      "test_tiles": 162,
+      "threshold": 0.5,
+      "test_iou": 0.8124162983914575,
+      "test_f1": 0.8965007643249371,
+      "precision": 0.92129285181313,
+      "recall": 0.873008026559986,
+      "diag_best_iou": 0.8237414060512257,
+      "diag_best_thr": 0.27999999999999997,
+      "sec": 666.9
+    },
+    {
+      "fold": 2,
+      "train_tiles": 655,
+      "test_tiles": 161,
+      "threshold": 0.5,
+      "test_iou": 0.8264368902738336,
+      "test_f1": 0.9049717454512516,
+      "precision": 0.9425684502128119,
+      "recall": 0.8702592734167053,
+      "diag_best_iou": 0.8303318131856392,
+      "diag_best_thr": 0.35999999999999993,
+      "sec": 687.0
+    },
+    {
+      "fold": 3,
+      "train_tiles": 654,
+      "test_tiles": 162,
+      "threshold": 0.5,
+      "test_iou": 0.6819776160432699,
+      "test_f1": 0.8109235337478184,
+      "precision": 0.9044533351932047,
+      "recall": 0.7349247374612524,
+      "diag_best_iou": 0.7039574581212645,
+      "diag_best_thr": 0.22,
+      "sec": 682.6
+    },
+    {
+      "fold": 4,
+      "train_tiles": 653,
+      "test_tiles": 163,
+      "threshold": 0.5,
+      "test_iou": 0.8843802499605953,
+      "test_f1": 0.9386430896620667,
+      "precision": 0.9697268444847246,
+      "recall": 0.9094901693340548,
+      "diag_best_iou": 0.8847203626240356,
+      "diag_best_thr": 0.41999999999999993,
+      "sec": 670.3
+    }
+  ],
+  "iou_mean": 0.8166051282465846,
+  "iou_sd": 0.08151509337693412,
+  "f1_mean": 0.8971942507165143,
+  "f1_sd": 0.05158914617420676
+}
