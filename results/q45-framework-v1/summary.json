@@ -1,0 +1,162 @@
+{
+  "status": "complete",
+  "scenario_definition": {
+    "O13": "map_07",
+    "C2": "map_02",
+    "fusion_consensus": "map_09"
+  },
+  "scope": "Unvalidated Q3 candidates on the fixed 1-km grid; population support 27.98%; travel times from the extracted road graph with declared closure scenario.",
+  "q4": {
+    "O13": {
+      "observed_cells": 5913,
+      "scored_cells": 4539,
+      "scored_share": 0.7676306443429731,
+      "weights": [
+        0.2470795816911381,
+        0.279161627297081,
+        0.473758791011781
+      ],
+      "grade_counts": {
+        "1": 2263,
+        "2": 1368,
+        "3": 681,
+        "4": 227
+      },
+      "grading": {
+        "degenerate": false,
+        "modal_share": 0.3029301608283763,
+        "distinct_scores": 2504
+      },
+      "new_area_top50_km2": 21.9824,
+      "new_area_scored_km2": 48.7453,
+      "people_scored": 10660.51963141526
+    },
+    "C2": {
+      "observed_cells": 6438,
+      "scored_cells": 4975,
+      "scored_share": 0.7727555141348245,
+      "weights": [
+        0.275394836425518,
+        0.3223338063666418,
+        0.40227135720784024
+      ],
+      "grade_counts": {
+        "1": 2351,
+        "2": 1629,
+        "3": 746,
+        "4": 249
+      },
+      "grading": {
+        "degenerate": false,
+        "modal_share": 0.4725628140703518,
+        "distinct_scores": 1749
+      },
+      "new_area_top50_km2": 8.3037,
+      "new_area_scored_km2": 32.3039,
+      "people_scored": 887.5953493457022
+    },
+    "fusion_consensus": {
+      "observed_cells": 5913,
+      "scored_cells": 4539,
+      "scored_share": 0.7676306443429731,
+      "weights": [
+        0.24453376276162783,
+        0.3358021349904531,
+        0.4196641022479191
+      ],
+      "grade_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "grading": {
+        "degenerate": true,
+        "modal_share": 0.8230887860762283,
+        "distinct_scores": 425
+      },
+      "new_area_top50_km2": 1.2572,
+      "new_area_scored_km2": 2.0425,
+      "people_scored": 138.96268256772657
+    }
+  },
+  "stability": {
+    "weight_schemes": {
+      "entropy": {
+        "weights": [
+          0.2470795816911381,
+          0.279161627297081,
+          0.473758791011781
+        ],
+        "kendall_tau": 1.0,
+        "top100_overlap": 1.0
+      },
+      "equal": {
+        "weights": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "kendall_tau": 0.9927704683104993,
+        "top100_overlap": 0.97
+      },
+      "prior": {
+        "weights": [
+          0.4,
+          0.3,
+          0.3
+        ],
+        "kendall_tau": 0.9759578728026368,
+        "top100_overlap": 0.92
+      }
+    },
+    "scenarios": {
+      "C2": {
+        "common_cells": 4539,
+        "spearman": 0.5473560679596357
+      },
+      "fusion_consensus": {
+        "common_cells": 4539,
+        "spearman": 0.5643424135396842
+      }
+    },
+    "population_vs_area_only": {
+      "common_cells": 4539,
+      "spearman": 0.973570265716838,
+      "top100_overlap": 0.66
+    }
+  },
+  "q5": {
+    "cells": 2329,
+    "demand_kits": 10660.51963141526,
+    "supply_kits": 4819.725183432388,
+    "served_kits": 4819.725183432381,
+    "coverage": 0.4999999999999992,
+    "gini": 0.15209813174144493,
+    "fully_served": 1600,
+    "closed_edges": 134,
+    "reachable_cells": 1888,
+    "depot_node": 1079,
+    "unreachable_demand_people": 1021.0692645504839,
+    "reachable_demand_people": 9639.450366864776,
+    "max_shortfall": 1.0,
+    "mean_time_served": 38.35866306517098
+  },
+  "inputs_unchanged": true,
+  "inputs_before": {
+    "results/hengzhou-q234-v2/q23/region_scenarios.csv": "0603f3ba11e5142d2f5c8209b1f915d23590810787cff82b9a18fcec7cadfd77",
+    "results/hengzhou-q234-v2/q23/regions.csv": "aeb0625a3c08831ee789ba45f77125bb905a6d1d4c6a779fa02f84adfe4681eb",
+    "results/hengzhou-q234-v2/population-on-unvalidated-candidates.grid-1km.csv": "78fa341c35c99d1af719d21b1720f2d1070e97d3b21065da5b2d30e7c900598a",
+    "results/hengzhou-q234-v2/population-on-unvalidated-candidates.json": "dc1f3c0b09781f2afa2a9c502ab7ca28de4c0923209973033c1225be22321db3",
+    "results/hengzhou-q234-v2/roadgraph/roadgraph_numeric.npz": "46c3a4e68bfe796e3915304de97d149592543cbf18dc21554e701f593e04f656",
+    "tools/q45_assessment.py": "364953126ea2669a1c21ec6b0a8c44461ad4bc4f40db6c680927e69370ea5dca"
+  },
+  "inputs_after": {
+    "results/hengzhou-q234-v2/q23/region_scenarios.csv": "0603f3ba11e5142d2f5c8209b1f915d23590810787cff82b9a18fcec7cadfd77",
+    "results/hengzhou-q234-v2/q23/regions.csv": "aeb0625a3c08831ee789ba45f77125bb905a6d1d4c6a779fa02f84adfe4681eb",
+    "results/hengzhou-q234-v2/population-on-unvalidated-candidates.grid-1km.csv": "78fa341c35c99d1af719d21b1720f2d1070e97d3b21065da5b2d30e7c900598a",
+    "results/hengzhou-q234-v2/population-on-unvalidated-candidates.json": "dc1f3c0b09781f2afa2a9c502ab7ca28de4c0923209973033c1225be22321db3",
+    "results/hengzhou-q234-v2/roadgraph/roadgraph_numeric.npz": "46c3a4e68bfe796e3915304de97d149592543cbf18dc21554e701f593e04f656",
+    "tools/q45_assessment.py": "364953126ea2669a1c21ec6b0a8c44461ad4bc4f40db6c680927e69370ea5dca"
+  }
+}
