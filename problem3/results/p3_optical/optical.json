@@ -1,0 +1,114 @@
+[
+  {
+    "scene": "pre-flood composite",
+    "valid_km2": 1915.5146887842295,
+    "water_gt0.0": {
+      "km2": 77.2,
+      "share_pct": 4.03
+    },
+    "water_gt0.1": {
+      "km2": 51.6,
+      "share_pct": 2.69
+    },
+    "water_gt0.2": {
+      "km2": 31.9,
+      "share_pct": 1.66
+    }
+  },
+  {
+    "scene": "2026-07-12",
+    "valid_km2": 950.0351533867498,
+    "water_gt0.0": {
+      "km2": 91.7,
+      "share_pct": 9.65
+    },
+    "water_gt0.1": {
+      "km2": 78.6,
+      "share_pct": 8.27
+    },
+    "water_gt0.2": {
+      "km2": 69.3,
+      "share_pct": 7.29
+    },
+    "new_water_gt0.0": {
+      "km2": 81.2,
+      "share_of_common_pct": 8.55,
+      "largest_blob_km2": 32.4
+    },
+    "water_lost_gt0.0": {
+      "km2": 15.6
+    },
+    "new_water_gt0.1": {
+      "km2": 71.5,
+      "share_of_common_pct": 7.52,
+      "largest_blob_km2": 22.3
+    },
+    "water_lost_gt0.1": {
+      "km2": 9.5
+    }
+  },
+  {
+    "scene": "2026-07-13",
+    "valid_km2": 1325.3744188234327,
+    "water_gt0.0": {
+      "km2": 86.1,
+      "share_pct": 6.49
+    },
+    "water_gt0.1": {
+      "km2": 65.8,
+      "share_pct": 4.97
+    },
+    "water_gt0.2": {
+      "km2": 50.5,
+      "share_pct": 3.81
+    },
+    "new_water_gt0.0": {
+      "km2": 63.7,
+      "share_of_common_pct": 4.81,
+      "largest_blob_km2": 22.1
+    },
+    "water_lost_gt0.0": {
+      "km2": 38.5
+    },
+    "new_water_gt0.1": {
+      "km2": 51.2,
+      "share_of_common_pct": 3.86,
+      "largest_blob_km2": 20.2
+    },
+    "water_lost_gt0.1": {
+      "km2": 26.1
+    }
+  },
+  {
+    "scene": "2026-07-25",
+    "valid_km2": 1245.2304804259152,
+    "water_gt0.0": {
+      "km2": 81.8,
+      "share_pct": 6.57
+    },
+    "water_gt0.1": {
+      "km2": 49.8,
+      "share_pct": 4.0
+    },
+    "water_gt0.2": {
+      "km2": 27.8,
+      "share_pct": 2.24
+    },
+    "new_water_gt0.0": {
+      "km2": 46.4,
+      "share_of_common_pct": 3.73,
+      "largest_blob_km2": 0.2
+    },
+    "water_lost_gt0.0": {
+      "km2": 17.0
+    },
+    "new_water_gt0.1": {
+      "km2": 29.8,
+      "share_of_common_pct": 2.4,
+      "largest_blob_km2": 0.1
+    },
+    "water_lost_gt0.1": {
+      "km2": 15.1
+    }
+  }
+]

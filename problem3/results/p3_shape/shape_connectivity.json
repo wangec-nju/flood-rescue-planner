@@ -1,0 +1,31 @@
+{
+  "flood_km2": 57.4,
+  "n_components": 5390,
+  "largest_km2": 22.14,
+  "largest_share_pct": 38.6,
+  "median_component_km2": 0.0021,
+  "components_ge_1km2": 5,
+  "connectivity": {
+    "occ>10": {
+      "seed_km2": 226.5,
+      "flood_attached_pct": 75.7,
+      "flood_attached_km2": 43.4
+    },
+    "occ>30": {
+      "seed_km2": 175.0,
+      "flood_attached_pct": 58.1,
+      "flood_attached_km2": 33.3
+    },
+    "occ>50": {
+      "seed_km2": 143.0,
+      "flood_attached_pct": 49.1,
+      "flood_attached_km2": 28.2
+    }
+  },
+  "distance": {
+    "flood_median_m": 640.0,
+    "background_median_m": 940.0,
+    "flood_share_within_500m_pct": 41.6,
+    "background_share_within_500m_pct": 26.5
+  }
+}
