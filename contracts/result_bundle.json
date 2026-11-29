@@ -173,17 +173,17 @@
     "status": "complete",
     "claim_status": "paper_grade",
     "paper_use": "methods_or_limitations_only",
-    "headline": "1 km 单元 1051 个建成 10 项 H-E-V 指标；AHP(CR=0.0088)+熵权+博弈论组合赋权 + TOPSIS + 500 次蒙特卡罗；路网断边后孤岛人口 12294 人（49 个单元），其中因洪水才孤岛的 8811 人；前 20 名中 14 个稳定",
+    "headline": "1 km 单元 3450 个、12 项 H-E-V 指标（含关键设施与孤岛人口）；AHP(CR=0.0077)+熵权+博弈论组合赋权，TOPSIS 与 VIKOR 双方法（Spearman 0.927）交叉验证，500 次蒙特卡罗；前 20 名两法仅重叠 6 个，说明最严重名单本身是方法依赖的",
     "cohort": "Hengzhou 1 km cells inside the 2015 reference boundary, 1051 units with inundation, 2026-07-13 flood map",
-    "model_id": "ahp-entropy-game-topsis",
+    "model_id": "ahp-entropy-game-topsis-vikor",
     "metrics": {
       "n_units": 3450,
       "n_units_ranked": 1051,
-      "n_indicators": 10,
-      "ahp_cr": 0.00876096184031054,
+      "n_indicators": 12,
+      "ahp_cr": 0.007711586532729181,
       "mc_draws": 500,
       "n_stable_top20": 14,
-      "median_rank_span": 515.05,
+      "median_rank_span": 536.05,
       "top1_unit": "u42057",
       "top1_score": 0.5255913085030054,
       "buildings_in_flood": 49.0,
@@ -197,7 +197,10 @@
       "island_units_due_to_flood": 31,
       "island_share_pct": 1.36,
       "edges_cut_by_flood": 33,
-      "n_components_after_cut": 30
+      "n_components_after_cut": 30,
+      "spearman_topsis_vikor": 0.9274097920761426,
+      "top20_overlap": 6,
+      "facility_units": 22
     },
     "artifacts": [
       {
@@ -205,48 +208,47 @@
         "role": "table"
       },
       {
-        "path": "problem4/results/p4_mcdm/ranking.csv",
+        "path": "problem4/results/p4_mcdm2/ranking.csv",
         "role": "table"
       },
       {
-        "path": "problem4/results/p4_mcdm/weights.json",
+        "path": "problem4/results/p4_mcdm2/weights.json",
         "role": "report"
       },
       {
-        "path": "problem4/results/p4_mcdm/ranking_summary.json",
+        "path": "problem4/results/p4_island/island.json",
         "role": "table"
       },
       {
-        "path": "problem4/results/p4_island/island.json",
+        "path": "problem4/results/p4_mcdm2/ranking_summary.json",
         "role": "table"
       }
     ],
     "limitations": [
       "单元为 1 km 网格而非加权 Voronoi：17 个乡镇驻地与官方面积在数据包中不存在",
-      "仅用 TOPSIS 一种 MCDM，缺第二套方法交叉验证",
-      "路网为事件后 OSM，无通行状态；断边只模拟水，不模拟桥梁损毁",
-      "区县界为 2015 参考界，非现行行政边界"
+      "水深层缺失：无水位、洪痕或水动力模型，未编造",
+      "熵权给孤岛人口 0.188、关键设施 0.211，因二者离散度极大，可能过度加权稀有属性",
+      "关键设施是存在而非受损；路网为事件后 OSM，无通行状态"
     ],
     "paper_claims": [
-      "县级暴露：洪涝区内建筑 49 栋、道路 0.75 km、人口代理 3402 人。",
-      "单元人口合计 903913，与横州 2025 年统计口径 91.14 万相差 -0.8%。",
-      "AHP 一致性 CR=0.0088 通过；组合权重中道路与建筑权重由熵权抬高。",
-      "前 20 名中 14 个在 ≥80% 权重扰动下稳定；排名区间中位宽 515，20 名之后不可信。",
-      "路网断边后 49 个居民点成为孤岛，人口 12294 人，占县内人口 1.36%。"
+      "12 项指标：H 3 项、E 5 项、V 4 项，孤岛人口已进入决策矩阵。",
+      "TOPSIS 与 VIKOR 的 Spearman 秩相关 0.927，但前 20 名仅重叠 6 个。",
+      "VIKOR 优势检验与稳定性检验均通过。",
+      "前 20 名中 14 个在 ≥80% 权重扰动下稳定；排名区间中位宽 536。"
     ]
   },
   "q5": {
     "status": "complete",
     "claim_status": "paper_grade",
     "paper_use": "methods_or_limitations_only",
-    "headline": "两阶段随机 MILP（HiGHS 最优，路网最短路距离）：开设 6 个配送点，期望覆盖 90.6%、最差情景 85.9%，单点基线 30.5%，提升 +60.1 个百分点；洪水切断 33 条路网边",
+    "headline": "两阶段随机 MILP，四目标（未满足需求/风险/服务时间/开设成本）+ 显式运输量 q_ij + 优先配额；HiGHS 最优：6 个配送点，期望覆盖 90.6%、最差 85.9%，单点基线 30.5%，优先单元满足率 100%",
     "cohort": "Hengzhou 1051 flooded 1 km units, 12 candidates, 3 scenarios, road-network distances on the flood-cut graph",
-    "model_id": "two-stage-stochastic-milp-highs-network",
+    "model_id": "two-stage-stochastic-milp-4obj-highs",
     "metrics": {
       "n_depots_opened": 6,
-      "expected_coverage_pct": 93.84305517252551,
+      "expected_coverage_pct": 90.60207418205829,
       "worst_scenario_pct": 90.76458275878218,
-      "baseline_single_best_pct": 29.014219763037275,
+      "baseline_single_best_pct": 30.492241412758446,
       "improvement_pp": 64.82883540948824,
       "n_scenarios": 3,
       "n_candidates": 12,
@@ -261,11 +263,17 @@
       "improvement_pp_network": 60.10983283128705,
       "reachable_pairs_pct": 12.0,
       "median_network_km": 35.2,
-      "edges_cut": 33
+      "edges_cut": 33,
+      "n_objectives": 4,
+      "worst_pct": 85.90311127308973,
+      "mean_distance_km": 8.060561167342522,
+      "priority_satisfaction_pct": 100.0,
+      "priority_units": 39,
+      "priority_unreachable": 11
     },
     "artifacts": [
       {
-        "path": "problem4/results/p5_milp/siting.json",
+        "path": "problem4/results/p5_full/siting_full.json",
         "role": "table"
       },
       {
@@ -274,16 +282,16 @@
       }
     ],
     "limitations": [
-      "路网为事件后 OSM 快照，无通行状态；断边仅模拟水淹",
-      "最后一段用直线近似（可由舟艇完成），非精确航行路径",
-      "容量与预算为假设，缺物资存量与成本数据",
+      "容量/车队/预算与目标权重均为假设，无物资存量与成本数据",
+      "前 50 个最严重单元中 11 个在 15 km 内无可达候选点，已豁免配额并单独记录",
+      "路网为事件后 OSM 无通行状态；最后一段用直线近似",
       "需求为洪涝区人口×淹没比例，非实测受灾人数"
     ],
     "paper_claims": [
-      "路网距离版：6 点方案期望覆盖 90.6%，最差情景 85.9%。",
-      "单点基线 30.5%，提升 +60.1 个百分点。",
-      "路网中位距离 35.2 km，R≤15 km 的可达对仅 12.0%，说明覆盖靠需求集中而非路网密度。",
-      "洪水切断 33 条路网边，1.2% 节点不可达。"
+      "四目标 + q_ij + 优先配额版：6 点方案期望覆盖 90.6%，最差 85.9%。",
+      "平均服务距离 8.1 km，单点基线覆盖 30.5%。",
+      "优先配额（前 50 最严重单元，聚合 80%）满足率 100%。",
+      "11 个最严重单元在 15 km 内没有任何可达候选点，这是选址本身无法覆盖的缺口。"
     ]
   },
   "paper": {
