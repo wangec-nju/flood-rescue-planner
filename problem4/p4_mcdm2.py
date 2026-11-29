@@ -21,8 +21,9 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parent
-UNITS = ROOT / 'results' / 'p4_units' / 'units.csv'
-OUT = ROOT / 'results' / 'p4_mcdm2'
+import p4_cfg
+UNITS = p4_cfg.units_csv()
+OUT = p4_cfg.base('p4_mcdm2')
 OUT.mkdir(parents=True, exist_ok=True)
 N_MC = 500
 TOP_K = 20

@@ -1,0 +1,114 @@
+{
+  "n_units_ranked": 568,
+  "n_indicators": 12,
+  "cr": 0.007711586532729181,
+  "alpha_ahp": 0.39692512075273545,
+  "spearman": 0.9800708828902598,
+  "top20_overlap": 18,
+  "vikor_accept_advantage": true,
+  "vikor_accept_stability": true,
+  "n_stable_top20": 17,
+  "median_rank_span": 179.07499999999996,
+  "top10": [
+    {
+      "unit_id": "u26062",
+      "flood_km2": 0.0196,
+      "pop_in_flood_proxy": 76.69736865224839,
+      "island_pop": 3913.131053686142,
+      "score": 0.4927816871592893,
+      "rank_topsis": 1,
+      "rank_vikor": 2,
+      "top20_freq": 0.904
+    },
+    {
+      "unit_id": "u50048",
+      "flood_km2": 0.052,
+      "pop_in_flood_proxy": 980.6548797664642,
+      "island_pop": 0.0,
+      "score": 0.48738822452003355,
+      "rank_topsis": 2,
+      "rank_vikor": 1,
+      "top20_freq": 0.904
+    },
+    {
+      "unit_id": "u48056",
+      "flood_km2": 0.0316,
+      "pop_in_flood_proxy": 89.61774823951723,
+      "island_pop": 0.0,
+      "score": 0.46316679582881654,
+      "rank_topsis": 3,
+      "rank_vikor": 3,
+      "top20_freq": 0.844
+    },
+    {
+      "unit_id": "u36057",
+      "flood_km2": 0.012,
+      "pop_in_flood_proxy": 4.839373971864581,
+      "island_pop": 0.0,
+      "score": 0.46032122391929337,
+      "rank_topsis": 4,
+      "rank_vikor": 4,
+      "top20_freq": 0.822
+    },
+    {
+      "unit_id": "u45051",
+      "flood_km2": 0.9836,
+      "pop_in_flood_proxy": 0.0,
+      "island_pop": 0.0,
+      "score": 0.4447634503499784,
+      "rank_topsis": 5,
+      "rank_vikor": 5,
+      "top20_freq": 0.998
+    },
+    {
+      "unit_id": "u45050",
+      "flood_km2": 0.8792,
+      "pop_in_flood_proxy": 210.80507809591293,
+      "island_pop": 239.7691971063614,
+      "score": 0.4158825807068164,
+      "rank_topsis": 6,
+      "rank_vikor": 6,
+      "top20_freq": 0.998
+    },
+    {
+      "unit_id": "u44051",
+      "flood_km2": 0.958,
+      "pop_in_flood_proxy": 3.6854374800920486,
+      "island_pop": 3.847011983394623,
+      "score": 0.41513921370561596,
+      "rank_topsis": 7,
+      "rank_vikor": 7,
+      "top20_freq": 0.994
+    },
+    {
+      "unit_id": "u44050",
+      "flood_km2": 0.8788,
+      "pop_in_flood_proxy": 9.766183525657654,
+      "island_pop": 11.11309003829956,
+      "score": 0.394128352251312,
+      "rank_topsis": 8,
+      "rank_vikor": 8,
+      "top20_freq": 0.994
+    },
+    {
+      "unit_id": "u43052",
+      "flood_km2": 0.8788,
+      "pop_in_flood_proxy": 0.0,
+      "island_pop": 0.0,
+      "score": 0.3919309511275192,
+      "rank_topsis": 9,
+      "rank_vikor": 9,
+      "top20_freq": 0.99
+    },
+    {
+      "unit_id": "u26061",
+      "flood_km2": 0.6852,
+      "pop_in_flood_proxy": 1683.57300481903,
+      "island_pop": 2457.0534220943227,
+      "score": 0.3817762738540339,
+      "rank_topsis": 10,
+      "rank_vikor": 10,
+      "top20_freq": 0.986
+    }
+  ]
+}

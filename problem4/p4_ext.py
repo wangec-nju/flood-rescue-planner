@@ -25,9 +25,10 @@ from pyproj import Transformer
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT.parent / '第四问_横州数据' / 'processed'
-UNITS = ROOT / 'results' / 'p4_units' / 'units.csv'
-ISLAND = ROOT / 'results' / 'p4_island' / 'settled_units.csv'
-OUT = ROOT / 'results' / 'p4_ext'
+import p4_cfg
+UNITS = p4_cfg.units_csv()
+ISLAND = p4_cfg.island_csv()
+OUT = p4_cfg.base('p4_ext')
 OUT.mkdir(parents=True, exist_ok=True)
 
 

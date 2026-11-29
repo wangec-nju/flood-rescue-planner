@@ -36,7 +36,8 @@ import p3_common as C
 
 DATA = ROOT.parent / '第四问_横州数据' / 'processed'
 P3 = ROOT.parent / 'problem3' / 'results'
-OUT = ROOT / 'results' / 'p4_units'
+import p4_cfg
+OUT = p4_cfg.base('p4_units')
 OUT.mkdir(parents=True, exist_ok=True)
 GRID = json.loads((ROOT.parent / 'hengzhou1' / '支撑材料' / 'work' / 'hz' / 'grid.json').read_text())
 RES = 10.0
@@ -55,7 +56,7 @@ def block_ids():
 def main():
     t0 = time.time()
     pix = C.pixel_area_by_row()
-    flood = np.load(P3 / 'p3_flood' / 'flood_mask.npy')
+    flood = p4_cfg.flood_mask()
     county = np.load(P3 / 'p3_boundary' / 'county_mask.npy')
     bid, _, _ = block_ids()
     nb = NBR * NBC

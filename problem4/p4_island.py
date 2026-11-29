@@ -32,13 +32,14 @@ import p3_common as C
 
 GRAPH = ROOT.parent / 'flood-rescue-planner' / 'data' / 'hengzhou' / 'infrastructure' / 'roads' / 'roadgraph.pkl'
 P3 = ROOT.parent / 'problem3' / 'results'
-UNITS = ROOT / 'results' / 'p4_units' / 'units.csv'
-OUT = ROOT / 'results' / 'p4_island'
+import p4_cfg
+UNITS = p4_cfg.units_csv()
+OUT = p4_cfg.base('p4_island')
 OUT.mkdir(parents=True, exist_ok=True)
 
 
 def main():
-    flood = np.load(P3 / 'p3_flood' / 'flood_mask.npy')
+    flood = p4_cfg.flood_mask()
     county = np.load(P3 / 'p3_boundary' / 'county_mask.npy')
     H, W = flood.shape
     g = pickle.loads(GRAPH.read_bytes())

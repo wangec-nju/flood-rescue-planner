@@ -37,9 +37,10 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / 'problem3'))
 GRAPH = ROOT.parent / 'flood-rescue-planner' / 'data' / 'hengzhou' / 'infrastructure' / 'roads' / 'roadgraph.pkl'
 P3 = ROOT.parent / 'problem3' / 'results'
-UNITS = ROOT / 'results' / 'p4_units' / 'units.csv'
-RANK = ROOT / 'results' / 'p4_mcdm2' / 'ranking.csv'
-OUT = ROOT / 'results' / 'p5_full'
+import p4_cfg
+UNITS = p4_cfg.units_csv()
+RANK = p4_cfg.ranking_csv()
+OUT = p4_cfg.base('p5_full')
 OUT.mkdir(parents=True, exist_ok=True)
 
 RADIUS_KM = 15.0
@@ -53,7 +54,7 @@ W = {'unmet': 0.50, 'risk': 0.20, 'time': 0.10, 'open': 0.02}
 
 
 def main():
-    flood = np.load(P3 / 'p3_flood' / 'flood_mask.npy')
+    flood = p4_cfg.flood_mask()
     county = np.load(P3 / 'p3_boundary' / 'county_mask.npy')
     H, Wd = flood.shape
     g = pickle.loads(GRAPH.read_bytes())
@@ -210,14 +211,21 @@ def main():
     serv = []
     for s in range(nS):
         served = (dem[s][None, :] * x[s]).sum(1)
-        cov = float(served.sum()) / max(float(dem[s].sum()), 1e-9)
+        # a scenario with no demand is trivially covered; reporting 0% there is an artefact
+        tot = float(dem[s].sum())
+        cov = 1.0 if tot <= 1e-9 else float(served.sum()) / tot
         d_ok = np.where(np.isfinite(dist), dist, 0.0)     # inf outside the radius must not poison
         mean_d = float((d_ok * x[s]).sum() / max(x[s].sum(), 1e-9))
         serv.append({'scenario': names[s], 'demand': float(dem[s].sum()),
                      'served': float(served.sum()), 'coverage_pct': 100 * cov,
                      'mean_distance_km': mean_d})
-    exp = float(np.dot(p_s, [s['coverage_pct'] for s in serv]))
-    worst = min(s['coverage_pct'] for s in serv)
+    _w = np.array([s['demand'] for s in serv]) * p_s
+    _c = np.array([s['coverage_pct'] for s in serv])
+    exp = float((_w * _c).sum() / max(_w.sum(), 1e-9))          # demand-weighted
+
+    _meaningful = [s for s in serv if s['demand'] >= 0.01 * max(x['demand'] for x in serv)]
+    worst = min((s['coverage_pct'] for s in _meaningful), default=0.0)
+    degenerate = [s['scenario'] for s in serv if s not in _meaningful]
     reach = dist <= RADIUS_KM
     single = max(float((dem[0] * reach[j]).sum()) / max(float(dem[0].sum()), 1e-9)
                  for j in range(nC)) * 100
@@ -236,6 +244,7 @@ def main():
                'radius_km': RADIUS_KM, 'priority_k': K_PRIORITY,
                'opened': [chosen[j].unit_id for j in np.flatnonzero(y)],
                'coverage': serv, 'expected_coverage_pct': exp, 'worst_pct': worst,
+               'degenerate_scenarios': degenerate,
                'baseline_single_best_pct': single,
                'priority_satisfaction_pct': 100 * pri_cov,
                'priority_units': int(len(pri)), 'priority_unreachable': pri_unreachable,

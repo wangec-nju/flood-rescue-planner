@@ -30,8 +30,9 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / 'problem3'))
 GRAPH = ROOT.parent / 'flood-rescue-planner' / 'data' / 'hengzhou' / 'infrastructure' / 'roads' / 'roadgraph.pkl'
 P3 = ROOT.parent / 'problem3' / 'results'
-UNITS = ROOT / 'results' / 'p4_units' / 'units.csv'
-OUT = ROOT / 'results' / 'p5_network'
+import p4_cfg
+UNITS = p4_cfg.units_csv()
+OUT = p4_cfg.base('p5_network')
 OUT.mkdir(parents=True, exist_ok=True)
 RADIUS_KM = 15.0
 CAPACITY = 20000.0
@@ -42,7 +43,7 @@ K_NEAR = 60
 
 
 def main():
-    flood = np.load(P3 / 'p3_flood' / 'flood_mask.npy')
+    flood = p4_cfg.flood_mask()
     county = np.load(P3 / 'p3_boundary' / 'county_mask.npy')
     H, W = flood.shape
     g = pickle.loads(GRAPH.read_bytes())
@@ -157,8 +158,13 @@ def main():
         serv.append({'scenario': names[s], 'demand': float(dem_s[s].sum()),
                      'served': served,
                      'coverage_pct': 100 * served / max(float(dem_s[s].sum()), 1e-9)})
-    exp = float(np.dot(p_s, [s['coverage_pct'] for s in serv]))
-    worst = min(s['coverage_pct'] for s in serv)
+    _w = np.array([s['demand'] for s in serv]) * p_s
+    _c = np.array([s['coverage_pct'] for s in serv])
+    exp = float((_w * _c).sum() / max(_w.sum(), 1e-9))          # demand-weighted
+
+    _meaningful = [s for s in serv if s['demand'] >= 0.01 * max(x['demand'] for x in serv)]
+    worst = min((s['coverage_pct'] for s in _meaningful), default=0.0)
+    degenerate = [s['scenario'] for s in serv if s not in _meaningful]
     reach = dist <= RADIUS_KM
     single = max(float((dem_s[0] * reach[j]).sum()) / max(float(dem_s[0].sum()), 1e-9)
                  for j in range(nC)) * 100
@@ -180,6 +186,7 @@ def main():
                'median_network_km': round(float(np.median(dist[finite])), 2),
                'opened': [chosen[j].unit_id for j in np.flatnonzero(y)],
                'coverage': serv, 'expected_coverage_pct': exp, 'worst_pct': worst,
+               'degenerate_scenarios': degenerate,
                'baseline_single_best_pct': single,
                'improvement_pp': exp - single,
                'solver': {'message': res.message, 'success': bool(res.success),
