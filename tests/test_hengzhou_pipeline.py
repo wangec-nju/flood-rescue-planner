@@ -24,7 +24,7 @@ class SnapshotAuditTests(unittest.TestCase):
         grid={'crs':'EPSG:32649','x0':272290,'y1':2560770,'x1':272300,'y0':2560760,'W':1,'H':1}
         (self.data/'grid.json').write_text(json.dumps(grid));(self.data/'README.md').write_text('fixture, not observations');(self.data/'roadgraph.pkl').write_bytes(b'not loaded by audit')
         for i in range(41):
-            with rasterio.open(self.data/f'tile_{i:02d}.tif','w',driver='GTiff',height=1,width=1,count=1,dtype='uint8',crs=grid['crs'],transform=Affine(10,0,grid['x0'],0,-10,grid['y1'])) as ds:ds.write(np.array([[i]],dtype=np.uint8),1)
+            with rasterio.open(self.data/f'static_tile_{i:02d}.tif','w',driver='GTiff',height=1,width=1,count=1,dtype='uint8',crs=grid['crs'],transform=Affine(10,0,grid['x0'],0,-10,grid['y1'])) as ds:ds.write(np.array([[i]],dtype=np.uint8),1)
         self.git('add','data');self.git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','fixture')
         self.pin=self.git('rev-parse','HEAD').strip()
         (self.repo/'newer.txt').write_text('HEAD remains newer than pin');self.git('add','newer.txt');self.git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','newer')
@@ -39,7 +39,7 @@ class SnapshotAuditTests(unittest.TestCase):
         self.assertNotEqual(self.head,self.pin)
         with self.assertRaises(FileExistsError):audit.audit(self.repo,self.data,self.pin,self.root/'audit')
     def test_source_tamper_rejected_before_raster_analysis(self):
-        (self.data/'tile_00.tif').write_bytes(b'tampered')
+        (self.data/'static_tile_00.tif').write_bytes(b'tampered')
         with patch.object(audit,'audit_raster') as analyzer:
             with self.assertRaisesRegex(ValueError,'Git blob mismatch'):audit.audit(self.repo,self.data,self.pin,self.root/'bad')
             analyzer.assert_not_called()
@@ -49,6 +49,40 @@ class SnapshotAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'fetch --depth=1 --filter=blob:none'):
             audit.tree_inventory(self.repo,'0'*40)
         self.assertEqual(self.git('rev-parse','HEAD').strip(),self.head)
+    def test_classified_snapshot_archives_old_readme_and_hashes_current(self):
+        static=self.data/'reference/static';static.mkdir(parents=True)
+        roads=self.data/'infrastructure/roads';roads.mkdir(parents=True)
+        for source in list(self.data.glob('*.tif'))+[self.data/'roadgraph.pkl']:
+            destination=(roads if source.name=='roadgraph.pkl' else static)/source.name
+            self.assertTrue(source.resolve().is_relative_to(self.root));self.assertTrue(destination.resolve().is_relative_to(self.root))
+            source.rename(destination)
+        (self.data/'README.md').write_text('new classified README, not the historical declaration')
+        result=audit.audit(self.repo,self.data,self.pin,self.root/'classified-audit')
+        self.assertTrue(result['all_git_objects_match']);self.assertEqual(result['raster_count'],41)
+        archive=Path(result['historical_readme']['archive_path'])
+        self.assertEqual(archive.read_text(),'fixture, not observations')
+        self.assertNotEqual(result['historical_readme']['sha256'],result['current_readme']['sha256'])
+        self.assertTrue(all('/reference/static/' in e['path'] for e in result['git_objects'] if e['relative_path'].endswith('.tif')))
+        self.assertTrue(any('/infrastructure/roads/' in e['path'] for e in result['git_objects']))
+        self.assertEqual(self.git('rev-parse','HEAD').strip(),self.head)
+        self.assertIn('hengzhou_data_paths.py',' '.join(result['scripts']))
+        receipt={}
+        with patch.object(runner,'SOURCE_COMMIT',self.pin):
+            with self.assertRaisesRegex(FileNotFoundError,'Release assets/receipts missing'):
+                runner.preflight(self.repo,self.data,self.root/'release',self.root/'pop.tif',self.pin,False,receipt,self.root/'run')
+        self.assertEqual(receipt['historical_readme']['sha256'],result['historical_readme']['sha256'])
+        self.assertEqual(receipt['current_readme']['sha256'],result['current_readme']['sha256'])
+
+    def test_duplicate_different_bytes_are_rejected_before_audit(self):
+        import shutil
+        static=self.data/'reference/static';static.mkdir(parents=True)
+        for source in self.data.glob('*.tif'):shutil.copyfile(source,static/source.name)
+        (static/'static_tile_00.tif').write_bytes(b'conflicting classified version')
+        with patch.object(audit,'audit_raster') as scan:
+            with self.assertRaisesRegex(ValueError,'conflicting flat/classified'):
+                audit.audit(self.repo,self.data,self.pin,self.root/'duplicate-bad')
+            scan.assert_not_called()
+
     def test_missing_release_is_separate_clear_gap(self):
         receipt={}
         with patch.object(runner,'SOURCE_COMMIT',self.pin):
@@ -120,6 +154,32 @@ class PipelineRunnerTests(unittest.TestCase):
             self.assertEqual(receipt['stages'][0]['status'],'failed')
             self.assertEqual(json.loads((out/'roadgraph/inspection.json').read_text())['status'],'decoded')
             self.assertFalse((out/'roadgraph/roadgraph_numeric.npz').exists())
+
+    def test_layout_resolution_duplicates_and_plan_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            mapping={'s1_fixture.tif':'observations/sentinel1','s2_fixture.tif':'observations/sentinel2/support_package','ls_fixture.tif':'observations/landsat','static_fixture.tif':'reference/static','hengzhou_worldpop_2026_100m.tif':'exposure/population','roadgraph.pkl':'infrastructure/roads'}
+            for filename,collection in mapping.items():
+                flat=root/filename;flat.write_bytes(b'same')
+                self.assertEqual(audit.snapshot_path(root,filename),flat)
+                classified=root/collection/filename;classified.parent.mkdir(parents=True,exist_ok=True)
+                if filename!='roadgraph.pkl':
+                    with self.assertRaisesRegex(FileNotFoundError,'upstream-selected'):
+                        audit.snapshot_path(root,filename)
+                classified.write_bytes(b'same')
+                self.assertEqual(audit.snapshot_path(root,filename),classified)
+                self.assertEqual(audit.snapshot_copies(root,filename),[classified,flat])
+                classified.write_bytes(b'different')
+                with self.assertRaisesRegex(ValueError,'conflicting flat/classified'):
+                    audit.snapshot_path(root,filename)
+                classified.write_bytes(b'same')
+            population=audit.snapshot_path(root,'hengzhou_worldpop_2026_100m.tif')
+            plan=runner.stage_plan(TOOLS.parent,root,root/'release',population,root/'out',sys.executable)
+            extraction=next(s for s in plan if s['name']=='roadgraph-safe-extraction')
+            self.assertEqual(extraction['command'][2],str(root/'infrastructure/roads/roadgraph.pkl'))
+            pstep=next(s for s in plan if s['name']=='population-ten-maps')
+            self.assertEqual(pstep['command'][pstep['command'].index('--population')+1],str(population))
+            self.assertIn('hengzhou_data_paths.py',runner.TOOL_NAMES)
 
     def test_stage_nonzero_stops_and_records_failure(self):
         with tempfile.TemporaryDirectory() as d:

@@ -16,6 +16,8 @@ import numpy as np
 import rasterio
 from rasterio.windows import Window
 
+from hengzhou_data_paths import legacy_raster_dir, legacy_raster_path
+
 COMMIT = '316f5c36bf80300108fcefc9bcec7ad6bd6691ad'
 # Independently specified integer storage boundaries: (dB + 35) * 5.
 STORED_LIMITS = {'C1': (85, 45), 'C2': (95, 55), 'C3': (105, 65)}
@@ -197,7 +199,7 @@ def verify(data_dir, candidate_dir):
     require(type(bound_inputs) is dict and 'grid.json' in bound_inputs, 'input hash map missing')
     for name, expected in bound_inputs.items():
         basename(name)
-        require(sha256(data_dir / name) == expected, 'source input hash mismatch: ' + name)
+        require(sha256(legacy_raster_path(data_dir, name)) == expected, 'source input hash mismatch: ' + name)
         if name != 'grid.json':
             require(manifest_rasters.get(name) == expected, 'audit input hash mismatch: ' + name)
     sar_names = [f's1_{date}_{pol}.tif' for date in ('2026-07-04', '2026-07-16') for pol in ('vv', 'vh')]
@@ -206,7 +208,7 @@ def verify(data_dir, candidate_dir):
         names = diagnostics['sources']['optical'][date]
         require(type(names) is list and names == sorted(set(names)) and len(names) == expected_count,
                 'optical source names/order/count mismatch')
-        actual = sorted(p.name for p in data_dir.glob(f's2_{date}_*.tif'))
+        actual = sorted(p.name for p in legacy_raster_dir(data_dir, 's2_').glob(f's2_{date}_*.tif'))
         require(names == actual, 'optical source list differs from source directory')
         optical_names[date] = [basename(n) for n in names]
     for name in sar_names + [n for names in optical_names.values() for n in names]:
@@ -230,8 +232,8 @@ def verify(data_dir, candidate_dir):
                         'Provenance hashes are not signatures; the existing audit receipt supplies commit assertions.'],
         'outputs': []}
     with ExitStack() as stack:
-        sar = [stack.enter_context(rasterio.open(data_dir / name)) for name in sar_names]
-        optical = {date: [stack.enter_context(rasterio.open(data_dir / name)) for name in names]
+        sar = [stack.enter_context(rasterio.open(legacy_raster_path(data_dir, name))) for name in sar_names]
+        optical = {date: [stack.enter_context(rasterio.open(legacy_raster_path(data_dir, name))) for name in names]
                    for date, names in optical_names.items()}
         for ds in sar:
             geometry(ds, grid, 1)
@@ -273,7 +275,7 @@ def verify(data_dir, candidate_dir):
     require(sha256(diag_path) == diag_hash and sha256(manifest_path) == manifest_hash,
             'diagnostics/audit manifest changed during verification')
     for name, digest in bound_inputs.items():
-        require(sha256(data_dir / name) == digest, 'input changed during verification: ' + name)
+        require(sha256(legacy_raster_path(data_dir, name)) == digest, 'input changed during verification: ' + name)
     for name, digest in output_hashes.items():
         require(sha256(candidate_dir / name) == digest, 'output changed during verification: ' + name)
     require(sha256(Path(__file__)) == result['verification_tool_sha256'], 'verifier changed during verification')

@@ -1,11 +1,24 @@
-# 横州（问题三）数据 · 可入库部分
+# 横州洪水研究数据
 
-本目录是横州研究区数据的 **43 个文件 / 1.06 GB**，即原始 47 个数据文件中所有不超过
-GitHub 单文件 100 MB 限制的部分。
+以下路径相对于本目录。原支撑材料、补充观测和参考模型输出各有对应目录。
 
-**另有 4 个文件因为超过 100 MB 限制没有入库**，见下面"缺失的 4 个文件"。
-
----
+| 路径 | 内容 |
+|---|---|
+| `grid.json` | 横州 10 米分析网格 |
+| [observations/sentinel1](observations/sentinel1) | 8 期 Sentinel-1 RTC VV/VH |
+| [observations/sentinel2/support_package](observations/sentinel2/support_package) | 原支撑材料的指数图、灾前合成日序 |
+| [observations/sentinel2/scl](observations/sentinel2/scl) | 补充检索的 40 张 20 米场景分类裁片 |
+| [observations/sentinel2/reflectance_20m](observations/sentinel2/reflectance_20m) | 30 景的 B03、B08、B11，共 90 张。B03、B08 使用发布方的 20 米概览层，B11 为原生 20 米 |
+| [observations/sentinel2/water_indices_20m](observations/sentinel2/water_indices_20m) | 7 月 3 日、7 月 10 日、8 月 9 日、8 月 12 日的晴空 NDWI / MNDWI，浮点值，NoData 为 −9999 |
+| [observations/landsat](observations/landsat) | 8 张 Landsat 8/9 指数与 QA 图 |
+| [reference/static](reference/static) | 历史水体出现频率、土地覆盖，以及由 Release 补充的高程、坡度、HAND |
+| [exposure/population](exposure/population) | WorldPop 2026 年约 100 米人口栅格，单位为估计人数／像元 |
+| [exposure/medical](exposure/medical) | 医疗设施名录，原地图坐标系和核验状态见 CSV |
+| [infrastructure/roads](infrastructure/roads) | OSM 路网及栅格采样点 |
+| [predictions](predictions) | 支撑材料的 DTF-Net 五期预测，共 25 张 |
+| [benchmarks/gfm/scenes](benchmarks/gfm/scenes) | Copernicus GFM 的 21 景文件及参考水体掩膜，共 85 张 |
+| [benchmarks/gfm/daily](benchmarks/gfm/daily) | 7 月 4、16、28 日的 20 米洪水图，0 为无洪水、1 为洪水、255 为无数据 |
+| [catalogs/2026-06_to_08](catalogs/2026-06_to_08) | 新数据的场景目录、检索与覆盖结果，含找不到合格影像的时间窗 |
 
 ## 网格与范围
 
@@ -14,12 +27,11 @@ GitHub 单文件 100 MB 限制的部分。
  "x1": 359050.0, "y1": 2560770.0, "W": 8676, "H": 7399}
 ```
 
-10 m 分辨率，86.76 × 73.99 km ≈ **6420 km²**。所有栅格 shape = (7399, 8676)，deflate 压缩
-GeoTIFF，像素尺度 (10, 10)，左上角对应 `(x0, y1)`。
+10 m 分辨率，86.76 × 73.99 km ≈ **6420 km²**。原支撑材料的遥感栅格以此为准。补充光学指数与 GFM 日图为 20 米，各景裁片与人口栅格保留各自的地理参考。
 
 ---
 
-## 目录里有什么
+## 原支撑材料的格式
 
 | 类别 | 数量 | 文件 | 内容与编码 | 体积 |
 |---|---|---|---|---|
@@ -55,7 +67,7 @@ GeoTIFF，像素尺度 (10, 10)，左上角对应 `(x0, y1)`。
 https://github.com/wangec-nju/flood-rescue-planner/releases/tag/hengzhou-v1
 ```
 
-下载后直接放进本目录，文件名保持不变，代码即可正常读取。
+下载后把 `s2_pre_mosaic.tif` 放到 `observations/sentinel2/support_package/`，另三个文件放到 `reference/static/`，文件名保持不变。
 
 ---
 
@@ -69,20 +81,20 @@ import tifffile as tf
 D = 'data/hengzhou/'
 
 # Sentinel-1：存储值 -> dB
-a = tf.imread(D + 's1_2026-07-16_vv.tif')
+a = tf.imread(D + 'observations/sentinel1/s1_2026-07-16_vv.tif')
 vv_db = np.where(a > 0, a / 5.0 - 35.0, np.nan)
 
-# S2 灾中/灾后：3 波段，指数 = 存储值/100 - 101
-s2 = tf.imread(D + 's2_2026-07-13_49QCE.tif')
-mndwi = np.where(s2[..., 0] > 0, s2[..., 0] / 100.0 - 101.0, np.nan)
+# S2 灾中/灾后：3 波段，指数 = (存储值 - 101)/100
+s2 = tf.imread(D + 'observations/sentinel2/support_package/s2_2026-07-13_49QCE.tif')
+mndwi = np.where(s2[..., 0] > 0, (s2[..., 0].astype(np.float32) - 101.0) / 100.0, np.nan)
 scl = s2[..., 2]                      # 场景分类
 
 # 静态层（Release 下载后）
-dem = tf.imread(D + 'static_dem.tif')
-hand = tf.imread(D + 'static_hand.tif')
+dem = tf.imread(D + 'reference/static/static_dem.tif')
+hand = tf.imread(D + 'reference/static/static_hand.tif')
 
 # 路网
-with open(D + 'roadgraph.pkl', 'rb') as f:
+with open(D + 'infrastructure/roads/roadgraph.pkl', 'rb') as f:
     road = pickle.load(f)
 
 g = json.load(open(D + 'grid.json'))

@@ -1,0 +1,156 @@
+{
+  "status": "completed_temporal_product_agreement_not_ground_truth",
+  "source_reports": [
+    "results/hengzhou-supplemental-gfm-v1/jul04-flood/report.json",
+    "results/hengzhou-supplemental-gfm-v1/jul16-flood/report.json"
+  ],
+  "dates": [
+    "2026-07-04",
+    "2026-07-16"
+  ],
+  "domains": {
+    "raw": {
+      "gfm_transition_counts": {
+        "0": 63559077,
+        "1": 6272,
+        "2": 33630,
+        "3": 1037,
+        "255": 593708
+      },
+      "gfm_net_pixels": 32593,
+      "candidate_comparisons": {
+        "C1": {
+          "neither": 63443255,
+          "gfm_only": 32727,
+          "candidate_only": 123131,
+          "both": 903,
+          "common_valid": 63600016,
+          "common_fraction": 0.990751307713508,
+          "disagreement_pixels": 155858,
+          "disagreement_fraction": 0.002450596867774373,
+          "iou": 0.0057603613143575256,
+          "dice_agreement": 0.011454739192206211,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.0903,
+          "gfm_only_projected_km2": 3.2727,
+          "candidate_only_projected_km2": 12.3131
+        },
+        "C2": {
+          "neither": 63184517,
+          "gfm_only": 27819,
+          "candidate_only": 381869,
+          "both": 5811,
+          "common_valid": 63600016,
+          "common_fraction": 0.990751307713508,
+          "disagreement_pixels": 409688,
+          "disagreement_fraction": 0.006441633599589032,
+          "iou": 0.013985593226457826,
+          "dice_agreement": 0.027585388431321356,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.5811,
+          "gfm_only_projected_km2": 2.7819,
+          "candidate_only_projected_km2": 38.1869
+        },
+        "C3": {
+          "neither": 63175487,
+          "gfm_only": 18180,
+          "candidate_only": 390899,
+          "both": 15450,
+          "common_valid": 63600016,
+          "common_fraction": 0.990751307713508,
+          "disagreement_pixels": 409079,
+          "disagreement_fraction": 0.006432058130299841,
+          "iou": 0.03639327348661693,
+          "dice_agreement": 0.0702306246434489,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 1.545,
+          "gfm_only_projected_km2": 1.818,
+          "candidate_only_projected_km2": 39.0899
+        }
+      }
+    },
+    "strict_qa_clear": {
+      "gfm_transition_counts": {
+        "0": 13770912,
+        "1": 5876,
+        "2": 25116,
+        "3": 886,
+        "255": 50390934
+      },
+      "gfm_net_pixels": 24230,
+      "candidate_comparisons": {
+        "C1": {
+          "neither": 13731496,
+          "gfm_only": 24625,
+          "candidate_only": 46178,
+          "both": 491,
+          "common_valid": 13802790,
+          "common_fraction": 0.21501774846400873,
+          "disagreement_pixels": 70803,
+          "disagreement_fraction": 0.0051296150995559595,
+          "iou": 0.006886975061014952,
+          "dice_agreement": 0.013679738106846834,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.0491,
+          "gfm_only_projected_km2": 2.4625,
+          "candidate_only_projected_km2": 4.6178
+        },
+        "C2": {
+          "neither": 13612287,
+          "gfm_only": 21524,
+          "candidate_only": 165387,
+          "both": 3592,
+          "common_valid": 13802790,
+          "common_fraction": 0.21501774846400873,
+          "disagreement_pixels": 186911,
+          "disagreement_fraction": 0.013541537616670252,
+          "iou": 0.01885534611003501,
+          "dice_agreement": 0.03701280300883588,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.3592,
+          "gfm_only_projected_km2": 2.1524,
+          "candidate_only_projected_km2": 16.5387
+        },
+        "C3": {
+          "neither": 13579949,
+          "gfm_only": 14642,
+          "candidate_only": 197725,
+          "both": 10474,
+          "common_valid": 13802790,
+          "common_fraction": 0.21501774846400873,
+          "disagreement_pixels": 212367,
+          "disagreement_fraction": 0.015385802435594544,
+          "iou": 0.04700212258964912,
+          "dice_agreement": 0.08978419732979019,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 1.0474,
+          "gfm_only_projected_km2": 1.4642,
+          "candidate_only_projected_km2": 19.7725
+        }
+      }
+    }
+  },
+  "limitations": [
+    "GFM product new flood = flood-extent code0 on Jul04 to code1 on Jul16, on both-date valid domain",
+    "GFM itself excludes reference water using its own historical baseline; these changes are not identical to SAR backscatter changes",
+    "Sentinel-1 inputs may be shared; no independent ground-truth accuracy inferred",
+    "strict QA means zero-only at both dates; official bit semantics not authenticated"
+  ],
+  "bound_sha256": {
+    "results/hengzhou-supplemental-gfm-v1/jul04-flood/report.json": "114009804df9503aee8a8260f4a4cdeb1a5536890b352cf5906806533ef25f97",
+    "results/hengzhou-supplemental-gfm-v1/jul16-flood/report.json": "c24e0bce4f87a0706fb46075f5d550634dde9e3f49f48131fdf263048734384f",
+    "/home/ojuis/flood-rescue-planner/tools/compare_hengzhou_gfm_temporal.py": "4558b88b3790cf591a121efdaaeee8a8811010ce49222aa1747240570808c2c2",
+    "/home/ojuis/flood-rescue-planner/tools/compare_hengzhou_gfm.py": "1a86a00d43280ecf03a08027abef99d9e25a9a42b196b1aee283f29462cca418",
+    "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif": "163ba597f1348aa29db132e4ee6e7455f206f6ee401a7cfacf669cb5146dd389",
+    "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif": "885086532e47c63378b78585819976ff3356a5eb7a61fa0a2d82575bb80255b5",
+    "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif": "0567fbb8413d4d58cabb74dcadd7043b1d691495d77e269e081feea6242f2d4d",
+    "results/hengzhou-supplemental-gfm-v1/jul04-flood/gfm_raw_union.tif": "8b2cdf2eabf81e7a9f1884dbe689a395489d6dbddda7db3dccd1b74d05c76b64",
+    "results/hengzhou-supplemental-gfm-v1/jul04-flood/gfm_strict_qa_union.tif": "dee94dd10f6d3fa390529505e78b37d715b8a17047115cb9553031050f00b64f",
+    "results/hengzhou-supplemental-gfm-v1/jul16-flood/gfm_raw_union.tif": "cb9b4591367d9a51279a8265722bcb5d7c650f61b753273c0dfd0739c5b5993c",
+    "results/hengzhou-supplemental-gfm-v1/jul16-flood/gfm_strict_qa_union.tif": "0b261493ba75efb6e53ddd1ec9bfbd032185378b05e4b419d28db81854e0fe27"
+  },
+  "outputs": {
+    "raw_transition.tif": "0e641842cb9328289a3cabe22aaf84836e7bbeb470d273cc68af8ffea64e0945",
+    "strict_qa_clear_transition.tif": "ff0dd25de37b4edc5ac234d04324ee54eaa485ed93b6aaae8cc4f5a6f0de5513"
+  }
+}

@@ -1,0 +1,531 @@
+{
+  "title": "Q2/Q3 未验证候选变化的空间聚合、融合与条件H1参考分级",
+  "status": "completed_unvalidated_conditional_H1",
+  "unvalidated": true,
+  "noGT": true,
+  "noeventfloodattribution": true,
+  "validated_business_disaster_levels": false,
+  "source_model_used": null,
+  "training_performed": false,
+  "provenance": {
+    "grid_sha256": "1a424c591ba0f444cdc44c6cd0a78b6dbf48f200abcdf281a63a46429868bd95",
+    "sar_diagnostics_sha256": "7ac29817cd85436c1cee97270780b7fbe46b73dd5cea1c93b28bf1d07f3bc90e",
+    "candidate_verification_receipt_sha256": "82782a7a95f6c3c1571a2ff6e82a3e8f71c13240d21bc4c17e9e299cb652f493",
+    "baseline_report_sha256": "11bea6c1a537964e8588840273893d210e77ea97f2d0f3b8b7d118a6386d10fb",
+    "tool_sha256": "c4bd944cefe70bc6c6807840fd22ee4bc2fbbc35ef7f6b0a13f6c5d5789990d9",
+    "core_sha256": "dbfdb27500fe52988fa69138cb6f4882f9546d461812cbbcc1f6cd1a90740111",
+    "input_sha256": {
+      "C1": "040111d71d32725433bac60530778b86f01f22dd12dc47b56396cc24c4d18df6",
+      "C2": "d3fb54f08c4c3f3f787c025f71121a9dd7f993e12c2fc9522a503ed6341a3d75",
+      "C3": "dacef09b53d3438ebbe4227cb8f57f315543c8f8824b40314d8ffa743b37f0fb",
+      "O13": "d7e88f19422415277ab36acc8e8bbff155f2bd052f259d3b45d96730d6d3ec59",
+      "O25": "1f44fc79e4a99a466cbbc3d259b940974f231198fe4845a3aee76705cdeaa94f"
+    }
+  },
+  "source_hashes_rechecked_after_processing": true,
+  "grid": {
+    "crs": "EPSG:32649",
+    "x0": 272290.0,
+    "y0": 2486780.0,
+    "x1": 359050.0,
+    "y1": 2560770.0,
+    "W": 8676,
+    "H": 7399
+  },
+  "grid_pixels": 64193724,
+  "grid_projected_km2": 6419.3724,
+  "area_basis": "100 m2 per projected grid pixel; not exact geodesic/equal-area measurement or administrative city area",
+  "region_definition": {
+    "cell_pixels": 100,
+    "nominal_cell_m": 1000,
+    "region_count": 6438,
+    "id": "R{zero_based_region_row:03d}C{zero_based_region_col:03d}",
+    "alignment": "same upper-left origin as 10m grid; boundary cells use actual pixel count"
+  },
+  "H1": {
+    "id": "H1-research-assumption",
+    "area_reference_km2": 1.0,
+    "cutoffs": [
+      0.01,
+      0.05,
+      0.15
+    ],
+    "validated_business_standard": false
+  },
+  "H1_formula": "I=(A/S)*log1p(A/1km2); A is new candidate area only; S is complete unit area",
+  "H1_interpretation": "Conditional research hypothesis on unvalidated candidates. Equal cutoffs belong to lower level. No single level when unknown area remains.",
+  "coverage_bounds": "A_lower=observed new candidate area; A_upper=A_lower+unknown area. Classification error excluded; these are not confidence intervals.",
+  "scenarios": {
+    "C1": {
+      "expected_sha": "040111d71d32725433bac60530778b86f01f22dd12dc47b56396cc24c4d18df6",
+      "family": "sar",
+      "producer_key": "C1",
+      "scenario_kind": "two_date_transition",
+      "scenario_metric": "new_dark",
+      "dates": [
+        "2026-07-04",
+        "2026-07-16"
+      ],
+      "date_basis": "repository declaration only",
+      "input_file": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif",
+      "input_sha256": "040111d71d32725433bac60530778b86f01f22dd12dc47b56396cc24c4d18df6",
+      "counts": {
+        "total_pixels": 64193724,
+        "observed_pixels": 64193674,
+        "unknown_pixels": 50,
+        "noncandidate_pixels": 63982749,
+        "persistent_pixels": 10380,
+        "new_pixels": 124088,
+        "retreat_pixels": 76457,
+        "net_pixels": 47631,
+        "baseline_candidate_pixels": 86837,
+        "later_candidate_pixels": 134468,
+        "total_area_km2": 6419.3724,
+        "observed_area_km2": 6419.3674,
+        "unknown_area_km2": 0.005,
+        "persistent_area_km2": 1.038,
+        "new_area_km2": 12.4088,
+        "retreat_area_km2": 7.6457,
+        "net_area_km2": 4.7631,
+        "coverage": 0.9999992211076585,
+        "new_fraction_full": 0.0019330238575970449,
+        "new_fraction_observed": 0.0019330253632156963,
+        "new_lower_km2": 12.4088,
+        "new_upper_km2": 12.4138,
+        "h1_index_lower": 0.005017958296940713,
+        "h1_index_upper": 0.005020701192524582,
+        "h1_level_lower": 1,
+        "h1_level_upper": 1,
+        "h1_possible_levels": [
+          1
+        ],
+        "h1_conditional_level": null
+      }
+    },
+    "C2": {
+      "expected_sha": "d3fb54f08c4c3f3f787c025f71121a9dd7f993e12c2fc9522a503ed6341a3d75",
+      "family": "sar",
+      "producer_key": "C2",
+      "scenario_kind": "two_date_transition",
+      "scenario_metric": "new_dark",
+      "dates": [
+        "2026-07-04",
+        "2026-07-16"
+      ],
+      "date_basis": "repository declaration only",
+      "input_file": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+      "input_sha256": "d3fb54f08c4c3f3f787c025f71121a9dd7f993e12c2fc9522a503ed6341a3d75",
+      "counts": {
+        "total_pixels": 64193724,
+        "observed_pixels": 64193674,
+        "unknown_pixels": 50,
+        "noncandidate_pixels": 63276045,
+        "persistent_pixels": 234314,
+        "new_pixels": 388254,
+        "retreat_pixels": 295061,
+        "net_pixels": 93193,
+        "baseline_candidate_pixels": 529375,
+        "later_candidate_pixels": 622568,
+        "total_area_km2": 6419.3724,
+        "observed_area_km2": 6419.3674,
+        "unknown_area_km2": 0.005,
+        "persistent_area_km2": 23.4314,
+        "new_area_km2": 38.8254,
+        "retreat_area_km2": 29.5061,
+        "net_area_km2": 9.3193,
+        "coverage": 0.9999992211076585,
+        "new_fraction_full": 0.006048161343622937,
+        "new_fraction_observed": 0.006048166054493158,
+        "new_lower_km2": 38.8254,
+        "new_upper_km2": 38.8304,
+        "h1_index_lower": 0.022284480104681783,
+        "h1_index_upper": 0.02228810932211412,
+        "h1_level_lower": 2,
+        "h1_level_upper": 2,
+        "h1_possible_levels": [
+          2
+        ],
+        "h1_conditional_level": null
+      }
+    },
+    "C3": {
+      "expected_sha": "dacef09b53d3438ebbe4227cb8f57f315543c8f8824b40314d8ffa743b37f0fb",
+      "family": "sar",
+      "producer_key": "C3",
+      "scenario_kind": "two_date_transition",
+      "scenario_metric": "new_dark",
+      "dates": [
+        "2026-07-04",
+        "2026-07-16"
+      ],
+      "date_basis": "repository declaration only",
+      "input_file": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif",
+      "input_sha256": "dacef09b53d3438ebbe4227cb8f57f315543c8f8824b40314d8ffa743b37f0fb",
+      "counts": {
+        "total_pixels": 64193724,
+        "observed_pixels": 64193674,
+        "unknown_pixels": 50,
+        "noncandidate_pixels": 62524153,
+        "persistent_pixels": 958957,
+        "new_pixels": 408434,
+        "retreat_pixels": 302130,
+        "net_pixels": 106304,
+        "baseline_candidate_pixels": 1261087,
+        "later_candidate_pixels": 1367391,
+        "total_area_km2": 6419.3724,
+        "observed_area_km2": 6419.3674,
+        "unknown_area_km2": 0.005,
+        "persistent_area_km2": 95.8957,
+        "new_area_km2": 40.8434,
+        "retreat_area_km2": 30.213,
+        "net_area_km2": 10.6304,
+        "coverage": 0.9999992211076585,
+        "new_fraction_full": 0.006362522292677708,
+        "new_fraction_observed": 0.0063625272484014546,
+        "new_lower_km2": 40.8434,
+        "new_upper_km2": 40.8484,
+        "h1_index_lower": 0.02375723881324323,
+        "h1_index_upper": 0.02376090747142762,
+        "h1_level_lower": 2,
+        "h1_level_upper": 2,
+        "h1_possible_levels": [
+          2
+        ],
+        "h1_conditional_level": null
+      }
+    },
+    "O13": {
+      "expected_sha": "d7e88f19422415277ab36acc8e8bbff155f2bd052f259d3b45d96730d6d3ec59",
+      "family": "optical",
+      "producer_key": "2026-07-13",
+      "scenario_kind": "two_date_transition",
+      "scenario_metric": "new_candidate",
+      "dates": [
+        "provided_baseline_temporal_origin_unverified",
+        "2026-07-13"
+      ],
+      "date_basis": "baseline origin/sceneIDs/year not authenticated; later date repository-declared",
+      "input_file": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-13_candidate_change.tif",
+      "input_sha256": "d7e88f19422415277ab36acc8e8bbff155f2bd052f259d3b45d96730d6d3ec59",
+      "counts": {
+        "total_pixels": 64193724,
+        "observed_pixels": 43576834,
+        "unknown_pixels": 20616890,
+        "noncandidate_pixels": 41895214,
+        "persistent_pixels": 1035710,
+        "new_pixels": 523159,
+        "retreat_pixels": 122751,
+        "net_pixels": 400408,
+        "baseline_candidate_pixels": 1158461,
+        "later_candidate_pixels": 1558869,
+        "total_area_km2": 6419.3724,
+        "observed_area_km2": 4357.6834,
+        "unknown_area_km2": 2061.689,
+        "persistent_area_km2": 103.571,
+        "new_area_km2": 52.3159,
+        "retreat_area_km2": 12.2751,
+        "net_area_km2": 40.0408,
+        "coverage": 0.6788332454431215,
+        "new_fraction_full": 0.008149690770393691,
+        "new_fraction_observed": 0.012005438485962519,
+        "new_lower_km2": 52.3159,
+        "new_upper_km2": 2114.0049,
+        "h1_index_lower": 0.03240508240530371,
+        "h1_index_upper": 2.5215142448267778,
+        "h1_level_lower": 2,
+        "h1_level_upper": 4,
+        "h1_possible_levels": [
+          2,
+          3,
+          4
+        ],
+        "h1_conditional_level": null
+      }
+    },
+    "O25": {
+      "expected_sha": "1f44fc79e4a99a466cbbc3d259b940974f231198fe4845a3aee76705cdeaa94f",
+      "family": "optical",
+      "producer_key": "2026-07-25",
+      "scenario_kind": "two_date_transition",
+      "scenario_metric": "new_candidate",
+      "dates": [
+        "provided_baseline_temporal_origin_unverified",
+        "2026-07-25"
+      ],
+      "date_basis": "baseline origin/sceneIDs/year not authenticated; later date repository-declared",
+      "input_file": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-25_candidate_change.tif",
+      "input_sha256": "1f44fc79e4a99a466cbbc3d259b940974f231198fe4845a3aee76705cdeaa94f",
+      "counts": {
+        "total_pixels": 64193724,
+        "observed_pixels": 40346438,
+        "unknown_pixels": 23847286,
+        "noncandidate_pixels": 38917977,
+        "persistent_pixels": 1110481,
+        "new_pixels": 215074,
+        "retreat_pixels": 102906,
+        "net_pixels": 112168,
+        "baseline_candidate_pixels": 1213387,
+        "later_candidate_pixels": 1325555,
+        "total_area_km2": 6419.3724,
+        "observed_area_km2": 4034.6438,
+        "unknown_area_km2": 2384.7286,
+        "persistent_area_km2": 111.0481,
+        "new_area_km2": 21.5074,
+        "retreat_area_km2": 10.2906,
+        "net_area_km2": 11.2168,
+        "coverage": 0.6285106313508155,
+        "new_fraction_full": 0.0033503898293858136,
+        "new_fraction_observed": 0.005330681236346069,
+        "new_lower_km2": 21.5074,
+        "new_upper_km2": 2406.236,
+        "h1_index_lower": 0.010432591750441199,
+        "h1_index_upper": 2.918590252067639,
+        "h1_level_lower": 2,
+        "h1_level_upper": 4,
+        "h1_possible_levels": [
+          2,
+          3,
+          4
+        ],
+        "h1_conditional_level": null
+      }
+    },
+    "fusion_consensus": {
+      "scenario_kind": "fusion_new_candidate_only",
+      "scenario_metric": "new_candidate_evidence_intersection",
+      "input_sources": [
+        {
+          "scenario": "C2",
+          "input_file": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+          "input_sha256": "d3fb54f08c4c3f3f787c025f71121a9dd7f993e12c2fc9522a503ed6341a3d75"
+        },
+        {
+          "scenario": "O13",
+          "input_file": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-13_candidate_change.tif",
+          "input_sha256": "d7e88f19422415277ab36acc8e8bbff155f2bd052f259d3b45d96730d6d3ec59"
+        }
+      ],
+      "output_file": "fusion_new_consensus.tif",
+      "output_sha256": "ca32f42f9087f6f377161c207e6bcecdafcec26e363d5cea5c4aa76ffa48a5b9",
+      "counts": {
+        "total_pixels": 64193724,
+        "observed_pixels": 43576794,
+        "unknown_pixels": 20616930,
+        "noncandidate_pixels": 43554580,
+        "persistent_pixels": null,
+        "new_pixels": 22214,
+        "retreat_pixels": null,
+        "net_pixels": null,
+        "baseline_candidate_pixels": null,
+        "later_candidate_pixels": null,
+        "total_area_km2": 6419.3724,
+        "observed_area_km2": 4357.6794,
+        "unknown_area_km2": 2061.693,
+        "persistent_area_km2": null,
+        "new_area_km2": 2.2214,
+        "retreat_area_km2": null,
+        "net_area_km2": null,
+        "coverage": 0.6788326223292482,
+        "new_fraction_full": 0.0003460462895095477,
+        "new_fraction_observed": 0.0005097667350195611,
+        "new_lower_km2": 2.2214,
+        "new_upper_km2": 2063.9144,
+        "h1_index_lower": 0.0004048105027064647,
+        "h1_index_upper": 2.454061825633319,
+        "h1_level_lower": 1,
+        "h1_level_upper": 4,
+        "h1_possible_levels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "h1_conditional_level": null
+      }
+    },
+    "fusion_union": {
+      "scenario_kind": "fusion_new_candidate_only",
+      "scenario_metric": "new_candidate_evidence_union",
+      "input_sources": [
+        {
+          "scenario": "C2",
+          "input_file": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+          "input_sha256": "d3fb54f08c4c3f3f787c025f71121a9dd7f993e12c2fc9522a503ed6341a3d75"
+        },
+        {
+          "scenario": "O13",
+          "input_file": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-13_candidate_change.tif",
+          "input_sha256": "d7e88f19422415277ab36acc8e8bbff155f2bd052f259d3b45d96730d6d3ec59"
+        }
+      ],
+      "output_file": "fusion_new_union.tif",
+      "output_sha256": "c4bf84171de5980126a6ef954240e3588f7f6c40d6ef8519215a34706a559872",
+      "counts": {
+        "total_pixels": 64193724,
+        "observed_pixels": 43576794,
+        "unknown_pixels": 20616930,
+        "noncandidate_pixels": 42816148,
+        "persistent_pixels": null,
+        "new_pixels": 760646,
+        "retreat_pixels": null,
+        "net_pixels": null,
+        "baseline_candidate_pixels": null,
+        "later_candidate_pixels": null,
+        "total_area_km2": 6419.3724,
+        "observed_area_km2": 4357.6794,
+        "unknown_area_km2": 2061.693,
+        "persistent_area_km2": null,
+        "new_area_km2": 76.0646,
+        "retreat_area_km2": null,
+        "net_area_km2": null,
+        "coverage": 0.6788326223292482,
+        "new_fraction_full": 0.011849226880808472,
+        "new_fraction_observed": 0.0174552997175515,
+        "new_lower_km2": 76.0646,
+        "new_upper_km2": 2137.7576,
+        "h1_index_lower": 0.051480672841583454,
+        "h1_index_upper": 2.553564789475197,
+        "h1_level_lower": 3,
+        "h1_level_upper": 4,
+        "h1_possible_levels": [
+          3,
+          4
+        ],
+        "h1_conditional_level": null
+      }
+    }
+  },
+  "baseline_temporal_context": {
+    "producer_doy_summary": {
+      "counts": {
+        "total": {
+          "pixels": 64193724,
+          "projected_grid_km2": 6419.3724
+        },
+        "gdal_valid": {
+          "pixels": 64030050,
+          "projected_grid_km2": 6403.005
+        },
+        "zero_raw": {
+          "pixels": 163674,
+          "projected_grid_km2": 16.3674
+        },
+        "positive_gdal_valid": {
+          "pixels": 64030050,
+          "projected_grid_km2": 6403.005
+        },
+        "outside_91_184_if_calendar_2026": {
+          "pixels": 0,
+          "projected_grid_km2": 0.0
+        }
+      },
+      "observed_positive_min": 93,
+      "observed_positive_max": 151,
+      "positive_histogram": {
+        "93": 466070,
+        "94": 61046654,
+        "99": 2026940,
+        "151": 490386
+      },
+      "calendar_interpretation": "2026 Jan1=1 would put declared Apr1-Jul3 window at DOY91..184. Out-of-window positives are reported, not silently removed.",
+      "conditional_window_conflict": false,
+      "independently_authenticated_dates": false,
+      "missing_provenance": [
+        "sceneIDs",
+        "day-of-year epoch/origin convention",
+        "independent year/acquisition verification"
+      ]
+    },
+    "dominant_positive_doy": 94,
+    "dominant_share_of_positive_doy": 0.9534063146913051,
+    "conditional_days_before_2026_July06": 93,
+    "conditional_days_before_2026_July13": 100,
+    "interpretation": "Only if DOY is calendar2026: DOY94 is April4, 93 days before July6 and 100 days before July13. A dominant94 baseline is about three months earlier, not an immediately pre-event observation. Origin/year/sceneIDs remain independently unverified."
+  },
+  "fusion": {
+    "sar_scenario": "C2",
+    "optical_scenario": "O13",
+    "agreement_counts": {
+      "neither_pixels": 42816148,
+      "sar_only_pixels": 237491,
+      "optical_only_pixels": 500941,
+      "intersection_pixels": 22214,
+      "unknown_pixels": 20616930,
+      "union_pixels": 760646
+    },
+    "domain": "both selected transitions observed; unknown in either remains unknown in both fusion products",
+    "dates": "SAR Jul4-to-Jul16 versus provided optical baseline-to-Jul13; dates/baselines differ and remain unverified",
+    "interpretation": "intersection/union are evidence combinations, not truth bounds, calibrated confidence or statistical confidence intervals; persistent/retreat/net undefined for fusion"
+  },
+  "sensitivity": {
+    "sar": {
+      "scenarios": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "family_common_observed_pixels": 64193674,
+      "common_new_pixels": {
+        "C1": 124088,
+        "C2": 388254,
+        "C3": 408434
+      },
+      "native_new_pixels": {
+        "C1": 124088,
+        "C2": 388254,
+        "C3": 408434
+      },
+      "native_coverage": {
+        "C1": 0.9999992211076585,
+        "C2": 0.9999992211076585,
+        "C3": 0.9999992211076585
+      }
+    },
+    "optical": {
+      "scenarios": [
+        "O13",
+        "O25"
+      ],
+      "family_common_observed_pixels": 27366096,
+      "common_new_pixels": {
+        "O13": 300732,
+        "O25": 146023
+      },
+      "native_new_pixels": {
+        "O13": 523159,
+        "O25": 215074
+      },
+      "native_coverage": {
+        "O13": 0.6788332454431215,
+        "O25": 0.6285106313508155
+      }
+    }
+  },
+  "sensitivity_interpretation": "Three SAR thresholds and two optical later dates are scenarios, not flood-peak observations. Family-common domains reported separately from native coverage. New counts need not be monotone across SAR thresholds.",
+  "tables": {
+    "regions.csv": {
+      "file": "regions.csv",
+      "sha256": "aeb0625a3c08831ee789ba45f77125bb905a6d1d4c6a779fa02f84adfe4681eb"
+    },
+    "region_scenarios.csv": {
+      "file": "region_scenarios.csv",
+      "sha256": "0603f3ba11e5142d2f5c8209b1f915d23590810787cff82b9a18fcec7cadfd77"
+    },
+    "region_fusion_agreement.csv": {
+      "file": "region_fusion_agreement.csv",
+      "sha256": "896b8a3f2638c2a0f8882369e2dbd19e04e243e72ca11d0688243c981949de11"
+    },
+    "region_sensitivity.csv": {
+      "file": "region_sensitivity.csv",
+      "sha256": "52da3c7825e8ef6086aff438b4ddb1e019765d7119ac36042a9ac415a214a627"
+    }
+  },
+  "regional_scenario_rows": 45066,
+  "limitations": [
+    "No independent flood attribution or target accuracy.",
+    "No water-depth inference from DEM without water-level and hydraulic evidence.",
+    "No application or retraining of the fixed source LightGBM.",
+    "These grid units are not administrative regions.",
+    "Baseline output hashes are producer-bound; Q23 additionally checks full output codes/counts, not independent scene truth."
+  ]
+}

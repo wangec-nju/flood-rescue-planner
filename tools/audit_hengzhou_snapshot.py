@@ -9,6 +9,7 @@ import re
 import subprocess
 
 from audit_hengzhou_rasters import audit_raster, digest
+from hengzhou_data_paths import legacy_raster_path
 
 SOURCE_COMMIT = '316f5c36bf80300108fcefc9bcec7ad6bd6691ad'
 TREE_PREFIX = PurePosixPath('data/hengzhou')
@@ -62,6 +63,39 @@ def file_binding(path):
     return {'bytes':after.st_size,'git_blob_sha1':sha1.hexdigest(),'sha256':sha256.hexdigest()}
 
 
+def snapshot_path(root, filename, require_exists=True):
+    """Match upstream raster selection; reject ambiguous flat/classified bytes."""
+    root=Path(root);flat=root/filename
+    if filename=='roadgraph.pkl':
+        classified=root/'infrastructure/roads'/filename
+        selected=classified if classified.is_file() else flat
+    else:
+        selected=legacy_raster_path(root,filename)
+    if selected!=flat and selected.is_file() and flat.is_file():
+        if file_binding(selected)['sha256']!=file_binding(flat)['sha256']:
+            raise ValueError(f'conflicting flat/classified copies: {flat} and {selected}')
+    if require_exists and not selected.is_file():
+        raise FileNotFoundError(f'upstream-selected snapshot path missing: {selected}; complete the classified collection or use the intact legacy layout (no silent per-file divergence)')
+    return selected
+
+
+def snapshot_copies(root,filename):
+    selected=snapshot_path(root,filename)
+    flat=Path(root)/filename
+    return [selected]+([flat] if flat!=selected and flat.is_file() else [])
+
+
+def archived_readme(repo, records, commit):
+    entry=next(r for r in records if r['relative_path']=='README.md')
+    try:payload=git(repo,'cat-file','blob',entry['git_blob_sha1'])
+    except RuntimeError as exc:
+        raise RuntimeError('Historical README blob is missing locally; explicitly fetch source objects before audit. Current README cannot substitute for the pinned declaration. '+str(exc)) from exc
+    blob=hashlib.sha1(b'blob '+str(len(payload)).encode()+b'\0'+payload).hexdigest()
+    if blob!=entry['git_blob_sha1']:raise ValueError('historical README Git blob mismatch')
+    info={**entry,'bytes':len(payload),'sha256':hashlib.sha256(payload).hexdigest(),'source_commit':commit,'role':'historical_source_declaration_not_current_readme'}
+    return info,payload
+
+
 def reject_sidecars(path):
     import rasterio
     with rasterio.open(path) as ds:
@@ -79,14 +113,21 @@ def audit(repo, data_dir, commit, output_dir):
     try:
         head=git(repo,'rev-parse','HEAD').decode().strip()
         records=tree_inventory(repo,commit)
-        scripts={str(Path(__file__).resolve()):digest(Path(__file__)),str(Path(__file__).with_name('audit_hengzhou_rasters.py').resolve()):digest(Path(__file__).with_name('audit_hengzhou_rasters.py'))}
+        scripts={str(Path(__file__).with_name(name).resolve()):digest(Path(__file__).with_name(name)) for name in ('audit_hengzhou_snapshot.py','audit_hengzhou_rasters.py','hengzhou_data_paths.py')}
         bound=[]
+        readme_info,payload=archived_readme(repo,records,commit)
+        archive=output_dir/'source-README-pinned.md';archive.write_bytes(payload)
+        bound.append({**readme_info,'path':str(archive)})
+        current_readme=data_dir/'README.md'
+        current_readme_info={'path':str(current_readme),'exists':current_readme.is_file(),'role':'current_worktree_documentation_not_asserted_equal_to_pinned_readme'}
+        if current_readme.is_file():current_readme_info.update(file_binding(current_readme))
         for entry in records:
-            path=data_dir/entry['relative_path']
+            if entry['relative_path']=='README.md':continue
+            path=snapshot_path(data_dir,entry['relative_path'])
             actual=file_binding(path)
             if actual['git_blob_sha1']!=entry['git_blob_sha1']:
                 raise ValueError(f'Git blob mismatch: {path}; expected {entry["git_blob_sha1"]}, found {actual["git_blob_sha1"]}')
-            bound.append({**entry,**actual,'path':str(path)})
+            bound.append({**entry,**actual,'path':str(path),'equivalent_paths':[str(p) for p in snapshot_copies(data_dir,entry['relative_path'])]})
         grid=json.loads((data_dir/'grid.json').read_text())
         for entry in bound:
             path=Path(entry['path'])
@@ -102,10 +143,20 @@ def audit(repo, data_dir, commit, output_dir):
         for entry in bound:
             if file_binding(Path(entry['path']))['sha256']!=entry['sha256']:
                 raise ValueError(f'input changed during audit: {entry["path"]}')
+            if entry['relative_path']!='README.md':
+                copies=snapshot_copies(data_dir,entry['relative_path'])
+                if str(copies[0])!=entry['path'] or any(file_binding(p)['sha256']!=entry['sha256'] for p in copies):
+                    raise ValueError('snapshot path selection or duplicate bytes changed during audit')
             if entry['relative_path'].endswith('.tif'):reject_sidecars(Path(entry['path']))
+        if current_readme.is_file()!=current_readme_info['exists'] or (current_readme.is_file() and file_binding(current_readme)['sha256']!=current_readme_info['sha256']):
+            raise ValueError('current README changed during audit')
         if git(repo,'rev-parse','HEAD').decode().strip()!=head:
             raise ValueError('repository HEAD changed externally during audit')
         if any(digest(Path(p))!=sha for p,sha in scripts.items()):raise ValueError('audit tool changed during run')
+        result['historical_readme']={**readme_info,'archive_path':str(archive)}
+        result['current_readme']=current_readme_info
+        result['all_git_objects_match_scope']='43 pinned numerical/data objects at resolved current locations plus historical README read from pinned Git blob; current README excluded'
+        result['analysis_scope']='original 316f support snapshot only; newer classified datasets are not processed by this audit'
         result.update(status='complete',complete=True,all_git_objects_match=True,grid=grid,raster_count=len(result['rasters']),git_objects=bound,source_repository=str(repo),head_before=head,head_after=head,scripts=scripts,projected_grid_area_km2=grid['W']*grid['H']*.0001,area_is_administrative_boundary=False,source_model_directly_compatible=False,release_assets={'scope':'not members of source commit; separately pinned release receipts required','names':list(RELEASE_NAMES)},missing_release_files=[n for n in RELEASE_NAMES if not (data_dir/n).exists()])
     except Exception as exc:
         result['error']=f'{type(exc).__name__}: {exc}'

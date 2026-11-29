@@ -11,13 +11,13 @@ import shlex
 import subprocess
 import sys
 
-from audit_hengzhou_snapshot import SOURCE_COMMIT, RELEASE_NAMES, tree_inventory, file_binding, git
+from audit_hengzhou_snapshot import SOURCE_COMMIT, RELEASE_NAMES, tree_inventory, file_binding, git, snapshot_path, snapshot_copies, archived_readme
 from audit_hengzhou_rasters import digest
 from fetch_hengzhou_release import PINS
 
 POP_BLOB='52821aab117fb147d4ff51611e30763bbe7dc48e'
 POP_SIZE=1088285
-TOOL_NAMES=('audit_hengzhou_snapshot.py','audit_hengzhou_rasters.py','fetch_hengzhou_release.py','analyze_hengzhou_candidates.py','verify_hengzhou_candidates.py','analyze_hengzhou_optical_baseline.py','verify_hengzhou_optical_baseline.py','assess_hengzhou_q23.py','analyze_hengzhou_population.py','inspect_hengzhou_roadgraph.py','analyze_hengzhou_road_samples.py','assess_hengzhou_q4.py','flood_assessment_core.py','run_hengzhou_q234.py')
+TOOL_NAMES=('hengzhou_data_paths.py','audit_hengzhou_snapshot.py','audit_hengzhou_rasters.py','fetch_hengzhou_release.py','analyze_hengzhou_candidates.py','verify_hengzhou_candidates.py','analyze_hengzhou_optical_baseline.py','verify_hengzhou_optical_baseline.py','assess_hengzhou_q23.py','analyze_hengzhou_population.py','inspect_hengzhou_roadgraph.py','analyze_hengzhou_road_samples.py','assess_hengzhou_q4.py','flood_assessment_core.py','run_hengzhou_q234.py')
 
 
 def now():return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -62,7 +62,7 @@ def stage_plan(repo,data,release,population,out,python,commit=SOURCE_COMMIT,road
         stage('baseline-independent-verification',cmd('verify_hengzhou_optical_baseline.py','--report',b/'report.json','--data-dir',data,'--candidate-dir',c,'--output',bv),bv,'passed_numerical_spatial_consistency'),
         stage('q23',qcommand,q/'report.json'),
         stage('population-ten-maps',pcommand,p),
-        stage('roadgraph-safe-extraction',cmd('inspect_hengzhou_roadgraph.py',data/'roadgraph.pkl','--grid',data/'grid.json','--output',out/'roadgraph'),out/'roadgraph/inspection.json','extracted'),
+        stage('roadgraph-safe-extraction',cmd('inspect_hengzhou_roadgraph.py',snapshot_path(data,'roadgraph.pkl',require_exists=False),'--grid',data/'grid.json','--output',out/'roadgraph'),out/'roadgraph/inspection.json','extracted'),
         stage('road-samples-six-original-maps',road,out/'road-samples/road_sample_candidates.json'),
         stage('q4-without-anchors',cmd('assess_hengzhou_q4.py','--q23-dir',q,'--population-csv',csv,'--population-json',p,'--output',out/'q4'),out/'q4/report.json'),
     ]
@@ -117,11 +117,19 @@ def preflight(repo,data,release,population,commit,fetch,receipt,out):
         if completed.returncode:raise RuntimeError('metadata fetch failed; see receipt')
         records=tree_inventory(repo,commit)
     if git(repo,'rev-parse','HEAD').decode().strip()!=head:raise ValueError('HEAD changed during metadata preflight')
+    declaration,_=archived_readme(repo,records,commit)
+    receipt['historical_readme']=declaration
+    current_readme=data/'README.md'
+    receipt['current_readme']={'path':str(current_readme),'exists':current_readme.is_file(),'role':'current worktree documentation; not matched to pinned README'}
     bound={}
+    if current_readme.is_file():
+        current=file_binding(current_readme);receipt['current_readme'].update(current);bound[str(current_readme)]=current['sha256']
     for record in records:
-        path=data/record['relative_path'];actual=file_binding(path)
-        if actual['git_blob_sha1']!=record['git_blob_sha1']:raise ValueError(f'Git source tamper/mismatch: {path}')
-        bound[str(path)]=actual['sha256']
+        if record['relative_path']=='README.md':continue
+        for path in snapshot_copies(data,record['relative_path']):
+            actual=file_binding(path)
+            if actual['git_blob_sha1']!=record['git_blob_sha1']:raise ValueError(f'Git source tamper/mismatch: {path}')
+            bound[str(path)]=actual['sha256']
     missing=[]
     for name in RELEASE_NAMES:
         path=release/'files'/name; rp=release/(name+'.receipt.json')
@@ -134,6 +142,13 @@ def preflight(repo,data,release,population,commit,fetch,receipt,out):
         receipt['missing_release_assets']=missing
         receipt['release_recovery_command']=[sys.executable,str(repo/'tools/fetch_hengzhou_release.py'),'--out',str(release)]
         raise FileNotFoundError('Release assets/receipts missing: '+', '.join(missing)+'; download command: '+shlex.join(receipt['release_recovery_command'])+' (separate pinned Release assets, not source-commit members)')
+    pop_name='hengzhou_worldpop_2026_100m.tif'
+    selected_pop=snapshot_path(data,pop_name,require_exists=False)
+    if selected_pop.is_file() or (data/pop_name).is_file():
+        for local_copy in snapshot_copies(data,pop_name):
+            actual=file_binding(local_copy)
+            if actual['git_blob_sha1']!=POP_BLOB or actual['bytes']!=POP_SIZE:raise ValueError('Population local-copy pin mismatch')
+            bound[str(local_copy)]=actual['sha256']
     pop=file_binding(population)
     if pop['git_blob_sha1']!=POP_BLOB or pop['bytes']!=POP_SIZE:
         raise ValueError('Population bytes do not match c877dd6 pinned blob '+POP_BLOB)
@@ -148,17 +163,17 @@ def main(argv=None):
     p.add_argument('--repo',type=Path,default=Path('.'))
     p.add_argument('--data-dir',type=Path,default=Path('data/hz'))
     p.add_argument('--release-dir',type=Path,required=True,help='Existing pinned asset receipts and files/ directory')
-    p.add_argument('--population',type=Path,help='Default: DATA_DIR/hengzhou_worldpop_2026_100m.tif')
+    p.add_argument('--population',type=Path,help='Default: classified exposure/population path, with upstream-compatible legacy flat fallback')
     p.add_argument('--source-commit',default=SOURCE_COMMIT)
     p.add_argument('--out',type=Path,required=True,help='Must not exist')
     p.add_argument('--road-edge-csv',action='store_true',help='Opt in to large per-edge/per-shift road CSV exports; default produces summaries only')
     p.add_argument('--fetch-source-metadata',action='store_true',help='Explicitly permit git fetch of pinned commit/tree metadata; never checks out HEAD')
     a=p.parse_args(argv)
     repo=a.repo.resolve();out=resolve_under(repo,a.out);data=resolve_under(repo,a.data_dir);release=resolve_under(repo,a.release_dir)
-    population=resolve_under(repo,a.population) if a.population else data/'hengzhou_worldpop_2026_100m.tif'
+    population=resolve_under(repo,a.population) if a.population else snapshot_path(data,'hengzhou_worldpop_2026_100m.tif',require_exists=False)
     if out.exists():raise FileExistsError(f'refusing existing output: {out}')
     out.mkdir(parents=True)
-    receipt={'status':'running','started_at':now(),'repo':str(repo),'data_root':str(data),'release_root':str(release),'source_commit':a.source_commit,'scientific_status':'unvalidated candidates and conditional population overlap, not confirmed flood victims','default_q4_policy':'no external facilities or frozen anchors supplied; formal scores must remain NA','stages':[],'versions':{'python':sys.version,'platform':platform.platform()}}
+    receipt={'status':'running','started_at':now(),'repo':str(repo),'data_root':str(data),'release_root':str(release),'source_commit':a.source_commit,'analysis_scope':'reproduce original 316f support snapshot plus pinned c877 population and separately pinned Release; newer supplemental datasets excluded','scientific_status':'unvalidated candidates and conditional population overlap, not confirmed flood victims','default_q4_policy':'no external facilities or frozen anchors supplied; formal scores must remain NA','stages':[],'versions':{'python':sys.version,'platform':platform.platform()}}
     receipt_path=out/'execution-receipt.json';write_receipt(receipt_path,receipt)
     try:
         for package in ('numpy','rasterio','pyproj','shapely'):

@@ -9,6 +9,7 @@ import numpy as np
 import rasterio
 from rasterio.transform import from_origin
 from rasterio.windows import Window
+from hengzhou_data_paths import legacy_raster_path
 
 CODES = {0: 'dry', 1: 'persistent', 2: 'gain', 3: 'retreat', 255: 'unknown'}
 BANDS = ['B02', 'B03', 'B04', 'B08', 'B11', 'B12']
@@ -98,7 +99,7 @@ def verify(report_path, data_dir, candidate_dir):
     asset_receipt = bind(asset['receipt_path'], asset['receipt_sha256'])
     ar = json.loads(asset_receipt.read_bytes())
     require(ar['independent_final_sha256'] == asset['sha256'] and ar['asset_id'] == asset['asset_id'], 'asset receipt binding')
-    doy_path = bind(data_dir/'s2_pre_doy.tif', p['input_sha256']['s2_pre_doy.tif'])
+    doy_path = bind(legacy_raster_path(data_dir, 's2_pre_doy.tif'), p['input_sha256']['s2_pre_doy.tif'])
     output = dict(status='passed_numerical_spatial_consistency', scope='full transition histograms and deterministic 64x64 source patch recomputation; not exhaustive source recomputation', noGT=True, noeventfloodattribution=True, headers={}, dates={})
     with ExitStack() as stack:
         stack.enter_context(rasterio.Env(GDAL_CACHEMAX=64*1024*1024))

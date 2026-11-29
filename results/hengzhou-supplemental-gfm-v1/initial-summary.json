@@ -1,0 +1,449 @@
+{
+  "jul16-flood": {
+    "gfm_domain_counts": {
+      "observed": 64121291,
+      "positive": 39980,
+      "strict": 16306909,
+      "excluded": 46802910,
+      "advised": 2166036,
+      "qa_missing": 0,
+      "scene_disagreement": 0
+    },
+    "daily_reconstruction": {
+      "compared": true,
+      "value_disagreements": 9374,
+      "mask_disagreements": 10447,
+      "note": "Scene-based union with explicit QA is authoritative for this comparison; supplied daily discrepancies are reported, not silently repaired."
+    },
+    "candidates": {
+      "C1": {
+        "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif",
+        "positive_codes": [
+          2
+        ],
+        "semantics": "SAR Jul04-Jul16 newly dark candidates; not equivalent GFM reference-water baseline",
+        "candidate_date": "2026-07-16",
+        "date_offset_days": 0,
+        "same_calendar_day": true,
+        "candidate_valid": 64193674,
+        "raw": {
+          "neither": 63958375,
+          "gfm_only": 38838,
+          "candidate_only": 122936,
+          "both": 1142,
+          "common_valid": 64121291,
+          "common_fraction": 0.9988716498204715,
+          "disagreement_pixels": 161774,
+          "disagreement_fraction": 0.0025229373500917193,
+          "iou": 0.007009747354464878,
+          "dice_agreement": 0.013921905667507832,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.1142,
+          "gfm_only_projected_km2": 3.8838,
+          "candidate_only_projected_km2": 12.2936
+        },
+        "strict_qa_clear": {
+          "neither": 16162735,
+          "gfm_only": 37546,
+          "candidate_only": 105520,
+          "both": 1108,
+          "common_valid": 16306909,
+          "common_fraction": 0.2540265306932497,
+          "disagreement_pixels": 143066,
+          "disagreement_fraction": 0.008773336504177463,
+          "iou": 0.007685158211605422,
+          "dice_agreement": 0.015253093982737023,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.1108,
+          "gfm_only_projected_km2": 3.7546,
+          "candidate_only_projected_km2": 10.552
+        }
+      },
+      "C2": {
+        "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+        "positive_codes": [
+          2
+        ],
+        "semantics": "SAR Jul04-Jul16 newly dark candidates; not equivalent GFM reference-water baseline",
+        "candidate_date": "2026-07-16",
+        "date_offset_days": 0,
+        "same_calendar_day": true,
+        "candidate_valid": 64193674,
+        "raw": {
+          "neither": 63699874,
+          "gfm_only": 33223,
+          "candidate_only": 381437,
+          "both": 6757,
+          "common_valid": 64121291,
+          "common_fraction": 0.9988716498204715,
+          "disagreement_pixels": 414660,
+          "disagreement_fraction": 0.006466806789651194,
+          "iou": 0.01603399957761552,
+          "dice_agreement": 0.03156193510115047,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.6757,
+          "gfm_only_projected_km2": 3.3223,
+          "candidate_only_projected_km2": 38.1437
+        },
+        "strict_qa_clear": {
+          "neither": 15944085,
+          "gfm_only": 32103,
+          "candidate_only": 324170,
+          "both": 6551,
+          "common_valid": 16306909,
+          "common_fraction": 0.2540265306932497,
+          "disagreement_pixels": 356273,
+          "disagreement_fraction": 0.021847978669654683,
+          "iou": 0.01805558617952506,
+          "dice_agreement": 0.03547072758037225,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.6551,
+          "gfm_only_projected_km2": 3.2103,
+          "candidate_only_projected_km2": 32.417
+        }
+      },
+      "C3": {
+        "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif",
+        "positive_codes": [
+          2
+        ],
+        "semantics": "SAR Jul04-Jul16 newly dark candidates; not equivalent GFM reference-water baseline",
+        "candidate_date": "2026-07-16",
+        "date_offset_days": 0,
+        "same_calendar_day": true,
+        "candidate_valid": 64193674,
+        "raw": {
+          "neither": 63689578,
+          "gfm_only": 23534,
+          "candidate_only": 391733,
+          "both": 16446,
+          "common_valid": 64121291,
+          "common_fraction": 0.9988716498204715,
+          "disagreement_pixels": 415267,
+          "disagreement_fraction": 0.006476273224130811,
+          "iou": 0.03809475276398904,
+          "dice_agreement": 0.07339359468402955,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 1.6446,
+          "gfm_only_projected_km2": 2.3534,
+          "candidate_only_projected_km2": 39.1733
+        },
+        "strict_qa_clear": {
+          "neither": 15963835,
+          "gfm_only": 22761,
+          "candidate_only": 304420,
+          "both": 15893,
+          "common_valid": 16306909,
+          "common_fraction": 0.2540265306932497,
+          "disagreement_pixels": 327181,
+          "disagreement_fraction": 0.0200639495811254,
+          "iou": 0.046325282592093835,
+          "dice_agreement": 0.08854852953056966,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 1.5893,
+          "gfm_only_projected_km2": 2.2761,
+          "candidate_only_projected_km2": 30.442
+        }
+      }
+    }
+  },
+  "jul16-water": {
+    "gfm_domain_counts": {
+      "observed": 64121935,
+      "positive": 2457901,
+      "strict": 16306975,
+      "excluded": 46803488,
+      "advised": 2166036,
+      "qa_missing": 0,
+      "scene_disagreement": 0
+    },
+    "daily_reconstruction": {
+      "compared": false,
+      "value_disagreements": 0,
+      "mask_disagreements": 0,
+      "note": "Scene-based union with explicit QA is authoritative for this comparison; supplied daily discrepancies are reported, not silently repaired."
+    },
+    "candidates": {
+      "C1": {
+        "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif",
+        "positive_codes": [
+          1,
+          2
+        ],
+        "semantics": "SAR Jul04-Jul16 post water candidates",
+        "candidate_date": "2026-07-16",
+        "date_offset_days": 0,
+        "same_calendar_day": true,
+        "candidate_valid": 64193674,
+        "raw": {
+          "neither": 61657965,
+          "gfm_only": 2329516,
+          "candidate_only": 6069,
+          "both": 128385,
+          "common_valid": 64121935,
+          "common_fraction": 0.9988816819538309,
+          "disagreement_pixels": 2335585,
+          "disagreement_fraction": 0.036424119141133214,
+          "iou": 0.0521049363425691,
+          "dice_agreement": 0.09904893427019063,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 12.8385,
+          "gfm_only_projected_km2": 232.9516,
+          "candidate_only_projected_km2": 0.6069
+        },
+        "strict_qa_clear": {
+          "neither": 14083402,
+          "gfm_only": 2108297,
+          "candidate_only": 1091,
+          "both": 114185,
+          "common_valid": 16306975,
+          "common_fraction": 0.2540275588311406,
+          "disagreement_pixels": 2109388,
+          "disagreement_fraction": 0.12935495393842206,
+          "iou": 0.051352035665120956,
+          "dice_agreement": 0.09768761351688242,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 11.4185,
+          "gfm_only_projected_km2": 210.8297,
+          "candidate_only_projected_km2": 0.1091
+        }
+      },
+      "C2": {
+        "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+        "positive_codes": [
+          1,
+          2
+        ],
+        "semantics": "SAR Jul04-Jul16 post water candidates",
+        "candidate_date": "2026-07-16",
+        "date_offset_days": 0,
+        "same_calendar_day": true,
+        "candidate_valid": 64193674,
+        "raw": {
+          "neither": 61618366,
+          "gfm_only": 1881082,
+          "candidate_only": 45668,
+          "both": 576819,
+          "common_valid": 64121935,
+          "common_fraction": 0.9988816819538309,
+          "disagreement_pixels": 1926750,
+          "disagreement_fraction": 0.03004821984863682,
+          "iou": 0.23039868284037707,
+          "dice_agreement": 0.3745106135980273,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 57.6819,
+          "gfm_only_projected_km2": 188.1082,
+          "candidate_only_projected_km2": 4.5668
+        },
+        "strict_qa_clear": {
+          "neither": 14071977,
+          "gfm_only": 1705987,
+          "candidate_only": 12516,
+          "both": 516495,
+          "common_valid": 16306975,
+          "common_fraction": 0.2540275588311406,
+          "disagreement_pixels": 1718503,
+          "disagreement_fraction": 0.10538453637170597,
+          "iou": 0.23109416652721837,
+          "dice_agreement": 0.3754289035080227,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 51.6495,
+          "gfm_only_projected_km2": 170.5987,
+          "candidate_only_projected_km2": 1.2516
+        }
+      },
+      "C3": {
+        "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif",
+        "positive_codes": [
+          1,
+          2
+        ],
+        "semantics": "SAR Jul04-Jul16 post water candidates",
+        "candidate_date": "2026-07-16",
+        "date_offset_days": 0,
+        "same_calendar_day": true,
+        "candidate_valid": 64193674,
+        "raw": {
+          "neither": 61467899,
+          "gfm_only": 1287068,
+          "candidate_only": 196135,
+          "both": 1170833,
+          "common_valid": 64121935,
+          "common_fraction": 0.9988816819538309,
+          "disagreement_pixels": 1483203,
+          "disagreement_fraction": 0.023130976942601623,
+          "iou": 0.44115189093139656,
+          "dice_agreement": 0.6122212290146407,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 117.0833,
+          "gfm_only_projected_km2": 128.7068,
+          "candidate_only_projected_km2": 19.6135
+        },
+        "strict_qa_clear": {
+          "neither": 14011224,
+          "gfm_only": 1166463,
+          "candidate_only": 73269,
+          "both": 1056019,
+          "common_valid": 16306975,
+          "common_fraction": 0.2540275588311406,
+          "disagreement_pixels": 1239732,
+          "disagreement_fraction": 0.07602464589539139,
+          "iou": 0.45998847435980644,
+          "dice_agreement": 0.6301261721418833,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 105.6019,
+          "gfm_only_projected_km2": 116.6463,
+          "candidate_only_projected_km2": 7.3269
+        }
+      }
+    }
+  },
+  "jul04-flood": {
+    "gfm_domain_counts": {
+      "observed": 63601483,
+      "positive": 7309,
+      "strict": 14497917,
+      "excluded": 46332698,
+      "advised": 7650805,
+      "qa_missing": 0,
+      "scene_disagreement": 0
+    },
+    "daily_reconstruction": {
+      "compared": true,
+      "value_disagreements": 2398,
+      "mask_disagreements": 105791,
+      "note": "Scene-based union with explicit QA is authoritative for this comparison; supplied daily discrepancies are reported, not silently repaired."
+    },
+    "candidates": {
+      "C1": {
+        "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif",
+        "positive_codes": [
+          2
+        ],
+        "semantics": "SAR Jul04-Jul16 newly dark candidates; not equivalent GFM reference-water baseline",
+        "candidate_date": "2026-07-16",
+        "date_offset_days": 12,
+        "same_calendar_day": false,
+        "candidate_valid": 64193674,
+        "raw": {
+          "neither": 63470385,
+          "gfm_only": 7064,
+          "candidate_only": 123789,
+          "both": 245,
+          "common_valid": 63601483,
+          "common_fraction": 0.9907741604148094,
+          "disagreement_pixels": 130853,
+          "disagreement_fraction": 0.002057389133520676,
+          "iou": 0.0018688309508916993,
+          "dice_agreement": 0.0037306898730804076,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.0245,
+          "gfm_only_projected_km2": 0.7064,
+          "candidate_only_projected_km2": 12.3789
+        },
+        "strict_qa_clear": {
+          "neither": 14442199,
+          "gfm_only": 6691,
+          "candidate_only": 48821,
+          "both": 206,
+          "common_valid": 14497917,
+          "common_fraction": 0.22584633039828006,
+          "disagreement_pixels": 55512,
+          "disagreement_fraction": 0.003828963843564562,
+          "iou": 0.0036971894181413545,
+          "dice_agreement": 0.007367141120091553,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.0206,
+          "gfm_only_projected_km2": 0.6691,
+          "candidate_only_projected_km2": 4.8821
+        }
+      },
+      "C2": {
+        "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+        "positive_codes": [
+          2
+        ],
+        "semantics": "SAR Jul04-Jul16 newly dark candidates; not equivalent GFM reference-water baseline",
+        "candidate_date": "2026-07-16",
+        "date_offset_days": 12,
+        "same_calendar_day": false,
+        "candidate_valid": 64193674,
+        "raw": {
+          "neither": 63207481,
+          "gfm_only": 6319,
+          "candidate_only": 386693,
+          "both": 990,
+          "common_valid": 63601483,
+          "common_fraction": 0.9907741604148094,
+          "disagreement_pixels": 393012,
+          "disagreement_fraction": 0.006179289875992357,
+          "iou": 0.0025126776006213166,
+          "dice_agreement": 0.005012759752096245,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.099,
+          "gfm_only_projected_km2": 0.6319,
+          "candidate_only_projected_km2": 38.6693
+        },
+        "strict_qa_clear": {
+          "neither": 14313281,
+          "gfm_only": 5979,
+          "candidate_only": 177739,
+          "both": 918,
+          "common_valid": 14497917,
+          "common_fraction": 0.22584633039828006,
+          "disagreement_pixels": 183718,
+          "disagreement_fraction": 0.012672027298818169,
+          "iou": 0.004971944799497389,
+          "dice_agreement": 0.009894693727971372,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.0918,
+          "gfm_only_projected_km2": 0.5979,
+          "candidate_only_projected_km2": 17.7739
+        }
+      },
+      "C3": {
+        "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif",
+        "positive_codes": [
+          2
+        ],
+        "semantics": "SAR Jul04-Jul16 newly dark candidates; not equivalent GFM reference-water baseline",
+        "candidate_date": "2026-07-16",
+        "date_offset_days": 12,
+        "same_calendar_day": false,
+        "candidate_valid": 64193674,
+        "raw": {
+          "neither": 63188863,
+          "gfm_only": 6262,
+          "candidate_only": 405311,
+          "both": 1047,
+          "common_valid": 63601483,
+          "common_fraction": 0.9907741604148094,
+          "disagreement_pixels": 411573,
+          "disagreement_fraction": 0.006471122693790018,
+          "iou": 0.002537443652755562,
+          "dice_agreement": 0.005062042657499873,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.1047,
+          "gfm_only_projected_km2": 0.6262,
+          "candidate_only_projected_km2": 40.5311
+        },
+        "strict_qa_clear": {
+          "neither": 14272419,
+          "gfm_only": 5893,
+          "candidate_only": 218601,
+          "both": 1004,
+          "common_valid": 14497917,
+          "common_fraction": 0.22584633039828006,
+          "disagreement_pixels": 224494,
+          "disagreement_fraction": 0.015484569266053875,
+          "iou": 0.004452367648493556,
+          "dice_agreement": 0.008865263882879622,
+          "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+          "both_projected_km2": 0.1004,
+          "gfm_only_projected_km2": 0.5893,
+          "candidate_only_projected_km2": 21.8601
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,772 @@
+{
+  "status": "completed_product_agreement_not_ground_truth",
+  "no_ground_truth_accuracy": true,
+  "shared_sentinel1_inputs_possible": true,
+  "gfm_date": "2026-07-16",
+  "layer": "ensemble_water_extent",
+  "qa_policy": "Conservative sensitivity policy: any nonzero exclusion/advisory in any observed overlapping scene removes that pixel from strict domain; unknown QA also removes it. Bit meanings not independently authenticated; raw domains retained.",
+  "scene_provenance": [
+    {
+      "id": "ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3",
+      "datetime": "2026-07-16T10:50:13Z",
+      "parent": "S1D_IW_GRDH_1SDV_20260716T105013_20260716T105038_003698_0069DD_04BF",
+      "processing_version": "v4.1.1",
+      "assets": {
+        "ensemble_water_extent": "https://data.eodc.eu/collections/GFM_LAYERS/obswater_mask/AS020M/2026/07/16/ENSEMBLE_OBSWATER_20260716T105013_VV_AS020M_E057N021T3.tif",
+        "exclusion_mask": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2026/07/16/ENSEMBLE_EXCLAYER_20260716T105013_VV_AS020M_E057N021T3.tif",
+        "advisory_flags": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2026/07/16/ADVFLAG_20260716T105013__VV_A157_E057N021T3_EQUI7_AS020M_V0M2R2_S1.tif"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3",
+      "datetime": "2026-07-16T10:49:48Z",
+      "parent": "S1D_IW_GRDH_1SDV_20260716T104948_20260716T105013_003698_0069DD_1B7B",
+      "processing_version": "v4.1.1",
+      "assets": {
+        "ensemble_water_extent": "https://data.eodc.eu/collections/GFM_LAYERS/obswater_mask/AS020M/2026/07/16/ENSEMBLE_OBSWATER_20260716T104948_VV_AS020M_E057N021T3.tif",
+        "exclusion_mask": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2026/07/16/ENSEMBLE_EXCLAYER_20260716T104948_VV_AS020M_E057N021T3.tif",
+        "advisory_flags": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2026/07/16/ADVFLAG_20260716T104948__VV_A157_E057N021T3_EQUI7_AS020M_V0M2R2_S1.tif"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3",
+      "datetime": "2026-07-16T10:49:23Z",
+      "parent": "S1D_IW_GRDH_1SDV_20260716T104923_20260716T104948_003698_0069DD_85B5",
+      "processing_version": "v4.1.1",
+      "assets": {
+        "ensemble_water_extent": "https://data.eodc.eu/collections/GFM_LAYERS/obswater_mask/AS020M/2026/07/16/ENSEMBLE_OBSWATER_20260716T104923_VV_AS020M_E057N021T3.tif",
+        "exclusion_mask": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2026/07/16/ENSEMBLE_EXCLAYER_20260716T104923_VV_AS020M_E057N021T3.tif",
+        "advisory_flags": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2026/07/16/ADVFLAG_20260716T104923__VV_A157_E057N021T3_EQUI7_AS020M_V0M2R2_S1.tif"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3",
+      "datetime": "2026-07-16T10:48:58Z",
+      "parent": "S1D_IW_GRDH_1SDV_20260716T104858_20260716T104923_003698_0069DD_D551",
+      "processing_version": "v4.1.1",
+      "assets": {
+        "ensemble_water_extent": "https://data.eodc.eu/collections/GFM_LAYERS/obswater_mask/AS020M/2026/07/16/ENSEMBLE_OBSWATER_20260716T104858_VV_AS020M_E057N021T3.tif",
+        "exclusion_mask": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2026/07/16/ENSEMBLE_EXCLAYER_20260716T104858_VV_AS020M_E057N021T3.tif",
+        "advisory_flags": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2026/07/16/ADVFLAG_20260716T104858__VV_A157_E057N021T3_EQUI7_AS020M_V0M2R2_S1.tif"
+      }
+    }
+  ],
+  "headers": {
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_ensemble_water_extent.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:50:13Z",
+        "ASSET": "ensemble_water_extent",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/obswater_mask/AS020M/2026/07/16/ENSEMBLE_OBSWATER_20260716T105013_VV_AS020M_E057N021T3.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_exclusion_mask.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:50:13Z",
+        "ASSET": "exclusion_mask",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2026/07/16/ENSEMBLE_EXCLAYER_20260716T105013_VV_AS020M_E057N021T3.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_advisory_flags.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:50:13Z",
+        "ASSET": "advisory_flags",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2026/07/16/ADVFLAG_20260716T105013__VV_A157_E057N021T3_EQUI7_AS020M_V0M2R2_S1.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_ensemble_water_extent.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:49:48Z",
+        "ASSET": "ensemble_water_extent",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/obswater_mask/AS020M/2026/07/16/ENSEMBLE_OBSWATER_20260716T104948_VV_AS020M_E057N021T3.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_exclusion_mask.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:49:48Z",
+        "ASSET": "exclusion_mask",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2026/07/16/ENSEMBLE_EXCLAYER_20260716T104948_VV_AS020M_E057N021T3.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_advisory_flags.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:49:48Z",
+        "ASSET": "advisory_flags",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2026/07/16/ADVFLAG_20260716T104948__VV_A157_E057N021T3_EQUI7_AS020M_V0M2R2_S1.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_ensemble_water_extent.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:49:23Z",
+        "ASSET": "ensemble_water_extent",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/obswater_mask/AS020M/2026/07/16/ENSEMBLE_OBSWATER_20260716T104923_VV_AS020M_E057N021T3.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_exclusion_mask.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:49:23Z",
+        "ASSET": "exclusion_mask",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2026/07/16/ENSEMBLE_EXCLAYER_20260716T104923_VV_AS020M_E057N021T3.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_advisory_flags.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:49:23Z",
+        "ASSET": "advisory_flags",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2026/07/16/ADVFLAG_20260716T104923__VV_A157_E057N021T3_EQUI7_AS020M_V0M2R2_S1.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_ensemble_water_extent.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:48:58Z",
+        "ASSET": "ensemble_water_extent",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/obswater_mask/AS020M/2026/07/16/ENSEMBLE_OBSWATER_20260716T104858_VV_AS020M_E057N021T3.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_exclusion_mask.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:48:58Z",
+        "ASSET": "exclusion_mask",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AS020M/2026/07/16/ENSEMBLE_EXCLAYER_20260716T104858_VV_AS020M_E057N021T3.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_advisory_flags.tif": {
+      "shape": [
+        4484,
+        4980
+      ],
+      "transform": [
+        20.0,
+        0.0,
+        5892640.0,
+        0.0,
+        -20.0,
+        2309580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:27703",
+      "nodata": 255.0,
+      "tags": {
+        "ACQUIRED": "2026-07-16T10:48:58Z",
+        "ASSET": "advisory_flags",
+        "SOURCE_URL": "https://data.eodc.eu/collections/GFM_LAYERS/advisory_flags/AS020M/2026/07/16/ADVFLAG_20260716T104858__VV_A157_E057N021T3_EQUI7_AS020M_V0M2R2_S1.tif",
+        "STAC_ID": "ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif": {
+      "shape": [
+        7399,
+        8676
+      ],
+      "transform": [
+        10.0,
+        0.0,
+        272290.0,
+        0.0,
+        -10.0,
+        2560770.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:32649",
+      "nodata": 255.0,
+      "tags": {
+        "audit_manifest_sha256": "7ad43d995b2c3e5f22955e288c89e32b4bb52c563a6c067fc8323b553b417fc2",
+        "dates": "repository declared; acquisition dates unverified",
+        "noeventfloodattribution": "true",
+        "noGT": "true",
+        "source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+        "source_commit_status": "verified_against_audit_manifest",
+        "status": "unvalidated water candidate diagnostics",
+        "tool_sha256": "8da81a538bd6d1b1a0c3033e1c503667dafe751f90cb309d5d041053fad244c7",
+        "verified_source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif": {
+      "shape": [
+        7399,
+        8676
+      ],
+      "transform": [
+        10.0,
+        0.0,
+        272290.0,
+        0.0,
+        -10.0,
+        2560770.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:32649",
+      "nodata": 255.0,
+      "tags": {
+        "audit_manifest_sha256": "7ad43d995b2c3e5f22955e288c89e32b4bb52c563a6c067fc8323b553b417fc2",
+        "dates": "repository declared; acquisition dates unverified",
+        "noeventfloodattribution": "true",
+        "noGT": "true",
+        "source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+        "source_commit_status": "verified_against_audit_manifest",
+        "status": "unvalidated water candidate diagnostics",
+        "tool_sha256": "8da81a538bd6d1b1a0c3033e1c503667dafe751f90cb309d5d041053fad244c7",
+        "verified_source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+        "AREA_OR_POINT": "Area"
+      }
+    },
+    "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif": {
+      "shape": [
+        7399,
+        8676
+      ],
+      "transform": [
+        10.0,
+        0.0,
+        272290.0,
+        0.0,
+        -10.0,
+        2560770.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:32649",
+      "nodata": 255.0,
+      "tags": {
+        "audit_manifest_sha256": "7ad43d995b2c3e5f22955e288c89e32b4bb52c563a6c067fc8323b553b417fc2",
+        "dates": "repository declared; acquisition dates unverified",
+        "noeventfloodattribution": "true",
+        "noGT": "true",
+        "source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+        "source_commit_status": "verified_against_audit_manifest",
+        "status": "unvalidated water candidate diagnostics",
+        "tool_sha256": "8da81a538bd6d1b1a0c3033e1c503667dafe751f90cb309d5d041053fad244c7",
+        "verified_source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+        "AREA_OR_POINT": "Area"
+      }
+    }
+  },
+  "candidates": {
+    "C1": {
+      "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif",
+      "positive_codes": [
+        1,
+        2
+      ],
+      "semantics": "SAR Jul04-Jul16 post water candidates",
+      "candidate_date": "2026-07-16",
+      "date_offset_days": 0,
+      "same_calendar_day": true,
+      "candidate_valid": 64193674,
+      "raw": {
+        "neither": 61657965,
+        "gfm_only": 2329516,
+        "candidate_only": 6069,
+        "both": 128385,
+        "common_valid": 64121935,
+        "common_fraction": 0.9988816819538309,
+        "disagreement_pixels": 2335585,
+        "disagreement_fraction": 0.036424119141133214,
+        "iou": 0.0521049363425691,
+        "dice_agreement": 0.09904893427019063,
+        "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+        "both_projected_km2": 12.8385,
+        "gfm_only_projected_km2": 232.9516,
+        "candidate_only_projected_km2": 0.6069
+      },
+      "strict_qa_clear": {
+        "neither": 14083402,
+        "gfm_only": 2108297,
+        "candidate_only": 1091,
+        "both": 114185,
+        "common_valid": 16306975,
+        "common_fraction": 0.2540275588311406,
+        "disagreement_pixels": 2109388,
+        "disagreement_fraction": 0.12935495393842206,
+        "iou": 0.051352035665120956,
+        "dice_agreement": 0.09768761351688242,
+        "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+        "both_projected_km2": 11.4185,
+        "gfm_only_projected_km2": 210.8297,
+        "candidate_only_projected_km2": 0.1091
+      }
+    },
+    "C2": {
+      "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+      "positive_codes": [
+        1,
+        2
+      ],
+      "semantics": "SAR Jul04-Jul16 post water candidates",
+      "candidate_date": "2026-07-16",
+      "date_offset_days": 0,
+      "same_calendar_day": true,
+      "candidate_valid": 64193674,
+      "raw": {
+        "neither": 61618366,
+        "gfm_only": 1881082,
+        "candidate_only": 45668,
+        "both": 576819,
+        "common_valid": 64121935,
+        "common_fraction": 0.9988816819538309,
+        "disagreement_pixels": 1926750,
+        "disagreement_fraction": 0.03004821984863682,
+        "iou": 0.23039868284037707,
+        "dice_agreement": 0.3745106135980273,
+        "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+        "both_projected_km2": 57.6819,
+        "gfm_only_projected_km2": 188.1082,
+        "candidate_only_projected_km2": 4.5668
+      },
+      "strict_qa_clear": {
+        "neither": 14071977,
+        "gfm_only": 1705987,
+        "candidate_only": 12516,
+        "both": 516495,
+        "common_valid": 16306975,
+        "common_fraction": 0.2540275588311406,
+        "disagreement_pixels": 1718503,
+        "disagreement_fraction": 0.10538453637170597,
+        "iou": 0.23109416652721837,
+        "dice_agreement": 0.3754289035080227,
+        "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+        "both_projected_km2": 51.6495,
+        "gfm_only_projected_km2": 170.5987,
+        "candidate_only_projected_km2": 1.2516
+      }
+    },
+    "C3": {
+      "path": "results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif",
+      "positive_codes": [
+        1,
+        2
+      ],
+      "semantics": "SAR Jul04-Jul16 post water candidates",
+      "candidate_date": "2026-07-16",
+      "date_offset_days": 0,
+      "same_calendar_day": true,
+      "candidate_valid": 64193674,
+      "raw": {
+        "neither": 61467899,
+        "gfm_only": 1287068,
+        "candidate_only": 196135,
+        "both": 1170833,
+        "common_valid": 64121935,
+        "common_fraction": 0.9988816819538309,
+        "disagreement_pixels": 1483203,
+        "disagreement_fraction": 0.023130976942601623,
+        "iou": 0.44115189093139656,
+        "dice_agreement": 0.6122212290146407,
+        "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+        "both_projected_km2": 117.0833,
+        "gfm_only_projected_km2": 128.7068,
+        "candidate_only_projected_km2": 19.6135
+      },
+      "strict_qa_clear": {
+        "neither": 14011224,
+        "gfm_only": 1166463,
+        "candidate_only": 73269,
+        "both": 1056019,
+        "common_valid": 16306975,
+        "common_fraction": 0.2540275588311406,
+        "disagreement_pixels": 1239732,
+        "disagreement_fraction": 0.07602464589539139,
+        "iou": 0.45998847435980644,
+        "dice_agreement": 0.6301261721418833,
+        "area_basis": "100m2 comparison grid cells, nearest-neighbor replication of 20m GFM; not independent 10m observations",
+        "both_projected_km2": 105.6019,
+        "gfm_only_projected_km2": 116.6463,
+        "candidate_only_projected_km2": 7.3269
+      }
+    }
+  },
+  "limitations": [
+    "GFM is Sentinel-1-derived and may share input scenes with SAR candidates; agreement is not independent ground-truth F1",
+    "SAR new-dark, GFM flood extent and optical candidate changes have different baselines and semantics",
+    "Different acquisition dates are explicitly temporal sensitivity comparisons, not synchronous validation",
+    "20m product projected by nearest neighbor to exact 10m candidate grid; pixel observations are spatially dependent"
+  ],
+  "source_git_objects": {
+    "data/hengzhou/catalogs/2026-06_to_08/gfm_grid.json": {
+      "git_blob_sha1": "76b05419d41dee2534dfdcb3d7156193aed79782",
+      "bytes": 248397
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_ensemble_water_extent.tif": {
+      "git_blob_sha1": "9f95264e28616863bb00432283dfe63c05bfe89b",
+      "bytes": 41206
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_exclusion_mask.tif": {
+      "git_blob_sha1": "f246b33962b96345db1cb9d6e88b5940e9064f3c",
+      "bytes": 41199
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_advisory_flags.tif": {
+      "git_blob_sha1": "1134379ffbdfb0f33d78f92129a414fa7302ea70",
+      "bytes": 41212
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_ensemble_water_extent.tif": {
+      "git_blob_sha1": "13a174ba52f2b5b21dbc2ceeb9c0eb21321ec2de",
+      "bytes": 78806
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_exclusion_mask.tif": {
+      "git_blob_sha1": "4d343339ab84b675792b4a35358382c70a9e62ed",
+      "bytes": 366639
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_advisory_flags.tif": {
+      "git_blob_sha1": "92039e371e7fed9daa3acf7b92c4222ea676aa03",
+      "bytes": 48436
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_ensemble_water_extent.tif": {
+      "git_blob_sha1": "21777d9a4e551da01d63eb5374e45bda039f5f0f",
+      "bytes": 203616
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_exclusion_mask.tif": {
+      "git_blob_sha1": "53e4eaca5c3674b8c11b542b4270506fd3eb4e8b",
+      "bytes": 1106863
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_advisory_flags.tif": {
+      "git_blob_sha1": "6316b6fe91995ba94e9f133961f7d619d00acf60",
+      "bytes": 52672
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_ensemble_water_extent.tif": {
+      "git_blob_sha1": "91d161139b8fb4a4ac94b97cdf66c5728322832b",
+      "bytes": 41206
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_exclusion_mask.tif": {
+      "git_blob_sha1": "860c435c77d5daa83d8419fe603a2f70971ba32d",
+      "bytes": 41199
+    },
+    "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_advisory_flags.tif": {
+      "git_blob_sha1": "906c240a7f5010b62ee4f9a08f23940ed80fbf0c",
+      "bytes": 41212
+    }
+  },
+  "upstream_commit": "dc8ba0017b90563314bd946565bdc93cf8f45268",
+  "grid": {
+    "shape": [
+      7399,
+      8676
+    ],
+    "transform": [
+      10.0,
+      0.0,
+      272290.0,
+      0.0,
+      -10.0,
+      2560770.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "crs": "EPSG:32649",
+    "pixels": 64193724
+  },
+  "gfm_domain_counts": {
+    "observed": 64121935,
+    "positive": 2457901,
+    "strict": 16306975,
+    "excluded": 46803488,
+    "advised": 2166036,
+    "qa_missing": 0,
+    "scene_disagreement": 0
+  },
+  "scene_histograms_on_comparison_grid": {
+    "ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3": {
+      "extent": {
+        "255": 64193724
+      },
+      "exclusion": {
+        "255": 64193724
+      },
+      "advisory": {
+        "255": 64193724
+      }
+    },
+    "ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3": {
+      "extent": {
+        "0": 12381264,
+        "1": 169926,
+        "255": 51642534
+      },
+      "exclusion": {
+        "0": 2806448,
+        "1": 9744742,
+        "255": 51642534
+      },
+      "advisory": {
+        "0": 12551190,
+        "255": 51642534
+      }
+    },
+    "ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3": {
+      "extent": {
+        "0": 49282770,
+        "1": 2287975,
+        "255": 12622979
+      },
+      "exclusion": {
+        "0": 14511999,
+        "1": 37058746,
+        "255": 12622979
+      },
+      "advisory": {
+        "0": 49404709,
+        "2": 2166036,
+        "255": 12622979
+      }
+    },
+    "ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3": {
+      "extent": {
+        "255": 64193724
+      },
+      "exclusion": {
+        "255": 64193724
+      },
+      "advisory": {
+        "255": 64193724
+      }
+    }
+  },
+  "daily_reconstruction": {
+    "compared": false,
+    "value_disagreements": 0,
+    "mask_disagreements": 0,
+    "note": "Scene-based union with explicit QA is authoritative for this comparison; supplied daily discrepancies are reported, not silently repaired."
+  },
+  "bound_sha256": {
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-gfm-v1/jul16-water-config.json": "f04f0cc7d796c106291365ccf22dc67db121e4638bb60bada4b11d92bd67eda9",
+    "/home/ojuis/flood-rescue-planner/tools/compare_hengzhou_gfm.py": "1a86a00d43280ecf03a08027abef99d9e25a9a42b196b1aee283f29462cca418",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/catalogs/2026-06_to_08/gfm_grid.json": "122bf8dc2ca5e2fb6934a0dadd4eb51f393a4c7cf1976083c45472580fd4c5ca",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif": "163ba597f1348aa29db132e4ee6e7455f206f6ee401a7cfacf669cb5146dd389",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif": "885086532e47c63378b78585819976ff3356a5eb7a61fa0a2d82575bb80255b5",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif": "0567fbb8413d4d58cabb74dcadd7043b1d691495d77e269e081feea6242f2d4d",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_ensemble_water_extent.tif": "892349d72d4d0f0f2a9133053ed0e6b7e7f80e21c3f4c922690bcc4ff8fe9a4c",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_exclusion_mask.tif": "52e7065bd8ce45bb00df61722bcb6b5fdcffc7cc15ff2a7024e52512f1389f26",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_advisory_flags.tif": "3232b4d61377cab74cc2cf46c14bf4e9b05efe1f2cb1c67f60f9d2cb69bfb559",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_ensemble_water_extent.tif": "6266d5cd57201999a8656ac67ea8f0e9b265513a02df3b3caa2ffd526ac3e5e4",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_exclusion_mask.tif": "b9012c817625d09da394fcc36b9292c8c9901b7d3e4e0d842ea65ab4a552fe62",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_advisory_flags.tif": "755b7ffa5fd63cf0314c8bdb14156f60ba35520aa45a9d81d9091676efde1ee8",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_ensemble_water_extent.tif": "9c13d4d4a64c153728291d0b5553a0f108b13b0f538778b0f728fd330ad605e4",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_exclusion_mask.tif": "0ae2ceeabf01cb6276e17067518d5d59b3f6c2598f54e12cb4d25ad18adaa41d",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_advisory_flags.tif": "a16f759f2c1ce0a177d7f922b8fe72d55040ef28ebe51d0aa45d7163416d3475",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_ensemble_water_extent.tif": "ea320d69bb1042d1e3718f8220b2e20c56ed809a5c2b515b0a7d2532d9afac5c",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_exclusion_mask.tif": "f4043b476e8c1b5b722c91f5213de6e8994bbc627fe20534c07b58a4d9669057",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_advisory_flags.tif": "ce929938508f206ff76a249f4b60b7ba7a8ab3e75c0a2a846686b111e4e0c72f",
+    "/home/ojuis/flood-rescue-planner/.cache/upstream-dc8ba00-tree.json": "3780db0fb7fec454fee5a7d8515dcebf20f75d3dbd1e6da090a8c33ee81a1fec"
+  },
+  "outputs": {
+    "gfm_raw_union.tif": "e0fb7ab2d74f7f53617dc08db81ac31b72824fb5cb6ec2f52dce4bc6e2249b3c",
+    "gfm_strict_qa_union.tif": "0e1ce1567402cdef5bc8f7593e5c00df8f6fcfbac3a994e1a6fa2889eca6258a"
+  }
+}

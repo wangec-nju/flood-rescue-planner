@@ -1,0 +1,42 @@
+{
+  "2026-07-04": {
+    "scenes": 4,
+    "observed_fraction": 0.990771746850585,
+    "flood_area_km2": 0.7308
+  },
+  "2026-07-10": {
+    "scenes": 1,
+    "observed_fraction": 0.0,
+    "flood_area_km2": null
+  },
+  "2026-07-11": {
+    "scenes": 2,
+    "observed_fraction": 0.0,
+    "flood_area_km2": null
+  },
+  "2026-07-16": {
+    "scenes": 4,
+    "observed_fraction": 0.9988715063611329,
+    "flood_area_km2": 3.99
+  },
+  "2026-07-21": {
+    "scenes": 3,
+    "observed_fraction": 0.0,
+    "flood_area_km2": null
+  },
+  "2026-07-22": {
+    "scenes": 1,
+    "observed_fraction": 0.0,
+    "flood_area_km2": null
+  },
+  "2026-07-23": {
+    "scenes": 2,
+    "observed_fraction": 0.0,
+    "flood_area_km2": null
+  },
+  "2026-07-28": {
+    "scenes": 4,
+    "observed_fraction": 0.9988388596064944,
+    "flood_area_km2": 1.3312000000000002
+  }
+}

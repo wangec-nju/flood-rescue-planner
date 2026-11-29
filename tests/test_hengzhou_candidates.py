@@ -11,6 +11,8 @@ import rasterio
 from rasterio.transform import from_origin
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'tools' / 'analyze_hengzhou_candidates.py'
+import sys
+sys.path.insert(0, str(SCRIPT.parent))
 spec = importlib.util.spec_from_file_location('hengzhou_candidates', SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

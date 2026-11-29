@@ -1,0 +1,1846 @@
+{
+  "status": "all_306_classified_files_match_pinned_remote_git_blobs",
+  "source_commit": "dc8ba0017b90563314bd946565bdc93cf8f45268",
+  "tree_sha": "dc8ba0017b90563314bd946565bdc93cf8f45268",
+  "file_count": 306,
+  "total_bytes": 2158923375,
+  "physical_data_validity_not_established_by_hashes": true,
+  "files": [
+    {
+      "path": "data/hengzhou/README.md",
+      "size": 6960,
+      "git_blob_sha1": "ef5c23e325bdcb594f089e3bab07fc94ad35943c",
+      "sha256": "ec9d635a3606352d1831d527564e7ca5af5f99362aaa5c967d01e896d62069ae"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/daily/gfm_flood_2026-07-04.tif",
+      "size": 76369,
+      "git_blob_sha1": "87795e83848207da5212022ff0deb661dcea26ff",
+      "sha256": "8161f23f5d0118c45e11ed8c0e4547639903ddf1af6f3705f2015e92a751cb1b"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/daily/gfm_flood_2026-07-16.tif",
+      "size": 37015,
+      "git_blob_sha1": "384502ecbe5c171a9d3973d617de20a3ed883335",
+      "sha256": "e11ab7edd86e980e468f1b5e68d221173ee76f91676fa272b8ac85d3fd19137e"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/daily/gfm_flood_2026-07-28.tif",
+      "size": 33311,
+      "git_blob_sha1": "48bdf453d85820024823ba1117fb78199708194c",
+      "sha256": "bcb92213378296b6a6463a353da64fb55e5166b57ae0fbe27430d627dda1b8d5"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104858_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "5254de45e2ec654c3808c8dfe34aaedf82f45271",
+      "sha256": "d00f2466b3a903af321c272d2cc8db1e1b7a14791fe65954856d73f9f611d38b"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104858_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "a2349de00ee6142b5d3c32c4f93c07e05f83f4c1",
+      "sha256": "6f239dd2f46816445314ca7cdb5e5be2bbbe574c4cdaa6b51b03627fa4eaafd3"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104858_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "32e6cf2e9f43eb193bff1ad3e5ffd9e1f1c72e96",
+      "sha256": "2498ccc4026288ac7f64a35ca44bacd62541e314bdadbec30ce45fec7e66652b"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104858_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "de06158363d8f1e787b0d57bdd91439cec44818e",
+      "sha256": "c40fc19e2058c0a42a8da42717a293c152baac3a3f95dc401145f9262ac136db"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104923_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 68830,
+      "git_blob_sha1": "304b64d2ade5110be4d6775bd21c5e6f130bc415",
+      "sha256": "6b0a0ef1a099d7de271a2462b0fc13053e1eaf956e19ba08e1b95055c14bcccb"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104923_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 96222,
+      "git_blob_sha1": "3086e96b3170d510a7b5cd53ffa57c458f47e211",
+      "sha256": "e61dfae20644f32c0f88a2c24127fbfeb79a22dc88054df94f95bb47c5356c7e"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104923_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 200622,
+      "git_blob_sha1": "91993ac2640416b4cee56b87cc0a93962f14c9c5",
+      "sha256": "9f750070dda68885a0286520bb8fa90cc322275febf58b5d776ed00c19a7302d"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104923_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 1106869,
+      "git_blob_sha1": "7ddc40b8a886742cd75212f1d9a17a3bb76c0874",
+      "sha256": "60b899ddc12f84f0468c86fe9e64c542046a82838cc47c1e6c4e42dc0815ce37"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104948_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 48960,
+      "git_blob_sha1": "36748aa03c61276e69c541510163e9bb3a08f27a",
+      "sha256": "de43a21a199f75f50b66bfd562b2049f077939bdf09a7cfa58ead9c2f959fff5"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104948_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 48616,
+      "git_blob_sha1": "f36afb1f109fcd9e1069d961d1c32de4b01f1ce2",
+      "sha256": "b749c31424cd4c266e7ba2b096b4868c843b97d6ae228b7060dcb39c25d14723"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104948_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 78266,
+      "git_blob_sha1": "47cbf4beea8bc3d2a0b1551089733a45d1e80432",
+      "sha256": "ff43318247daa7f977c6efb6dbbfd8798d480a2aa9015a352da0ad34b888347d"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T104948_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 366685,
+      "git_blob_sha1": "4b68037b8ba041fbf3935164a91f674082c1ae3c",
+      "sha256": "6f6f19a3497d9389c5d46a0d034e4e15f4d104c464c9257e9d45560272d43f34"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T105013_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "5709eca134c6a5c4863ba2d818c369f0f7670c3f",
+      "sha256": "35c2eedb9725a90f4307770ea0d6c32cc1987d72d0c6f510b03296b113d9183b"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T105013_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "a42b1c6d7d93bfc933bb0478f113b44a85292cbd",
+      "sha256": "1103eddfeced3305423d103229e62b6b596dd1ea877d1900d934b36e2e6d92e4"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T105013_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "fd23c75783bc7f96a242fc37202b75107fc38b07",
+      "sha256": "f134355c11ea26eeefec90f1ac5aa9575d3be09390e674da83ac1fa624e5bd1d"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-04/ENSEMBLE_FLOOD_20260704T105013_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "8a18e519dabead37912a5caf47a7051ea7eb2b87",
+      "sha256": "39abf3b9e3ce0c1dc9d02bcf3b5a64bfccfab90f26b30e4ff738d4a1f4d153a9"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-10/ENSEMBLE_FLOOD_20260710T104842_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "d8c5756a86585dc4d55791a4ab2bf95f26e02073",
+      "sha256": "074e9649d154baacf9e0baaeaf05fc02f937aeca844351bd24758c34426f9983"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-10/ENSEMBLE_FLOOD_20260710T104842_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "d515eb297a951fba021c8301e04996921eb65a57",
+      "sha256": "f6edd3222ca15673c5b6834225f47fda779257d823d38ae2fc3a6550af53b78c"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-10/ENSEMBLE_FLOOD_20260710T104842_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "e8f9baca27e769ead24ef78908b2cf5aac947a1e",
+      "sha256": "40c76448290a12415b1d92f882006bd457f866c252dd3393b0b7f6e871302d56"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-10/ENSEMBLE_FLOOD_20260710T104842_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "da40e94d08d5d05ba712cb08a02656ff4cd33e57",
+      "sha256": "3a8a8601c46ab763e2dfc24dba274e7e4a4dc73132f6aba16d8cb9439ba0a738"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104122_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "75b07433db63a0be2faf1a3b746915ffe9d20117",
+      "sha256": "a80e2d7b86ea1d665d85f1484b6d0f7c7149cb4e587e2b6c9877fe615e57994f"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104122_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "fe773742fc14e6a3e8a230d8d81716abbecafc3d",
+      "sha256": "e5195f72de80d9fc1c5c08dca1c6840855916a1628a070b59de31165d2fbb91b"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104122_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "a14e8b9de8f6c73cd7c9bcaaa2a3647093c050ec",
+      "sha256": "6eaf9b81c283ecd5ba30a3b205a53b05b0f4f7e94a5a86fcb7160a2fe7148bdb"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104122_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "fa46cdd942faff88268022de66dd1a0338f1edb3",
+      "sha256": "913f72276eca95307bad6ebdea4d6f30dbd63e4effc4e83d09f26e17846478aa"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104147_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "9489c62c5a647b9cfd6101e5cf580f4db3729471",
+      "sha256": "1cb119017b14a04b8bac16f9b1962ef4e97635abc391be4c196cb90a7132c51d"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104147_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "1d6e24be05548f61639aab484ce5b3020d20a7c2",
+      "sha256": "cb98e3294b13ca456bee729f269623c76920bf8734d5d6f780f51b5ac930e6a7"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104147_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "1c0d7fa150cd7c557b53ae47eaeefe8147489d6e",
+      "sha256": "a8eebed468c5fbca2e5aa8c2be32bb398172e738306520e9fa57ccacd92dd4d6"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-11/ENSEMBLE_FLOOD_20260711T104147_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "d9efc06c06af7307dc2d547c2b6f622910f64117",
+      "sha256": "5be8498e9bef50a2655a037679ed347023daba652041642eee8afb312284fd6f"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "906c240a7f5010b62ee4f9a08f23940ed80fbf0c",
+      "sha256": "ce929938508f206ff76a249f4b60b7ba7a8ab3e75c0a2a846686b111e4e0c72f"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "5e24649f55a4cd9179e41fdb5a4f67a23597226e",
+      "sha256": "2db2757034a954f9e775938d19ad7117d0e9fd06a6a2c713980cc2bd0707ee38"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "91d161139b8fb4a4ac94b97cdf66c5728322832b",
+      "sha256": "ea320d69bb1042d1e3718f8220b2e20c56ed809a5c2b515b0a7d2532d9afac5c"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104858_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "860c435c77d5daa83d8419fe603a2f70971ba32d",
+      "sha256": "f4043b476e8c1b5b722c91f5213de6e8994bbc627fe20534c07b58a4d9669057"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 52672,
+      "git_blob_sha1": "6316b6fe91995ba94e9f133961f7d619d00acf60",
+      "sha256": "a16f759f2c1ce0a177d7f922b8fe72d55040ef28ebe51d0aa45d7163416d3475"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 51902,
+      "git_blob_sha1": "bc03b61d31597fcc216f454b72e49944a56bfcef",
+      "sha256": "4d80fcb4c1fa04af4c450b5643a767b77951f9788133af0b8b0b727cc1f13443"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 203616,
+      "git_blob_sha1": "21777d9a4e551da01d63eb5374e45bda039f5f0f",
+      "sha256": "9c13d4d4a64c153728291d0b5553a0f108b13b0f538778b0f728fd330ad605e4"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104923_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 1106863,
+      "git_blob_sha1": "53e4eaca5c3674b8c11b542b4270506fd3eb4e8b",
+      "sha256": "0ae2ceeabf01cb6276e17067518d5d59b3f6c2598f54e12cb4d25ad18adaa41d"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 48436,
+      "git_blob_sha1": "92039e371e7fed9daa3acf7b92c4222ea676aa03",
+      "sha256": "755b7ffa5fd63cf0314c8bdb14156f60ba35520aa45a9d81d9091676efde1ee8"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 49746,
+      "git_blob_sha1": "a6f787a37fa2853b9a0f35c0fde285711d03176a",
+      "sha256": "ce857c80e7760e7164697a88edd53375c1a05bff8c87b604fa8d00baf27b1ee4"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 78806,
+      "git_blob_sha1": "13a174ba52f2b5b21dbc2ceeb9c0eb21321ec2de",
+      "sha256": "6266d5cd57201999a8656ac67ea8f0e9b265513a02df3b3caa2ffd526ac3e5e4"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T104948_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 366639,
+      "git_blob_sha1": "4d343339ab84b675792b4a35358382c70a9e62ed",
+      "sha256": "b9012c817625d09da394fcc36b9292c8c9901b7d3e4e0d842ea65ab4a552fe62"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "1134379ffbdfb0f33d78f92129a414fa7302ea70",
+      "sha256": "3232b4d61377cab74cc2cf46c14bf4e9b05efe1f2cb1c67f60f9d2cb69bfb559"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "c87bf3543ba62a24db2ae62d686d2cdbbe3fa629",
+      "sha256": "f8d48ba93cf61617697f76064c53007270b48bc461b8bdd377d66fdda34c2f4e"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "9f95264e28616863bb00432283dfe63c05bfe89b",
+      "sha256": "892349d72d4d0f0f2a9133053ed0e6b7e7f80e21c3f4c922690bcc4ff8fe9a4c"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-16/ENSEMBLE_FLOOD_20260716T105013_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "f246b33962b96345db1cb9d6e88b5940e9064f3c",
+      "sha256": "52e7065bd8ce45bb00df61722bcb6b5fdcffc7cc15ff2a7024e52512f1389f26"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105710_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "eab9d29d0191c6afa3d69b386b50e17e3d6fa4dc",
+      "sha256": "d2c6674211d369a048025d68b5aca7d4d103a26dcd0d1f5a6a9fd5779f73e071"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105710_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "022575a04603f7df7ca2bb76c8a20b392facb07d",
+      "sha256": "0e04fe12de2832d9e64cbcad8c955156c7cab72b96cec1b943d99c8474085353"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105710_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "2c10553014d819e32e10e0e94ba041f8f2872d20",
+      "sha256": "8c25291452bb453bb349155a21c27fad5f02cd54daeb1c2cee54a295015a474f"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105710_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "a831dae56e765d2c8a17c1b46268c3af3a7d4c0f",
+      "sha256": "074ae0f3e6f94f84a9a5066382e9b71fda91682363cab93c4d1b168b0088dd99"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105735_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "8c4b94a72888d55eb1ebf6ba42d505f347f5fd27",
+      "sha256": "01ee0fedd3b9923645b347ce1dc7cae19728423138c5892ea5f8db3077554500"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105735_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "d434e82ba091b81bf885a45cba9910e07ee1fd5a",
+      "sha256": "6be060afd9e3cbb843bed9b6c72a925ab6ec3bc690da1fc6fa775dbf2562bb4b"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105735_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "d3e3151c5d1c99a051af82c1bc08ec1209cbc9b8",
+      "sha256": "0acc24e9cd1fe970c058660a22473512101b4289a8d7cd8fde7b6cab8d1f71b5"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105735_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "2e9cd23950cc6a76d8fd216fb737956f959a1d5f",
+      "sha256": "66e87d261fba067e6b444c500212cb4eebedc54e659be5851871010bc3ec8e39"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105800_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "c112922a4e5c7cc7647edcf09f0aae7641c72127",
+      "sha256": "59d73ad41b622ef74d65e2bb4356655d5e534ca97eed3c24940a25897f3e6eea"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105800_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "52ba2e42e0b106f11a19ab1a995c64636c0e3e92",
+      "sha256": "7d7b8c7211e45f60737f8e2c1fe013b2afa5dc28e2dcac2f8485b4c231a9151c"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105800_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "3f7bfe732d9cd5499b00c9c0d1e391a9f336c591",
+      "sha256": "3c86b226e21a305128f8aae4b4d8f3b98470594ba34e8dc494b4aed709fe66eb"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-21/ENSEMBLE_FLOOD_20260721T105800_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "8f2066bedbea4681242ebd82900431b480041e62",
+      "sha256": "d1f312c2d630000d7aa849b820a9016b2aaa9d614ca0262eaa9923a4beb30d99"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-22/ENSEMBLE_FLOOD_20260722T104843_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "7cd40473f880ea2d4d9d0b6898f8ed2b78778e56",
+      "sha256": "dcb6afff0fd003bf5086df1525c9808cc14c03be1bac6f8ac5d430f815950b3c"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-22/ENSEMBLE_FLOOD_20260722T104843_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "ef5cb7c8f070cf0b3537c253b564081d794bd13b",
+      "sha256": "e55f884a30bed77b03d15f0be1a5773b69adf1efe0aa47cd64843c04f54a1cc9"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-22/ENSEMBLE_FLOOD_20260722T104843_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "c678758527dd9da9d2c7d8e8d786f4c028fbf51d",
+      "sha256": "8cd56f4c1fdcdd57f0380110fda4bd218b03b4cdd89ca7a7a19ea10e998c08c5"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-22/ENSEMBLE_FLOOD_20260722T104843_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "1adb6eb82db191f83ad6e6239fa8317799f67686",
+      "sha256": "cb72ed72452d839321ca0247eed46c8e02d1edd6ddb1ff91416a7c56c98fc7e3"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104123_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "2888bf92d99838d5493943e61b52daaa474ff764",
+      "sha256": "a55e97ed17c5c6e6a5ecffd616303bd2655a6dca4ec369519686710691dff464"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104123_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "de6548a67565fa29d571093d76014f0de0d2e163",
+      "sha256": "9d7c23994d151f48a8ba18f428af3c2d1821f7ac8eab139c4235bbd4cc8a41e0"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104123_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "52fc5a7578f0fe50c86d04df76d91633d480f610",
+      "sha256": "305429321e4bb50373d6f8b30903fc1437512bf2e49c72700cb304722e702740"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104123_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "5fd6b83132c6673f5b5d5494700de75a989f0347",
+      "sha256": "33e1fd79802a1f88c354ba891d9ca7ab12af974b3cdff8e5d0442b7ccb713a63"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104148_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "6a729dc2dff25dab5cd374aed5314b087cad0a92",
+      "sha256": "2d52457d01b09909dea4483c280969c658b754cd888e58b984e10689b8f1fce0"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104148_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "b50cc6245450a03886b6a78ea3514b1945f1d2d6",
+      "sha256": "ed1a8bee3d21d658034bb20f3a440b9d3a2c5105cc2f81f150e7035a96809ad0"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104148_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "c1bbd7d54df29c889e3bf78f3a55219501c0f844",
+      "sha256": "18c221f54ecf58d9dfa1f3e4326ee54cb4753de97e6461c4d125969254556548"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-23/ENSEMBLE_FLOOD_20260723T104148_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "251446bb288446a2ef58b484e77f31d5e019c3d3",
+      "sha256": "a67d5b2e7a9e1a0b9464c857802fce21997f69ab4d8dd8bd74db0bd2247307a4"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104859_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "f987de16d7d870f49e32e15859710053bc830041",
+      "sha256": "3ce1f99b544f1cdddf3d8daacc04033f0214f56c472a064d5135a771fddf2005"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104859_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "75d0a51836abd107c21d46ade6dbbdcdb9eb194a",
+      "sha256": "21496f29e1752fd81b32d0621833681c2773db5f4fcfac5eefe23c6ad09f4969"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104859_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "df60645e9f8ec9fccecd393b366e9a46b75683ae",
+      "sha256": "83678ba68ce375e11fc4f11961e613a771cbd764b75a87bbc0cf9907760ca4fe"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104859_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "a3a6a8f62df52b548d9f48ae2841416710d51f0b",
+      "sha256": "bdba2530b259f0a5f936d44d095b3093a9f708d296e09ce272a772ecadd9f98c"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104924_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 52426,
+      "git_blob_sha1": "ac21e705894f6daabb45370f221e044bc9e97e8d",
+      "sha256": "2d9677c7f8f515b935b4b68f2d2319a9150a8d7992f15fcfcef06702fa9ab278"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104924_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 47826,
+      "git_blob_sha1": "0aa1a52193f023ffcb3dfca52e29a293afad61bf",
+      "sha256": "388e9403595f2c9c35dc8e1945ff375a8e8ebb089f3ddefe2dbfc69f7596b8d2"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104924_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 200858,
+      "git_blob_sha1": "8b955be3d9d61ad2c7978f10e5b0181a2db4993d",
+      "sha256": "77023fdf0527ea58a494695e57e621c7ba3202d2d5bae9e627d85f8e0f59194a"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104924_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 1106677,
+      "git_blob_sha1": "73f3685fc1e1e8d967440f2f373887119cb3e273",
+      "sha256": "add4d68ddb561259bb561ba4d6917a6423723f5888e75376da67a763ae087af2"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104949_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 48450,
+      "git_blob_sha1": "c5ce21c2031de56ef8b87034b99db5c5926c5c14",
+      "sha256": "6bb21733f4db13ac071a6d0c014a8a026d5c3e0720be971ebb44dd0492f418a1"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104949_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 49146,
+      "git_blob_sha1": "790d8b0d7181d66ca2d0271e7a3e1b950e21b0fd",
+      "sha256": "300b4282c368d0085068d941e91980144c8cc48d11b03134b06585be9f773f46"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104949_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 78498,
+      "git_blob_sha1": "de9099cc1780ab0d9c28c35a1065c77c8f753522",
+      "sha256": "2bce1f2fb5a4cebf9c5a3f924bac2d2d8a783295dfd01a32a9166f519f047009"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T104949_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 366847,
+      "git_blob_sha1": "7870ea8112b8c1f8ef8f84d8d3672b31ff60e983",
+      "sha256": "ebd3ea71219a7f68fba230cbfae2256ef4538b9b724d0d1c68a5fa4689e5a0b1"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T105014_VV_AS020M_E057N021T3_advisory_flags.tif",
+      "size": 41212,
+      "git_blob_sha1": "34ae93974143d7b314875ea4accfe04469bee865",
+      "sha256": "7c108d24a0825621e277d7f732ca442149500acd973d2a318f38a0750c5611fa"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T105014_VV_AS020M_E057N021T3_ensemble_flood_extent.tif",
+      "size": 41202,
+      "git_blob_sha1": "99a9c39f8368fc9fbda56b4a7a5978727e43db22",
+      "sha256": "ab0c04056618912fbfdb6737cf85eff0d5765f272cef6124e4baacc44572a5d5"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T105014_VV_AS020M_E057N021T3_ensemble_water_extent.tif",
+      "size": 41206,
+      "git_blob_sha1": "866e4c5816aa2d3bc653771c16405a69eba8b0c0",
+      "sha256": "e9ec81f80b0e03590f54bda5db019afa1d19b89d26c18ea300fe8f34f6f9e265"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/2026-07-28/ENSEMBLE_FLOOD_20260728T105014_VV_AS020M_E057N021T3_exclusion_mask.tif",
+      "size": 41199,
+      "git_blob_sha1": "a1c3d1d81620665aae07668a9cb4f9f6d013a00a",
+      "sha256": "feb5c05d499603f9321a71df98a54b1139d80c7d2d8879e8cc63b95403ae4786"
+    },
+    {
+      "path": "data/hengzhou/benchmarks/gfm/scenes/reference/ENSEMBLE_FLOOD_20260728T105014_VV_AS020M_E057N021T3_reference_water_mask.tif",
+      "size": 224114,
+      "git_blob_sha1": "a66b73a93794743f0ca844da3389b798eeb15fa6",
+      "sha256": "afb4eb110fe240a4d955f59c2d6eab73c7d966e7c11cba86aaea549164492a98"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/README.md",
+      "size": 2108,
+      "git_blob_sha1": "b53ede5895867a9f47d966dc3becdde4fd42c2bd",
+      "sha256": "c84f43e72a704a370a2960f7de20de06ff0bc8b9c451b1c3f9f8b4190e0e09a1"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/asf_s1_grid.json",
+      "size": 198991,
+      "git_blob_sha1": "de0a5ae3a70ab8f55d3f8ecdc93345e192484321",
+      "sha256": "895b3b3f23e28cb658f4211aaa35c0dad9e1d0a6a8c09deb2628808a981848f5"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/cdse_s1grd_grid.json",
+      "size": 224485,
+      "git_blob_sha1": "be65385a65b79f63c5c298211a03dfc8672a069d",
+      "sha256": "d3dd6a050ffd61949822242cd6e959e4d059a9105687a729d0b4158c1a5c8fc2"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/cdse_s2_grid.json",
+      "size": 9878955,
+      "git_blob_sha1": "ef1a34ca7cbd4bd63b63d8739f43e88f04f5ef8c",
+      "sha256": "46292585a79fdd548da67352d34dd6841326c213d9839a40596731ecd943da69"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/coverage.json",
+      "size": 1963,
+      "git_blob_sha1": "d6f731ca0fc17162437418d6c8a7e1d4ff29e879",
+      "sha256": "11f7fb41ca694cf2341f860db6f12dd4958494491dbcfafc754d0104de9975ee"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/ems_activations_page.json",
+      "size": 3710,
+      "git_blob_sha1": "9405bd8d8216bcd6f1925e099c544b75cf11a156",
+      "sha256": "f6e1ed94793bd9d27be32aeec09954b9bb0c6f22118386d872a5e11392d8ee72"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/ems_recent_activations.json",
+      "size": 21483,
+      "git_blob_sha1": "18cefa445df0fdd8233d17be9035a8881926ac0f",
+      "sha256": "b34764e014e454fdf7f78ae97658335f3b21353129829663c2ef47ca4130af71"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/es_s2_grid.json",
+      "size": 2967252,
+      "git_blob_sha1": "46ab7dca2092e616f9152bd2fa260e43979568af",
+      "sha256": "95cb3916a2b49df0090f32527e52c173e29f0e17da61a4908adc8bc0ea4eb406"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/gfm_daily_stats.json",
+      "size": 838,
+      "git_blob_sha1": "78c1ff442f431ce6de0a1df7070bb1d32d2907d2",
+      "sha256": "97b72f6dad078482e2ca279c86afd593c1b8b85ed37000a46ae2d84f7fd70293"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/gfm_grid.json",
+      "size": 248397,
+      "git_blob_sha1": "76b05419d41dee2534dfdcb3d7156193aed79782",
+      "sha256": "122bf8dc2ca5e2fb6934a0dadd4eb51f393a4c7cf1976083c45472580fd4c5ca"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/pc_s1rtc_grid.json",
+      "size": 49829,
+      "git_blob_sha1": "7ce0de3b3dce7f99a582826747bb10f87b102621",
+      "sha256": "0e25d7c85e2d9345dae2d96cdf4c10430878446a7b83d3d57cdb2503afa048ee"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/pc_s2_grid.json",
+      "size": 2109550,
+      "git_blob_sha1": "dc80e44a0ce73f8a9f738f13d95b2ddea6e5111c",
+      "sha256": "49e983ce3fe7ef27368df863a520abeaf3d6ddb86e33bb06bae464873b03f724"
+    },
+    {
+      "path": "data/hengzhou/catalogs/2026-06_to_08/s2_pre_clear_union.json",
+      "size": 116,
+      "git_blob_sha1": "05002d2e0bd8ebea5ea2ed507c7fb42466de10c2",
+      "sha256": "a9bc84d68208c9d0509f91250d25851d082eb71f9b0ea384e2cd08d015613b03"
+    },
+    {
+      "path": "data/hengzhou/exposure/medical/hengzhou_medical_facilities.csv",
+      "size": 8526,
+      "git_blob_sha1": "8e0b836187982ed72f49a4f2a68bb38b58e20fb9",
+      "sha256": "30df986d01441fa37871729e741be4d8356b70881c4d773e65951e72d65ba782"
+    },
+    {
+      "path": "data/hengzhou/exposure/population/hengzhou_worldpop_2026_100m.tif",
+      "size": 1088285,
+      "git_blob_sha1": "52821aab117fb147d4ff51611e30763bbe7dc48e",
+      "sha256": "0804541e6ec2a7db8c67d7767965e060344fe6eb599dc6ecc75f0a61cc684b15"
+    },
+    {
+      "path": "data/hengzhou/grid.json",
+      "size": 109,
+      "git_blob_sha1": "89067e6767237440b5e57ffc1411ded387d8b3d1",
+      "sha256": "1a424c591ba0f444cdc44c6cd0a78b6dbf48f200abcdf281a63a46429868bd95"
+    },
+    {
+      "path": "data/hengzhou/infrastructure/roads/roadgraph.pkl",
+      "size": 5792383,
+      "git_blob_sha1": "56e33fdb98c198a642d44e2f6fbc1c0812dfd7f2",
+      "sha256": "e580eec04dcaf080c20875cee66bbf5da4038f1fc2f599eee26a4c8637a56a97"
+    },
+    {
+      "path": "data/hengzhou/observations/landsat/ls_2026-07-09_125044.tif",
+      "size": 27391527,
+      "git_blob_sha1": "e6bf1ad17e13feac5df1d6154fe2ea513e9ee66f",
+      "sha256": "3025d9b7c245e9c528e95803133d11484e08ecaae6bcfe6bff60fe6c0fb5acce"
+    },
+    {
+      "path": "data/hengzhou/observations/landsat/ls_2026-07-09_125045.tif",
+      "size": 380141,
+      "git_blob_sha1": "6b4dcd9d487cb9776c72c782eaaa4725df227eb8",
+      "sha256": "d785c42ee127554b8d342a40acb7d06b6bd182069b84c2768a138a4714499fbc"
+    },
+    {
+      "path": "data/hengzhou/observations/landsat/ls_2026-07-10_124044.tif",
+      "size": 8814643,
+      "git_blob_sha1": "2636c6364a444a6f6f90ea12393bff5af238ea4e",
+      "sha256": "cc1f58b5a04451a42bbecfb968d53cbf67ce9d8eb6c8bd5c1ba5106765b86bdf"
+    },
+    {
+      "path": "data/hengzhou/observations/landsat/ls_2026-07-10_124045.tif",
+      "size": 4272001,
+      "git_blob_sha1": "8ceabac28f7dafd71ec27ddb82547634fbadc108",
+      "sha256": "1b563fa03dd1d6a75c1125013c23f5835b1f68bfc78191d44349e92be653ec1a"
+    },
+    {
+      "path": "data/hengzhou/observations/landsat/ls_2026-07-17_125044.tif",
+      "size": 27650033,
+      "git_blob_sha1": "a799bb7ce5165c60086c296eaa77c36c9f56826d",
+      "sha256": "31cf5521f0169287c68c72b0bdf68bd53f623c7300cdf23692833965cb1066c1"
+    },
+    {
+      "path": "data/hengzhou/observations/landsat/ls_2026-07-17_125045.tif",
+      "size": 559179,
+      "git_blob_sha1": "df9918c57deae1e5ca037a9383ab997a68744388",
+      "sha256": "273a27ac32703a7208f12f51cda9f9684db4e482b8687821be1be225ae2045af"
+    },
+    {
+      "path": "data/hengzhou/observations/landsat/ls_2026-07-18_124044.tif",
+      "size": 8644749,
+      "git_blob_sha1": "d6210aed28a9297acf7541ecdc8aa4824db834d6",
+      "sha256": "a182c5ca72f1263847dbcba705c86d9909fbbea8d823c95853202ec18942ba27"
+    },
+    {
+      "path": "data/hengzhou/observations/landsat/ls_2026-07-18_124045.tif",
+      "size": 4122655,
+      "git_blob_sha1": "38313b53a1dd9d4e8c59b29c598c00f24d801e57",
+      "sha256": "8059ac895f6f257db2881f0a8d5fbd6d03d7cd31f5ecb80d36e9fc533de98af7"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-05-22_vh.tif",
+      "size": 44100222,
+      "git_blob_sha1": "b290eb19a09cb1076e70ef0a264afcbaf5500037",
+      "sha256": "315a01c6c3f6f2bd8246b2f5822fad0fc1510d47ce48262e60f8ffcf9678a72e"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-05-22_vv.tif",
+      "size": 44643082,
+      "git_blob_sha1": "395f7f351752338b59dc60f828903f3024f54395",
+      "sha256": "5707ff01671d693c5040b26afde50754e1556dc597daaffbe203f4eec0b63ec0"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-06-03_vh.tif",
+      "size": 44058342,
+      "git_blob_sha1": "522599abcec6d9d6b25eb66849d2c79ff0c6d48a",
+      "sha256": "04a5a518a6eb245c2c4eeafb8a5f3ea9afa6f98a7fbeb9e63eccaa2f65357a51"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-06-03_vv.tif",
+      "size": 44569444,
+      "git_blob_sha1": "9a1ccf8b33b5c9d2a700e56b0fef94f9cd656371",
+      "sha256": "df78ca592c77e54f9510ba2e7cf7ccc0b6dfab3a06926a2f2eadcc82bf1d3bbd"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-06-15_vh.tif",
+      "size": 44155694,
+      "git_blob_sha1": "7eb391ac4ae4a3fb802b7682131c91493345dc77",
+      "sha256": "02840d14155616cb389272b9c435369d4a5f451a162352cf8efcdbad66272b6f"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-06-15_vv.tif",
+      "size": 44768360,
+      "git_blob_sha1": "1bb3d7277262cb73680adb0393a76574cc159b7b",
+      "sha256": "7e2a4960596fbb3e0888a5fdae28b7d45af992d6a3c8b59a05f51846e4a70605"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-06-27_vh.tif",
+      "size": 44146312,
+      "git_blob_sha1": "9fe9263b2957cd65c1aa31bc1ce071174c7b8c8f",
+      "sha256": "b0db445ba4582c723dd43e1b02a3925b5037b167254c7287acabf80e4bc599ff"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-06-27_vv.tif",
+      "size": 44743332,
+      "git_blob_sha1": "4bdc7a0e60fa040e2edd5426a7224ef0677afaa0",
+      "sha256": "aa33a5fa566cedfca9d15773d8772e4552837f354e1c3dab14ebff6fc6df7c5a"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-07-04_vh.tif",
+      "size": 44276418,
+      "git_blob_sha1": "b743f100ef72fd4b6ee10ba4e8bf914560e26043",
+      "sha256": "6f0420f33d39c5c3dd1afd33e1e9046bb9298d2d01e75de6307474b6685c6f51"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-07-04_vv.tif",
+      "size": 44884429,
+      "git_blob_sha1": "633f4d1db89ba8eea221b72cb58600541af47936",
+      "sha256": "e2978e7766f0156beea13d4ec83d9512de7e2ebc1a2657cdef1a7fe5583056a9"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-07-16_vh.tif",
+      "size": 44320247,
+      "git_blob_sha1": "381b3eaa7129147f07b8874b4a7b5b71fe7338d4",
+      "sha256": "438c700f81d60ab841ab4b214d6e315942ad27a46dae3f40c4490e10f8f07a70"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-07-16_vv.tif",
+      "size": 44933689,
+      "git_blob_sha1": "fea8d879a265b60ec490b4478975131cac591a3d",
+      "sha256": "192f26a82f42937f70a3afe5f3d776d87b1c27f75074bceddccbf117e6e1ee83"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-07-28_vh.tif",
+      "size": 44314041,
+      "git_blob_sha1": "6cce7fd4b58209591b98dcd302cd1dfcde9ddb86",
+      "sha256": "24553232bbe3d91771b019e4c07d9a37a1b7a4a9640e00148da9cea9d824f8bc"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-07-28_vv.tif",
+      "size": 44865258,
+      "git_blob_sha1": "2dd1a697d7abee9cec766220c93c1c3177b04df9",
+      "sha256": "973eae4e90cb181042d06c8cf37464c6b02a894779c943b47db930dc3764e4b4"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-08-09_vh.tif",
+      "size": 44304241,
+      "git_blob_sha1": "a6507eb56c0682bb3bba04c065ca7a0f4b62ba5b",
+      "sha256": "78fab39979f0fe9ba002195476a72e160a55ab8f955950e5907d5167ce1a0081"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel1/s1_2026-08-09_vv.tif",
+      "size": 44796910,
+      "git_blob_sha1": "8eeb486d7a5db2220e682a65464d31eb94db13ce",
+      "sha256": "e2ab57dd4ecabe9a85c71124a9e5d1e2fc7bb1f67e3d9e16fe0cb3489f527c19"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZK_20260703_0_L2A_green.tif",
+      "size": 1015643,
+      "git_blob_sha1": "ef90bbdc59014730ee4536f5eee2090a1f746341",
+      "sha256": "7e68ce37764afa355d262c4fd018791a5c16ca0d983bc9d9f8de804d4bbef7a2"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZK_20260703_0_L2A_nir.tif",
+      "size": 990699,
+      "git_blob_sha1": "c229e1604b2730b4bd8c3537c93ae766ec2deb2d",
+      "sha256": "f98a8f783a735df33cfe598a910b434fbaa769a43101705d45498638b8ebaf03"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZK_20260703_0_L2A_swir16.tif",
+      "size": 965454,
+      "git_blob_sha1": "3d97b5d11b3aa782f4f6f04e987f78d008a5722f",
+      "sha256": "f2868fc100286b5be77a1811cef71714556773569b5efc25dcf3fc165d3f559d"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZL_20260703_0_L2A_green.tif",
+      "size": 7816889,
+      "git_blob_sha1": "a095023ee60ea8b67f65c6dd3c01b563e4dbf343",
+      "sha256": "4c322ddff1d14ae3cebe98f8786dd729f500dee8bb1c143bef900f47dfc9f5c6"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZL_20260703_0_L2A_nir.tif",
+      "size": 7823579,
+      "git_blob_sha1": "6d83f27f99d5b54f5d6f6e13f81d8c0c2205d255",
+      "sha256": "fc24eaa4b09eb19a88f581d9703cc7c9fc69edb3e82d5a5699965ab9be94fc6d"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_48QZL_20260703_0_L2A_swir16.tif",
+      "size": 7658626,
+      "git_blob_sha1": "f355f057c74a413f9abee57b511001c5e09e5a0e",
+      "sha256": "0943e429ee346c7652ce119b936c44f6a660bf14528f3657b3ccf222a9f61794"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBE_20260703_0_L2A_green.tif",
+      "size": 2127401,
+      "git_blob_sha1": "70248391cd90f0c719545ba5f37c539a134de6d2",
+      "sha256": "184ab487e505e653fa4940633ab9676e81bc3b7a72c5ab24f3300418ab069de7"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBE_20260703_0_L2A_nir.tif",
+      "size": 2122981,
+      "git_blob_sha1": "8d3f626b56cd79b6d8516c62f243d2706444ca33",
+      "sha256": "7b08756ec4261e92aad7b9847bcd85535e57bfe504b3a52f546cdb38f7b689e5"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBE_20260703_0_L2A_swir16.tif",
+      "size": 2067644,
+      "git_blob_sha1": "5945922a8a5137c6d2c05d4375c3d3c388477cf9",
+      "sha256": "816dd15e94191fe175354b10550b84b2330899ffe87165016ce18eb2c28b94d8"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBF_20260703_0_L2A_green.tif",
+      "size": 11333977,
+      "git_blob_sha1": "8b1705d30207627cd5a2eec5d53b49effb9b1702",
+      "sha256": "e8212884e1a5808efc002341ea531c8cc8f97c97da80549cc2735e2ce9cfba86"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBF_20260703_0_L2A_nir.tif",
+      "size": 11516023,
+      "git_blob_sha1": "2e5a0d8053628aa8ef40aac8697a229efb554c41",
+      "sha256": "4dd29cccf5a820e39b392605c79e89cb1d0b88ad4bc2603e2a62220ca8644ef7"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QBF_20260703_0_L2A_swir16.tif",
+      "size": 11224744,
+      "git_blob_sha1": "3f474d98ee19a87f0ce51e2e94b9c8dc96597c8c",
+      "sha256": "9aba2c580f24c65c89b2b5c7f2a980219c6b09a9f5bb396c380bab7ba821d0ea"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCE_20260703_0_L2A_green.tif",
+      "size": 3181317,
+      "git_blob_sha1": "e440574632287e2829a4ac19fee9c85bf2abbb2d",
+      "sha256": "7589fdbcf0708bd76bef3d6e13f25f2c1c7fe5a146bc4779faab56c3f12dc125"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCE_20260703_0_L2A_nir.tif",
+      "size": 3194781,
+      "git_blob_sha1": "93149071d4ecf4a40ca57814e6821fdfab7e98df",
+      "sha256": "7bf40aeca1b1e0befc86c4d3b332fbf3b960fea2176a588b244099ad7c142344"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCE_20260703_0_L2A_swir16.tif",
+      "size": 3112096,
+      "git_blob_sha1": "3b2348d4a8f21073ab2a4631a1c5079a2d0d2f73",
+      "sha256": "a0523de1b4be466d387e574ddaf8f41607c63524d18f63e59ee404f025b2a365"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCF_20260703_0_L2A_green.tif",
+      "size": 17589447,
+      "git_blob_sha1": "cdcd099abcb1c8bdb0bbb51e6bef2d7bbd91bc7b",
+      "sha256": "4868ac031af93d06a2406ce923329ee64d67bf21ab094ecab1a2aa938883630f"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCF_20260703_0_L2A_nir.tif",
+      "size": 17891989,
+      "git_blob_sha1": "5b7ac33595e9aacf28ded139abc25f4f96eab08d",
+      "sha256": "9433e6b55edd937fb895e3b56d1a0a64a047870e0a231dc03f0be60d14a87292"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-03/S2C_49QCF_20260703_0_L2A_swir16.tif",
+      "size": 17334784,
+      "git_blob_sha1": "17216f3a2d730e2ce56ac5095827015c5f9d3eff",
+      "sha256": "f97542a77ac1ab1377522e0fa93d9a5e0abf1815f403356c0ddbe04c7b3e5285"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZK_20260705_0_L2A_green.tif",
+      "size": 708083,
+      "git_blob_sha1": "ed446cc4ac07131c6a9a5060a6042c04c940e82a",
+      "sha256": "ea0339fc2eafbf229341723733764e990331fef3cd3dbc76a82601f3a5fcd649"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZK_20260705_0_L2A_nir.tif",
+      "size": 743411,
+      "git_blob_sha1": "a379ac6e80ef3a69a06e98ae020be4265b0bb6db",
+      "sha256": "0c17115460fcf37807ad68e888ac0c5b9f6c9534d15bbb8453ff3a5fb572cba3"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZK_20260705_0_L2A_swir16.tif",
+      "size": 617756,
+      "git_blob_sha1": "fd7f808a977594b43e9d0be7ba43349d50367329",
+      "sha256": "ebab30a77e53d03215f6f51151280c94897e01b92071598615c1728277e2bc50"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZL_20260705_0_L2A_green.tif",
+      "size": 5166799,
+      "git_blob_sha1": "3f06614f3fae0a067af828817d9b6a96c8c6c6e5",
+      "sha256": "05a036ba33126fcc2d2bc94db5993ca7420ec4c2ef751b97b42bb5d5a47562f2"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZL_20260705_0_L2A_nir.tif",
+      "size": 5398625,
+      "git_blob_sha1": "1d9fdbc007cdcd8f78f78257db53d722f8a6487a",
+      "sha256": "0b042d7c148fd951fae9fd7703add8d1590278ad0e996e5c095cd7f7ed13934f"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_48QZL_20260705_0_L2A_swir16.tif",
+      "size": 4465512,
+      "git_blob_sha1": "f410e3ac4fa53b451f373396d05eb94a64120e6a",
+      "sha256": "10a617490a0c33bf7ff096684f308c8da16a837f70ad03186dc7f10ceb3f3849"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBE_20260705_1_L2A_green.tif",
+      "size": 1483949,
+      "git_blob_sha1": "3b8a5194a1adcb98298f37a60c92854d1a6e711c",
+      "sha256": "f44a4ff622ff46aa10efec58f57c2ed50a8694cf14cc0063660d1454d7a37ec0"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBE_20260705_1_L2A_nir.tif",
+      "size": 1554433,
+      "git_blob_sha1": "6124a790db0cf423937355160ca74e9723cb41e2",
+      "sha256": "19e394826e4ee7f7047c36a8def8a019c6737585542cffbbd19fb8c8d1505454"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBE_20260705_1_L2A_swir16.tif",
+      "size": 1313934,
+      "git_blob_sha1": "60cae178512cfb854b0615d659e96336231decc2",
+      "sha256": "67267d735fa5670aa796a72d99f8d08278635d6aee465ee7981e0f31abb937fe"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBF_20260705_0_L2A_green.tif",
+      "size": 7553535,
+      "git_blob_sha1": "2664da49b413ee80dd58c4b6c4f8b996af505a71",
+      "sha256": "94d0f449217b9fea607699a86a857118a2a674530fdb3817be529bab9b8fe1c3"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBF_20260705_0_L2A_nir.tif",
+      "size": 7910885,
+      "git_blob_sha1": "0a39da83c81ed19c3e96192824c28ece626b9c04",
+      "sha256": "d9e981e6b2a79aff6a1f9b8db2ed699e170356de43fa3f43dc9f277a80148db2"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QBF_20260705_0_L2A_swir16.tif",
+      "size": 6490422,
+      "git_blob_sha1": "5c7d67a7ad569b404e74c2184bdfb4863c27c51a",
+      "sha256": "5227c7a734b5880cb182df8109bc04870ba1282fdc225f629643b2c1d54824d8"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCE_20260705_1_L2A_green.tif",
+      "size": 2112795,
+      "git_blob_sha1": "464ef1bbe4f568dcec945320869115e2dea9b0c8",
+      "sha256": "acb752a543dd70c63ccc69ae2dc45df102b4acd974bae7f73e4834d6f0e1f7e1"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCE_20260705_1_L2A_nir.tif",
+      "size": 2091093,
+      "git_blob_sha1": "e8472416da5887888a1201c60d8dc5c17479e17f",
+      "sha256": "1a093bf64e8f4c0aa969d6175db0befaf51f1a2f57f42fe7430359258033ac03"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCE_20260705_1_L2A_swir16.tif",
+      "size": 1833502,
+      "git_blob_sha1": "b201cbc2a38c5007b2ce5b25229a4aeb86004881",
+      "sha256": "a3f1028a93ada0bbbd8fae40a539e21a13dbecd87ced5ecd449221a4179aff00"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCF_20260705_1_L2A_green.tif",
+      "size": 11704923,
+      "git_blob_sha1": "1efd222886879883154ad8ede2877911217768d0",
+      "sha256": "e220954999d83e5de197b8e5b2cd8b105ddfab6236a793da2d753c6def342d87"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCF_20260705_1_L2A_nir.tif",
+      "size": 11586293,
+      "git_blob_sha1": "e0811c5e3121a8e2b231667d1c4958fa6e502f02",
+      "sha256": "0a20f458cbdfb7b8177dc6c213eed678c8a4e0c1e13fa2e19450b244e501515d"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2A_49QCF_20260705_1_L2A_swir16.tif",
+      "size": 9736756,
+      "git_blob_sha1": "9bbc99a04354a493ca4761ef698070af5123055a",
+      "sha256": "2b98505040d0b58c2540043509c67b19ecaf8e9dbe147264b98cdaa6f2f20d7c"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCE_20260705_0_L2A_green.tif",
+      "size": 1713789,
+      "git_blob_sha1": "3d2659504022fc3fb879d33171f6563a955b000d",
+      "sha256": "a66027e07e9cdb54d8c7ee6543c4a7f54f49ff79a8fe54f373894364a2627aea"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCE_20260705_0_L2A_nir.tif",
+      "size": 1576931,
+      "git_blob_sha1": "70d5b74ead15e60a2a41ab9d7b19b2a51b09662e",
+      "sha256": "ae5b5357edfdc0d7a146975808a3c44589c4082f448f568574473928d5bf3e94"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCE_20260705_0_L2A_swir16.tif",
+      "size": 1427624,
+      "git_blob_sha1": "13e45860a8d62c2e9a6af638977cd689ca18d831",
+      "sha256": "b5cabefa91c36227831e4503b1ae67693e580ba2de7ac80ad29fa4089e27a06f"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCF_20260705_0_L2A_green.tif",
+      "size": 7694663,
+      "git_blob_sha1": "eda511931be944ff172af65f8a83f7b066d7fcd7",
+      "sha256": "46f4be0b0306e3a990cb262fb74362b4f36574c3252585bcd86ced38b542ad63"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCF_20260705_0_L2A_nir.tif",
+      "size": 7292875,
+      "git_blob_sha1": "082d3c9fff3a7eee509cfd935e87d7cd4947aaf8",
+      "sha256": "1c8a17f0a4ba401b2bc576f1a877a05eed5bf52d4b263e481e98c8f56516ff83"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-05/S2B_49QCF_20260705_0_L2A_swir16.tif",
+      "size": 6163018,
+      "git_blob_sha1": "a50a2de9764800b5bdb541af4c5b8076c8c84931",
+      "sha256": "01009174d51147ce071bb8a3fa8900873c2ad9ba741f7ee1b508bc19c046e10a"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZK_20260708_0_L2A_green.tif",
+      "size": 664319,
+      "git_blob_sha1": "d9a135a095968a8cb4b92fcf024c3111198a3dc3",
+      "sha256": "1b876b33dc1a08ade2440369df2e546fa6e64700981d467e8aebdb3dbb8d8924"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZK_20260708_0_L2A_nir.tif",
+      "size": 672855,
+      "git_blob_sha1": "309797b7f1adc8f91759e6958b0dd1312cb8371a",
+      "sha256": "933cc698af30d2ed12b42701badacd8d853ea1a187b3d48c8d3ab40a282399fe"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZK_20260708_0_L2A_swir16.tif",
+      "size": 556958,
+      "git_blob_sha1": "e9e017554dc479c429c77614bb0693e74918b44d",
+      "sha256": "7e7efea6134241e951e28e96c0e275034799359c53da26f038b24a6344986046"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZL_20260708_0_L2A_green.tif",
+      "size": 5296977,
+      "git_blob_sha1": "09a714621d87ef7306a4ae76ed80d467476b8b34",
+      "sha256": "818a0041f6f46f1bdcb5f1bfb434d25c8207436c557a75d1229633a1defb6272"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZL_20260708_0_L2A_nir.tif",
+      "size": 5449927,
+      "git_blob_sha1": "d44ca5ff7781d71b31d237afc0bc739de2842ba0",
+      "sha256": "8993a98ba16a654bc5ba6cdbaf023c249a82be359094c451d0bd0a02ccf705e5"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_48QZL_20260708_0_L2A_swir16.tif",
+      "size": 4916626,
+      "git_blob_sha1": "e13051c7089f4a15d1353308778435f10102c597",
+      "sha256": "8ec8d3319d756e5e3cf947c024621dfc1ef6833c1659dde571dec7886596f9f5"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBE_20260708_0_L2A_green.tif",
+      "size": 1444669,
+      "git_blob_sha1": "af7acff3e34b00c4b3cf26bc4549a8f7ed63f705",
+      "sha256": "66350dc314b79973653c6d4d313214b8512bd583e3da483fd6853bbf365716ad"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBE_20260708_0_L2A_nir.tif",
+      "size": 1486253,
+      "git_blob_sha1": "2eca4e256e62247bbf30fd156938591f91513d7b",
+      "sha256": "22363f9dc48ff82e731fbc5d286ec95c8f4852fc0009a6e668954d4dadeb8581"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBE_20260708_0_L2A_swir16.tif",
+      "size": 1222716,
+      "git_blob_sha1": "2621b3ad90cd417a09785d501e034b1f8eeab7ae",
+      "sha256": "0af62085612c1aae9af5ced4d06588e297b6581ed277cb29c4c6bd5a17c7f375"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBF_20260708_0_L2A_green.tif",
+      "size": 8108057,
+      "git_blob_sha1": "45563004ccbbe3c2d3c39addaed00c461e974f5b",
+      "sha256": "9ab22869e4a9acd7a364bf3de59ea7c12acd544040d6054e34b9c9e248a1216a"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBF_20260708_0_L2A_nir.tif",
+      "size": 8248495,
+      "git_blob_sha1": "1a7ce150b7f2e699e898945882e486f928c35b14",
+      "sha256": "05fcd9e8f9e804b4b27ba2d8192ab7c72dc9aa514a03fce1cb1cb49a53abd656"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QBF_20260708_0_L2A_swir16.tif",
+      "size": 7381954,
+      "git_blob_sha1": "b8d004b158b3c21f422c7e59142fcdc2f76c2a2b",
+      "sha256": "e4874fba9d4b031e0194dab7d9c33a1f7867c385406c8b2e2a93cfcb6bd405ba"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCE_20260708_0_L2A_green.tif",
+      "size": 2286011,
+      "git_blob_sha1": "44e3eb4fa1e88fc71333b3582154b1a32c6db617",
+      "sha256": "6037004d58c0196244cd5ff4284ec1d1b62ccffdc6abd76ea1879cec88354504"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCE_20260708_0_L2A_nir.tif",
+      "size": 2338387,
+      "git_blob_sha1": "f3166f4dae3a8556b3c0527ef69e8a6050924030",
+      "sha256": "88b4e613fff4d4e7fd11dea0240122d0ee5a0a04af6c559924e09a09d1018a29"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCE_20260708_0_L2A_swir16.tif",
+      "size": 1895942,
+      "git_blob_sha1": "97885a5f7a0b5914d4672736c73ecc12931c7df8",
+      "sha256": "552d94275d082dd794734ea39764d262fcadca5dd81c7697bdf36208783bdc44"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCF_20260708_0_L2A_green.tif",
+      "size": 13328017,
+      "git_blob_sha1": "388ecd770d9145838e57429c3509350f7c0c4bfc",
+      "sha256": "595fe501378b0037360d338871226b5c913d45b6deaab293610b2e7ef2018610"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCF_20260708_0_L2A_nir.tif",
+      "size": 13590191,
+      "git_blob_sha1": "1a504020b2e2b914b4dfc4724b2c7fb40eb3172f",
+      "sha256": "a8e470fdb6f585468a2d0a5113b1bc898ba45ec76815b475d403beaa50e7976d"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-08/S2B_49QCF_20260708_0_L2A_swir16.tif",
+      "size": 11935044,
+      "git_blob_sha1": "405e268cf3e02e87914609af612085d4ee0c6051",
+      "sha256": "1983c73cf8150e55d6fdc56d8b7035fcce0c0e4697ddc9ecd8931ed212b96d7d"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCE_20260710_0_L2A_green.tif",
+      "size": 2571085,
+      "git_blob_sha1": "71075b3c341624a6543031ecc434c3563196c8c7",
+      "sha256": "3079717078ca5e910a6b67196a65d77456c2e3bc0bfe09d5b1de65de8c76e4c6"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCE_20260710_0_L2A_nir.tif",
+      "size": 2659175,
+      "git_blob_sha1": "3e44e9294a12a4b4146ee73fd25b2839cd883105",
+      "sha256": "c45eafebc3c2ee88e99a6539eea122edca74cb015707a855152ed1255159e022"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCE_20260710_0_L2A_swir16.tif",
+      "size": 2617354,
+      "git_blob_sha1": "1077c5f134761c40c99ab56d79219ff2680c2c2c",
+      "sha256": "1e9c2b539c63975a065e06e5ebe776a90ceb61d6c462e36fa289f016700e1715"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCF_20260710_0_L2A_green.tif",
+      "size": 11696863,
+      "git_blob_sha1": "391604d2828cc16f942052ea17ffa778c7b9511c",
+      "sha256": "24e13eb450b55b1aee0dfc1c35b544888595b82159d63f76fb94cf41a299bc6a"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCF_20260710_0_L2A_nir.tif",
+      "size": 11772481,
+      "git_blob_sha1": "b5b8232864726a71e24af9e1527d62ecef63d56c",
+      "sha256": "9bf1e10bbd0a83968c5224a85d1aad22537dd6c2ba9c39468f8a134476f5d862"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-07-10/S2C_49QCF_20260710_0_L2A_swir16.tif",
+      "size": 11524146,
+      "git_blob_sha1": "2bfdd8cbdd496d8e57bdb98346102c96638e7604",
+      "sha256": "ae8ba4086d955dc10140aefa86af15bf1271d9820653f816776c3e4782e93521"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-09/S2C_49QCE_20260809_0_L2A_green.tif",
+      "size": 2287713,
+      "git_blob_sha1": "8d88891d0c3e8b10ca3f5959f6d7432ee3c57826",
+      "sha256": "6792e83dc42bbc5d6bec93c2c78ab18f1dc9d5eee82d542bde45a2e56f9598df"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-09/S2C_49QCE_20260809_0_L2A_nir.tif",
+      "size": 2552123,
+      "git_blob_sha1": "523bc59e3a7c23aff84808374ce1f3e4ed9c3aca",
+      "sha256": "834c4825c258f7e4fba4e42ac444c035f1f7e077c6740a26e6aee2d236fbecb9"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-09/S2C_49QCE_20260809_0_L2A_swir16.tif",
+      "size": 2478422,
+      "git_blob_sha1": "b0d98f48ac83e90bf13b8a51eeeab82b9530cae5",
+      "sha256": "abb963417ac1ff8955220dd43e589637213061f884ed0f575e12de01f263554b"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-09/S2C_49QCF_20260809_0_L2A_green.tif",
+      "size": 10451291,
+      "git_blob_sha1": "1a080e5784261c3c0ee41fffe58446adadd2a689",
+      "sha256": "4be0e903de154ffc1cf8afefe7d600a9807872942713d067b6fb4f959fd8776e"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-09/S2C_49QCF_20260809_0_L2A_nir.tif",
+      "size": 11478837,
+      "git_blob_sha1": "2f357abf37814640db5f210639f85bb7ef961bed",
+      "sha256": "f310b66e5a149c792c6727d45a91d49d78d7a0dcedbeb80308f454645ac222a7"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-09/S2C_49QCF_20260809_0_L2A_swir16.tif",
+      "size": 11271480,
+      "git_blob_sha1": "46c3f2f1c0b6aba32bcaa5e14afd4ac31a291267",
+      "sha256": "ab64d66a9d7cc51eeb6db60bc9ee659e48e299a226640d09e8786e3b79fd3f6b"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_48QZK_20260812_0_L2A_green.tif",
+      "size": 852637,
+      "git_blob_sha1": "2b0ea9ee98e3618f85fde79e3fc469a929b89b28",
+      "sha256": "7c0581cdea6ecba44d7be11502f124887a22d66b2d9be8d663fa8346771f1889"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_48QZK_20260812_0_L2A_nir.tif",
+      "size": 941555,
+      "git_blob_sha1": "808e50175c04f5fa9b539221f215dec3f655a76c",
+      "sha256": "b3ad3703ada8b010d33852f1c91bb95809adeda0d882118a66d563d7f82e01ed"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_48QZK_20260812_0_L2A_swir16.tif",
+      "size": 927360,
+      "git_blob_sha1": "357c6d1159a5237620cbaaf568a6aea4e4f4d79d",
+      "sha256": "9b67bb3724d811f6a211cb524700e21af94297040f4d96fb35be25c35b3739c8"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_48QZL_20260812_0_L2A_green.tif",
+      "size": 6564011,
+      "git_blob_sha1": "ad696bdd488bb993cf4dcd64015401e65764be34",
+      "sha256": "1d3a730abea54ca9fc4bcb90ed99ea611aa3ef9c61d133e4c6ae9342cb14c0e8"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_48QZL_20260812_0_L2A_nir.tif",
+      "size": 7309635,
+      "git_blob_sha1": "f63fc1693a9140c739f3982169e9653d2d66fec6",
+      "sha256": "9bacf9c43c00d9d359c7efb419212ccb83e6ca564e383bfa60aa9535bc41fc74"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_48QZL_20260812_0_L2A_swir16.tif",
+      "size": 7178168,
+      "git_blob_sha1": "700cb55fdb192b0521e2826070b1dc57b1668115",
+      "sha256": "a2f4bba22e7f5bc53b872859c8507426a3c1a07c8ab95355535ceb1841782ba7"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QBE_20260812_0_L2A_green.tif",
+      "size": 1859645,
+      "git_blob_sha1": "03d6b4330f53f490037edbdae27b28295a0da9cc",
+      "sha256": "e146f2d3fd3e36d34ac15c78e8f1ee67979b0854a499b168f537d5eb45c76df0"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QBE_20260812_0_L2A_nir.tif",
+      "size": 2048609,
+      "git_blob_sha1": "695a5aa27933ad96ef2ffd50d4ff42b3ac83ac51",
+      "sha256": "d71f0840e77dd12001bce0c8f4378116fabc7fe275856b3e0c920cb35561e6cf"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QBE_20260812_0_L2A_swir16.tif",
+      "size": 2007858,
+      "git_blob_sha1": "9b8266095912064354ddb818614cd17ef3cebeba",
+      "sha256": "fc6ab879e2072dc40ee807f35ad0c1a1427e359c94dab6c11dc8597ff7fe6801"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QBF_20260812_0_L2A_green.tif",
+      "size": 9798203,
+      "git_blob_sha1": "c4f71295861f2f738dd8b427ccc44ba4bf1e7c3b",
+      "sha256": "00bf9d1c0ead384c8928b4f73d3548454ea44653dbdad156d9cff4a2a6b648b9"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QBF_20260812_0_L2A_nir.tif",
+      "size": 10856017,
+      "git_blob_sha1": "268c94ef6525bef705393fad41646af3ec7460e2",
+      "sha256": "83d1572ed904263fc8521296e7311a5a7d01df5e5288f5e4f0279cae9c5ddad2"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QBF_20260812_0_L2A_swir16.tif",
+      "size": 10671404,
+      "git_blob_sha1": "f15b912db2986206d08ab4f74d33c87f5e0143e8",
+      "sha256": "f266d8688e4d7917f16a2be0d7712676a55fc8158092a1aae9c2a2ff62cf0d3c"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QCE_20260812_0_L2A_green.tif",
+      "size": 2898703,
+      "git_blob_sha1": "2103fa9ee7566f6cfb0b0867c435ef0cba5f044f",
+      "sha256": "9820913af04754cd330c7f24990c464beaba20eb4ff6f1a0c7089e0a8c5899b4"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QCE_20260812_0_L2A_nir.tif",
+      "size": 3099361,
+      "git_blob_sha1": "bba4c9ff500e0a9ae33e2e5f554e63d980a0b8be",
+      "sha256": "19795da0ec2933b3324d1d11a12a2188a870ccf11ae289bae7584aadc5e9ab53"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QCE_20260812_0_L2A_swir16.tif",
+      "size": 3033260,
+      "git_blob_sha1": "818143d1017ca5dc36f12532129a2ac9dabb90b3",
+      "sha256": "0f0c718cb827e7e36d823bfae482030ae510e444cd603b067cf97defead0922f"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QCF_20260812_0_L2A_green.tif",
+      "size": 15784895,
+      "git_blob_sha1": "b57b988714c64f82e00f77144528b352f8892793",
+      "sha256": "b28d96a92bb664af438adc7d87f9f6a6252ddf4619bbaa7ff1e51729eda53426"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QCF_20260812_0_L2A_nir.tif",
+      "size": 17054563,
+      "git_blob_sha1": "78d23144da4a86e7cfff5ad674474422c9740b4e",
+      "sha256": "19f781143d93fd3ebc3002b1a2af120b3e301d1a7bb35755b77d5e08c73af51d"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/reflectance_20m/2026-08-12/S2C_49QCF_20260812_0_L2A_swir16.tif",
+      "size": 16868132,
+      "git_blob_sha1": "9a061e7d5aa3bc58747cda178cf8ee1ab9c03169",
+      "sha256": "163a09653d2253baec0205b8f53e9edc91c2459a14234eb430b3af08c3ce0eb9"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-06-25/S2B_49QCE_20260625_0_L2A_scl.tif",
+      "size": 37535,
+      "git_blob_sha1": "8a13e8d0396ed8fbdcaaff8dd83a949530078345",
+      "sha256": "fa1d57951f2458a3fe547a07399a2dbc4fa81d0a835ca694aaadfefb8da8de93"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-06-25/S2B_49QCF_20260625_0_L2A_scl.tif",
+      "size": 96755,
+      "git_blob_sha1": "f72810a5f77deffe0a2ee25c633d620b3256307e",
+      "sha256": "45f583cc96ce0885f28af8709df495d645da8cf685713cfab1921af8073f5fbd"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-06-28/S2B_48QZK_20260628_0_L2A_scl.tif",
+      "size": 25453,
+      "git_blob_sha1": "f0ff302a46514a94b9569391efa62dc17a6b4562",
+      "sha256": "64e6f9993961fbda4ca8c8db17e311dd0e9866c3e36877c6e93f73eed9cd2c57"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-06-28/S2B_48QZL_20260628_0_L2A_scl.tif",
+      "size": 240513,
+      "git_blob_sha1": "a9dbb532dc166b71f72a370a9360c93cdada8592",
+      "sha256": "01386713da836f916ab9cac65c2834bad8066c2e97f3de57a0e14c226fa51799"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-06-28/S2B_49QBE_20260628_0_L2A_scl.tif",
+      "size": 44729,
+      "git_blob_sha1": "8da6ed9a765007d463d6ac320be7e9e1062368e7",
+      "sha256": "8adddf5f7e0fd6e4f6aed5a96a565f98d231ecedd17f47f5b1029d4763dd97d8"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-06-28/S2B_49QBF_20260628_0_L2A_scl.tif",
+      "size": 357913,
+      "git_blob_sha1": "e7cf3f7f90cb839bd14907eb65a8d2915572a790",
+      "sha256": "527571da7437b0df34e73785cef347729a7bdb4246b496ed9b7efdfb6072dda6"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-06-28/S2B_49QCE_20260628_0_L2A_scl.tif",
+      "size": 49779,
+      "git_blob_sha1": "4db8f55008f2332fe3e8ed262239aca63d2828d0",
+      "sha256": "d3b0a35d351985d10d456012f5629bf0714737c4d48e601f3bf1ad97ca3fa0f3"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-06-28/S2B_49QCF_20260628_0_L2A_scl.tif",
+      "size": 467305,
+      "git_blob_sha1": "c7ee7ef74b8edb14c56a7102fe71d5998cb36ddb",
+      "sha256": "08e5b92eb13e88a1011a5a1316b34bb1f3d85857a455ce7fb5286ae60755b5f8"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-06-30/S2C_49QCE_20260630_0_L2A_scl.tif",
+      "size": 60485,
+      "git_blob_sha1": "6e9e982b18d386ce5459a56f03f547f3b1bacd59",
+      "sha256": "871c99acf2d8fb1fda44924f564b83fe7b294840d720969c2a8b4a8f2b7e6fe4"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-06-30/S2C_49QCF_20260630_0_L2A_scl.tif",
+      "size": 369667,
+      "git_blob_sha1": "f91f7d726ee3538d8b7e773fc5e63e01ac198284",
+      "sha256": "853db745612c1100998475bec63e61ff7064176a4efff8c796ae6d17b6d4d48f"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_48QZK_20260703_0_L2A_scl.tif",
+      "size": 32255,
+      "git_blob_sha1": "dbcb451095199e4871156a340d2da664088d8421",
+      "sha256": "eb8f7c80c9103a2d51ba0d3fd3db7d744a696284ccbf8449878833c88eee9730"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_48QZL_20260703_0_L2A_scl.tif",
+      "size": 343893,
+      "git_blob_sha1": "8e14c73a483f5aa1276fb6ed9058c3286b09a92e",
+      "sha256": "16fdde7ddc1512029861dc540cec417ce4d75417c1be464f6db3a1ce2d43dd19"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_49QBE_20260703_0_L2A_scl.tif",
+      "size": 95443,
+      "git_blob_sha1": "56d26dfc364209d2a8b6923eb3d1d6da667e0e4a",
+      "sha256": "d9070b5ad38fb61be8b3dc97140e03483338ad0c63e459133bfbcebfa1fe4fca"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_49QBF_20260703_0_L2A_scl.tif",
+      "size": 566063,
+      "git_blob_sha1": "0ff6ee6d05e5071bce103ed6839a8f53772591ef",
+      "sha256": "d451bd4aa8a424591edf994de1b0a0b41338e79b22333e0218995cbc9f82ff81"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_49QCE_20260703_0_L2A_scl.tif",
+      "size": 127657,
+      "git_blob_sha1": "6574f5a273eb9cd0ca475c43762beef94491205b",
+      "sha256": "aa713c7ae879e957b10debe9c2cb52e5da028b766fbfa8214363606539aedfb5"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_49QCF_20260703_0_L2A_scl.tif",
+      "size": 659683,
+      "git_blob_sha1": "273921bc075fa179dfbef7d6079f3343ad82d6f8",
+      "sha256": "f9d9e89739222035407dbcfb40d86c7714e0e468bbf5614b435b5ec6f5a00c66"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_48QZK_20260705_0_L2A_scl.tif",
+      "size": 2547,
+      "git_blob_sha1": "40d1ef10897ce653d5cb6fe6b0714aa48c09f1f9",
+      "sha256": "c62d11b177c7c16c46671300205a3c31714ba5a289cd24dc7ad05ccf337008cd"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_48QZL_20260705_0_L2A_scl.tif",
+      "size": 19991,
+      "git_blob_sha1": "162dddc18ec90d94f9c7b2971fc22defc3be5258",
+      "sha256": "3d4049449a1450aae5835aa7b1c067072bf9414cbe9f9febb07e1948903a786a"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_49QBE_20260705_1_L2A_scl.tif",
+      "size": 4111,
+      "git_blob_sha1": "2c6fbe66b4af47b2974fe8af7486d3bf95213305",
+      "sha256": "103547cca196cd6801593c745a61650205d13b843894e8ed9485f93777981403"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_49QBF_20260705_0_L2A_scl.tif",
+      "size": 23459,
+      "git_blob_sha1": "738f1e711ba70ff2d456fee6e0a877dae4e5da64",
+      "sha256": "1d4c0b27fcddb0f6c65a07336454418705857ba9022e548d8569b74c7e624fa7"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_49QCE_20260705_1_L2A_scl.tif",
+      "size": 5741,
+      "git_blob_sha1": "28c0ea30fa846aa8503e139cb2c12de3d9d5c584",
+      "sha256": "886fa87bbe38a0ae532fb2df045a266a6cc641d5e422aeb6fabb6db5068229f3"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_49QCF_20260705_1_L2A_scl.tif",
+      "size": 21303,
+      "git_blob_sha1": "fd41cc836ec93569a405fc4c5bab36b829f59249",
+      "sha256": "9ff35fdb7de4813bf9d94554f7d1d993fa20f142a1152a0ad855cef316016af8"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-05/S2B_49QCE_20260705_0_L2A_scl.tif",
+      "size": 6673,
+      "git_blob_sha1": "e68986d3f3e9d5bbdb67c608ecf60e51d40baf3d",
+      "sha256": "ef46ca3d96c5d1833666ef401a071165b9b920003d0698204eca24979bc41593"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-05/S2B_49QCF_20260705_0_L2A_scl.tif",
+      "size": 28489,
+      "git_blob_sha1": "49a9d26e34738e12587b50e5cfdacf80b7ece571",
+      "sha256": "1feccc801c5df99e73fb15f84398646509a27079a758e3c199ef4aaa378d6982"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_48QZK_20260708_0_L2A_scl.tif",
+      "size": 2547,
+      "git_blob_sha1": "61005d2fd3e7cbe7d1ec0eba381c184fcce9e2a9",
+      "sha256": "8b55f26f91ca91834f031af97d1f432113e837ba743a290f7969ff72a1741fe8"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_48QZL_20260708_0_L2A_scl.tif",
+      "size": 25113,
+      "git_blob_sha1": "d08fcedc7df74bb82ebee806c155e3b5e041f055",
+      "sha256": "d290a3b9c0c4311911f073b8701a0cad73432ab134532681f88929af8b6ce05a"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_49QBE_20260708_0_L2A_scl.tif",
+      "size": 4111,
+      "git_blob_sha1": "8336520adf96890e7ec5deecedcf5c81af65239b",
+      "sha256": "886f6b268355974ce33d40d99be6cd8639f1597ca11091db0ac54ae971680903"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_49QBF_20260708_0_L2A_scl.tif",
+      "size": 30877,
+      "git_blob_sha1": "c014363e2c8fa7cbb996c9df5dc177c579251b70",
+      "sha256": "1954f2104fce54f4f125e89fdd4c0b8f6e111df7f57966cb559247ad062407b9"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_49QCE_20260708_0_L2A_scl.tif",
+      "size": 9937,
+      "git_blob_sha1": "99450d1d647f64e3f77776c105af8e97817420da",
+      "sha256": "afe7b9896f519a29fbb0d277d76598b6e148267c1ff10d31c72efde19ff0c287"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_49QCF_20260708_0_L2A_scl.tif",
+      "size": 40809,
+      "git_blob_sha1": "db2db2719e4f18a132def5a7f9303d02bf852651",
+      "sha256": "877ad720edc88f266bbfe75649dd22782c2d6bffc44f95e08f6731aec172b94a"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-10/S2C_49QCE_20260710_0_L2A_scl.tif",
+      "size": 152613,
+      "git_blob_sha1": "42e5362f932b118efd762b4819e27aad4f7db7db",
+      "sha256": "803af5924037ee60b25ad8fb0fb83416ab156b36ccda6da1a6f81864ecc1e5cc"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-07-10/S2C_49QCF_20260710_0_L2A_scl.tif",
+      "size": 559919,
+      "git_blob_sha1": "f9fa6cb6f4d6defa67e79d5c6985e09b8edf0c63",
+      "sha256": "a429c7c386968e8acf11340ffc674f4a892f7a7e58b519732278a841ddeac474"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-08-09/S2C_49QCE_20260809_0_L2A_scl.tif",
+      "size": 76919,
+      "git_blob_sha1": "b06d4db200903dd545e589fb341b9940ebe2e44b",
+      "sha256": "d3bbe5130bacd3cde5cbef0826379525eea0f473325cb00817d960b280daa077"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-08-09/S2C_49QCF_20260809_0_L2A_scl.tif",
+      "size": 548049,
+      "git_blob_sha1": "268e2c11b915f937af22f61a3fbfa8bfdb2c42fb",
+      "sha256": "4ddba2c643f08c4010fb555ed489a0ddecb164642e236a493779a1ae8bc0e197"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_48QZK_20260812_0_L2A_scl.tif",
+      "size": 36455,
+      "git_blob_sha1": "e43c12a4c188a577b587f724d7a53f072ef4148f",
+      "sha256": "22a7f6f280b68d6e170c21b1957982a7b6051738936bbac868a5f025d17ef8c7"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_48QZL_20260812_0_L2A_scl.tif",
+      "size": 262441,
+      "git_blob_sha1": "ae39eb3878e27e12e0d29f58b3f77904f164b8d4",
+      "sha256": "cd477ea62d086968c5d6ac3ace7b762726dd1e56b38444c15ba9cf1ef30df0fe"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_49QBE_20260812_0_L2A_scl.tif",
+      "size": 86871,
+      "git_blob_sha1": "c353ef1996cd38804cffd716560a4d4b190e47a8",
+      "sha256": "58996c7224c2d74c2e62c1774d8e9e587d0fd390c637ea3d7608a13b098aada9"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_49QBF_20260812_0_L2A_scl.tif",
+      "size": 447801,
+      "git_blob_sha1": "73659c6a77dedf371c9434f6016b8db07ef71a84",
+      "sha256": "db9d5056b52a9cc3af904d839c29e2c55667e0f0da07509dfc37cafb9c275614"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_49QCE_20260812_0_L2A_scl.tif",
+      "size": 157465,
+      "git_blob_sha1": "a24efdce4476a06d0185496edef69ea9030149b0",
+      "sha256": "f7d930b3352d6880df50c837f17727a9678f85ec9850caf83883cda6f9d1a799"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_49QCF_20260812_0_L2A_scl.tif",
+      "size": 867613,
+      "git_blob_sha1": "d079265467292642eb2a651a581c2fdc62c18fa5",
+      "sha256": "e214d92d7a1d1c1aed7569929af4dd0a4c17d3c0fc05f2d43f1ce0a767ba5d00"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-12_49QCE.tif",
+      "size": 8509551,
+      "git_blob_sha1": "1405d09d581ce58f15cad8c31f2505260b1a63f4",
+      "sha256": "079d6186f9411203bd10e495f95a147e155bed6cd2264af0cbf06f6acc4af5c6"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-12_49QCF.tif",
+      "size": 39501271,
+      "git_blob_sha1": "082d93a05fc2273f01e1e2e68a75ce716f07e5e5",
+      "sha256": "3e2c9b519bd86d4c715a2bd88a20044040ac2136a759ad38c94c412ddd7c512d"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-13_48QZK.tif",
+      "size": 2833085,
+      "git_blob_sha1": "8005bfa2253c9224ad589dee4a82d38876638d34",
+      "sha256": "d7888a4d23ba726987b3c3cc212a4c00a5418f816932a1c6f94da9823314c4aa"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-13_48QZL.tif",
+      "size": 21076513,
+      "git_blob_sha1": "ac2c9de0614fc3b327130c7887cf839ee708e351",
+      "sha256": "061bcec7a8f214b88e985962f715a12d692f58e25b69b4b1ecfed4e89e9d3d91"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-13_49QBE.tif",
+      "size": 7314251,
+      "git_blob_sha1": "4495152e8f8f101d837a51c01432dee57850f5d9",
+      "sha256": "ad9a6da0ccae7867dda5a80ce26234eb3e94b0490df9d601c218be9670d89b96"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-13_49QBF.tif",
+      "size": 37372075,
+      "git_blob_sha1": "afc280e3378d15dcccca07511c56780ef4ec83e8",
+      "sha256": "549363decf7132c0287c3a7923fe2dcb6c8546f5f9288c9ab8c9fcc35e3a99ea"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-13_49QCE.tif",
+      "size": 10119577,
+      "git_blob_sha1": "ae5641260d8ab59e16f35c20524f17941467cec1",
+      "sha256": "a18d990b3b18c490e8a53d2f9517eeaa4f677edd7d063f3a891a04b39eda2f7e"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-13_49QCF.tif",
+      "size": 58972049,
+      "git_blob_sha1": "cd23791d526766c67b364af5c7dc59f879b14740",
+      "sha256": "02565ec33fcaa12a8bed0e6bf54e52c47dc520d4b82edf3551d152c35362cafe"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-25_48QZK.tif",
+      "size": 2706943,
+      "git_blob_sha1": "2fe64640df41d7331fbde0977ae7c08b597aac7b",
+      "sha256": "316386127f744f5d67523bd93068dd7fc3488cd3047bb9a440b21d50e13ee724"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-25_48QZL.tif",
+      "size": 21315031,
+      "git_blob_sha1": "605d989653de0e67c170305055ff66518d5c50ce",
+      "sha256": "865a10553012c6f9b2b684a4c3ed17c2013eabf071511dce0a4570e2dee77c7d"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-25_49QBE.tif",
+      "size": 7074497,
+      "git_blob_sha1": "da834712e9306374726f0f23ba340386544a0a9d",
+      "sha256": "07733fb55ea891e8c284c6efb3801af6c9e457ef8899b4fd43f382465f47559e"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-25_49QBF.tif",
+      "size": 37695381,
+      "git_blob_sha1": "9d9fe4a997eb5f37286c4bad465b0c50e0d3dda0",
+      "sha256": "f0c654ed5121fa8497ba8f193ef95348fb0eac2483b0d4a58e3398d1d05aa40a"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-25_49QCE.tif",
+      "size": 10199561,
+      "git_blob_sha1": "f89843252dcee4efb95a11de228c6d3ea83279e1",
+      "sha256": "a56f3e08a3bb95605781de0cf517cc744b27c4c3944c8850aad6d27b0cf7cf15"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_2026-07-25_49QCF.tif",
+      "size": 57633277,
+      "git_blob_sha1": "8f48c101e364b29e0bbf54241c03590abc04ec65",
+      "sha256": "a1b4b664f4d9c813286858f5df0bf655dded077f74d5a806cef546306a8e3557"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/support_package/s2_pre_doy.tif",
+      "size": 481360,
+      "git_blob_sha1": "54921678fb2216b0ac4bbc92e8a60b7ef653d564",
+      "sha256": "ff33b89242e51c74b01533697436779d18e086ab0a343b6510ccd510e463419d"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/water_indices_20m/s2_water_indices_2026-07-03.tif",
+      "size": 30007482,
+      "git_blob_sha1": "d9412768954542ede4fcaebd620de230619f39b3",
+      "sha256": "e2c42cff1d8f43cb239031682c8c9393af06fbbf621f7b674cee96e41f636941"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/water_indices_20m/s2_water_indices_2026-07-10.tif",
+      "size": 13209773,
+      "git_blob_sha1": "55e8c1ad09bbe7371dcd6d800decb3084d788c62",
+      "sha256": "ffd32759bcb6fdbac8076908ae7a1654e5892b8adce127ab93598cdc4baf9a31"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/water_indices_20m/s2_water_indices_2026-08-09.tif",
+      "size": 47316110,
+      "git_blob_sha1": "edc9f234bd89a7db8f464bcbcb6eaf1bfe1975dd",
+      "sha256": "1367247f26098ef64ca94deb22597ff2a3594f1213ecff82ab1db5d78e089c1d"
+    },
+    {
+      "path": "data/hengzhou/observations/sentinel2/water_indices_20m/s2_water_indices_2026-08-12.tif",
+      "size": 97142643,
+      "git_blob_sha1": "25824b931bedb0c1bc93d09bf6b7cdafcecfa74a",
+      "sha256": "2437adb11ebf3fe0e0341af53bdc3806bf2561dd9556b107b4e1680b3c6c84fc"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-06-15.tif",
+      "size": 5956356,
+      "git_blob_sha1": "e9988ab097a5ce6d96e996fbfc3e8a90b106c704",
+      "sha256": "033c335ede92e539f039b117e1cca32225a3bbe6d865ba89e83a13fd6e5ebe47"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-06-15_postwater.tif",
+      "size": 21124070,
+      "git_blob_sha1": "e0d158264fafa74801658adc2046ab14a69d6150",
+      "sha256": "c11a24576126a3ec37193694f9741ddec172a2b095a47abdeefa861670aed758"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-06-15_prewater.tif",
+      "size": 4886311,
+      "git_blob_sha1": "701ce2172c79b510b956bd8305b80c696417b4d8",
+      "sha256": "4075d8f9a7b0afa3f30e142dbaf248bc8c8039affb6776339bfe9402c340ae07"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-06-15_sarpath.tif",
+      "size": 12099912,
+      "git_blob_sha1": "7392aa8488dbccca37ed652ee6b45a69b1ddeb6f",
+      "sha256": "5eda76c0ef91b9ee889124667efd922b3398a41fa1ea0c50eccc32ff36a49bb1"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-06-27.tif",
+      "size": 5895701,
+      "git_blob_sha1": "5bc865a34ca8e9b78ada672f4ab66b3aff203418",
+      "sha256": "bd3262560716ffd979bb1a21be94cbcabb27657d205b929b7aafb32adcbfc707"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-06-27_postwater.tif",
+      "size": 21089424,
+      "git_blob_sha1": "b96cdff4420de3454eb8a3e1f73ba88bcccd2289",
+      "sha256": "9a9cb0ca69586d1436c35f46c2e36c1d3e181618d7a2100d616b01b30dd959a0"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-06-27_prewater.tif",
+      "size": 4886277,
+      "git_blob_sha1": "a677a54354183ef4d88521561a36f94d7095d4bb",
+      "sha256": "1de4f87fe1a287b335a068d993bb8200f4c93adbd38f921a0b7ca576be2abe7e"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-06-27_sarpath.tif",
+      "size": 12051552,
+      "git_blob_sha1": "6d82627fbc235e317b3e22cf1173a026fece7bd5",
+      "sha256": "32459bd0d9888dd87f1aa64c39e0cc59d596e2ffcfb8175a5f6d501f89ea45b8"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-04.tif",
+      "size": 6379890,
+      "git_blob_sha1": "59cfd2cbf6dc29cd5315819baf282af7d898aa16",
+      "sha256": "5eca01b10666db6b9396d84cd2ec9f5c40ec2ee9b25769d8ba4d25d96cb183c3"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-04_postwater.tif",
+      "size": 20425731,
+      "git_blob_sha1": "8883f41ccb8fc7a6e7178564e80a9302bbfcd0bf",
+      "sha256": "c94997b208da05918fca885cdd7c787521e2165cb2727c357130d9856d82e067"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-04_prewater.tif",
+      "size": 4886282,
+      "git_blob_sha1": "dcf2fe14203bbc7108bb7b3c3804133a08ad8b6d",
+      "sha256": "18229fe55c399c463777d120fcc05b47419fc8084be2eabbec5a74afab1d13cb"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-04_sarpath.tif",
+      "size": 11907391,
+      "git_blob_sha1": "0adcf3a328f072691211ab9b29d03957ed9d7e01",
+      "sha256": "b3d10f4bd90162d74a8684c524d3d1e4816f867148b7fc9f671cb19777eb17ff"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-16.tif",
+      "size": 6971510,
+      "git_blob_sha1": "9f53ecf84c086c628f45137d55c34e3397a4aa13",
+      "sha256": "2b242a4a966086f3e9a8330ab63cb2eb80983cf82e8c36a5f807834a1d4fdb8a"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-16_postwater.tif",
+      "size": 21218685,
+      "git_blob_sha1": "bb1ac985cc23c612604f140de1a70859938f76af",
+      "sha256": "0ea8000e7a5bb132ceb1b619f7f390330d25c0dcdc0c0f1252ca359c095b5c4e"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-16_prewater.tif",
+      "size": 4886435,
+      "git_blob_sha1": "21d37c1380f4c88f5cef2e96e78b96c43bb193fd",
+      "sha256": "f9ded2064ad1724b5243797061e78b72e077705ef52f8e751ac29ac17ef6fe9f"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-16_sarpath.tif",
+      "size": 12313299,
+      "git_blob_sha1": "773361af8b8d35832899b0e2436be026cb9e288f",
+      "sha256": "dcbc7b872a504f3afa550ac6cfc5f61aeffeab909bdde7052e097d17088b0e1c"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-28.tif",
+      "size": 7909824,
+      "git_blob_sha1": "212cfd2f0f8534857b15bbf9f33e1a7781f8fdc5",
+      "sha256": "c87b49cc6b1cb41f9ae9ef58209d82e8a1123fd757434de2add4a3750a81037c"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-28_postwater.tif",
+      "size": 22420689,
+      "git_blob_sha1": "73a36316394d344efd56b316278289f4a294c20f",
+      "sha256": "a3d1ec2124972a3ef38cdbea2cd46450034a5818c5e5f6a9b72d86f5792b4ee3"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-28_prewater.tif",
+      "size": 4886283,
+      "git_blob_sha1": "1256f3ed843bb00ba70618b4636b9f6abe1e9aeb",
+      "sha256": "3eb9c741025aa2f9acf092e73c244576320ddd949864e482b352f16e97417a6d"
+    },
+    {
+      "path": "data/hengzhou/predictions/prob_p2dtf_2026-07-28_sarpath.tif",
+      "size": 13123621,
+      "git_blob_sha1": "20c841e66a215e437391a4045f496ab20ef1e50c",
+      "sha256": "e0aecd04ce7419cd88401d96f07192b60558266aa7704b50ac42f71ea4b9bf6b"
+    },
+    {
+      "path": "data/hengzhou/predictions/var_p2dtf_2026-06-15.tif",
+      "size": 7198318,
+      "git_blob_sha1": "6c366f88fcefa23186ab84cbbc312223ae773b52",
+      "sha256": "78e2ffd98412e5808997175dc5a1155bb967ea65733ce8039b2abf14ce9e95e9"
+    },
+    {
+      "path": "data/hengzhou/predictions/var_p2dtf_2026-06-27.tif",
+      "size": 7088544,
+      "git_blob_sha1": "c5793a9074e392ba99ba7bbabf913c5387870b8c",
+      "sha256": "428dd6f1557b7abdd75d4280dea9081a7c54a6d22f1d24a8fd175b0347dc2577"
+    },
+    {
+      "path": "data/hengzhou/predictions/var_p2dtf_2026-07-04.tif",
+      "size": 7728864,
+      "git_blob_sha1": "914777ef5c07543c5eadc5bdc8cf240939be16f2",
+      "sha256": "e280e2fef40956e4b588c3663149a4893e2599cb33ae12db2b6bbefd79df9ac5"
+    },
+    {
+      "path": "data/hengzhou/predictions/var_p2dtf_2026-07-16.tif",
+      "size": 8526588,
+      "git_blob_sha1": "a8885decc2434e1de1209e7c9f9f49df2d48cbb1",
+      "sha256": "34a29fa08124a76a8778f6651f5677a8f3bd7d53df27fbe3b794405ed5bac3ed"
+    },
+    {
+      "path": "data/hengzhou/predictions/var_p2dtf_2026-07-28.tif",
+      "size": 9810607,
+      "git_blob_sha1": "c9809d7c7c1741d8652d4a7d03c8d3dce55bce77",
+      "sha256": "50d1c72ff35ab825842d3875fb6d3225335e979eab42fc996a041096714f55b6"
+    },
+    {
+      "path": "data/hengzhou/reference/static/static_occ.tif",
+      "size": 14674425,
+      "git_blob_sha1": "a870863aebd100d26f77e1a106101923ee4c1557",
+      "sha256": "e5e2a0b16886e299c3868b91cdb5ab612692157a0b96a0dedf690c262be79915"
+    },
+    {
+      "path": "data/hengzhou/reference/static/static_wc.tif",
+      "size": 4764849,
+      "git_blob_sha1": "bb4c1852258e22724832ddfe020d5cb5a55b7c92",
+      "sha256": "170b12da32afb6a2e17e6705d1fa8ed19486f08d56c817fe8ab2f72020fd3e2e"
+    }
+  ]
+}

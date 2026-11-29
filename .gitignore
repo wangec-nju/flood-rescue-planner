@@ -98,3 +98,19 @@ Desktop.ini
 !/results/hengzhou-q234-summary-v3/*.png
 !/results/hengzhou-q234-summary-v3/*.csv.gz
 !/results/hengzhou-q234-results-v2.zip
+
+# Completed supplemental products; machine-local views and failed runs stay local.
+/results/hengzhou-q234-classified-v1/
+/results/gfm-review-cache/
+!/results/hengzhou-supplemental-*/**/*.tif
+# 183 MB of derived 20 m indexes are reproducible from the committed raw DN
+# scenes via tools/recompute_hengzhou_optical_radiometry.py; keep them local.
+/results/hengzhou-supplemental-radiometry-rawratio-v1/observations/sentinel2/water_indices_20m/
+/results/hengzhou-supplemental-radiometry-rawratio-v1/grid.json
+/results/hengzhou-supplemental-radiometry-rawratio-v1/observations/sentinel2/scl
+/results/hengzhou-supplemental-radiometry-rawratio-v1/observations/sentinel2/support_package
+/results/hengzhou-q234-classified-v2/q4/unit_scores.csv
+/results/hengzhou-q234-classified-v2/q4/indicator_table.csv
+!/results/hengzhou-q234-classified-v2/**/*.tif
+!/results/hengzhou-q234-classified-v2/roadgraph/*.npz
+!/results/hengzhou-q234-classified-v2/q4/*.csv.gz

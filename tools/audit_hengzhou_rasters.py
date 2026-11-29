@@ -8,6 +8,8 @@ import rasterio
 from rasterio.windows import Window
 from affine import Affine
 
+from hengzhou_data_paths import legacy_raster_files, legacy_raster_path
+
 COMMIT='316f5c36bf80300108fcefc9bcec7ad6bd6691ad'
 
 def decode_index(raw):
@@ -62,11 +64,11 @@ def audit_raster(path,grid):
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--data',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args()
  if a.output.exists():raise ValueError('refuse overwrite')
- g=json.loads((a.data/'grid.json').read_text());files=sorted(a.data.glob('*.tif'));results=[]
+ g=json.loads((a.data/'grid.json').read_text());files=legacy_raster_files(a.data);results=[]
  if not files:raise ValueError('no raster files downloaded')
  for p in files:
   row=audit_raster(p,g);results.append(row);print(json.dumps({'file':p.name,'grid_ok':row['matches_declared_grid'],'clear':row.get('clear_quality_pixels')},ensure_ascii=False),flush=True)
- missing=[n for n in ('s2_pre_mosaic.tif','static_dem.tif','static_slope.tif','static_hand.tif') if not (a.data/n).exists()]
+ missing=[n for n in ('s2_pre_mosaic.tif','static_dem.tif','static_slope.tif','static_hand.tif') if not legacy_raster_path(a.data,n).exists()]
  result=dict(status='complete',source_commit=COMMIT,data_path=str(a.data.resolve()),grid=g,projected_grid_area_km2=g['W']*g['H']*.0001,area_is_administrative_boundary=False,rasters=results,missing_expected_release_files=missing,source_model_directly_compatible=False,reason='Sentinel index/reflectance/backscatter products do not establish original optical4/GF3 DN semantics or source-expert routing.',index_inverse='(stored-101)/100 for stored>0',upstream_readme_inverse_is_wrong=True,interpretation='quality/encoding audit and threshold diagnostics; not independently validated water/flood mapping')
  a.output.parent.mkdir(parents=True,exist_ok=True)
  with a.output.open('x') as f:json.dump(result,f,ensure_ascii=False,indent=2,allow_nan=False);f.write('\n')

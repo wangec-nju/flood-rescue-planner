@@ -1,0 +1,1024 @@
+{
+  "title": "未独立验证的水体候选诊断",
+  "status": "completed_unvalidated",
+  "source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+  "source_commit_status": "verified_against_audit_manifest",
+  "verified_source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+  "source_commit_basis": "manifest complete/git-object match assertion plus actual input SHA256 and grid equality",
+  "audit_manifest_path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/audit/manifest.json",
+  "audit_manifest_sha256": "047c838c01853742cb6e268a5921e6cd24fd75631aafd5ee70966df5ae38d1e5",
+  "tool_sha256": "10ceef590f94858be9c616aba5bc97de98f5f921f4f07b7617fc02b12630942e",
+  "input_sha256": {
+    "grid.json": "1a424c591ba0f444cdc44c6cd0a78b6dbf48f200abcdf281a63a46429868bd95",
+    "s1_2026-05-22_vv.tif": "5707ff01671d693c5040b26afde50754e1556dc597daaffbe203f4eec0b63ec0",
+    "s1_2026-05-22_vh.tif": "315a01c6c3f6f2bd8246b2f5822fad0fc1510d47ce48262e60f8ffcf9678a72e",
+    "s1_2026-06-03_vv.tif": "df78ca592c77e54f9510ba2e7cf7ccc0b6dfab3a06926a2f2eadcc82bf1d3bbd",
+    "s1_2026-06-03_vh.tif": "04a5a518a6eb245c2c4eeafb8a5f3ea9afa6f98a7fbeb9e63eccaa2f65357a51",
+    "s1_2026-06-15_vv.tif": "7e2a4960596fbb3e0888a5fdae28b7d45af992d6a3c8b59a05f51846e4a70605",
+    "s1_2026-06-15_vh.tif": "02840d14155616cb389272b9c435369d4a5f451a162352cf8efcdbad66272b6f",
+    "s1_2026-06-27_vv.tif": "aa33a5fa566cedfca9d15773d8772e4552837f354e1c3dab14ebff6fc6df7c5a",
+    "s1_2026-06-27_vh.tif": "b0db445ba4582c723dd43e1b02a3925b5037b167254c7287acabf80e4bc599ff",
+    "s1_2026-07-04_vv.tif": "e2978e7766f0156beea13d4ec83d9512de7e2ebc1a2657cdef1a7fe5583056a9",
+    "s1_2026-07-04_vh.tif": "6f0420f33d39c5c3dd1afd33e1e9046bb9298d2d01e75de6307474b6685c6f51",
+    "s1_2026-07-16_vv.tif": "192f26a82f42937f70a3afe5f3d776d87b1c27f75074bceddccbf117e6e1ee83",
+    "s1_2026-07-16_vh.tif": "438c700f81d60ab841ab4b214d6e315942ad27a46dae3f40c4490e10f8f07a70",
+    "s1_2026-07-28_vv.tif": "973eae4e90cb181042d06c8cf37464c6b02a894779c943b47db930dc3764e4b4",
+    "s1_2026-07-28_vh.tif": "24553232bbe3d91771b019e4c07d9a37a1b7a4a9640e00148da9cea9d824f8bc",
+    "s1_2026-08-09_vv.tif": "e2ab57dd4ecabe9a85c71124a9e5d1e2fc7bb1f67e3d9e16fe0cb3489f527c19",
+    "s1_2026-08-09_vh.tif": "78fab39979f0fe9ba002195476a72e160a55ab8f955950e5907d5167ce1a0081",
+    "s2_2026-07-12_49QCE.tif": "079d6186f9411203bd10e495f95a147e155bed6cd2264af0cbf06f6acc4af5c6",
+    "s2_2026-07-12_49QCF.tif": "3e2c9b519bd86d4c715a2bd88a20044040ac2136a759ad38c94c412ddd7c512d",
+    "s2_2026-07-13_48QZK.tif": "d7888a4d23ba726987b3c3cc212a4c00a5418f816932a1c6f94da9823314c4aa",
+    "s2_2026-07-13_48QZL.tif": "061bcec7a8f214b88e985962f715a12d692f58e25b69b4b1ecfed4e89e9d3d91",
+    "s2_2026-07-13_49QBE.tif": "ad9a6da0ccae7867dda5a80ce26234eb3e94b0490df9d601c218be9670d89b96",
+    "s2_2026-07-13_49QBF.tif": "549363decf7132c0287c3a7923fe2dcb6c8546f5f9288c9ab8c9fcc35e3a99ea",
+    "s2_2026-07-13_49QCE.tif": "a18d990b3b18c490e8a53d2f9517eeaa4f677edd7d063f3a891a04b39eda2f7e",
+    "s2_2026-07-13_49QCF.tif": "02565ec33fcaa12a8bed0e6bf54e52c47dc520d4b82edf3551d152c35362cafe",
+    "s2_2026-07-25_48QZK.tif": "316386127f744f5d67523bd93068dd7fc3488cd3047bb9a440b21d50e13ee724",
+    "s2_2026-07-25_48QZL.tif": "865a10553012c6f9b2b684a4c3ed17c2013eabf071511dce0a4570e2dee77c7d",
+    "s2_2026-07-25_49QBE.tif": "07733fb55ea891e8c284c6efb3801af6c9e457ef8899b4fd43f382465f47559e",
+    "s2_2026-07-25_49QBF.tif": "f0c654ed5121fa8497ba8f193ef95348fb0eac2483b0d4a58e3398d1d05aa40a",
+    "s2_2026-07-25_49QCE.tif": "a56f3e08a3bb95605781de0cf517cc744b27c4c3944c8850aad6d27b0cf7cf15",
+    "s2_2026-07-25_49QCF.tif": "a1b4b664f4d9c813286858f5df0bf655dded077f74d5a806cef546306a8e3557",
+    "static_wc.tif": "170b12da32afb6a2e17e6705d1fa8ed19486f08d56c817fe8ab2f72020fd3e2e",
+    "static_occ.tif": "e5e2a0b16886e299c3868b91cdb5ab612692157a0b96a0dedf690c262be79915"
+  },
+  "provenance_rechecked_after_processing": true,
+  "dates": "repository-declared only; acquisition date/year/orbit not independently verified",
+  "unvalidated": true,
+  "noGT": true,
+  "noeventfloodattribution": true,
+  "model_used": null,
+  "training_performed": false,
+  "grid": {
+    "crs": "EPSG:32649",
+    "x0": 272290.0,
+    "y0": 2486780.0,
+    "x1": 359050.0,
+    "y1": 2560770.0,
+    "W": 8676,
+    "H": 7399
+  },
+  "grid_pixels": 64193724,
+  "area_basis": "100 m2 per projected 10m grid cell; not exact equal-area/geodesic area; not administrative city extent",
+  "grid_projected_km2": 6419.3724,
+  "window_rows": 128,
+  "thresholds_db": {
+    "C1": [
+      -18.0,
+      -26.0
+    ],
+    "C2": [
+      -16.0,
+      -24.0
+    ],
+    "C3": [
+      -14.0,
+      -22.0
+    ]
+  },
+  "sar_rule": "VV AND VH <= thresholds; both raw >0 and both GDAL masks valid",
+  "sar_per_date": {
+    "2026-05-22": {
+      "C1": {
+        "native_valid": {
+          "pixels": 64193714,
+          "projected_grid_km2": 6419.3714
+        },
+        "native_unknown": {
+          "pixels": 10,
+          "projected_grid_km2": 0.001
+        },
+        "native_candidate": {
+          "pixels": 38217,
+          "projected_grid_km2": 3.8217000000000003
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 38217,
+          "projected_grid_km2": 3.8217000000000003
+        }
+      },
+      "C2": {
+        "native_valid": {
+          "pixels": 64193714,
+          "projected_grid_km2": 6419.3714
+        },
+        "native_unknown": {
+          "pixels": 10,
+          "projected_grid_km2": 0.001
+        },
+        "native_candidate": {
+          "pixels": 311641,
+          "projected_grid_km2": 31.1641
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 311641,
+          "projected_grid_km2": 31.1641
+        }
+      },
+      "C3": {
+        "native_valid": {
+          "pixels": 64193714,
+          "projected_grid_km2": 6419.3714
+        },
+        "native_unknown": {
+          "pixels": 10,
+          "projected_grid_km2": 0.001
+        },
+        "native_candidate": {
+          "pixels": 966627,
+          "projected_grid_km2": 96.6627
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 966627,
+          "projected_grid_km2": 96.6627
+        }
+      }
+    },
+    "2026-06-03": {
+      "C1": {
+        "native_valid": {
+          "pixels": 64193718,
+          "projected_grid_km2": 6419.3718
+        },
+        "native_unknown": {
+          "pixels": 6,
+          "projected_grid_km2": 0.0006000000000000001
+        },
+        "native_candidate": {
+          "pixels": 39492,
+          "projected_grid_km2": 3.9492000000000003
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 39492,
+          "projected_grid_km2": 3.9492000000000003
+        }
+      },
+      "C2": {
+        "native_valid": {
+          "pixels": 64193718,
+          "projected_grid_km2": 6419.3718
+        },
+        "native_unknown": {
+          "pixels": 6,
+          "projected_grid_km2": 0.0006000000000000001
+        },
+        "native_candidate": {
+          "pixels": 322337,
+          "projected_grid_km2": 32.2337
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 322337,
+          "projected_grid_km2": 32.2337
+        }
+      },
+      "C3": {
+        "native_valid": {
+          "pixels": 64193718,
+          "projected_grid_km2": 6419.3718
+        },
+        "native_unknown": {
+          "pixels": 6,
+          "projected_grid_km2": 0.0006000000000000001
+        },
+        "native_candidate": {
+          "pixels": 999331,
+          "projected_grid_km2": 99.93310000000001
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 999331,
+          "projected_grid_km2": 99.93310000000001
+        }
+      }
+    },
+    "2026-06-15": {
+      "C1": {
+        "native_valid": {
+          "pixels": 64193712,
+          "projected_grid_km2": 6419.3712000000005
+        },
+        "native_unknown": {
+          "pixels": 12,
+          "projected_grid_km2": 0.0012000000000000001
+        },
+        "native_candidate": {
+          "pixels": 33437,
+          "projected_grid_km2": 3.3437
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 33437,
+          "projected_grid_km2": 3.3437
+        }
+      },
+      "C2": {
+        "native_valid": {
+          "pixels": 64193712,
+          "projected_grid_km2": 6419.3712000000005
+        },
+        "native_unknown": {
+          "pixels": 12,
+          "projected_grid_km2": 0.0012000000000000001
+        },
+        "native_candidate": {
+          "pixels": 263408,
+          "projected_grid_km2": 26.3408
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 263408,
+          "projected_grid_km2": 26.3408
+        }
+      },
+      "C3": {
+        "native_valid": {
+          "pixels": 64193712,
+          "projected_grid_km2": 6419.3712000000005
+        },
+        "native_unknown": {
+          "pixels": 12,
+          "projected_grid_km2": 0.0012000000000000001
+        },
+        "native_candidate": {
+          "pixels": 866714,
+          "projected_grid_km2": 86.6714
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 866714,
+          "projected_grid_km2": 86.6714
+        }
+      }
+    },
+    "2026-06-27": {
+      "C1": {
+        "native_valid": {
+          "pixels": 64193721,
+          "projected_grid_km2": 6419.3721000000005
+        },
+        "native_unknown": {
+          "pixels": 3,
+          "projected_grid_km2": 0.00030000000000000003
+        },
+        "native_candidate": {
+          "pixels": 34359,
+          "projected_grid_km2": 3.4359
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 34359,
+          "projected_grid_km2": 3.4359
+        }
+      },
+      "C2": {
+        "native_valid": {
+          "pixels": 64193721,
+          "projected_grid_km2": 6419.3721000000005
+        },
+        "native_unknown": {
+          "pixels": 3,
+          "projected_grid_km2": 0.00030000000000000003
+        },
+        "native_candidate": {
+          "pixels": 290803,
+          "projected_grid_km2": 29.0803
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 290803,
+          "projected_grid_km2": 29.0803
+        }
+      },
+      "C3": {
+        "native_valid": {
+          "pixels": 64193721,
+          "projected_grid_km2": 6419.3721000000005
+        },
+        "native_unknown": {
+          "pixels": 3,
+          "projected_grid_km2": 0.00030000000000000003
+        },
+        "native_candidate": {
+          "pixels": 951556,
+          "projected_grid_km2": 95.1556
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 951556,
+          "projected_grid_km2": 95.1556
+        }
+      }
+    },
+    "2026-07-04": {
+      "C1": {
+        "native_valid": {
+          "pixels": 64193718,
+          "projected_grid_km2": 6419.3718
+        },
+        "native_unknown": {
+          "pixels": 6,
+          "projected_grid_km2": 0.0006000000000000001
+        },
+        "native_candidate": {
+          "pixels": 86837,
+          "projected_grid_km2": 8.6837
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 86837,
+          "projected_grid_km2": 8.6837
+        }
+      },
+      "C2": {
+        "native_valid": {
+          "pixels": 64193718,
+          "projected_grid_km2": 6419.3718
+        },
+        "native_unknown": {
+          "pixels": 6,
+          "projected_grid_km2": 0.0006000000000000001
+        },
+        "native_candidate": {
+          "pixels": 529375,
+          "projected_grid_km2": 52.9375
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 529375,
+          "projected_grid_km2": 52.9375
+        }
+      },
+      "C3": {
+        "native_valid": {
+          "pixels": 64193718,
+          "projected_grid_km2": 6419.3718
+        },
+        "native_unknown": {
+          "pixels": 6,
+          "projected_grid_km2": 0.0006000000000000001
+        },
+        "native_candidate": {
+          "pixels": 1261087,
+          "projected_grid_km2": 126.10870000000001
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 1261087,
+          "projected_grid_km2": 126.10870000000001
+        }
+      }
+    },
+    "2026-07-16": {
+      "C1": {
+        "native_valid": {
+          "pixels": 64193680,
+          "projected_grid_km2": 6419.368
+        },
+        "native_unknown": {
+          "pixels": 44,
+          "projected_grid_km2": 0.0044
+        },
+        "native_candidate": {
+          "pixels": 134468,
+          "projected_grid_km2": 13.446800000000001
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 134468,
+          "projected_grid_km2": 13.446800000000001
+        }
+      },
+      "C2": {
+        "native_valid": {
+          "pixels": 64193680,
+          "projected_grid_km2": 6419.368
+        },
+        "native_unknown": {
+          "pixels": 44,
+          "projected_grid_km2": 0.0044
+        },
+        "native_candidate": {
+          "pixels": 622568,
+          "projected_grid_km2": 62.256800000000005
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 622568,
+          "projected_grid_km2": 62.256800000000005
+        }
+      },
+      "C3": {
+        "native_valid": {
+          "pixels": 64193680,
+          "projected_grid_km2": 6419.368
+        },
+        "native_unknown": {
+          "pixels": 44,
+          "projected_grid_km2": 0.0044
+        },
+        "native_candidate": {
+          "pixels": 1367391,
+          "projected_grid_km2": 136.7391
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 1367391,
+          "projected_grid_km2": 136.7391
+        }
+      }
+    },
+    "2026-07-28": {
+      "C1": {
+        "native_valid": {
+          "pixels": 64193719,
+          "projected_grid_km2": 6419.3719
+        },
+        "native_unknown": {
+          "pixels": 5,
+          "projected_grid_km2": 0.0005
+        },
+        "native_candidate": {
+          "pixels": 170545,
+          "projected_grid_km2": 17.0545
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 170545,
+          "projected_grid_km2": 17.0545
+        }
+      },
+      "C2": {
+        "native_valid": {
+          "pixels": 64193719,
+          "projected_grid_km2": 6419.3719
+        },
+        "native_unknown": {
+          "pixels": 5,
+          "projected_grid_km2": 0.0005
+        },
+        "native_candidate": {
+          "pixels": 716133,
+          "projected_grid_km2": 71.61330000000001
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 716133,
+          "projected_grid_km2": 71.61330000000001
+        }
+      },
+      "C3": {
+        "native_valid": {
+          "pixels": 64193719,
+          "projected_grid_km2": 6419.3719
+        },
+        "native_unknown": {
+          "pixels": 5,
+          "projected_grid_km2": 0.0005
+        },
+        "native_candidate": {
+          "pixels": 1537708,
+          "projected_grid_km2": 153.7708
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 1537708,
+          "projected_grid_km2": 153.7708
+        }
+      }
+    },
+    "2026-08-09": {
+      "C1": {
+        "native_valid": {
+          "pixels": 64193714,
+          "projected_grid_km2": 6419.3714
+        },
+        "native_unknown": {
+          "pixels": 10,
+          "projected_grid_km2": 0.001
+        },
+        "native_candidate": {
+          "pixels": 175390,
+          "projected_grid_km2": 17.539
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 175390,
+          "projected_grid_km2": 17.539
+        }
+      },
+      "C2": {
+        "native_valid": {
+          "pixels": 64193714,
+          "projected_grid_km2": 6419.3714
+        },
+        "native_unknown": {
+          "pixels": 10,
+          "projected_grid_km2": 0.001
+        },
+        "native_candidate": {
+          "pixels": 723337,
+          "projected_grid_km2": 72.33370000000001
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 723337,
+          "projected_grid_km2": 72.33370000000001
+        }
+      },
+      "C3": {
+        "native_valid": {
+          "pixels": 64193714,
+          "projected_grid_km2": 6419.3714
+        },
+        "native_unknown": {
+          "pixels": 10,
+          "projected_grid_km2": 0.001
+        },
+        "native_candidate": {
+          "pixels": 1502482,
+          "projected_grid_km2": 150.2482
+        },
+        "eight_date_common_valid": {
+          "pixels": 64193628,
+          "projected_grid_km2": 6419.3628
+        },
+        "eight_date_common_candidate": {
+          "pixels": 1502482,
+          "projected_grid_km2": 150.2482
+        }
+      }
+    }
+  },
+  "sar_transition_domain": "2026-07-04 AND 2026-07-16 valid; independent of other six dates",
+  "sar_transition_codes": {
+    "255": "unknown",
+    "0": "dry both",
+    "1": "persistent candidate",
+    "2": "new dark candidate",
+    "3": "retreat candidate"
+  },
+  "sar_transition": {
+    "C1": {
+      "dry": {
+        "pixels": 63982749,
+        "projected_grid_km2": 6398.2749
+      },
+      "persistent": {
+        "pixels": 10380,
+        "projected_grid_km2": 1.038
+      },
+      "new_dark": {
+        "pixels": 124088,
+        "projected_grid_km2": 12.408800000000001
+      },
+      "retreat": {
+        "pixels": 76457,
+        "projected_grid_km2": 7.645700000000001
+      },
+      "valid": {
+        "pixels": 64193674,
+        "projected_grid_km2": 6419.3674
+      },
+      "before": {
+        "pixels": 86837,
+        "projected_grid_km2": 8.6837
+      },
+      "after": {
+        "pixels": 134468,
+        "projected_grid_km2": 13.446800000000001
+      },
+      "net": {
+        "pixels": 47631,
+        "projected_grid_km2": 4.7631000000000006
+      }
+    },
+    "C2": {
+      "dry": {
+        "pixels": 63276045,
+        "projected_grid_km2": 6327.6045
+      },
+      "persistent": {
+        "pixels": 234314,
+        "projected_grid_km2": 23.4314
+      },
+      "new_dark": {
+        "pixels": 388254,
+        "projected_grid_km2": 38.8254
+      },
+      "retreat": {
+        "pixels": 295061,
+        "projected_grid_km2": 29.5061
+      },
+      "valid": {
+        "pixels": 64193674,
+        "projected_grid_km2": 6419.3674
+      },
+      "before": {
+        "pixels": 529375,
+        "projected_grid_km2": 52.9375
+      },
+      "after": {
+        "pixels": 622568,
+        "projected_grid_km2": 62.256800000000005
+      },
+      "net": {
+        "pixels": 93193,
+        "projected_grid_km2": 9.3193
+      }
+    },
+    "C3": {
+      "dry": {
+        "pixels": 62524153,
+        "projected_grid_km2": 6252.415300000001
+      },
+      "persistent": {
+        "pixels": 958957,
+        "projected_grid_km2": 95.8957
+      },
+      "new_dark": {
+        "pixels": 408434,
+        "projected_grid_km2": 40.8434
+      },
+      "retreat": {
+        "pixels": 302130,
+        "projected_grid_km2": 30.213
+      },
+      "valid": {
+        "pixels": 64193674,
+        "projected_grid_km2": 6419.3674
+      },
+      "before": {
+        "pixels": 1261087,
+        "projected_grid_km2": 126.10870000000001
+      },
+      "after": {
+        "pixels": 1367391,
+        "projected_grid_km2": 136.7391
+      },
+      "net": {
+        "pixels": 106304,
+        "projected_grid_km2": 10.6304
+      }
+    }
+  },
+  "optical_rule": "same-date lexicographic first-valid; SCL in 4,5,6; both indices stored 1..201; all three GDAL masks valid; MNDWI>0 AND NDWI>0",
+  "optical_overlap_definition": "unique pixels with >=2 quality-valid sources; disagreement is any candidate AND any noncandidate among quality-valid sources",
+  "optical_covered_definition": "unique pixels with GDAL-valid three bands, both indices 1..201, SCL>0 before quality exclusion",
+  "optical_sensitivity": "same selected first-valid sources; vary only MNDWI > -0.1 / +0.1, NDWI remains >0",
+  "optical_per_date": {
+    "2026-07-12": {
+      "valid": {
+        "pixels": 19694399,
+        "projected_grid_km2": 1969.4399
+      },
+      "candidate": {
+        "pixels": 1179208,
+        "projected_grid_km2": 117.9208
+      },
+      "covered": {
+        "pixels": 43691095,
+        "projected_grid_km2": 4369.1095000000005
+      },
+      "overlap": {
+        "pixels": 2662390,
+        "projected_grid_km2": 266.23900000000003
+      },
+      "disagreement": {
+        "pixels": 463,
+        "projected_grid_km2": 0.0463
+      },
+      "mndwi_gt_minus_0_1": {
+        "pixels": 1226749,
+        "projected_grid_km2": 122.67490000000001
+      },
+      "mndwi_gt_plus_0_1": {
+        "pixels": 1130481,
+        "projected_grid_km2": 113.0481
+      },
+      "unknown": {
+        "pixels": 44499325,
+        "projected_grid_km2": 4449.9325
+      }
+    },
+    "2026-07-13": {
+      "valid": {
+        "pixels": 43670035,
+        "projected_grid_km2": 4367.0035
+      },
+      "candidate": {
+        "pixels": 1576122,
+        "projected_grid_km2": 157.6122
+      },
+      "covered": {
+        "pixels": 64193724,
+        "projected_grid_km2": 6419.3724
+      },
+      "overlap": {
+        "pixels": 19481806,
+        "projected_grid_km2": 1948.1806000000001
+      },
+      "disagreement": {
+        "pixels": 19519,
+        "projected_grid_km2": 1.9519000000000002
+      },
+      "mndwi_gt_minus_0_1": {
+        "pixels": 1643254,
+        "projected_grid_km2": 164.3254
+      },
+      "mndwi_gt_plus_0_1": {
+        "pixels": 1456791,
+        "projected_grid_km2": 145.6791
+      },
+      "unknown": {
+        "pixels": 20523689,
+        "projected_grid_km2": 2052.3689
+      }
+    },
+    "2026-07-25": {
+      "valid": {
+        "pixels": 40435442,
+        "projected_grid_km2": 4043.5442000000003
+      },
+      "candidate": {
+        "pixels": 1335466,
+        "projected_grid_km2": 133.5466
+      },
+      "covered": {
+        "pixels": 64193724,
+        "projected_grid_km2": 6419.3724
+      },
+      "overlap": {
+        "pixels": 17488102,
+        "projected_grid_km2": 1748.8102000000001
+      },
+      "disagreement": {
+        "pixels": 13109,
+        "projected_grid_km2": 1.3109
+      },
+      "mndwi_gt_minus_0_1": {
+        "pixels": 1398059,
+        "projected_grid_km2": 139.8059
+      },
+      "mndwi_gt_plus_0_1": {
+        "pixels": 1213634,
+        "projected_grid_km2": 121.36340000000001
+      },
+      "unknown": {
+        "pixels": 23758282,
+        "projected_grid_km2": 2375.8282
+      }
+    }
+  },
+  "optical_selected_sources_pixels": {
+    "2026-07-12": {
+      "s2_2026-07-12_49QCE.tif": 3736478,
+      "s2_2026-07-12_49QCF.tif": 15957921
+    },
+    "2026-07-13": {
+      "s2_2026-07-13_48QZK.tif": 1472537,
+      "s2_2026-07-13_48QZL.tif": 11235146,
+      "s2_2026-07-13_49QBE.tif": 1399631,
+      "s2_2026-07-13_49QBF.tif": 6806204,
+      "s2_2026-07-13_49QCE.tif": 3033580,
+      "s2_2026-07-13_49QCF.tif": 19722937
+    },
+    "2026-07-25": {
+      "s2_2026-07-25_48QZK.tif": 890637,
+      "s2_2026-07-25_48QZL.tif": 8361839,
+      "s2_2026-07-25_49QBE.tif": 1469826,
+      "s2_2026-07-25_49QBF.tif": 5444824,
+      "s2_2026-07-25_49QCE.tif": 5001584,
+      "s2_2026-07-25_49QCF.tif": 19266732
+    }
+  },
+  "optical_transition_note": "Jul13 to Jul25 candidate change only; neither date is a Jul6 pre-event baseline",
+  "optical_transition": {
+    "dry": {
+      "pixels": 26253810,
+      "projected_grid_km2": 2625.3810000000003
+    },
+    "persistent": {
+      "pixels": 852787,
+      "projected_grid_km2": 85.2787
+    },
+    "retreat": {
+      "pixels": 235904,
+      "projected_grid_km2": 23.590400000000002
+    },
+    "valid": {
+      "pixels": 27424939,
+      "projected_grid_km2": 2742.4939
+    },
+    "before": {
+      "pixels": 1088691,
+      "projected_grid_km2": 108.8691
+    },
+    "after": {
+      "pixels": 935225,
+      "projected_grid_km2": 93.52250000000001
+    },
+    "net": {
+      "pixels": -153466,
+      "projected_grid_km2": -15.3466
+    },
+    "new_candidate": {
+      "pixels": 82438,
+      "projected_grid_km2": 8.2438
+    }
+  },
+  "cross_date_comparison_note": "S1 Jul16 C2 vs S2 Jul13, three-day offset; agreement counts only, not accuracy/F1 or independent verification",
+  "cross_date_comparison": {
+    "common_valid": {
+      "pixels": 43670000,
+      "projected_grid_km2": 4367.0
+    },
+    "both_candidate": {
+      "pixels": 400149,
+      "projected_grid_km2": 40.014900000000004
+    },
+    "sar_only": {
+      "pixels": 29053,
+      "projected_grid_km2": 2.9053
+    },
+    "optical_only": {
+      "pixels": 1175969,
+      "projected_grid_km2": 117.5969
+    },
+    "neither": {
+      "pixels": 42064829,
+      "projected_grid_km2": 4206.4829
+    }
+  },
+  "sar_C2_new_dark_historic_strata": {
+    "wc": {
+      "forest": {
+        "pixels": 13338,
+        "projected_grid_km2": 1.3338
+      },
+      "cropland": {
+        "pixels": 26936,
+        "projected_grid_km2": 2.6936
+      },
+      "built": {
+        "pixels": 382,
+        "projected_grid_km2": 0.038200000000000005
+      },
+      "historic_water_class": {
+        "pixels": 328149,
+        "projected_grid_km2": 32.8149
+      },
+      "other_class": {
+        "pixels": 18255,
+        "projected_grid_km2": 1.8255000000000001
+      },
+      "unknown_or_invalid": {
+        "pixels": 1194,
+        "projected_grid_km2": 0.1194
+      }
+    },
+    "occ": {
+      "occ_zero": {
+        "pixels": 17954,
+        "projected_grid_km2": 1.7954
+      },
+      "occ_gt0_le50": {
+        "pixels": 66917,
+        "projected_grid_km2": 6.6917
+      },
+      "historic_water_occ_gt50": {
+        "pixels": 303383,
+        "projected_grid_km2": 30.3383
+      },
+      "unknown_or_invalid": {
+        "pixels": 0,
+        "projected_grid_km2": 0.0
+      }
+    }
+  },
+  "static_layers_missing": [],
+  "static_note": "historical stratification only; no candidates removed based on WC/JRC; neither is current ground truth",
+  "limitations": [
+    "No event-flood attribution",
+    "No target ground truth or calibrated probability",
+    "Orbit compatibility unverified",
+    "Missing coverage is unknown, not dry",
+    "No population/administrative/hospital/route conclusions"
+  ],
+  "sources": {
+    "sar": [
+      "s1_2026-05-22_vv.tif",
+      "s1_2026-05-22_vh.tif",
+      "s1_2026-06-03_vv.tif",
+      "s1_2026-06-03_vh.tif",
+      "s1_2026-06-15_vv.tif",
+      "s1_2026-06-15_vh.tif",
+      "s1_2026-06-27_vv.tif",
+      "s1_2026-06-27_vh.tif",
+      "s1_2026-07-04_vv.tif",
+      "s1_2026-07-04_vh.tif",
+      "s1_2026-07-16_vv.tif",
+      "s1_2026-07-16_vh.tif",
+      "s1_2026-07-28_vv.tif",
+      "s1_2026-07-28_vh.tif",
+      "s1_2026-08-09_vv.tif",
+      "s1_2026-08-09_vh.tif"
+    ],
+    "optical": {
+      "2026-07-12": [
+        "s2_2026-07-12_49QCE.tif",
+        "s2_2026-07-12_49QCF.tif"
+      ],
+      "2026-07-13": [
+        "s2_2026-07-13_48QZK.tif",
+        "s2_2026-07-13_48QZL.tif",
+        "s2_2026-07-13_49QBE.tif",
+        "s2_2026-07-13_49QBF.tif",
+        "s2_2026-07-13_49QCE.tif",
+        "s2_2026-07-13_49QCF.tif"
+      ],
+      "2026-07-25": [
+        "s2_2026-07-25_48QZK.tif",
+        "s2_2026-07-25_48QZL.tif",
+        "s2_2026-07-25_49QBE.tif",
+        "s2_2026-07-25_49QBF.tif",
+        "s2_2026-07-25_49QCE.tif",
+        "s2_2026-07-25_49QCF.tif"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1209 @@
+{
+  "status": "completed_unvalidated",
+  "noGT": true,
+  "noeventfloodattribution": true,
+  "grid": {
+    "crs": "EPSG:32649",
+    "x0": 272290.0,
+    "y0": 2486780.0,
+    "x1": 359050.0,
+    "y1": 2560770.0,
+    "W": 8676,
+    "H": 7399
+  },
+  "threshold": "NDWI > 0 AND MNDWI > 0, fixed; no fitting",
+  "transition_codes": {
+    "dry": 0,
+    "persistent": 1,
+    "gain": 2,
+    "retreat": 3,
+    "unknown": 255
+  },
+  "resolution_rule": "20m nearest-neighbour expansion to exact original 10m grid; no added information; crop last row to AOI. Each output pixel is 100 m2.",
+  "baseline_limitation": "Provided composite DOY94 means April4 only if calendar2026 convention is correct; source scene IDs/date authenticity remain unverified for that legacy composite.",
+  "provenance": {
+    "inputs": [
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/grid.json",
+        "sha256": "1a424c591ba0f444cdc44c6cd0a78b6dbf48f200abcdf281a63a46429868bd95",
+        "bytes": 109
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/water_indices_20m/s2_water_indices_2026-07-03.tif",
+        "sha256": "e2c42cff1d8f43cb239031682c8c9393af06fbbf621f7b674cee96e41f636941",
+        "bytes": 30007482,
+        "shape": [
+          3700,
+          4338
+        ],
+        "descriptions": [
+          "NDWI",
+          "MNDWI"
+        ],
+        "nodata": -9999.0,
+        "tags": {
+          "CLEAR_SCL": "4,5,6",
+          "DAY": "2026-07-03",
+          "SCENES": "S2C_48QZK_20260703_0_L2A,S2C_48QZL_20260703_0_L2A,S2C_49QBE_20260703_0_L2A,S2C_49QBF_20260703_0_L2A,S2C_49QCE_20260703_0_L2A,S2C_49QCF_20260703_0_L2A",
+          "SOURCE": "Earth Search Sentinel-2 L2A COGs",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/water_indices_20m/s2_water_indices_2026-07-10.tif",
+        "sha256": "ffd32759bcb6fdbac8076908ae7a1654e5892b8adce127ab93598cdc4baf9a31",
+        "bytes": 13209773,
+        "shape": [
+          3700,
+          4338
+        ],
+        "descriptions": [
+          "NDWI",
+          "MNDWI"
+        ],
+        "nodata": -9999.0,
+        "tags": {
+          "CLEAR_SCL": "4,5,6",
+          "DAY": "2026-07-10",
+          "SCENES": "S2C_49QCE_20260710_0_L2A,S2C_49QCF_20260710_0_L2A",
+          "SOURCE": "Earth Search Sentinel-2 L2A COGs",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/water_indices_20m/s2_water_indices_2026-08-09.tif",
+        "sha256": "1367247f26098ef64ca94deb22597ff2a3594f1213ecff82ab1db5d78e089c1d",
+        "bytes": 47316110,
+        "shape": [
+          3700,
+          4338
+        ],
+        "descriptions": [
+          "NDWI",
+          "MNDWI"
+        ],
+        "nodata": -9999.0,
+        "tags": {
+          "CLEAR_SCL": "4,5,6",
+          "DAY": "2026-08-09",
+          "SCENES": "S2C_49QCE_20260809_0_L2A,S2C_49QCF_20260809_0_L2A",
+          "SOURCE": "Earth Search Sentinel-2 L2A COGs",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/water_indices_20m/s2_water_indices_2026-08-12.tif",
+        "sha256": "2437adb11ebf3fe0e0341af53bdc3806bf2561dd9556b107b4e1680b3c6c84fc",
+        "bytes": 97142643,
+        "shape": [
+          3700,
+          4338
+        ],
+        "descriptions": [
+          "NDWI",
+          "MNDWI"
+        ],
+        "nodata": -9999.0,
+        "tags": {
+          "CLEAR_SCL": "4,5,6",
+          "DAY": "2026-08-12",
+          "SCENES": "S2C_48QZK_20260812_0_L2A,S2C_48QZL_20260812_0_L2A,S2C_49QBE_20260812_0_L2A,S2C_49QBF_20260812_0_L2A,S2C_49QCE_20260812_0_L2A,S2C_49QCF_20260812_0_L2A",
+          "SOURCE": "Earth Search Sentinel-2 L2A COGs",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_48QZK_20260703_0_L2A_scl.tif",
+        "sha256": "eb8f7c80c9103a2d51ba0d3fd3db7d744a696284ccbf8449878833c88eee9730",
+        "bytes": 32255,
+        "shape": [
+          500,
+          1151
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-03T03:31:55.668000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZK/2026/7/S2C_48QZK_20260703_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_48QZK_20260703_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_48QZL_20260703_0_L2A_scl.tif",
+        "sha256": "16fdde7ddc1512029861dc540cec417ce4d75417c1be464f6db3a1ce2d43dd19",
+        "bytes": 343893,
+        "shape": [
+          3870,
+          1151
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-03T03:31:41.187000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZL/2026/7/S2C_48QZL_20260703_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_48QZL_20260703_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_49QBE_20260703_0_L2A_scl.tif",
+        "sha256": "d9070b5ad38fb61be8b3dc97140e03483338ad0c63e459133bfbcebfa1fe4fca",
+        "bytes": 95443,
+        "shape": [
+          662,
+          1875
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-03T03:31:54.757000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/BE/2026/7/S2C_49QBE_20260703_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QBE_20260703_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_49QBF_20260703_0_L2A_scl.tif",
+        "sha256": "d451bd4aa8a424591edf994de1b0a0b41338e79b22333e0218995cbc9f82ff81",
+        "bytes": 566063,
+        "shape": [
+          3527,
+          1875
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-03T03:31:40.257000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/BF/2026/7/S2C_49QBF_20260703_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QBF_20260703_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_49QCE_20260703_0_L2A_scl.tif",
+        "sha256": "aa713c7ae879e957b10debe9c2cb52e5da028b766fbfa8214363606539aedfb5",
+        "bytes": 127657,
+        "shape": [
+          662,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-03T03:31:50.890000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CE/2026/7/S2C_49QCE_20260703_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QCE_20260703_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-03/S2C_49QCF_20260703_0_L2A_scl.tif",
+        "sha256": "f9d9e89739222035407dbcfb40d86c7714e0e468bbf5614b435b5ec6f5a00c66",
+        "bytes": 659683,
+        "shape": [
+          3527,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-03T03:31:36.424000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CF/2026/7/S2C_49QCF_20260703_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QCF_20260703_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-10/S2C_49QCE_20260710_0_L2A_scl.tif",
+        "sha256": "803af5924037ee60b25ad8fb0fb83416ab156b36ccda6da1a6f81864ecc1e5cc",
+        "bytes": 152613,
+        "shape": [
+          662,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-10T03:21:57.190000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CE/2026/7/S2C_49QCE_20260710_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QCE_20260710_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-10/S2C_49QCF_20260710_0_L2A_scl.tif",
+        "sha256": "a429c7c386968e8acf11340ffc674f4a892f7a7e58b519732278a841ddeac474",
+        "bytes": 559919,
+        "shape": [
+          3527,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-10T03:21:42.610000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CF/2026/7/S2C_49QCF_20260710_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QCF_20260710_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-08-09/S2C_49QCE_20260809_0_L2A_scl.tif",
+        "sha256": "d3bbe5130bacd3cde5cbef0826379525eea0f473325cb00817d960b280daa077",
+        "bytes": 76919,
+        "shape": [
+          662,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-08-09T03:21:56.794000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CE/2026/8/S2C_49QCE_20260809_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QCE_20260809_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-08-09/S2C_49QCF_20260809_0_L2A_scl.tif",
+        "sha256": "4ddba2c643f08c4010fb555ed489a0ddecb164642e236a493779a1ae8bc0e197",
+        "bytes": 548049,
+        "shape": [
+          3527,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-08-09T03:21:42.215000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CF/2026/8/S2C_49QCF_20260809_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QCF_20260809_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_48QZK_20260812_0_L2A_scl.tif",
+        "sha256": "22a7f6f280b68d6e170c21b1957982a7b6051738936bbac868a5f025d17ef8c7",
+        "bytes": 36455,
+        "shape": [
+          500,
+          1151
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-08-12T03:31:56.134000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZK/2026/8/S2C_48QZK_20260812_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_48QZK_20260812_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_48QZL_20260812_0_L2A_scl.tif",
+        "sha256": "cd477ea62d086968c5d6ac3ace7b762726dd1e56b38444c15ba9cf1ef30df0fe",
+        "bytes": 262441,
+        "shape": [
+          3870,
+          1151
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-08-12T03:31:41.648000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZL/2026/8/S2C_48QZL_20260812_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_48QZL_20260812_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_49QBE_20260812_0_L2A_scl.tif",
+        "sha256": "58996c7224c2d74c2e62c1774d8e9e587d0fd390c637ea3d7608a13b098aada9",
+        "bytes": 86871,
+        "shape": [
+          662,
+          1875
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-08-12T03:31:55.222000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/BE/2026/8/S2C_49QBE_20260812_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QBE_20260812_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_49QBF_20260812_0_L2A_scl.tif",
+        "sha256": "db9d5056b52a9cc3af904d839c29e2c55667e0f0da07509dfc37cafb9c275614",
+        "bytes": 447801,
+        "shape": [
+          3527,
+          1875
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-08-12T03:31:40.725000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/BF/2026/8/S2C_49QBF_20260812_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QBF_20260812_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_49QCE_20260812_0_L2A_scl.tif",
+        "sha256": "f7d930b3352d6880df50c837f17727a9678f85ec9850caf83883cda6f9d1a799",
+        "bytes": 157465,
+        "shape": [
+          662,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-08-12T03:31:51.345000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CE/2026/8/S2C_49QCE_20260812_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QCE_20260812_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-08-12/S2C_49QCF_20260812_0_L2A_scl.tif",
+        "sha256": "e214d92d7a1d1c1aed7569929af4dd0a4c17d3c0fc05f2d43f1ce0a767ba5d00",
+        "bytes": 867613,
+        "shape": [
+          3527,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-08-12T03:31:36.903000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CF/2026/8/S2C_49QCF_20260812_0_L2A/SCL.tif",
+          "STAC_ID": "S2C_49QCF_20260812_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_48QZK_20260705_0_L2A_scl.tif",
+        "sha256": "c62d11b177c7c16c46671300205a3c31714ba5a289cd24dc7ad05ccf337008cd",
+        "bytes": 2547,
+        "shape": [
+          500,
+          1151
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-05T03:32:12.775000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZK/2026/7/S2A_48QZK_20260705_0_L2A/SCL.tif",
+          "STAC_ID": "S2A_48QZK_20260705_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_48QZL_20260705_0_L2A_scl.tif",
+        "sha256": "3d4049449a1450aae5835aa7b1c067072bf9414cbe9f9febb07e1948903a786a",
+        "bytes": 19991,
+        "shape": [
+          3870,
+          1151
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-05T03:31:58.306000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZL/2026/7/S2A_48QZL_20260705_0_L2A/SCL.tif",
+          "STAC_ID": "S2A_48QZL_20260705_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_49QBE_20260705_1_L2A_scl.tif",
+        "sha256": "103547cca196cd6801593c745a61650205d13b843894e8ed9485f93777981403",
+        "bytes": 4111,
+        "shape": [
+          662,
+          1875
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-05T03:32:11.865000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/BE/2026/7/S2A_49QBE_20260705_1_L2A/SCL.tif",
+          "STAC_ID": "S2A_49QBE_20260705_1_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_49QBF_20260705_0_L2A_scl.tif",
+        "sha256": "1d4c0b27fcddb0f6c65a07336454418705857ba9022e548d8569b74c7e624fa7",
+        "bytes": 23459,
+        "shape": [
+          3527,
+          1875
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-05T03:31:57.370000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/BF/2026/7/S2A_49QBF_20260705_0_L2A/SCL.tif",
+          "STAC_ID": "S2A_49QBF_20260705_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_49QCE_20260705_1_L2A_scl.tif",
+        "sha256": "886fa87bbe38a0ae532fb2df045a266a6cc641d5e422aeb6fabb6db5068229f3",
+        "bytes": 5741,
+        "shape": [
+          662,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-05T03:32:08.012000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CE/2026/7/S2A_49QCE_20260705_1_L2A/SCL.tif",
+          "STAC_ID": "S2A_49QCE_20260705_1_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-05/S2A_49QCF_20260705_1_L2A_scl.tif",
+        "sha256": "9ff35fdb7de4813bf9d94554f7d1d993fa20f142a1152a0ad855cef316016af8",
+        "bytes": 21303,
+        "shape": [
+          3527,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-05T03:31:53.538000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CF/2026/7/S2A_49QCF_20260705_1_L2A/SCL.tif",
+          "STAC_ID": "S2A_49QCF_20260705_1_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-05/S2B_49QCE_20260705_0_L2A_scl.tif",
+        "sha256": "ef46ca3d96c5d1833666ef401a071165b9b920003d0698204eca24979bc41593",
+        "bytes": 6673,
+        "shape": [
+          662,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-05T03:21:54.713000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CE/2026/7/S2B_49QCE_20260705_0_L2A/SCL.tif",
+          "STAC_ID": "S2B_49QCE_20260705_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-05/S2B_49QCF_20260705_0_L2A_scl.tif",
+        "sha256": "1feccc801c5df99e73fb15f84398646509a27079a758e3c199ef4aaa378d6982",
+        "bytes": 28489,
+        "shape": [
+          3527,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-05T03:21:40.122000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CF/2026/7/S2B_49QCF_20260705_0_L2A/SCL.tif",
+          "STAC_ID": "S2B_49QCF_20260705_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_48QZK_20260708_0_L2A_scl.tif",
+        "sha256": "8b55f26f91ca91834f031af97d1f432113e837ba743a290f7969ff72a1741fe8",
+        "bytes": 2547,
+        "shape": [
+          500,
+          1151
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-08T03:31:55.441000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZK/2026/7/S2B_48QZK_20260708_0_L2A/SCL.tif",
+          "STAC_ID": "S2B_48QZK_20260708_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_48QZL_20260708_0_L2A_scl.tif",
+        "sha256": "d290a3b9c0c4311911f073b8701a0cad73432ab134532681f88929af8b6ce05a",
+        "bytes": 25113,
+        "shape": [
+          3870,
+          1151
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-08T03:31:40.958000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/Q/ZL/2026/7/S2B_48QZL_20260708_0_L2A/SCL.tif",
+          "STAC_ID": "S2B_48QZL_20260708_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_49QBE_20260708_0_L2A_scl.tif",
+        "sha256": "886f6b268355974ce33d40d99be6cd8639f1597ca11091db0ac54ae971680903",
+        "bytes": 4111,
+        "shape": [
+          662,
+          1875
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-08T03:31:54.532000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/BE/2026/7/S2B_49QBE_20260708_0_L2A/SCL.tif",
+          "STAC_ID": "S2B_49QBE_20260708_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_49QBF_20260708_0_L2A_scl.tif",
+        "sha256": "1954f2104fce54f4f125e89fdd4c0b8f6e111df7f57966cb559247ad062407b9",
+        "bytes": 30877,
+        "shape": [
+          3527,
+          1875
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-08T03:31:40.027000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/BF/2026/7/S2B_49QBF_20260708_0_L2A/SCL.tif",
+          "STAC_ID": "S2B_49QBF_20260708_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_49QCE_20260708_0_L2A_scl.tif",
+        "sha256": "afe7b9896f519a29fbb0d277d76598b6e148267c1ff10d31c72efde19ff0c287",
+        "bytes": 9937,
+        "shape": [
+          662,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-08T03:31:50.674000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CE/2026/7/S2B_49QCE_20260708_0_L2A/SCL.tif",
+          "STAC_ID": "S2B_49QCE_20260708_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/scl/2026-07-08/S2B_49QCF_20260708_0_L2A_scl.tif",
+        "sha256": "877ad720edc88f266bbfe75649dd22782c2d6bffc44f95e08f6731aec172b94a",
+        "bytes": 40809,
+        "shape": [
+          3527,
+          2953
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "ACQUIRED": "2026-07-08T03:31:36.205000Z",
+          "ASSET": "scl",
+          "SOURCE_URL": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/Q/CF/2026/7/S2B_49QCF_20260708_0_L2A/SCL.tif",
+          "STAC_ID": "S2B_49QCF_20260708_0_L2A",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/s2_2026-07-13_candidate.tif",
+        "sha256": "64f91e4bf63eae24f249d39e583b309e40520bee4d74f2892a451ec6bc4b53d9",
+        "bytes": 958080,
+        "shape": [
+          7399,
+          8676
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 255.0,
+        "tags": {
+          "audit_manifest_sha256": "7ad43d995b2c3e5f22955e288c89e32b4bb52c563a6c067fc8323b553b417fc2",
+          "dates": "repository declared; acquisition dates unverified",
+          "noeventfloodattribution": "true",
+          "noGT": "true",
+          "source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+          "source_commit_status": "verified_against_audit_manifest",
+          "status": "unvalidated water candidate diagnostics",
+          "tool_sha256": "8da81a538bd6d1b1a0c3033e1c503667dafe751f90cb309d5d041053fad244c7",
+          "verified_source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/s2_2026-07-25_candidate.tif",
+        "sha256": "baf60b4659e9b65f7a39341aab5a18f9f61e17ad440eec1394b6b042ecb6fda3",
+        "bytes": 1037540,
+        "shape": [
+          7399,
+          8676
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 255.0,
+        "tags": {
+          "audit_manifest_sha256": "7ad43d995b2c3e5f22955e288c89e32b4bb52c563a6c067fc8323b553b417fc2",
+          "dates": "repository declared; acquisition dates unverified",
+          "noeventfloodattribution": "true",
+          "noGT": "true",
+          "source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+          "source_commit_status": "verified_against_audit_manifest",
+          "status": "unvalidated water candidate diagnostics",
+          "tool_sha256": "8da81a538bd6d1b1a0c3033e1c503667dafe751f90cb309d5d041053fad244c7",
+          "verified_source_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/files/s2_pre_mosaic.tif",
+        "sha256": "1cbc64c170e3b5da3ae00962363d1b8ec95ce01fe15c1988ffa9f702f464023e",
+        "bytes": 866458616,
+        "shape": [
+          7399,
+          8676
+        ],
+        "descriptions": [
+          "B02",
+          "B03",
+          "B04",
+          "B08",
+          "B11",
+          "B12"
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      {
+        "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/support_package/s2_pre_doy.tif",
+        "sha256": "ff33b89242e51c74b01533697436779d18e086ab0a343b6510ccd510e463419d",
+        "bytes": 481360,
+        "shape": [
+          7399,
+          8676
+        ],
+        "descriptions": [
+          null
+        ],
+        "nodata": 0.0,
+        "tags": {
+          "AREA_OR_POINT": "Area"
+        }
+      }
+    ],
+    "tool_sha256": "2a9c26b925abf44392811a5ef5b796da4fdfab4684ea27eea304497a2a9df340",
+    "baseline_function_sha256": "cb413c08c67d6a0793d9642337489c56aa3cc543f4b774fff3307595e8d4b14a",
+    "sources_unchanged_after_run": true
+  },
+  "clear_coverage": {
+    "2026-07-03": {
+      "clear_pixels": 17225770,
+      "observed_pixels": 63582838,
+      "index_valid_pixels": 3894626,
+      "clear_fraction": 0.26834040661046554,
+      "clear_km2": 1722.577,
+      "index_valid_fraction": 0.060669887293031945,
+      "eligible_near_baseline": true
+    },
+    "2026-07-10": {
+      "clear_pixels": 7356668,
+      "observed_pixels": 28952053,
+      "index_valid_pixels": 2690603,
+      "clear_fraction": 0.11460104729241133,
+      "clear_km2": 735.6668,
+      "index_valid_fraction": 0.04191380141772115,
+      "eligible_near_baseline": false
+    },
+    "2026-08-09": {
+      "clear_pixels": 27771781,
+      "observed_pixels": 28912881,
+      "index_valid_pixels": 7394944,
+      "clear_fraction": 0.43262455064921923,
+      "clear_km2": 2777.1781,
+      "index_valid_fraction": 0.11519730495772453,
+      "eligible_near_baseline": false
+    },
+    "2026-08-12": {
+      "clear_pixels": 56603057,
+      "observed_pixels": 63485420,
+      "index_valid_pixels": 11402102,
+      "clear_fraction": 0.8817537521269213,
+      "clear_km2": 5660.3057,
+      "index_valid_fraction": 0.1776201985103715,
+      "eligible_near_baseline": false
+    },
+    "2026-07-05": {
+      "clear_pixels": 0,
+      "observed_pixels": 64193724,
+      "index_valid_pixels": 0,
+      "clear_fraction": 0.0,
+      "clear_km2": 0.0,
+      "index_valid_fraction": 0.0,
+      "eligible_near_baseline": false,
+      "baseline_decision": "rejected_zero_clear"
+    },
+    "2026-07-08": {
+      "clear_pixels": 0,
+      "observed_pixels": 63604486,
+      "index_valid_pixels": 0,
+      "clear_fraction": 0.0,
+      "clear_km2": 0.0,
+      "index_valid_fraction": 0.0,
+      "eligible_near_baseline": false,
+      "baseline_decision": "rejected_zero_clear"
+    }
+  },
+  "outputs": {
+    "change_jul03_to_2026-07-10.tif": {
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-optical/change_jul03_to_2026-07-10.tif",
+      "baseline": "jul03",
+      "later": "2026-07-10",
+      "counts": {
+        "dry": 146876,
+        "persistent": 249,
+        "gain": 243,
+        "retreat": 317,
+        "unknown": 64046039,
+        "common_valid": 147685,
+        "net": -74
+      },
+      "sha256": "4e7ab6d65148e9cd373c0f3658e31f7dc0a84e96adcd52e6e71bed9b49329112",
+      "area_km2": {
+        "dry": 14.6876,
+        "persistent": 0.0249,
+        "gain": 0.0243,
+        "retreat": 0.0317,
+        "unknown": 6404.6039,
+        "common_valid": 14.7685,
+        "net": -0.0074
+      }
+    },
+    "change_jul03_to_2026-07-13.tif": {
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-optical/change_jul03_to_2026-07-13.tif",
+      "baseline": "jul03",
+      "later": "2026-07-13",
+      "counts": {
+        "dry": 2701646,
+        "persistent": 153037,
+        "gain": 49940,
+        "retreat": 34660,
+        "unknown": 61254441,
+        "common_valid": 2939283,
+        "net": 15280
+      },
+      "sha256": "d93ad97aef769a24e041cd2270bfd2733675804e1d4ea0ae7ad6e62bac92f675",
+      "area_km2": {
+        "dry": 270.1646,
+        "persistent": 15.3037,
+        "gain": 4.994,
+        "retreat": 3.466,
+        "unknown": 6125.4441,
+        "common_valid": 293.9283,
+        "net": 1.528
+      }
+    },
+    "change_jul03_to_2026-07-25.tif": {
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-optical/change_jul03_to_2026-07-25.tif",
+      "baseline": "jul03",
+      "later": "2026-07-25",
+      "counts": {
+        "dry": 2341587,
+        "persistent": 151585,
+        "gain": 38962,
+        "retreat": 29325,
+        "unknown": 61632265,
+        "common_valid": 2561459,
+        "net": 9637
+      },
+      "sha256": "e4a451ac99cd0ac69cf001736b71a4686cebb540bbe8c3358dd86f6526f1bb3c",
+      "area_km2": {
+        "dry": 234.1587,
+        "persistent": 15.1585,
+        "gain": 3.8962,
+        "retreat": 2.9325,
+        "unknown": 6163.2265,
+        "common_valid": 256.1459,
+        "net": 0.9637
+      }
+    },
+    "change_jul03_to_2026-08-09.tif": {
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-optical/change_jul03_to_2026-08-09.tif",
+      "baseline": "jul03",
+      "later": "2026-08-09",
+      "counts": {
+        "dry": 461091,
+        "persistent": 498,
+        "gain": 339,
+        "retreat": 2560,
+        "unknown": 63729236,
+        "common_valid": 464488,
+        "net": -2221
+      },
+      "sha256": "5972e6af46ad3b9604bf354d339264936caadc4a47469ee6bb5778c38ddeb716",
+      "area_km2": {
+        "dry": 46.1091,
+        "persistent": 0.0498,
+        "gain": 0.0339,
+        "retreat": 0.256,
+        "unknown": 6372.9236,
+        "common_valid": 46.4488,
+        "net": -0.2221
+      }
+    },
+    "change_jul03_to_2026-08-12.tif": {
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-optical/change_jul03_to_2026-08-12.tif",
+      "baseline": "jul03",
+      "later": "2026-08-12",
+      "counts": {
+        "dry": 1553771,
+        "persistent": 67073,
+        "gain": 7884,
+        "retreat": 32119,
+        "unknown": 62532877,
+        "common_valid": 1660847,
+        "net": -24235
+      },
+      "sha256": "061eda580f0aad7235d67159b0fa6c52862257e01fbcb50205c4159ad24d2534",
+      "area_km2": {
+        "dry": 155.3771,
+        "persistent": 6.7073,
+        "gain": 0.7884,
+        "retreat": 3.2119,
+        "unknown": 6253.2877,
+        "common_valid": 166.0847,
+        "net": -2.4235
+      }
+    },
+    "change_provided_to_2026-07-10.tif": {
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-optical/change_provided_to_2026-07-10.tif",
+      "baseline": "provided",
+      "later": "2026-07-10",
+      "counts": {
+        "dry": 2675505,
+        "persistent": 1033,
+        "gain": 8068,
+        "retreat": 3504,
+        "unknown": 61505614,
+        "common_valid": 2688110,
+        "net": 4564
+      },
+      "sha256": "7281e0a29c1b5aea420365877bab980f6f4f5bd766aedff930b57aa62818a304",
+      "area_km2": {
+        "dry": 267.5505,
+        "persistent": 0.1033,
+        "gain": 0.8068,
+        "retreat": 0.3504,
+        "unknown": 6150.5614,
+        "common_valid": 268.811,
+        "net": 0.4564
+      }
+    },
+    "change_provided_to_2026-07-13.tif": {
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-optical/change_provided_to_2026-07-13.tif",
+      "baseline": "provided",
+      "later": "2026-07-13",
+      "counts": {
+        "dry": 41895214,
+        "persistent": 1035710,
+        "gain": 523159,
+        "retreat": 122751,
+        "unknown": 20616890,
+        "common_valid": 43576834,
+        "net": 400408
+      },
+      "sha256": "dfe4fc7443ccb9f1a0af9841c3f01a5b9e680280d6bdb692d2844b63a25f4b37",
+      "area_km2": {
+        "dry": 4189.5214,
+        "persistent": 103.571,
+        "gain": 52.3159,
+        "retreat": 12.2751,
+        "unknown": 2061.689,
+        "common_valid": 4357.6834,
+        "net": 40.0408
+      }
+    },
+    "change_provided_to_2026-07-25.tif": {
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-optical/change_provided_to_2026-07-25.tif",
+      "baseline": "provided",
+      "later": "2026-07-25",
+      "counts": {
+        "dry": 38917977,
+        "persistent": 1110481,
+        "gain": 215074,
+        "retreat": 102906,
+        "unknown": 23847286,
+        "common_valid": 40346438,
+        "net": 112168
+      },
+      "sha256": "276c89d34d489efb5d0a2a178f77894da2c168c5a9bac4bbe99756b8bf0d53b1",
+      "area_km2": {
+        "dry": 3891.7977,
+        "persistent": 111.0481,
+        "gain": 21.5074,
+        "retreat": 10.2906,
+        "unknown": 2384.7286,
+        "common_valid": 4034.6438,
+        "net": 11.2168
+      }
+    },
+    "change_provided_to_2026-08-09.tif": {
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-optical/change_provided_to_2026-08-09.tif",
+      "baseline": "provided",
+      "later": "2026-08-09",
+      "counts": {
+        "dry": 7342764,
+        "persistent": 3049,
+        "gain": 15664,
+        "retreat": 25911,
+        "unknown": 56806336,
+        "common_valid": 7387388,
+        "net": -10247
+      },
+      "sha256": "29145dcd5dfc5fac52c48c06f58bd2591ab54e61deaa88cd94f9a435b55a3c8d",
+      "area_km2": {
+        "dry": 734.2764,
+        "persistent": 0.3049,
+        "gain": 1.5664,
+        "retreat": 2.5911,
+        "unknown": 5680.6336,
+        "common_valid": 738.7388,
+        "net": -1.0247
+      }
+    },
+    "change_provided_to_2026-08-12.tif": {
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-supplemental-optical/change_provided_to_2026-08-12.tif",
+      "baseline": "provided",
+      "later": "2026-08-12",
+      "counts": {
+        "dry": 10530325,
+        "persistent": 479700,
+        "gain": 97274,
+        "retreat": 267206,
+        "unknown": 52819219,
+        "common_valid": 11374505,
+        "net": -169932
+      },
+      "sha256": "6168a1247e499bd2f2b1b06bb47b3e72951cd6e2168a68d9bf22a46a22fb2bb7",
+      "area_km2": {
+        "dry": 1053.0325,
+        "persistent": 47.97,
+        "gain": 9.7274,
+        "retreat": 26.7206,
+        "unknown": 5281.9219,
+        "common_valid": 1137.4505,
+        "net": -16.9932
+      }
+    }
+  },
+  "baseline_sensitivity": {
+    "2026-07-10": {
+      "provided": {
+        "dry": 146951,
+        "persistent": 119,
+        "gain": 372,
+        "retreat": 193,
+        "unknown": 64046089,
+        "common_valid": 147635,
+        "net": 179
+      },
+      "jul03": {
+        "dry": 146834,
+        "persistent": 249,
+        "gain": 242,
+        "retreat": 310,
+        "unknown": 64046089,
+        "common_valid": 147635,
+        "net": -68
+      }
+    },
+    "2026-07-13": {
+      "provided": {
+        "dry": 2716566,
+        "persistent": 168257,
+        "gain": 33648,
+        "retreat": 13979,
+        "unknown": 61261274,
+        "common_valid": 2932450,
+        "net": 19669
+      },
+      "jul03": {
+        "dry": 2696364,
+        "persistent": 152491,
+        "gain": 49414,
+        "retreat": 34181,
+        "unknown": 61261274,
+        "common_valid": 2932450,
+        "net": 15233
+      }
+    },
+    "2026-07-25": {
+      "provided": {
+        "dry": 2351425,
+        "persistent": 167817,
+        "gain": 21892,
+        "retreat": 13061,
+        "unknown": 61639529,
+        "common_valid": 2554195,
+        "net": 8831
+      },
+      "jul03": {
+        "dry": 2335604,
+        "persistent": 151141,
+        "gain": 38568,
+        "retreat": 28882,
+        "unknown": 61639529,
+        "common_valid": 2554195,
+        "net": 9686
+      }
+    },
+    "2026-08-09": {
+      "provided": {
+        "dry": 462085,
+        "persistent": 278,
+        "gain": 558,
+        "retreat": 1401,
+        "unknown": 63729402,
+        "common_valid": 464322,
+        "net": -843
+      },
+      "jul03": {
+        "dry": 460992,
+        "persistent": 497,
+        "gain": 339,
+        "retreat": 2494,
+        "unknown": 63729402,
+        "common_valid": 464322,
+        "net": -2155
+      }
+    },
+    "2026-08-12": {
+      "provided": {
+        "dry": 1555510,
+        "persistent": 65543,
+        "gain": 9120,
+        "retreat": 27345,
+        "unknown": 62536206,
+        "common_valid": 1657518,
+        "net": -18225
+      },
+      "jul03": {
+        "dry": 1551220,
+        "persistent": 66851,
+        "gain": 7812,
+        "retreat": 31635,
+        "unknown": 62536206,
+        "common_valid": 1657518,
+        "net": -23823
+      }
+    }
+  }
+}

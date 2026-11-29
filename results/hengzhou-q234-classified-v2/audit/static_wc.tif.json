@@ -1,0 +1,57 @@
+{
+  "file": "static_wc.tif",
+  "bytes": 4764849,
+  "width": 8676,
+  "height": 7399,
+  "count": 1,
+  "crs": "EPSG:32649",
+  "transform": [
+    10.0,
+    0.0,
+    272290.0,
+    0.0,
+    -10.0,
+    2560770.0
+  ],
+  "nodata": null,
+  "nodata_repr": "None",
+  "descriptions": [
+    null
+  ],
+  "scales": [
+    1.0
+  ],
+  "offsets": [
+    0.0
+  ],
+  "tags": {
+    "AREA_OR_POINT": "Area"
+  },
+  "matches_declared_grid": true,
+  "bands": [
+    {
+      "band": 1,
+      "dtype": "uint8",
+      "zero": 658538,
+      "finite": 64193724,
+      "mask_valid": 64193724,
+      "min": 0.0,
+      "max": 90.0,
+      "noninteger": 0,
+      "histogram_nonzero_bins": {
+        "0": 658538,
+        "10": 41410938,
+        "20": 299,
+        "30": 2571839,
+        "40": 14335200,
+        "50": 2935767,
+        "60": 501469,
+        "80": 1779671,
+        "90": 3
+      }
+    }
+  ],
+  "gdal_all_band_valid_pixels": 64193724,
+  "sha256": "170b12da32afb6a2e17e6705d1fa8ed19486f08d56c817fe8ab2f72020fd3e2e",
+  "git_blob_sha1": "bb4c1852258e22724832ddfe020d5cb5a55b7c92"
+}

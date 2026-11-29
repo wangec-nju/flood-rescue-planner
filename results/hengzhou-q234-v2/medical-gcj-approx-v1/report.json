@@ -1,0 +1,1089 @@
+{
+  "status": "known_listed_medical_points_only",
+  "inputs_sha256": {
+    "data/hengzhou/exposure/medical/hengzhou_medical_facilities.csv": "30df986d01441fa37871729e741be4d8356b70881c4d773e65951e72d65ba782",
+    "data/hengzhou/grid.json": "1a424c591ba0f444cdc44c6cd0a78b6dbf48f200abcdf281a63a46429868bd95",
+    "results/hengzhou-q234-v2/q23/report.json": "7d4ab84e7355e4ee34d8019f511a6f1172a644648d438df1541ad126e40c8c8e",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif": "163ba597f1348aa29db132e4ee6e7455f206f6ee401a7cfacf669cb5146dd389",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif": "885086532e47c63378b78585819976ff3356a5eb7a61fa0a2d82575bb80255b5",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif": "0567fbb8413d4d58cabb74dcadd7043b1d691495d77e269e081feea6242f2d4d",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/optical-baseline/provided_baseline_to_s2_2026-07-13_candidate_change.tif": "251be98ea1d83dff06370db4f5e8514b296550c209f660a1092cb5b096174393",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/optical-baseline/provided_baseline_to_s2_2026-07-25_candidate_change.tif": "56861ec69eb10d48e36790a930af34515d8346cd581b99e35adf273265271c6a",
+    "results/hengzhou-q234-v2/q23/fusion_new_consensus.tif": "ca32f42f9087f6f377161c207e6bcecdafcec26e363d5cea5c4aa76ffa48a5b9",
+    "results/hengzhou-q234-v2/q23/fusion_new_union.tif": "c4bf84171de5980126a6ef954240e3588f7f6c40d6ef8519215a34706a559872"
+  },
+  "tool_sha256": "a366916787cc5bf0e6c90c9118eca1bf2d4086331b2316a1f4abc3bf4419f03e",
+  "grid": {
+    "crs": "EPSG:32649",
+    "x0": 272290.0,
+    "y0": 2486780.0,
+    "x1": 359050.0,
+    "y1": 2560770.0,
+    "W": 8676,
+    "H": 7399
+  },
+  "maps": [
+    {
+      "scenario": "C1",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif",
+      "sha256": "163ba597f1348aa29db132e4ee6e7455f206f6ee401a7cfacf669cb5146dd389",
+      "kind": "transition",
+      "exposure_scope": "new_extent",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "shape": [
+          7399,
+          8676
+        ],
+        "native_pixel_m": [
+          10.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "scenario": "C2",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+      "sha256": "885086532e47c63378b78585819976ff3356a5eb7a61fa0a2d82575bb80255b5",
+      "kind": "transition",
+      "exposure_scope": "new_extent",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "shape": [
+          7399,
+          8676
+        ],
+        "native_pixel_m": [
+          10.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "scenario": "C3",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif",
+      "sha256": "0567fbb8413d4d58cabb74dcadd7043b1d691495d77e269e081feea6242f2d4d",
+      "kind": "transition",
+      "exposure_scope": "new_extent",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "shape": [
+          7399,
+          8676
+        ],
+        "native_pixel_m": [
+          10.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "scenario": "O13",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/optical-baseline/provided_baseline_to_s2_2026-07-13_candidate_change.tif",
+      "sha256": "251be98ea1d83dff06370db4f5e8514b296550c209f660a1092cb5b096174393",
+      "kind": "transition",
+      "exposure_scope": "new_extent",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "shape": [
+          7399,
+          8676
+        ],
+        "native_pixel_m": [
+          10.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "scenario": "O25",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-v2/optical-baseline/provided_baseline_to_s2_2026-07-25_candidate_change.tif",
+      "sha256": "56861ec69eb10d48e36790a930af34515d8346cd581b99e35adf273265271c6a",
+      "kind": "transition",
+      "exposure_scope": "new_extent",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "shape": [
+          7399,
+          8676
+        ],
+        "native_pixel_m": [
+          10.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "scenario": "fusion_consensus",
+      "path": "results/hengzhou-q234-v2/q23/fusion_new_consensus.tif",
+      "sha256": "ca32f42f9087f6f377161c207e6bcecdafcec26e363d5cea5c4aa76ffa48a5b9",
+      "kind": "binary",
+      "exposure_scope": "new_extent",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "shape": [
+          7399,
+          8676
+        ],
+        "native_pixel_m": [
+          10.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "scenario": "fusion_union",
+      "path": "results/hengzhou-q234-v2/q23/fusion_new_union.tif",
+      "sha256": "c4bf84171de5980126a6ef954240e3588f7f6c40d6ef8519215a34706a559872",
+      "kind": "binary",
+      "exposure_scope": "new_extent",
+      "geometry": {
+        "crs": "EPSG:32649",
+        "transform": [
+          10.0,
+          0.0,
+          272290.0,
+          0.0,
+          -10.0,
+          2560770.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "shape": [
+          7399,
+          8676
+        ],
+        "native_pixel_m": [
+          10.0,
+          10.0
+        ]
+      }
+    }
+  ],
+  "inventory": {
+    "listed_entities": 30,
+    "declared_type_counts": {
+      "综合医院": 2,
+      "中医医院": 1,
+      "妇幼保健院": 1,
+      "精神专科医院": 5,
+      "眼科医院": 2,
+      "乡镇卫生院": 16,
+      "卫生院医疗点": 3
+    },
+    "medical_group_counts": {
+      "explicit_hospital": 10,
+      "maternal_child_care": 1,
+      "township_health_center": 16,
+      "health_center_service_point": 3
+    },
+    "located_entities": 4,
+    "coordinate_verified_entities": 0,
+    "unlocated_entities": 26,
+    "geometry_status_counts": {
+      "approximate_GCJ02_inverse_not_verified": 4,
+      "unlocated": 26
+    },
+    "missing_directory_source_count": 0,
+    "repeated_names_not_automatically_merged": {},
+    "directory_complete": false,
+    "effective_year": null,
+    "capacity_available": false,
+    "access_dates_are_not_effective_years": true
+  },
+  "allow_gcj_approximation": true,
+  "shift_distance_m": 10.0,
+  "shift_counts": {
+    "C1": [
+      {
+        "dr": -1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 0,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      }
+    ],
+    "C2": [
+      {
+        "dr": -1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 0,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      }
+    ],
+    "C3": [
+      {
+        "dr": -1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 0,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 4,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 4,
+          "unlocated": 26
+        }
+      }
+    ],
+    "O13": [
+      {
+        "dr": -1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 0,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      }
+    ],
+    "O25": [
+      {
+        "dr": -1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 3,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 3,
+          "unlocated": 26,
+          "no_observation": 1
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 3,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 3,
+          "unlocated": 26,
+          "no_observation": 1
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 3,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 3,
+          "unlocated": 26,
+          "no_observation": 1
+        }
+      },
+      {
+        "dr": 0,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 3,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 3,
+          "unlocated": 26,
+          "no_observation": 1
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 3,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 3,
+          "unlocated": 26,
+          "no_observation": 1
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 3,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 3,
+          "unlocated": 26,
+          "no_observation": 1
+        }
+      },
+      {
+        "dr": 1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 3,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 3,
+          "unlocated": 26,
+          "no_observation": 1
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 3,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 3,
+          "unlocated": 26,
+          "no_observation": 1
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 3,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "observed_no_candidate": 3,
+          "unlocated": 26,
+          "no_observation": 1
+        }
+      }
+    ],
+    "fusion_consensus": [
+      {
+        "dr": -1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 0,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      }
+    ],
+    "fusion_union": [
+      {
+        "dr": -1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": -1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 0,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 0,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 1,
+        "dc": -1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 0,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      },
+      {
+        "dr": 1,
+        "dc": 1,
+        "listed_entities": 30,
+        "observed_entities": 2,
+        "known_candidate_hits": 0,
+        "explicit_hospital_hits": 0,
+        "status_counts": {
+          "no_observation": 2,
+          "unlocated": 26,
+          "observed_no_candidate": 2
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "The catalog exists but is not demonstrated complete; absence of a row is not zero facilities.",
+    "Only declared comprehensive/TCM/psychiatric/eye hospitals feed hospital_exposed_count; maternal care and health centers remain separate.",
+    "GCJ-02 approximate inverse is not authoritative coordinate verification; numerical convergence is not positional accuracy.",
+    "Nine offsets use the declared projected-coordinate shift_distance_m (default 10m), independent of native raster resolution; not an error bound, confidence interval or probability.",
+    "Region membership follows each displaced point; fixed research-grid IDs are not official township identities.",
+    "Unlocated entities cannot be assigned to units and remain unobserved in every map.",
+    "Candidate water at a point does not establish facility inundation, damage, closure, operation or capacity.",
+    "All Q4 exposure rows are complete=false and cannot produce full seven-indicator scores.",
+    "Access date is not facility inventory effective year or event-time operational evidence."
+  ],
+  "outputs": {
+    "unit_medical_known_only.csv": "195f4fedfc254834c61f07a32cb35d5168fd9d6b27a56c59bc02933b38ad5d60",
+    "facility_inventory.csv": "206c69bfabbd072c0c9132b9064fb5e2a9dedf55bdc6e39100a2b5c10cff502d",
+    "facility_samples.csv": "336798ccdaf90b964fbda7c2c1dc410d9a0bffbbbce29d0cd7e4d69f452ffe5a",
+    "q4_hospital_exposures.csv": "32e1ebfd9bc9fd042c788414bffde5c1340a221735284834d2d34ccd8d3e2cd2",
+    "location_sensitivity.csv": "451f9ab96d82f53e10993e42a65d5fad9aeb71062cb8f6f3ba825f2ed78a5e30"
+  }
+}

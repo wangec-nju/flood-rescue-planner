@@ -1,0 +1,904 @@
+{
+  "label": "population-on-unvalidated-candidates",
+  "not_observed_disaster_victims": true,
+  "assumptions": [
+    "estimated people per source cell",
+    "uniform population within each source cell in EPSG:32649 projected area",
+    "16-vertex projected cell approximation",
+    "no zero filling of missing population",
+    "candidate dates/sensors are separate; do not sum as unique people"
+  ],
+  "population": {
+    "path": "/home/ojuis/flood-rescue-planner/data/hengzhou/exposure/population/hengzhou_worldpop_2026_100m.tif",
+    "sha256": "0804541e6ec2a7db8c67d7767965e060344fe6eb599dc6ecc75f0a61cc684b15",
+    "header": {
+      "driver": "GTiff",
+      "crs": "EPSG:4326",
+      "shape": [
+        816,
+        1028
+      ],
+      "affine": [
+        0.0008333333299999986,
+        0.0,
+        108.77499884489953,
+        0.0,
+        -0.0008333333299999999,
+        23.150833576730015
+      ],
+      "count": 1,
+      "dtype": [
+        "float32"
+      ],
+      "nodata": -99999.0,
+      "scales": [
+        1.0
+      ],
+      "offsets": [
+        0.0
+      ],
+      "band_units": [
+        null
+      ],
+      "declared_units": "people per cell",
+      "declared_year": "2026"
+    },
+    "tags": {
+      "TIFFTAG_IMAGEDESCRIPTION": "Population 2026, 100 m, polygon [WorldPop Global2 R2025A]",
+      "TIFFTAG_SOFTWARE": "WorldPop API",
+      "TIFFTAG_DATETIME": "2026:11:29 08:08:21",
+      "TIFFTAG_COPYRIGHT": "CC BY 4.0, WorldPop (www.worldpop.org)",
+      "AOI": "Bounding box of grid.json with 0.001 degree margin",
+      "AREA": "polygon",
+      "CITATION": "Bondarenko M., Priyatikanto R., Tejedor-Garavito N., Zhang W., McKeen T., Cunningham A., Woods T., Hilton J., Cihan D., Nosatiuk B., Brinkhoff T., Tatem A., Sorichetta A.. 2025 Constrained estimates of 2015-2030 total number of people per grid square at a resolution of 3 arc (approximately 100m at the equator) R2025A version v1. Global Demographic Data Project - Funded by The Bill and Melinda Gates Foundation (INV-045237). WorldPop - School of Geography and Environmental Science, University of Southampton. DOI:10.5258/SOTON/WP00839",
+      "DATASET": "WorldPop Global2",
+      "DOI": "10.5258/SOTON/WP00839",
+      "LAYER": "population",
+      "LICENCE": "CC BY 4.0",
+      "LICENCE_URL": "https://creativecommons.org/licenses/by/4.0/",
+      "PRODUCT": "WorldPop Global2 R2025A v1",
+      "RELEASE": "R2025A",
+      "RESOLUTION": "100m",
+      "SOURCE": "https://api.worldpop.org/v3/raster",
+      "TOTAL_POPULATION": "2226753.92",
+      "UNIT": "estimated people per cell",
+      "UNITS": "people per cell",
+      "YEAR": "2026",
+      "AREA_OR_POINT": "Area"
+    },
+    "valid_source_cells": 235646,
+    "all_source_known_people": 2226753.921747225
+  },
+  "target": {
+    "crs": "EPSG:32649",
+    "shape": [
+      7399,
+      8676
+    ],
+    "affine": [
+      10.0,
+      0.0,
+      272290.0,
+      0.0,
+      -10.0,
+      2560770.0
+    ],
+    "roi_area_m2": 6419372400.0,
+    "known_population_support_area_m2": 1795889202.7174332,
+    "unknown_population_area_m2": 4623483197.282567,
+    "outside_source_footprint_area_m2": 0.0,
+    "footprint_approximation_segments_per_edge": 256
+  },
+  "convergence": {
+    "sample_cells": 512,
+    "vertices": [
+      4,
+      8,
+      16
+    ],
+    "max_relative_area_4_vs_16": 1.4185271036383947e-11,
+    "max_relative_area_8_vs_16": 6.842041568789734e-12,
+    "max_symmetric_difference_4_vs_16_m2": 0.007189103017914533,
+    "max_symmetric_difference_8_vs_16_m2": 0.0014378136810178077,
+    "production_vertices_per_cell": 16,
+    "scope": "deterministic sample; numerical approximation evidence, not rigorous global curved-boundary error bound"
+  },
+  "max_per_cell_intersection_area_residual_m2": 1.8873834051191807e-08,
+  "maps": [
+    {
+      "map_id": "map_01",
+      "kind": "sar",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif",
+      "sha256": "040111d71d32725433bac60530778b86f01f22dd12dc47b56396cc24c4d18df6",
+      "exposure_scope": "post_extent",
+      "class_meanings": {
+        "0": "neither-period candidate",
+        "1": "persistent candidate",
+        "2": "new candidate",
+        "3": "retreated candidate",
+        "255": "unknown classification"
+      },
+      "candidate_codes": [
+        1,
+        2
+      ],
+      "noncandidate_codes": [
+        0,
+        3
+      ],
+      "new_candidate_code": 2,
+      "new_candidate_semantics": "code2 baseline-to-later transition; unvalidated",
+      "known_observed_candidate_people": 146.66306875800117,
+      "known_observed_noncandidate_people": 2152670.3276570207,
+      "known_unknown_classification_people": 3.2234650650777725,
+      "known_new_candidate_people": 133.33221192472317,
+      "sar_new_dark_code2_people": 133.33221192472317,
+      "outside_roi_known_people": 73933.70755638217,
+      "conservation_residual_people": -9.313225746154785e-10,
+      "by_class": {
+        "0": {
+          "known_source_people": 2152568.267126701,
+          "known_population_support_area_m2": 1795102823.1575913,
+          "unknown_population_area_m2": 4603172076.842409
+        },
+        "1": {
+          "known_source_people": 13.330856833278007,
+          "known_population_support_area_m2": 36697.50449853639,
+          "unknown_population_area_m2": 1001302.4955014637
+        },
+        "2": {
+          "known_source_people": 133.33221192472317,
+          "known_population_support_area_m2": 464145.5442900249,
+          "unknown_population_area_m2": 11944654.455709975
+        },
+        "3": {
+          "known_source_people": 102.06053031986771,
+          "known_population_support_area_m2": 284536.51105167,
+          "unknown_population_area_m2": 7361163.48894833
+        },
+        "255": {
+          "known_source_people": 3.2234650650777725,
+          "known_population_support_area_m2": 1000.0,
+          "unknown_population_area_m2": 4000.0
+        }
+      },
+      "grid_new_candidate_sum_residual_people": -5.684341886080802e-14
+    },
+    {
+      "map_id": "map_02",
+      "kind": "sar",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+      "sha256": "d3fb54f08c4c3f3f787c025f71121a9dd7f993e12c2fc9522a503ed6341a3d75",
+      "exposure_scope": "post_extent",
+      "class_meanings": {
+        "0": "neither-period candidate",
+        "1": "persistent candidate",
+        "2": "new candidate",
+        "3": "retreated candidate",
+        "255": "unknown classification"
+      },
+      "candidate_codes": [
+        1,
+        2
+      ],
+      "noncandidate_codes": [
+        0,
+        3
+      ],
+      "new_candidate_code": 2,
+      "new_candidate_semantics": "code2 baseline-to-later transition; unvalidated",
+      "known_observed_candidate_people": 1152.4947379456587,
+      "known_observed_noncandidate_people": 2151664.4959878344,
+      "known_unknown_classification_people": 3.2234650650777725,
+      "known_new_candidate_people": 887.5953493457023,
+      "sar_new_dark_code2_people": 887.5953493457023,
+      "outside_roi_known_people": 73933.70755638217,
+      "conservation_residual_people": -2.7939677238464355e-09,
+      "by_class": {
+        "0": {
+          "known_source_people": 2151028.730938668,
+          "known_population_support_area_m2": 1790552278.404765,
+          "unknown_population_area_m2": 4537052221.595235
+        },
+        "1": {
+          "known_source_people": 264.89938859995635,
+          "known_population_support_area_m2": 824906.8911692054,
+          "unknown_population_area_m2": 22606493.108830795
+        },
+        "2": {
+          "known_source_people": 887.5953493457023,
+          "known_population_support_area_m2": 2717891.1105262535,
+          "unknown_population_area_m2": 36107508.889473744
+        },
+        "3": {
+          "known_source_people": 635.7650491665602,
+          "known_population_support_area_m2": 1793126.310971076,
+          "unknown_population_area_m2": 27712973.689028922
+        },
+        "255": {
+          "known_source_people": 3.2234650650777725,
+          "known_population_support_area_m2": 1000.0,
+          "unknown_population_area_m2": 4000.0
+        }
+      },
+      "grid_new_candidate_sum_residual_people": 0.0
+    },
+    {
+      "map_id": "map_03",
+      "kind": "sar",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif",
+      "sha256": "dacef09b53d3438ebbe4227cb8f57f315543c8f8824b40314d8ffa743b37f0fb",
+      "exposure_scope": "post_extent",
+      "class_meanings": {
+        "0": "neither-period candidate",
+        "1": "persistent candidate",
+        "2": "new candidate",
+        "3": "retreated candidate",
+        "255": "unknown classification"
+      },
+      "candidate_codes": [
+        1,
+        2
+      ],
+      "noncandidate_codes": [
+        0,
+        3
+      ],
+      "new_candidate_code": 2,
+      "new_candidate_semantics": "code2 baseline-to-later transition; unvalidated",
+      "known_observed_candidate_people": 4911.023849657386,
+      "known_observed_noncandidate_people": 2147905.966876119,
+      "known_unknown_classification_people": 3.2234650650777725,
+      "known_new_candidate_people": 3063.8280724506726,
+      "sar_new_dark_code2_people": 3063.8280724506726,
+      "outside_roi_known_people": 73933.70755638217,
+      "conservation_residual_people": 1.3969838619232178e-09,
+      "by_class": {
+        "0": {
+          "known_source_people": 2145975.145911244,
+          "known_population_support_area_m2": 1779393150.5048895,
+          "unknown_population_area_m2": 4473022149.4951105
+        },
+        "1": {
+          "known_source_people": 1847.1957772067133,
+          "known_population_support_area_m2": 5562590.167490643,
+          "unknown_population_area_m2": 90333109.83250935
+        },
+        "2": {
+          "known_source_people": 3063.8280724506726,
+          "known_population_support_area_m2": 6932630.574054077,
+          "unknown_population_area_m2": 33910769.42594592
+        },
+        "3": {
+          "known_source_people": 1930.820964874778,
+          "known_population_support_area_m2": 3999831.470996871,
+          "unknown_population_area_m2": 26213168.52900313
+        },
+        "255": {
+          "known_source_people": 3.2234650650777725,
+          "known_population_support_area_m2": 1000.0,
+          "unknown_population_area_m2": 4000.0
+        }
+      },
+      "grid_new_candidate_sum_residual_people": -9.094947017729282e-13
+    },
+    {
+      "map_id": "map_04",
+      "kind": "s2",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-12_candidate.tif",
+      "sha256": "f601e5e0cc7b19e83bdae310379b9e113c0e6c4852363e42f7c94dba987f6015",
+      "exposure_scope": "post_extent",
+      "class_meanings": {
+        "0": "other observed",
+        "1": "candidate",
+        "255": "unknown classification"
+      },
+      "candidate_codes": [
+        1
+      ],
+      "noncandidate_codes": [
+        0
+      ],
+      "new_candidate_code": null,
+      "new_candidate_semantics": "not available: a binary/single-date candidate does not establish new inundation",
+      "known_observed_candidate_people": 19173.45741836451,
+      "known_observed_noncandidate_people": 1301769.9047459771,
+      "known_unknown_classification_people": 831876.8520265043,
+      "known_new_candidate_people": null,
+      "sar_new_dark_code2_people": null,
+      "outside_roi_known_people": 73933.70755638217,
+      "conservation_residual_people": -3.259629011154175e-09,
+      "by_class": {
+        "0": {
+          "known_source_people": 1301769.9047459771,
+          "known_population_support_area_m2": 751932561.8524344,
+          "unknown_population_area_m2": 1099586538.1475656
+        },
+        "1": {
+          "known_source_people": 19173.45741836451,
+          "known_population_support_area_m2": 24410148.803576794,
+          "unknown_population_area_m2": 93510651.1964232
+        },
+        "255": {
+          "known_source_people": 831876.8520265043,
+          "known_population_support_area_m2": 1019546492.0614182,
+          "unknown_population_area_m2": 3430386007.938582
+        }
+      },
+      "grid_new_candidate_sum_residual_people": null
+    },
+    {
+      "map_id": "map_05",
+      "kind": "s2",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-13_candidate.tif",
+      "sha256": "5b30957fbebe4c89917e3e8163f5a0fbe213d726bd0f505753d508d50b9a1d5c",
+      "exposure_scope": "post_extent",
+      "class_meanings": {
+        "0": "other observed",
+        "1": "candidate",
+        "255": "unknown classification"
+      },
+      "candidate_codes": [
+        1
+      ],
+      "noncandidate_codes": [
+        0
+      ],
+      "new_candidate_code": null,
+      "new_candidate_semantics": "not available: a binary/single-date candidate does not establish new inundation",
+      "known_observed_candidate_people": 13845.04952411356,
+      "known_observed_noncandidate_people": 1477740.7325077734,
+      "known_unknown_classification_people": 661234.4321589547,
+      "known_new_candidate_people": null,
+      "sar_new_dark_code2_people": null,
+      "outside_roi_known_people": 73933.70755638217,
+      "conservation_residual_people": 9.313225746154785e-10,
+      "by_class": {
+        "0": {
+          "known_source_people": 1477740.7325077734,
+          "known_population_support_area_m2": 1200582281.2474535,
+          "unknown_population_area_m2": 3008809018.7525463
+        },
+        "1": {
+          "known_source_people": 13845.04952411356,
+          "known_population_support_area_m2": 22018090.442176204,
+          "unknown_population_area_m2": 135594109.5578238
+        },
+        "255": {
+          "known_source_people": 661234.4321589547,
+          "known_population_support_area_m2": 573288831.0277987,
+          "unknown_population_area_m2": 1479080068.9722013
+        }
+      },
+      "grid_new_candidate_sum_residual_people": null
+    },
+    {
+      "map_id": "map_06",
+      "kind": "s2",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-25_candidate.tif",
+      "sha256": "64c0577b749aee6e65e0aa981924dd698c518dd95d7b3c8f8b8661e3a66778b7",
+      "exposure_scope": "post_extent",
+      "class_meanings": {
+        "0": "other observed",
+        "1": "candidate",
+        "255": "unknown classification"
+      },
+      "candidate_codes": [
+        1
+      ],
+      "noncandidate_codes": [
+        0
+      ],
+      "new_candidate_code": null,
+      "new_candidate_semantics": "not available: a binary/single-date candidate does not establish new inundation",
+      "known_observed_candidate_people": 7445.607524514763,
+      "known_observed_noncandidate_people": 1402331.1002467345,
+      "known_unknown_classification_people": 743043.5064195986,
+      "known_new_candidate_people": null,
+      "sar_new_dark_code2_people": null,
+      "outside_roi_known_people": 73933.70755638217,
+      "conservation_residual_people": -5.122274160385132e-09,
+      "by_class": {
+        "0": {
+          "known_source_people": 1402331.1002467345,
+          "known_population_support_area_m2": 1160074662.9654336,
+          "unknown_population_area_m2": 2749922937.0345664
+        },
+        "1": {
+          "known_source_people": 7445.607524514763,
+          "known_population_support_area_m2": 13081816.977055753,
+          "unknown_population_area_m2": 120464783.02294424
+        },
+        "255": {
+          "known_source_people": 743043.5064195986,
+          "known_population_support_area_m2": 622732722.7749416,
+          "unknown_population_area_m2": 1753095477.2250586
+        }
+      },
+      "grid_new_candidate_sum_residual_people": null
+    },
+    {
+      "map_id": "map_07",
+      "kind": "transition",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-13_candidate_change.tif",
+      "sha256": "d7e88f19422415277ab36acc8e8bbff155f2bd052f259d3b45d96730d6d3ec59",
+      "exposure_scope": "post_extent",
+      "class_meanings": {
+        "0": "neither-period candidate",
+        "1": "persistent candidate",
+        "2": "new candidate",
+        "3": "retreated candidate",
+        "255": "unknown classification"
+      },
+      "candidate_codes": [
+        1,
+        2
+      ],
+      "noncandidate_codes": [
+        0,
+        3
+      ],
+      "new_candidate_code": 2,
+      "new_candidate_semantics": "code2 baseline-to-later transition; unvalidated",
+      "known_observed_candidate_people": 13732.565225733479,
+      "known_observed_noncandidate_people": 1474415.8560221454,
+      "known_unknown_classification_people": 664671.7929429635,
+      "known_new_candidate_people": 10660.519631415254,
+      "sar_new_dark_code2_people": null,
+      "outside_roi_known_people": 73933.70755638217,
+      "conservation_residual_people": 0.0,
+      "by_class": {
+        "0": {
+          "known_source_people": 1472356.0255518793,
+          "known_population_support_area_m2": 1195492500.88277,
+          "unknown_population_area_m2": 2994028899.11723
+        },
+        "1": {
+          "known_source_people": 3072.045594318224,
+          "known_population_support_area_m2": 7213829.267961243,
+          "unknown_population_area_m2": 96357170.73203875
+        },
+        "2": {
+          "known_source_people": 10660.519631415254,
+          "known_population_support_area_m2": 14624846.278141677,
+          "unknown_population_area_m2": 37691053.72185832
+        },
+        "3": {
+          "known_source_people": 2059.83047026615,
+          "known_population_support_area_m2": 2452679.150426408,
+          "unknown_population_area_m2": 9822420.849573592
+        },
+        "255": {
+          "known_source_people": 664671.7929429635,
+          "known_population_support_area_m2": 576105347.1381314,
+          "unknown_population_area_m2": 1485583652.8618686
+        }
+      },
+      "grid_new_candidate_sum_residual_people": 5.4569682106375694e-12
+    },
+    {
+      "map_id": "map_08",
+      "kind": "transition",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-25_candidate_change.tif",
+      "sha256": "1f44fc79e4a99a466cbbc3d259b940974f231198fe4845a3aee76705cdeaa94f",
+      "exposure_scope": "post_extent",
+      "class_meanings": {
+        "0": "neither-period candidate",
+        "1": "persistent candidate",
+        "2": "new candidate",
+        "3": "retreated candidate",
+        "255": "unknown classification"
+      },
+      "candidate_codes": [
+        1,
+        2
+      ],
+      "noncandidate_codes": [
+        0,
+        3
+      ],
+      "new_candidate_code": 2,
+      "new_candidate_semantics": "code2 baseline-to-later transition; unvalidated",
+      "known_observed_candidate_people": 7429.185270008722,
+      "known_observed_noncandidate_people": 1399710.0065177202,
+      "known_unknown_classification_people": 745681.0224031209,
+      "known_new_candidate_people": 5129.18417068185,
+      "sar_new_dark_code2_people": null,
+      "outside_roi_known_people": 73933.70755638217,
+      "conservation_residual_people": -7.450580596923828e-09,
+      "by_class": {
+        "0": {
+          "known_source_people": 1398515.9555853833,
+          "known_population_support_area_m2": 1155411116.284794,
+          "unknown_population_area_m2": 2736386583.715206
+        },
+        "1": {
+          "known_source_people": 2300.0010993268716,
+          "known_population_support_area_m2": 6559745.754392302,
+          "unknown_population_area_m2": 104488354.2456077
+        },
+        "2": {
+          "known_source_people": 5129.18417068185,
+          "known_population_support_area_m2": 6461437.068646061,
+          "unknown_population_area_m2": 15045962.931353938
+        },
+        "3": {
+          "known_source_people": 1194.050932336884,
+          "known_population_support_area_m2": 1760441.549513662,
+          "unknown_population_area_m2": 8530158.450486338
+        },
+        "255": {
+          "known_source_people": 745681.0224031209,
+          "known_population_support_area_m2": 625696462.0600836,
+          "unknown_population_area_m2": 1759032137.9399164
+        }
+      },
+      "grid_new_candidate_sum_residual_people": 0.0
+    },
+    {
+      "map_id": "map_09",
+      "kind": "binary",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/q23/fusion_new_consensus.tif",
+      "sha256": "ca32f42f9087f6f377161c207e6bcecdafcec26e363d5cea5c4aa76ffa48a5b9",
+      "exposure_scope": "new_extent",
+      "class_meanings": {
+        "0": "other observed",
+        "1": "candidate",
+        "255": "unknown classification"
+      },
+      "candidate_codes": [
+        1
+      ],
+      "noncandidate_codes": [
+        0
+      ],
+      "new_candidate_code": 1,
+      "new_candidate_semantics": "explicit caller-supplied binary new-candidate mask; temporal provenance must be established by caller",
+      "known_observed_candidate_people": 138.9626825677267,
+      "known_observed_noncandidate_people": 1488006.3145935067,
+      "known_unknown_classification_people": 664674.9369147706,
+      "known_new_candidate_people": 138.9626825677267,
+      "sar_new_dark_code2_people": null,
+      "outside_roi_known_people": 73933.70755638217,
+      "conservation_residual_people": -2.7939677238464355e-09,
+      "by_class": {
+        "0": {
+          "known_source_people": 1488006.3145935067,
+          "known_population_support_area_m2": 1219460172.3575683,
+          "unknown_population_area_m2": 3135997827.6424317
+        },
+        "1": {
+          "known_source_people": 138.9626825677267,
+          "known_population_support_area_m2": 322883.2217290462,
+          "unknown_population_area_m2": 1898516.7782709538
+        },
+        "255": {
+          "known_source_people": 664674.9369147706,
+          "known_population_support_area_m2": 576106147.1381314,
+          "unknown_population_area_m2": 1485586852.8618686
+        }
+      },
+      "grid_new_candidate_sum_residual_people": -1.1368683772161603e-13
+    },
+    {
+      "map_id": "map_10",
+      "kind": "binary",
+      "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/q23/fusion_new_union.tif",
+      "sha256": "c4bf84171de5980126a6ef954240e3588f7f6c40d6ef8519215a34706a559872",
+      "exposure_scope": "new_extent",
+      "class_meanings": {
+        "0": "other observed",
+        "1": "candidate",
+        "255": "unknown classification"
+      },
+      "candidate_codes": [
+        1
+      ],
+      "noncandidate_codes": [
+        0
+      ],
+      "new_candidate_code": 1,
+      "new_candidate_semantics": "explicit caller-supplied binary new-candidate mask; temporal provenance must be established by caller",
+      "known_observed_candidate_people": 11048.405940640178,
+      "known_observed_noncandidate_people": 1477096.871335434,
+      "known_unknown_classification_people": 664674.9369147706,
+      "known_new_candidate_people": 11048.405940640178,
+      "sar_new_dark_code2_people": null,
+      "outside_roi_known_people": 73933.70755638217,
+      "conservation_residual_people": -2.3283064365386963e-09,
+      "by_class": {
+        "0": {
+          "known_source_people": 1477096.871335434,
+          "known_population_support_area_m2": 1203929027.0362942,
+          "unknown_population_area_m2": 3077685772.963706
+        },
+        "1": {
+          "known_source_people": 11048.405940640178,
+          "known_population_support_area_m2": 15854028.543004485,
+          "unknown_population_area_m2": 60210571.45699552
+        },
+        "255": {
+          "known_source_people": 664674.9369147706,
+          "known_population_support_area_m2": 576106147.1381314,
+          "unknown_population_area_m2": 1485586852.8618686
+        }
+      },
+      "grid_new_candidate_sum_residual_people": 2.3646862246096134e-11
+    }
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "rasterio": "1.5.2",
+    "shapely": "2.1.2"
+  },
+  "elapsed_seconds": 237.58915553400038,
+  "provenance": {
+    "tool_path": "/home/ojuis/flood-rescue-planner/tools/analyze_hengzhou_population.py",
+    "tool_sha256": "e94b1b301e4b279ebe8ce1dd9ba1ff3ddf062e9c2b0c536ef4dd9a3f2000816c",
+    "input_sha256_before_and_after": {
+      "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/q23/fusion_new_consensus.tif": "ca32f42f9087f6f377161c207e6bcecdafcec26e363d5cea5c4aa76ffa48a5b9",
+      "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/q23/fusion_new_union.tif": "c4bf84171de5980126a6ef954240e3588f7f6c40d6ef8519215a34706a559872",
+      "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-25_candidate.tif": "64c0577b749aee6e65e0aa981924dd698c518dd95d7b3c8f8b8661e3a66778b7",
+      "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-13_candidate.tif": "5b30957fbebe4c89917e3e8163f5a0fbe213d726bd0f505753d508d50b9a1d5c",
+      "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-12_candidate.tif": "f601e5e0cc7b19e83bdae310379b9e113c0e6c4852363e42f7c94dba987f6015",
+      "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-25_candidate_change.tif": "1f44fc79e4a99a466cbbc3d259b940974f231198fe4845a3aee76705cdeaa94f",
+      "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif": "dacef09b53d3438ebbe4227cb8f57f315543c8f8824b40314d8ffa743b37f0fb",
+      "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif": "d3fb54f08c4c3f3f787c025f71121a9dd7f993e12c2fc9522a503ed6341a3d75",
+      "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-13_candidate_change.tif": "d7e88f19422415277ab36acc8e8bbff155f2bd052f259d3b45d96730d6d3ec59",
+      "/home/ojuis/flood-rescue-planner/tools/analyze_hengzhou_population.py": "e94b1b301e4b279ebe8ce1dd9ba1ff3ddf062e9c2b0c536ef4dd9a3f2000816c",
+      "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif": "040111d71d32725433bac60530778b86f01f22dd12dc47b56396cc24c4d18df6",
+      "/home/ojuis/flood-rescue-planner/data/hengzhou/exposure/population/hengzhou_worldpop_2026_100m.tif": "0804541e6ec2a7db8c67d7767965e060344fe6eb599dc6ecc75f0a61cc684b15"
+    },
+    "input_checks": "before reads, immediately after each array read, after computation before output",
+    "external_raster_sidecars": "rejected",
+    "concurrent_mutation_policy": "abort on changed bytes or newly discovered sidecars"
+  },
+  "research_grid": {
+    "csv_path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/population-on-unvalidated-candidates.grid-1km.csv",
+    "cell_size_fine_pixels": 100,
+    "shape": [
+      74,
+      87
+    ],
+    "cell_count": 6438,
+    "population_blank_means": "no known population support; not zero population",
+    "partial_population_means": "known-source conditional estimate only; unknown population not filled",
+    "map_columns": {
+      "map_01": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif",
+      "map_02": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+      "map_03": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif",
+      "map_04": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-12_candidate.tif",
+      "map_05": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-13_candidate.tif",
+      "map_06": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-25_candidate.tif",
+      "map_07": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-13_candidate_change.tif",
+      "map_08": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-25_candidate_change.tif",
+      "map_09": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/q23/fusion_new_consensus.tif",
+      "map_10": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/q23/fusion_new_union.tif"
+    },
+    "global_conservation_residual_people": -1.862645149230957e-09,
+    "max_per_grid_class_partition_residual_people": 3.637978807091713e-11,
+    "known_support_area_sum_m2": 1795889202.7174299,
+    "csv_sha256": "78fa341c35c99d1af719d21b1720f2d1070e97d3b21065da5b2d30e7c900598a",
+    "schema_version": 2,
+    "unit_id": {
+      "column": "cell_id",
+      "template": "R{grid_row:03d}C{grid_col:03d}",
+      "zero_based": true,
+      "row_direction": "north_to_south",
+      "col_direction": "west_to_east"
+    },
+    "map_metadata": {
+      "map_01": {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C1.tif",
+        "sha256": "040111d71d32725433bac60530778b86f01f22dd12dc47b56396cc24c4d18df6",
+        "kind": "sar",
+        "exposure_scope": "post_extent",
+        "class_meanings": {
+          "0": "neither-period candidate",
+          "1": "persistent candidate",
+          "2": "new candidate",
+          "3": "retreated candidate",
+          "255": "unknown classification"
+        },
+        "candidate_codes": [
+          1,
+          2
+        ],
+        "noncandidate_codes": [
+          0,
+          3
+        ],
+        "new_candidate_code": 2,
+        "new_candidate_semantics": "code2 baseline-to-later transition; unvalidated"
+      },
+      "map_02": {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C2.tif",
+        "sha256": "d3fb54f08c4c3f3f787c025f71121a9dd7f993e12c2fc9522a503ed6341a3d75",
+        "kind": "sar",
+        "exposure_scope": "post_extent",
+        "class_meanings": {
+          "0": "neither-period candidate",
+          "1": "persistent candidate",
+          "2": "new candidate",
+          "3": "retreated candidate",
+          "255": "unknown classification"
+        },
+        "candidate_codes": [
+          1,
+          2
+        ],
+        "noncandidate_codes": [
+          0,
+          3
+        ],
+        "new_candidate_code": 2,
+        "new_candidate_semantics": "code2 baseline-to-later transition; unvalidated"
+      },
+      "map_03": {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/sar_2026-07-04_to_2026-07-16_C3.tif",
+        "sha256": "dacef09b53d3438ebbe4227cb8f57f315543c8f8824b40314d8ffa743b37f0fb",
+        "kind": "sar",
+        "exposure_scope": "post_extent",
+        "class_meanings": {
+          "0": "neither-period candidate",
+          "1": "persistent candidate",
+          "2": "new candidate",
+          "3": "retreated candidate",
+          "255": "unknown classification"
+        },
+        "candidate_codes": [
+          1,
+          2
+        ],
+        "noncandidate_codes": [
+          0,
+          3
+        ],
+        "new_candidate_code": 2,
+        "new_candidate_semantics": "code2 baseline-to-later transition; unvalidated"
+      },
+      "map_04": {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-12_candidate.tif",
+        "sha256": "f601e5e0cc7b19e83bdae310379b9e113c0e6c4852363e42f7c94dba987f6015",
+        "kind": "s2",
+        "exposure_scope": "post_extent",
+        "class_meanings": {
+          "0": "other observed",
+          "1": "candidate",
+          "255": "unknown classification"
+        },
+        "candidate_codes": [
+          1
+        ],
+        "noncandidate_codes": [
+          0
+        ],
+        "new_candidate_code": null,
+        "new_candidate_semantics": "not available: a binary/single-date candidate does not establish new inundation"
+      },
+      "map_05": {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-13_candidate.tif",
+        "sha256": "5b30957fbebe4c89917e3e8163f5a0fbe213d726bd0f505753d508d50b9a1d5c",
+        "kind": "s2",
+        "exposure_scope": "post_extent",
+        "class_meanings": {
+          "0": "other observed",
+          "1": "candidate",
+          "255": "unknown classification"
+        },
+        "candidate_codes": [
+          1
+        ],
+        "noncandidate_codes": [
+          0
+        ],
+        "new_candidate_code": null,
+        "new_candidate_semantics": "not available: a binary/single-date candidate does not establish new inundation"
+      },
+      "map_06": {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-25_candidate.tif",
+        "sha256": "64c0577b749aee6e65e0aa981924dd698c518dd95d7b3c8f8b8661e3a66778b7",
+        "kind": "s2",
+        "exposure_scope": "post_extent",
+        "class_meanings": {
+          "0": "other observed",
+          "1": "candidate",
+          "255": "unknown classification"
+        },
+        "candidate_codes": [
+          1
+        ],
+        "noncandidate_codes": [
+          0
+        ],
+        "new_candidate_code": null,
+        "new_candidate_semantics": "not available: a binary/single-date candidate does not establish new inundation"
+      },
+      "map_07": {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-13_candidate_change.tif",
+        "sha256": "d7e88f19422415277ab36acc8e8bbff155f2bd052f259d3b45d96730d6d3ec59",
+        "kind": "transition",
+        "exposure_scope": "post_extent",
+        "class_meanings": {
+          "0": "neither-period candidate",
+          "1": "persistent candidate",
+          "2": "new candidate",
+          "3": "retreated candidate",
+          "255": "unknown classification"
+        },
+        "candidate_codes": [
+          1,
+          2
+        ],
+        "noncandidate_codes": [
+          0,
+          3
+        ],
+        "new_candidate_code": 2,
+        "new_candidate_semantics": "code2 baseline-to-later transition; unvalidated"
+      },
+      "map_08": {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-25_candidate_change.tif",
+        "sha256": "1f44fc79e4a99a466cbbc3d259b940974f231198fe4845a3aee76705cdeaa94f",
+        "kind": "transition",
+        "exposure_scope": "post_extent",
+        "class_meanings": {
+          "0": "neither-period candidate",
+          "1": "persistent candidate",
+          "2": "new candidate",
+          "3": "retreated candidate",
+          "255": "unknown classification"
+        },
+        "candidate_codes": [
+          1,
+          2
+        ],
+        "noncandidate_codes": [
+          0,
+          3
+        ],
+        "new_candidate_code": 2,
+        "new_candidate_semantics": "code2 baseline-to-later transition; unvalidated"
+      },
+      "map_09": {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/q23/fusion_new_consensus.tif",
+        "sha256": "ca32f42f9087f6f377161c207e6bcecdafcec26e363d5cea5c4aa76ffa48a5b9",
+        "kind": "binary",
+        "exposure_scope": "new_extent",
+        "class_meanings": {
+          "0": "other observed",
+          "1": "candidate",
+          "255": "unknown classification"
+        },
+        "candidate_codes": [
+          1
+        ],
+        "noncandidate_codes": [
+          0
+        ],
+        "new_candidate_code": 1,
+        "new_candidate_semantics": "explicit caller-supplied binary new-candidate mask; temporal provenance must be established by caller"
+      },
+      "map_10": {
+        "path": "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/q23/fusion_new_union.tif",
+        "sha256": "c4bf84171de5980126a6ef954240e3588f7f6c40d6ef8519215a34706a559872",
+        "kind": "binary",
+        "exposure_scope": "new_extent",
+        "class_meanings": {
+          "0": "other observed",
+          "1": "candidate",
+          "255": "unknown classification"
+        },
+        "candidate_codes": [
+          1
+        ],
+        "noncandidate_codes": [
+          0
+        ],
+        "new_candidate_code": 1,
+        "new_candidate_semantics": "explicit caller-supplied binary new-candidate mask; temporal provenance must be established by caller"
+      }
+    },
+    "new_candidate_column_semantics": "subset of known_candidate_people, never add to the three-way population partition; blank means not temporally defined or no known population support"
+  }
+}

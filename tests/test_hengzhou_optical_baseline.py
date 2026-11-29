@@ -11,6 +11,8 @@ import rasterio
 from rasterio.transform import from_origin
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'tools' / 'analyze_hengzhou_optical_baseline.py'
+import sys
+sys.path.insert(0, str(SCRIPT.parent))
 spec = importlib.util.spec_from_file_location('optical_baseline', SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

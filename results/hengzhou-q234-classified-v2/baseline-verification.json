@@ -1,0 +1,511 @@
+{
+  "status": "passed_numerical_spatial_consistency",
+  "scope": "full transition histograms and deterministic 64x64 source patch recomputation; not exhaustive source recomputation",
+  "noGT": true,
+  "noeventfloodattribution": true,
+  "headers": {
+    "baseline": {
+      "shape": [
+        7399,
+        8676
+      ],
+      "count": 6,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "crs": "EPSG:32649",
+      "transform": [
+        10.0,
+        0.0,
+        272290.0,
+        0.0,
+        -10.0,
+        2560770.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata_repr": "0.0",
+      "descriptions": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12"
+      ],
+      "scales": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "doy": {
+      "shape": [
+        7399,
+        8676
+      ],
+      "count": 1,
+      "dtypes": [
+        "uint16"
+      ],
+      "crs": "EPSG:32649",
+      "transform": [
+        10.0,
+        0.0,
+        272290.0,
+        0.0,
+        -10.0,
+        2560770.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata_repr": "0.0",
+      "descriptions": [
+        null
+      ],
+      "scales": [
+        1.0
+      ],
+      "offsets": [
+        0.0
+      ]
+    },
+    "s2_2026-07-13_candidate.tif": {
+      "shape": [
+        7399,
+        8676
+      ],
+      "count": 1,
+      "dtypes": [
+        "uint8"
+      ],
+      "crs": "EPSG:32649",
+      "transform": [
+        10.0,
+        0.0,
+        272290.0,
+        0.0,
+        -10.0,
+        2560770.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata_repr": "255.0",
+      "descriptions": [
+        null
+      ],
+      "scales": [
+        1.0
+      ],
+      "offsets": [
+        0.0
+      ]
+    },
+    "provided_baseline_to_s2_2026-07-13_candidate_change.tif": {
+      "shape": [
+        7399,
+        8676
+      ],
+      "count": 1,
+      "dtypes": [
+        "uint8"
+      ],
+      "crs": "EPSG:32649",
+      "transform": [
+        10.0,
+        0.0,
+        272290.0,
+        0.0,
+        -10.0,
+        2560770.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata_repr": "255.0",
+      "descriptions": [
+        null
+      ],
+      "scales": [
+        1.0
+      ],
+      "offsets": [
+        0.0
+      ]
+    },
+    "s2_2026-07-25_candidate.tif": {
+      "shape": [
+        7399,
+        8676
+      ],
+      "count": 1,
+      "dtypes": [
+        "uint8"
+      ],
+      "crs": "EPSG:32649",
+      "transform": [
+        10.0,
+        0.0,
+        272290.0,
+        0.0,
+        -10.0,
+        2560770.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata_repr": "255.0",
+      "descriptions": [
+        null
+      ],
+      "scales": [
+        1.0
+      ],
+      "offsets": [
+        0.0
+      ]
+    },
+    "provided_baseline_to_s2_2026-07-25_candidate_change.tif": {
+      "shape": [
+        7399,
+        8676
+      ],
+      "count": 1,
+      "dtypes": [
+        "uint8"
+      ],
+      "crs": "EPSG:32649",
+      "transform": [
+        10.0,
+        0.0,
+        272290.0,
+        0.0,
+        -10.0,
+        2560770.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nodata_repr": "255.0",
+      "descriptions": [
+        null
+      ],
+      "scales": [
+        1.0
+      ],
+      "offsets": [
+        0.0
+      ]
+    }
+  },
+  "dates": {
+    "2026-07-13": {
+      "counts": {
+        "dry": 41895214,
+        "persistent": 1035710,
+        "gain": 523159,
+        "retreat": 122751,
+        "unknown": 20616890,
+        "common_valid": 43576834,
+        "baseline_candidate_common": 1158461,
+        "later_candidate_common": 1558869,
+        "net": 400408
+      },
+      "first_class_pixels": {
+        "0": [
+          0,
+          50
+        ],
+        "1": [
+          0,
+          5909
+        ],
+        "2": [
+          0,
+          1418
+        ],
+        "3": [
+          0,
+          1449
+        ],
+        "255": [
+          0,
+          0
+        ]
+      },
+      "patches": [
+        {
+          "row": 0,
+          "col": 0,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 18,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 1386,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 1417,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 4306,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 5877,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 8612,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 3667,
+          "col": 0,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 3667,
+          "col": 4306,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 3667,
+          "col": 8612,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 7335,
+          "col": 0,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 7335,
+          "col": 4306,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 7335,
+          "col": 8612,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        }
+      ],
+      "patch_pixels": 53248
+    },
+    "2026-07-25": {
+      "counts": {
+        "dry": 38917977,
+        "persistent": 1110481,
+        "gain": 215074,
+        "retreat": 102906,
+        "unknown": 23847286,
+        "common_valid": 40346438,
+        "baseline_candidate_common": 1213387,
+        "later_candidate_common": 1325555,
+        "net": 112168
+      },
+      "first_class_pixels": {
+        "0": [
+          0,
+          0
+        ],
+        "1": [
+          0,
+          6801
+        ],
+        "2": [
+          0,
+          1412
+        ],
+        "3": [
+          0,
+          1449
+        ],
+        "255": [
+          0,
+          105
+        ]
+      },
+      "patches": [
+        {
+          "row": 0,
+          "col": 0,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 73,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 1380,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 1417,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 4306,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 6769,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 0,
+          "col": 8612,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 3667,
+          "col": 0,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 3667,
+          "col": 4306,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 3667,
+          "col": 8612,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 7335,
+          "col": 0,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 7335,
+          "col": 4306,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        },
+        {
+          "row": 7335,
+          "col": 8612,
+          "height": 64,
+          "width": 64,
+          "pixels": 4096
+        }
+      ],
+      "patch_pixels": 53248
+    }
+  },
+  "doy": {
+    "positive_histogram": {
+      "93": 466070,
+      "94": 61046654,
+      "99": 2026940,
+      "151": 490386
+    },
+    "doy94_fraction": 0.9534063146913051,
+    "limitation": "If Jan1=1 in calendar 2026, DOY94 is April4. Dominant baseline is not immediately pre-event; dates and flood accuracy are not independently authenticated."
+  },
+  "bound_sha256": {
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/report.json": "11bea6c1a537964e8588840273893d210e77ea97f2d0f3b8b7d118a6386d10fb",
+    "/home/ojuis/flood-rescue-planner/tools/verify_hengzhou_optical_baseline.py": "1b61f9cdc0e13c0bc9aee61e0ab605c7c95fcc675f82ffae2fc9ebe02ee6e0c0",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/audit/manifest.json": "047c838c01853742cb6e268a5921e6cd24fd75631aafd5ee70966df5ae38d1e5",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidate-verification.json": "82782a7a95f6c3c1571a2ff6e82a3e8f71c13240d21bc4c17e9e299cb652f493",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/diagnostics.json": "7ac29817cd85436c1cee97270780b7fbe46b73dd5cea1c93b28bf1d07f3bc90e",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/grid.json": "1a424c591ba0f444cdc44c6cd0a78b6dbf48f200abcdf281a63a46429868bd95",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/files/s2_pre_mosaic.tif": "1cbc64c170e3b5da3ae00962363d1b8ec95ce01fe15c1988ffa9f702f464023e",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-upstream/release-hengzhou-v1-root/s2_pre_mosaic.tif.receipt.json": "d89dfdf0a432daa6aa773a78e9fa24b3ed2cc852fb7b0ba86f69208f8697bbf3",
+    "/home/ojuis/flood-rescue-planner/data/hengzhou/observations/sentinel2/support_package/s2_pre_doy.tif": "ff33b89242e51c74b01533697436779d18e086ab0a343b6510ccd510e463419d",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-13_candidate.tif": "5b30957fbebe4c89917e3e8163f5a0fbe213d726bd0f505753d508d50b9a1d5c",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-13_candidate_change.tif": "d7e88f19422415277ab36acc8e8bbff155f2bd052f259d3b45d96730d6d3ec59",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/candidates/s2_2026-07-25_candidate.tif": "64c0577b749aee6e65e0aa981924dd698c518dd95d7b3c8f8b8661e3a66778b7",
+    "/home/ojuis/flood-rescue-planner/results/hengzhou-q234-classified-v2/optical-baseline/provided_baseline_to_s2_2026-07-25_candidate_change.tif": "1f44fc79e4a99a466cbbc3d259b940974f231198fe4845a3aee76705cdeaa94f"
+  },
+  "not_verified": [
+    "flood accuracy or event attribution",
+    "scene provenance/calendar origin",
+    "terrain strata numerical recomputation",
+    "all source pixels outside sampled patches"
+  ]
+}
