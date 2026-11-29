@@ -33,6 +33,8 @@ TYPES = [
 ]
 
 SPECIAL = [
+    ('contract', lambda p: (p.parts[0] == 'contracts' and p.suffix != '.py')
+                 or p.name == 'PAPER_CONTRACT.md'),
     ('paper_pdf', lambda p: p.parts[0] == 'papers' and p.suffix == '.pdf'),
     ('official_statement', lambda p: p.parts[0] == 'templates'),
     ('imagery_raster', lambda p: p.parts[0] == 'problem' and p.suffix in {'.tif', '.tar'}),
