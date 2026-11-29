@@ -30,8 +30,15 @@ PAPER_METRICS = {
         "fusion_f1": ".3f", "fusion_precision": ".3f", "fusion_recall": ".3f",
         "fusion_area_error_pct": ".1f", "iou_mean": ".4f", "iou_sd": ".4f",
         "f1_mean": ".4f", "paired_delta_vs_gbdt45": "+.4f",
-        "paired_p_vs_gbdt45": ".3f", "severity_balanced_recall": ".3f",
-        "grade_change_prob_5pct": ".1%", "allocation_error_km2": ".2f",
+        "paired_p_vs_gbdt45": ".3f", "severity_balanced_recall": ".4f",
+        "grade_change_prob_5pct": ".2f", "allocation_error_km2": ".2f",
+        "severity_cuts": "cuts", "severity_accuracy": ".4f",
+        "grade_change_n_ge5pct": ".0f", "grade_n_tiles": ".0f",
+        "severity_alternative_cuts": "cuts",
+        "severity_alternative_balanced_recall": ".4f",
+        "severity_alternative_accuracy": ".4f",
+        "severity_alternative_change_prob_5pct": ".2f",
+        "grade_perturbation_sigma": ".3f", "grade_monte_carlo_draws": ",.0f",
     },
     "q3": {
         "gf3_county_coverage_pct": ".1f", "sar_water_total_km2": ".2f",
@@ -41,6 +48,11 @@ PAPER_METRICS = {
         "new_water_20_40km_downstream_km2": ".2f",
         "model_area_km2_thr05": ".2f", "model_area_county_km2_thr05": ".2f",
         "model_overlap_sar_km2": ".2f", "model_covers_sar_new_pct": ".1f",
+        "net_increment_km2": "+.2f", "net_increment_county_km2": "+.2f",
+        "pre_water_km2": ".2f", "post_water_km2": ".2f",
+        "water_appeared_km2": ".2f", "water_disappeared_km2": ".2f",
+        "common_domain_km2": ",.2f", "share_of_county_pct": ".3f",
+        "share_of_aoi_pct": ".3f", "unobserved_county_km2": ".2f",
     },
     "q4": {
         "n_units": ",.0f", "n_units_with_flood": ",.0f", "n_indicators": ".0f",
@@ -62,6 +74,10 @@ PAPER_METRICS = {
         "radius_ceiling_model.40": ".2f", "radius_ceiling_model.60": ".2f",
         "priority_pool": ".0f", "priority_reachable": ".0f",
         "priority_unreachable_with_demand": ".0f", "priority_zero_demand": ".0f",
+        "capacity_per_depot": ",.0f", "fleet_limit_per_depot": ",.0f",
+        "budget_depots": ".0f", "objective_weights.unmet": ".2f",
+        "objective_weights.risk": ".2f", "objective_weights.time": ".2f",
+        "objective_weights.open": ".2f",
     },
 }
 TOP_LEVEL = (
@@ -204,7 +220,9 @@ def emit_tex(bundle: dict[str, Any], out_dir: Path) -> None:
             value = metrics.get(field)
             if separator:
                 value = value.get(subkey) if isinstance(value, dict) else None
-            rendered = tex_escape(format(value, spec) if value is not None else None)
+            if value is not None:
+                value = ", ".join(f"{cut:.4f}" for cut in value) if spec == "cuts" else format(value, spec)
+            rendered = tex_escape(value)
             commands.append(
                 rf"\expandafter\def\csname PaperResult@{name}.{key}\endcsname{{{rendered}}}"
             )

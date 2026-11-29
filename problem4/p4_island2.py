@@ -77,8 +77,11 @@ def main():
     reachable_people = float(st.loc[~st.iso_hub, 'pop'].sum())
     print(f'县城节点 {hub} 所在分量 {lab[hub]}，可达人口 {reachable_people:,.0f}')
 
-    for k in ('iso_comp', 'iso_hub'):
-        st[f'{k}_flood'] = st[k] & (st.comp_full == lab[hub] if k == 'iso_hub' else st.comp_full == main)
+    # Component labels are local to each graph. Use the full graph's label for
+    # the reference node before comparing with settlements' full-graph labels.
+    mainland_node = int(np.flatnonzero(lab == main)[0])
+    st['iso_comp_flood'] = st.iso_comp & (st.comp_full == full[mainland_node])
+    st['iso_hub_flood'] = st.iso_hub & (st.comp_full == full[hub])
 
     p1 = st.loc[st.iso_comp, 'pop'].sum()
     p2 = st.loc[st.iso_hub, 'pop'].sum()
@@ -105,6 +108,8 @@ def main():
             'island_population_definition_largest_component': float(p1),
             'island_units': n2,
             'island_population': float(p2),
+            'island_units_due_to_flood': int(st.iso_hub_flood.sum()),
+            'island_population_due_to_flood': float(st.loc[st.iso_hub_flood, 'pop'].sum()),
             'island_share_of_county_pop_pct': round(100 * p2 / max(float(df['pop'].sum()), 1e-9), 3),
             'definition': 'a settlement is isolated when it cannot reach the county seat without crossing a flooded edge',
             'old_definition_note': ('largest connected component as mainland; collapses when the mask '

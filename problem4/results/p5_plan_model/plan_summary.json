@@ -1,0 +1,48 @@
+{
+  "n_plan_rows": 948,
+  "n_unmet_rows": 1491,
+  "depots_open": [
+    "u50050",
+    "u35035",
+    "u46056",
+    "u28029",
+    "u47038",
+    "u55071"
+  ],
+  "demand_definition": "grid population x inundated fraction of that grid cell; a proxy, not a measured count of affected people",
+  "scenario_timing": "stage 1 fixes depots after the current flood map is in hand and before the demand scenarios are resolved; stage 2 allocates per scenario once its extent is observed",
+  "per_scenario": [
+    {
+      "scenario": "optical_county",
+      "demand": 33797.91,
+      "shipped": 18118.66,
+      "unmet": 15679.24
+    },
+    {
+      "scenario": "optical_receded_60pct",
+      "demand": 20278.74,
+      "shipped": 10871.2,
+      "unmet": 9407.55
+    },
+    {
+      "scenario": "gfm_0716_county",
+      "demand": 32.04,
+      "shipped": 0.0,
+      "unmet": 32.04
+    }
+  ],
+  "params": {
+    "radius_km": 15.0,
+    "capacity": 20000.0,
+    "fleet": 20000.0,
+    "budget": 6,
+    "opening_cost": 0.02,
+    "weights": {
+      "unmet": 0.5,
+      "risk": 0.2,
+      "time": 0.1,
+      "open": 0.02
+    },
+    "priority_k": 50
+  }
+}

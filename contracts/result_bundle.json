@@ -61,7 +61,7 @@
   "q2": {
     "status": "complete",
     "claim_status": "paper_grade",
-    "headline": "光学+SAR 融合将 IoU 从 0.318/0.456 提到 0.778，面积误差从 +53% 降到 -1.5%；22 通道 U-Net 点估计 0.8166，但相对树模型不显著。",
+    "headline": "光学+SAR 融合将 IoU 从 0.318/0.456 提到 0.778，面积误差从 +53% 降到 -1.5%；22 通道 U-Net 点估计 0.8178，但相对树模型不显著。",
     "cohort": "Attachment 1 fixed split 646/132/130 for ablation; five-fold OOF for channel expansion",
     "metrics": {
       "fusion_iou": 0.778,
@@ -143,9 +143,9 @@
     ],
     "paper_claims": [
       "光学+SAR 融合 IoU 0.778，面积误差 -1.5%。",
-      "22 通道 U-Net 五折 IoU 0.8166 ± 0.0815，F1 0.8972。",
+      "22 通道 U-Net 发布权重复算五折 IoU 0.8178 ± 0.0831，F1 0.8979。",
       "相对 45 维 LightGBM 的 +0.0126 不能宣称显著优势。",
-      "从 8 通道扩到 22 通道，错位误差由 178.45 降到 99.49 km2（降 44.2%），IoU 由 0.7514 升到 0.8166。",
+      "从 8 通道扩到 22 通道，错位误差由 178.45 降到 99.49 km2（降 44.2%）。发布权重复算的 22 通道五折 IoU 为 0.8178。",
       "复合分级 I=R·ln(1+A/A₀)（A₀=5）切点 [0.0941, 0.3373, 0.5461]，平衡召回 0.8661，准确率 0.9632。",
       "同一扰动（σ=0.071，4000 次）下复合口径有 12.25% 的瓦片存在 ≥5% 跨级概率（100/816）；仅比例口径为 7.48%",
       "两套口径的平衡召回只差 0.0020，但准确率差 0.0306、跨级概率差 4.77 个百分点，因此必须成套报告而不能只引一个数"
@@ -238,7 +238,39 @@
       "unobserved_county_km2": 409.89,
       "threshold_only_county_km2": 20.89,
       "model_only_county_km2": 46.16,
-      "both_agree_county_km2": 43.44
+      "both_agree_county_km2": 43.44,
+      "model_area_scene_km2": 151.40290000000002,
+      "model_area_county_km2": 89.5929,
+      "model_share_of_county_pct": 2.593,
+      "model_share_of_aoi_pct": 2.359,
+      "threshold_share_of_county_pct": 1.862,
+      "threshold_share_of_aoi_pct": 1.907,
+      "intensity_naive_grade_counts": [
+        3448,
+        2,
+        0,
+        0
+      ],
+      "intensity_unit_scale_cuts": [
+        0.0467,
+        0.2026,
+        0.436
+      ],
+      "intensity_unit_scale_grade_counts": [
+        3327,
+        79,
+        33,
+        11
+      ],
+      "intensity_percentiles": {
+        "50": 0.0,
+        "75": 0.0009,
+        "90": 0.0076,
+        "95": 0.0283,
+        "99": 0.237,
+        "100": 0.7046
+      },
+      "intensity_max_at_1km": 0.1823
     },
     "artifacts": [
       {
@@ -280,6 +312,10 @@
       {
         "path": "problem3/results/p3_compare/fig_q3_compare.png",
         "role": "figure"
+      },
+      {
+        "path": "problem3/results/p3_intensity/intensity.json",
+        "role": "table"
       }
     ],
     "limitations": [
@@ -298,7 +334,10 @@
       "净增量（33.05 km2 全场景 / 12.06 km2 县内）与候选新增面积（122.41 / 64.32）不是同一个量：前者是共同有效域上的前后水面之差，后者是单期阈值加常年水剔除",
       "净增量同时依赖两期的阈值，其中53.91 km2 的灾前水面在灾后不再判为水，所以净增量的不确定性大于单期面积",
       "48.9% 是 GF-3B 对全县的幅宽覆盖率，不是淹没占比；两者的混用曾出现在早期稿中",
-      "两期共同有效域只有 4409.60 km2，县内 410 km2 在两幅图上都没有观测"
+      "两期共同有效域只有 4409.60 km2，县内 410 km2 在两幅图上都没有观测",
+      "模型口径占比 2.59%（县内）/ 2.36%（分析矩形），与阈值口径 1.862% / 1.907% 不同，引用必须注明口径",
+      "附件四级切点直接迁移到 1 km 格网会退化：四级格数 [3448, 2, 0, 0]，因 A≤1 km2 时 I 最大仅 0.1823，够不到第二切点。这是尺度不匹配，不是横州灾情轻",
+      "横州强度应以连续分布报告（p90 0.0076、p99 0.2370、max 0.7046，A0=0.5）；必须分级时应在目标尺度重定切点 [0.0467, 0.2026, 0.436]"
     ],
     "paper_claims": [
       "六蓝水库在横州市境内（109.250E/22.955N），2026-07-06 溃坝。",
@@ -315,7 +354,10 @@
       "新增淹没占全县 1.86%，占分析矩形 1.91%。",
       "共同有效域上的净增量为 33.05 km2（县内 12.06 km2），其中新增水面 86.96 km2、消失水面 53.91 km2",
       "县内仍有 410 km2 未被任一传感器观测，不能当作未淹没",
-      "阈值图与模型图在同一底图上仅 43.4 km2 一致，模型独有 46.2 km2、阈值独有 20.9 km2"
+      "阈值图与模型图在同一底图上仅 43.4 km2 一致，模型独有 46.2 km2、阈值独有 20.9 km2",
+      "模型口径候选淹没占全县 2.59%、占分析矩形 2.36%；阈值口径为 1.862% / 1.907%",
+      "附件四级切点迁移到 1 km 格网得到 [3448, 2, 0, 0] 四级格数，说明切点不可跨尺度搬运",
+      "在目标尺度重定切点 [0.0467, 0.2026, 0.436] 后四级格数为 [3327, 79, 33, 11]"
     ]
   },
   "q4": {
@@ -342,8 +384,8 @@
       "pop_total_units": 903913.2444947656,
       "island_population": 157687.65,
       "island_units": 588,
-      "island_population_due_to_flood": 152710.0085526912,
-      "island_units_due_to_flood": 564,
+      "island_population_due_to_flood": 155164.3373078783,
+      "island_units_due_to_flood": 571,
       "island_share_pct": 17.53,
       "edges_cut_by_flood": 399,
       "n_components_after_cut": 328,
@@ -375,7 +417,23 @@
       "vikor_s_opt": "u27062",
       "vikor_r_opt": "u36057",
       "pop_grid_shift_median_m": 407,
-      "pop_weight_reassigned_pct": 34.7
+      "pop_weight_reassigned_pct": 34.7,
+      "cropland_total_km2": 815.9,
+      "cropland_in_flood_km2": 41.03,
+      "indicator_labels": {
+        "flood_km2": "Inundated area in cell",
+        "flood_share": "Inundated fraction of cell",
+        "intensity": "Size-aware intensity composite",
+        "pop_in_flood_proxy": "Population in inundated part (proxy)",
+        "buildings_in_flood": "Buildings with centroid in flood",
+        "road_km_in_flood": "Road length in flood",
+        "cropland_km2": "Cropland area (TOTAL in cell, not inundated)",
+        "facility_count": "Critical facilities present (presence, not damage)",
+        "hand_mean_flood": "Mean HAND of flooded part",
+        "dist_medical_km": "Distance to nearest medical facility",
+        "dist_edge_km": "Distance to county edge",
+        "island_pop": "Isolated population"
+      }
     },
     "artifacts": [
       {
@@ -397,6 +455,7 @@
     ],
     "limitations": [
       "人口落位曾用自造经纬网而非 GeoTIFF 自带 3 角秒仿射，偏移中位 407 m（最大 565 m），约 35% 的人口权重落在不同的 1 km 格网（外部审计按格网归属测得 43.4%，本处为像元级近似，两者口径不同）",
+      "指标 cropland_km2 统计格网内全部耕地，不是受淹耕地；表 8 曾标为 \"Inundated cropland area\"，属标签错误。受淹耕地另算为 41.03 km2（占全部耕地 5.0%），未参与本轮排序",
       "VIKOR 稳定性检验未通过：Q 首位 u50048 既非 S 最优（u26061）也非 R 最优（u36057）。综合排序不变，但榜首不能写成唯一推荐",
       "淹没口径三种并存（模型 89.14 / GF-3 阈值 64.19 / 光学 12.66 km2 县内）；本问全部数字取模型口径，其他口径以 *_cohort_* 字段另存，不得混用",
       "淹没口径三种并存：模型 89.14 / GF-3 阈值 64.19 / 光学 12.66 km2；模型最宽，光学严重漏检",
@@ -412,8 +471,9 @@
       "断边后 588 个居民点无法到达县城，人口 157,688，占县内 17.53%。",
       "光学口径把建筑暴露低估约两个数量级（49 vs 4008 栋）。",
       "模型掩膜剔除灾前已水后为 89.55 km2（灾前已是水仅 0.05%），说明模型本身不把常年水体当淹没。",
-      "模型口径孤岛 156,192 人，其中因洪水才孤岛 152,710 人（564 个居民点）。",
-      "VIKOR 优势检验通过（ΔQ 远大于 1/(n−1)），但稳定性检验未通过：Q 首位 u50048、S 最优 u26061、R 最优 u36057，三者不同，说明\"最严重单元\"在三种判据下不一致"
+      "模型口径下约 157,688 人无法到达县城，其中约 155,164 人（571 格）在模拟断边前可达、断边后失去连接。",
+      "VIKOR 优势检验通过（ΔQ 远大于 1/(n−1)），但稳定性检验未通过：Q 首位 u50048、S 最优 u26061、R 最优 u36057，三者不同，说明\"最严重单元\"在三种判据下不一致",
+      "表 8 的耕地指标应名为 Cropland area（格网内全部耕地）；受淹耕地为 41.03 km2"
     ]
   },
   "q5": {
@@ -447,8 +507,8 @@
       "worst_pct": 53.61,
       "mean_distance_km": 8.2,
       "priority_satisfaction_pct": 100.0,
-      "priority_units": 23,
-      "priority_unreachable": 27,
+      "priority_units": 17,
+      "priority_unreachable": 31,
       "expected_coverage_optical_sensitivity": 90.6,
       "degenerate_scenarios": [
         "gfm_0716_county"
@@ -531,7 +591,20 @@
         "optical_county",
         "optical_receded_60pct",
         "gfm_0716_county"
-      ]
+      ],
+      "delivery_plan_rows": 948,
+      "unmet_rows": 1491,
+      "per_scenario_shipped": {
+        "optical_county": 18118.66,
+        "optical_receded_60pct": 10871.2,
+        "gfm_0716_county": 0.0
+      },
+      "per_scenario_unmet": {
+        "optical_county": 15679.24,
+        "optical_receded_60pct": 9407.55,
+        "gfm_0716_county": 32.04
+      },
+      "demand_definition": "grid population x inundated fraction of that grid cell; a proxy, not a measured count of affected people"
     },
     "artifacts": [
       {
@@ -553,9 +626,22 @@
       {
         "path": "problem4/results/p5_radius_gf3/radius.json",
         "role": "table"
+      },
+      {
+        "path": "problem4/results/p5_plan_model/delivery_plan.csv",
+        "role": "table"
+      },
+      {
+        "path": "problem4/results/p5_plan_model/unmet.csv",
+        "role": "table"
+      },
+      {
+        "path": "problem4/results/p5_plan_model/plan_summary.json",
+        "role": "table"
       }
     ],
     "limitations": [
+      "需求是代理量：格网人口 × 该格淹没比例，不是实测受灾人数；各情景配送与未满足量见 delivery_plan.csv / unmet.csv",
       "覆盖率随淹没口径大幅变化：模型 54.1% / GF-3 68.0% / 光学 90.6%，说明结论对灾害估计高度敏感",
       "掩盖口径变宽时单点基线也升高（45.1%），故\"多点相对单点的增益\"从 33 个百分点降到 9 个",
       "容量/车队/预算/目标权重均为假设，无物资存量与成本数据",
@@ -564,7 +650,8 @@
       "目标权重 未满足需求 0.50 / 风险 0.20 / 服务时间 0.10 / 开设成本 0.02 是标度选择，不是测量值",
       "场景在决策之后才实现：定点在灾前，分配按观测到的范围调整；若峰值影像在定点后才到达，方案需重算而不是继续沿用",
       "可達性上限（模型口径）：R=15/25/40 km 分别为 53.65/60.93/73.59%",
-      "优先池 50 格中，17 格可达、31 格 15 km 内不可达、2 格该情景无需求"
+      "优先池 50 格中，17 格可达、31 格 15 km 内不可达、2 格该情景无需求",
+      "首阶段选址的时点应表述为\"取得当前灾情图之后、后续需求情景明确之前\"，因为候选点与路网用的是本次洪水图"
     ],
     "paper_claims": [
       "50 个最严重单元中有 27 个在 15 km 内没有任何候选点，需舟艇或空投。",
@@ -575,7 +662,8 @@
       "后续观测到达时应重算：更新淹没图后重跑 MILP，而不是沿用旧分配",
       "模型口径 6 点方案期望覆盖 53.6%，单点基线 43.2%，增益 10.4 个百分点",
       "开满 12 个候选点的可達上限为 15 km 53.65%、25 km 60.93%、40 km 73.59%",
-      "优先池 50 格中 17 格可达、31 格不可达、2 格该情景无需求"
+      "优先池 50 格中 17 格可达、31 格不可达、2 格该情景无需求",
+      "逐格配送方案已导出（948 条配送、1491 条未满足），可查哪个点给哪个格送多少"
     ]
   },
   "paper": {

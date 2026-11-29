@@ -1,0 +1,83 @@
+Full listings for the preprocessing, models, evaluation, mapping,
+and allocation workflows reported in the paper are provided below.
+The supporting archive contains the same scripts as plain-text files.
+Run parameters and data sources are described in Appendix A and in the archive.
+
+\IfFileExists{source_code/problem1/pipeline_v2.py}
+  {\def\SourceRoot{source_code}}
+  {\def\SourceRoot{../..}}
+\lstdefinestyle{appendixpython}{
+  basicstyle=\scriptsize\ttfamily,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  tabsize=4,
+  frame=none,
+  backgroundcolor={},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  xleftmargin=2.2em,
+  aboveskip=0.5em,
+  belowskip=0.8em
+}
+\newcommand{\SourceListing}[1]{%
+  \par\noindent\path{#1}\par\nopagebreak
+  \lstinputlisting[style=appendixpython]{\SourceRoot/#1}%
+}
+
+\subsection*{Problem 1}
+\SourceListing{problem1/pipeline_v2.py}
+\SourceListing{problem1/resplit.py}
+\SourceListing{problem1/radiometry.py}
+\SourceListing{problem1/dataset.py}
+\SourceListing{problem1/metrics.py}
+\SourceListing{problem1/acceptance_review_v2.py}
+\SourceListing{problem1/validate_dataset_v2.py}
+\SourceListing{problem1/baseline_threshold.py}
+\SourceListing{problem1/gbdt_model.py}
+\SourceListing{problem1/gbdt45_cv.py}
+\SourceListing{problem1/gbdt45_calibrate.py}
+\SourceListing{problem1/cv5.py}
+\SourceListing{problem1/cv5_run.py}
+\SourceListing{problem1/unet_model.py}
+\SourceListing{problem1/q1_qd_decompose.py}
+\SourceListing{problem1/q1q2_on_unet22.py}
+
+\subsection*{Problem 2}
+\SourceListing{problem1/channels22.py}
+\SourceListing{problem1/q2_cache22.py}
+\SourceListing{problem1/q2_unet22.py}
+\SourceListing{problem1/q2_fusion.py}
+\SourceListing{problem1/q2_grading.py}
+\SourceListing{problem1/q2_grading2d.py}
+\SourceListing{problem1/q2_grading_set.py}
+
+\subsection*{Problem 3}
+\SourceListing{problem3/p3_common.py}
+\SourceListing{problem3/p3_optical.py}
+\SourceListing{problem3/p3_cloud.py}
+\SourceListing{problem3/p3_gf3.py}
+\SourceListing{problem3/p3_gf3_map.py}
+\SourceListing{problem3/p3_boundary_clip.py}
+\SourceListing{problem3/p3_s1post_test.py}
+\SourceListing{problem3/p3_share.py}
+\SourceListing{problem3/p3_compare_figure.py}
+
+\subsection*{Problem 4}
+\SourceListing{problem4/p4_cfg.py}
+\SourceListing{problem4/p4_units.py}
+\SourceListing{problem4/p4_exposure.py}
+\SourceListing{problem4/p4_ext.py}
+\SourceListing{problem4/p4_island2.py}
+\SourceListing{problem4/p4_mcdm2.py}
+
+\subsection*{Problem 5}
+\SourceListing{problem4/p5_full.py}
+\SourceListing{problem4/p5_sweep.py}
+\SourceListing{problem4/p5_radius.py}
+
+\subsection*{Result validation and rendering}
+\SourceListing{contracts/validate_bundle.py}
+\SourceListing{problem1/paper/plot_results.py}

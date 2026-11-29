@@ -82,3 +82,9 @@ The most likely causes, in order:
 The file was checked statically before commit: environments balanced (33 `\begin` / 33 `\end`),
 braces balanced (219 / 219), all ten tables have consistent column counts, and there are no
 non-ASCII characters. It has not been compiled here because this machine has no TeX installation.
+
+## Supporting materials
+
+The Python source files and reproduction instructions are in the supporting materials archive.
+To reproduce the retained Hengzhou transfer, set `S1POST_MODE=real` and run
+`problem3/p3_s1post_test.py` with the input data in the documented layout.

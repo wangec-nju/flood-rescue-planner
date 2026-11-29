@@ -14,7 +14,6 @@ masks, not from the resampled image.
 """
 from pathlib import Path
 import json
-import sys
 
 import numpy as np
 import matplotlib
@@ -24,8 +23,6 @@ from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT.parent / 'problem1'))
-import p3_common as C
 
 P3 = ROOT / 'results'
 OUT = P3 / 'p3_compare'
@@ -88,7 +85,7 @@ def main():
         Patch(facecolor='#2f6fb2', label=f'model only  ({a_mod_only:.1f} km²)'),
         Patch(facecolor='#7b3fa0', label=f'both agree  ({a_both:.1f} km²)'),
         Patch(facecolor='#d9d9d9', label=f'unobserved by either sensor  ({a_unobs:.0f} km² in county)'),
-        Patch(facecolor='white', edgecolor='k', label='observed, dry'),
+        Patch(facecolor='white', edgecolor='k', label='no candidate in either map'),
     ]
     ax.legend(handles=handles, loc='lower left', fontsize=7, framealpha=0.92)
     ax.text(0.99, 0.01,
@@ -99,6 +96,7 @@ def main():
     fig.tight_layout()
     out = OUT / 'fig_q3_compare.png'
     fig.savefig(out, bbox_inches='tight')
+    fig.savefig(out.with_suffix('.pdf'), bbox_inches='tight')
     plt.close(fig)
     print(f'写入 {out}')
 
