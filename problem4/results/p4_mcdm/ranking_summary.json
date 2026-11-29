@@ -1,0 +1,121 @@
+{
+  "n_units_ranked": 1051,
+  "top10": [
+    {
+      "unit_id": "u42057",
+      "flood_km2": 0.1317,
+      "pop_in_flood_proxy": 104.10453177218736,
+      "buildings_in_flood": 2.0,
+      "score": 0.5255913085030054,
+      "rank": 1,
+      "rank_p05": 1.0,
+      "rank_p95": 3.0
+    },
+    {
+      "unit_id": "u30028",
+      "flood_km2": 0.2566,
+      "pop_in_flood_proxy": 24.807909544645906,
+      "buildings_in_flood": 0.0,
+      "score": 0.4957730671070452,
+      "rank": 2,
+      "rank_p05": 1.0,
+      "rank_p95": 5.0
+    },
+    {
+      "unit_id": "u49038",
+      "flood_km2": 0.2654,
+      "pop_in_flood_proxy": 3.1805541529715065,
+      "buildings_in_flood": 0.0,
+      "score": 0.4776308564790127,
+      "rank": 3,
+      "rank_p05": 1.9500000000000028,
+      "rank_p95": 7.0
+    },
+    {
+      "unit_id": "u58031",
+      "flood_km2": 0.015,
+      "pop_in_flood_proxy": 0.4371664483845234,
+      "buildings_in_flood": 0.0,
+      "score": 0.39469610000119837,
+      "rank": 4,
+      "rank_p05": 2.0,
+      "rank_p95": 14.0
+    },
+    {
+      "unit_id": "u42056",
+      "flood_km2": 0.0501,
+      "pop_in_flood_proxy": 7.138241204380989,
+      "buildings_in_flood": 0.0,
+      "score": 0.38825652298943303,
+      "rank": 5,
+      "rank_p05": 3.0,
+      "rank_p95": 11.0
+    },
+    {
+      "unit_id": "u55047",
+      "flood_km2": 0.0097,
+      "pop_in_flood_proxy": 5.104600138685853,
+      "buildings_in_flood": 5.0,
+      "score": 0.3605948527920128,
+      "rank": 6,
+      "rank_p05": 2.0,
+      "rank_p95": 18.0
+    },
+    {
+      "unit_id": "u50039",
+      "flood_km2": 0.1498,
+      "pop_in_flood_proxy": 249.1958839570284,
+      "buildings_in_flood": 0.0,
+      "score": 0.356398925777378,
+      "rank": 7,
+      "rank_p05": 4.0,
+      "rank_p95": 12.0
+    },
+    {
+      "unit_id": "u43061",
+      "flood_km2": 0.0025,
+      "pop_in_flood_proxy": 0.0,
+      "buildings_in_flood": 0.0,
+      "score": 0.3462085124809978,
+      "rank": 8,
+      "rank_p05": 4.0,
+      "rank_p95": 20.0
+    },
+    {
+      "unit_id": "u27028",
+      "flood_km2": 0.1658,
+      "pop_in_flood_proxy": 25.13809192048162,
+      "buildings_in_flood": 0.0,
+      "score": 0.3189211273213825,
+      "rank": 9,
+      "rank_p05": 5.0,
+      "rank_p95": 20.0
+    },
+    {
+      "unit_id": "u27039",
+      "flood_km2": 0.0614,
+      "pop_in_flood_proxy": 30.76475191897005,
+      "buildings_in_flood": 0.0,
+      "score": 0.3101794436134281,
+      "rank": 10,
+      "rank_p05": 7.0,
+      "rank_p95": 23.0
+    }
+  ],
+  "n_stable_top20": 14,
+  "median_rank_span": 515.05,
+  "cr": 0.00876096184031054,
+  "weights_combined": {
+    "flood_km2": 0.1375,
+    "flood_share": 0.0859,
+    "intensity": 0.1647,
+    "pop_in_flood_proxy": 0.0919,
+    "buildings_in_flood": 0.1651,
+    "road_km_in_flood": 0.1825,
+    "cropland_km2": 0.0429,
+    "dist_medical_km": 0.0357,
+    "dist_edge_km": 0.0393,
+    "hand_mean_flood": 0.0545
+  },
+  "alpha_ahp": 0.4187543176794108
+}

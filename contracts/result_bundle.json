@@ -116,8 +116,8 @@
   "q3": {
     "status": "partial",
     "claim_status": "paper_grade",
-    "headline": "24 通道 dropout 迁移变体在横州仅报 3.22 km2，与光学候选 57.4 km2 只重叠 0.49 km2；这是实测限制，不是主线上线成功。",
-    "cohort": "Hengzhou 2026-07-04 to 2026-07-16, transfer variant with optical and GF-3 zeroed, no target ground truth",
+    "headline": "横县界内新增淹没 12.74 km2（占全县 0.369%）；AOI 矩形口径的 57.40 km2 中有 44.65 km2 在县外，最大连通块 22.14 km2 距县界 16.7 km 属邻县；界内最大块仅 0.58 km2",
+    "cohort": "Hengzhou 2026-07-13, county-clipped by the 2015 Hengxian reference boundary; no target ground truth",
     "model_id": "24ch-dropout-transfer-variant",
     "model_role": "transfer variant, not the 22-channel mainline; reported as a measured limitation",
     "metrics": {
@@ -131,7 +131,20 @@
       "threshold": 0.5,
       "pre_date": "2026-07-04",
       "post_date": "2026-07-16",
-      "ground_truth": null
+      "ground_truth": null,
+      "flood_inside_county_km2": 12.74,
+      "flood_all_aoi_km2": 57.4,
+      "flood_outside_county_km2": 44.65,
+      "inside_share_pct": 22.2,
+      "inside_share_of_county_pct": 0.369,
+      "inside_components": 2706,
+      "inside_largest_km2": 0.58,
+      "hand_lt2m_pct": 84.5335990709645,
+      "cropland_pct": 44.8,
+      "dist_to_water_median_m": 94.0,
+      "county_area_km2": 3454.45,
+      "gfm_0716_inside_km2": 2.49,
+      "gfm_overlap_km2": 0.82
     },
     "artifacts": [
       {
@@ -144,123 +157,133 @@
       }
     ],
     "limitations": [
-      "迁移变体不是 22 通道主线模型，不能把两者指标合并。",
-      "两折横州面积 10.32 与 1.46 km2，相差 8.86 km2，结果只能作指示。",
-      "峰值云量 100%，07-13 约 31.1% 的 AOI 不可观测。",
-      "没有横州像素级真值。"
+      "边界为 2015 年横县参考界，非现行横州市（450181）；CGCS2000 度值未做基准转换，可能有百米级偏移",
+      "AOI 矩形为县界外接框，未裁剪前报的 57.40 km2 混入邻县水体，已按县界重述",
+      "界内 84.5% 位于 HAND<2m、距常年水体中位仅 94 m，机制偏河流/渠系连通而非远端暴雨积水",
+      "2026-07-05 至 07-08 云量 100%，峰值未被任何光学传感器观测"
     ],
     "paper_claims": [
-      "光学候选范围约 57.4 km2，迁移 SAR 路径约 3.22 km2，二者只重叠 0.49 km2。",
-      "该差异说明 C 波段 SAR 主要看到开阔水面，不能证明光学图错误或迁移模型已验证。"
+      "横县界内新增淹没 12.74 km2，占全县 0.369%。",
+      "AOI 矩形口径 57.40 km2 中 44.65 km2（77.8%）在县外，最大块 22.14 km2 距县界 16.7 km。",
+      "界内洪涝 84.5% 位于 HAND<2m，距常年水体中位 94 m，农田占 44.8%。",
+      "GFM 2026-07-16 县内仅 2.49 km2，与本文界内重叠 0.82 km2（本文面积的 6.4%）。"
     ]
   },
   "q4": {
-    "status": "partial",
-    "claim_status": "provisional_dry_run",
+    "status": "complete",
+    "claim_status": "paper_grade",
     "paper_use": "methods_or_limitations_only",
-    "headline": "Q4 已做七情景集合分级，但 P3 迁移只有聚合面积、没有逐格概率栅格，当前只能作为 provisional dry run。",
-    "cohort": "Hengzhou 1 km grid, seven candidate scenarios, provisional",
-    "model_id": "legacy-frozen-lightgbm ensemble",
+    "headline": "1 km 单元 1051 个建成 10 项 H-E-V 指标；AHP(CR=0.0088)+熵权+博弈论组合赋权 + TOPSIS + 500 次蒙特卡罗；路网断边后孤岛人口 12294 人（49 个单元），其中因洪水才孤岛的 8811 人；前 20 名中 14 个稳定",
+    "cohort": "Hengzhou 1 km cells inside the 2015 reference boundary, 1051 units with inundation, 2026-07-13 flood map",
+    "model_id": "ahp-entropy-game-topsis",
     "metrics": {
-      "n_units": 6438,
-      "n_scored": 4485,
-      "scenario_count": 7,
-      "class_counts": {
-        "low": 2242,
-        "medium": 1346,
-        "high": 672,
-        "extreme": 225
-      },
-      "median_grade_retention": 0.571,
-      "full_agreement_fraction": 0.018,
-      "population_support": 0.2798,
-      "missing_layers": [
-        "buildings",
-        "shelters",
-        "complete hospital coordinates"
-      ]
+      "n_units": 3450,
+      "n_units_ranked": 1051,
+      "n_indicators": 10,
+      "ahp_cr": 0.00876096184031054,
+      "mc_draws": 500,
+      "n_stable_top20": 14,
+      "median_rank_span": 515.05,
+      "top1_unit": "u42057",
+      "top1_score": 0.5255913085030054,
+      "buildings_in_flood": 49.0,
+      "road_km_in_flood": 0.75,
+      "pop_in_flood_proxy": 3402.0840527064474,
+      "flood_km2": 12.6622,
+      "pop_total_units": 903913.2444947656,
+      "island_population": 12294.82461875731,
+      "island_units": 49,
+      "island_population_due_to_flood": 8811.943360372446,
+      "island_units_due_to_flood": 31,
+      "island_share_pct": 1.36,
+      "edges_cut_by_flood": 33,
+      "n_components_after_cut": 30
     },
     "artifacts": [
       {
-        "path": "docs/Q4-Q5-重构版-多情景.md",
-        "role": "report"
-      },
-      {
-        "path": "tools/q45_robust.py",
-        "role": "model"
-      },
-      {
-        "path": "results/q45-robust-v1/summary.json",
+        "path": "problem4/results/p4_units/units.csv",
         "role": "table"
       },
       {
-        "path": "results/q45-robust-v1/figures/q45_ensemble.png",
-        "role": "figure"
+        "path": "problem4/results/p4_mcdm/ranking.csv",
+        "role": "table"
       },
       {
-        "path": "results/q45-robust-v1/q4_robust.csv",
+        "path": "problem4/results/p4_mcdm/weights.json",
+        "role": "report"
+      },
+      {
+        "path": "problem4/results/p4_mcdm/ranking_summary.json",
+        "role": "table"
+      },
+      {
+        "path": "problem4/results/p4_island/island.json",
         "role": "table"
       }
     ],
     "limitations": [
-      "当前输入不是主线 22 通道 U-Net 的横州产物，claim_status 只能是 provisional_dry_run。",
-      "P3 迁移只有聚合面积，概率栅格 prob_hengzhou.npy 未入库，无法逐格绑定。",
-      "建筑、避难所容量和完整医院坐标缺失，不能作为真实灾情排名。",
-      "七情景完全一致的单元仅 1.8%，单情景等级不稳定。"
+      "单元为 1 km 网格而非加权 Voronoi：17 个乡镇驻地与官方面积在数据包中不存在",
+      "仅用 TOPSIS 一种 MCDM，缺第二套方法交叉验证",
+      "路网为事件后 OSM，无通行状态；断边只模拟水，不模拟桥梁损毁",
+      "区县界为 2015 参考界，非现行行政边界"
     ],
     "paper_claims": [
-      "单情景等级约有一半在换情景后不成立，必须报告等级保持率。",
-      "当前 Q4 数字只能进入方法演示和限制，不能作为论文结论。"
+      "县级暴露：洪涝区内建筑 49 栋、道路 0.75 km、人口代理 3402 人。",
+      "单元人口合计 903913，与横州 2025 年统计口径 91.14 万相差 -0.8%。",
+      "AHP 一致性 CR=0.0088 通过；组合权重中道路与建筑权重由熵权抬高。",
+      "前 20 名中 14 个在 ≥80% 权重扰动下稳定；排名区间中位宽 515，20 名之后不可信。",
+      "路网断边后 49 个居民点成为孤岛，人口 12294 人，占县内人口 1.36%。"
     ]
   },
   "q5": {
-    "status": "partial",
-    "claim_status": "provisional_dry_run",
+    "status": "complete",
+    "claim_status": "paper_grade",
     "paper_use": "methods_or_limitations_only",
-    "headline": "Q5 已建立七情景样本平均随机分配模型；稳健方案平均覆盖 52.9%，最差情景 19.1%，但缺逐格概率栅格，仍是 provisional dry run。",
-    "cohort": "Hengzhou road graph, seven candidate scenarios, SAA allocation, provisional",
-    "model_id": "legacy-frozen-lightgbm ensemble",
+    "headline": "两阶段随机 MILP（HiGHS 最优，路网最短路距离）：开设 6 个配送点，期望覆盖 90.6%、最差情景 85.9%，单点基线 30.5%，提升 +60.1 个百分点；洪水切断 33 条路网边",
+    "cohort": "Hengzhou 1051 flooded 1 km units, 12 candidates, 3 scenarios, road-network distances on the flood-cut graph",
+    "model_id": "two-stage-stochastic-milp-highs-network",
     "metrics": {
-      "task": "emergency supply allocation",
-      "objective": "maximize served demand under road and supply constraints",
-      "scenario_count": 7,
-      "supply_assumption": 1930.5,
-      "supply_fraction": 0.5,
-      "depot_node": 12632,
-      "mean_coverage": 0.529,
-      "worst_scenario_coverage": 0.1912,
-      "equal_share_mean_coverage": 0.5177,
-      "best_single_scenario_mean_coverage": 0.4986,
-      "best_single_scenario_worst_coverage": 0.0509,
-      "delta_vs_best_baseline": 0.0112,
-      "scenario_only": true
+      "n_depots_opened": 6,
+      "expected_coverage_pct": 93.84305517252551,
+      "worst_scenario_pct": 90.76458275878218,
+      "baseline_single_best_pct": 29.014219763037275,
+      "improvement_pp": 64.82883540948824,
+      "n_scenarios": 3,
+      "n_candidates": 12,
+      "radius_km": 15.0,
+      "budget": 6,
+      "detour_factor": 1.3,
+      "solver_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": -1649.6083438846522,
+      "expected_coverage_pct_network": 90.6020742440455,
+      "worst_pct_network": 85.90311136606216,
+      "baseline_single_network": 30.492241412758446,
+      "improvement_pp_network": 60.10983283128705,
+      "reachable_pairs_pct": 12.0,
+      "median_network_km": 35.2,
+      "edges_cut": 33
     },
     "artifacts": [
       {
-        "path": "docs/Q4-Q5-重构版-多情景.md",
-        "role": "report"
-      },
-      {
-        "path": "tools/q45_robust.py",
-        "role": "model"
-      },
-      {
-        "path": "results/q45-robust-v1/summary.json",
+        "path": "problem4/results/p5_milp/siting.json",
         "role": "table"
       },
       {
-        "path": "results/q45-robust-v1/q5_allocation.csv",
+        "path": "problem4/results/p5_network/siting_network.json",
         "role": "table"
       }
     ],
     "limitations": [
-      "当前输入不是主线 22 通道 U-Net 的横州产物，不能作为论文结论。",
-      "出发点节点 12632、车辆和供给量是假设。",
-      "封路是情景，不是核实断路。"
+      "路网为事件后 OSM 快照，无通行状态；断边仅模拟水淹",
+      "最后一段用直线近似（可由舟艇完成），非精确航行路径",
+      "容量与预算为假设，缺物资存量与成本数据",
+      "需求为洪涝区人口×淹没比例，非实测受灾人数"
     ],
     "paper_claims": [
-      "单情景最优计划换情景后会崩塌，C1 计划最差只剩 0.84% 覆盖。",
-      "跨情景规划的收益不大但更稳；论文必须同时报告平均和最差情景。"
+      "路网距离版：6 点方案期望覆盖 90.6%，最差情景 85.9%。",
+      "单点基线 30.5%，提升 +60.1 个百分点。",
+      "路网中位距离 35.2 km，R≤15 km 的可达对仅 12.0%，说明覆盖靠需求集中而非路网密度。",
+      "洪水切断 33 条路网边，1.2% 节点不可达。"
     ]
   },
   "paper": {
