@@ -1,0 +1,171 @@
+{
+  "levels": [
+    "一般",
+    "较强",
+    "强",
+    "特强"
+  ],
+  "notes_formula_warning_confirmed": {
+    "A0_km2": 100.0,
+    "Z_max_observed": 0.49074800275531183,
+    "top_grade_reachable": false
+  },
+  "schemes": [
+    {
+      "scheme": "R (仅比例)",
+      "cuts": [
+        0.1093,
+        0.3427,
+        0.7099
+      ],
+      "accuracy": 0.9325980392156863,
+      "balanced_recall": 0.8680946038326591,
+      "per_class_recall": [
+        0.989,
+        0.734,
+        0.816,
+        0.933
+      ],
+      "counts_model": [
+        565,
+        99,
+        49,
+        103
+      ],
+      "counts_truth": [
+        538,
+        124,
+        49,
+        105
+      ],
+      "over": 12,
+      "under": 43
+    },
+    {
+      "scheme": "RZ 原式 (A0=100)",
+      "cuts": [
+        0.1,
+        0.3,
+        0.5
+      ],
+      "accuracy": 0.9534313725490197,
+      "balanced_recall": 0.6626218478363738,
+      "per_class_recall": [
+        0.99,
+        0.722,
+        0.938,
+        0.0
+      ],
+      "counts_model": [
+        630,
+        76,
+        110,
+        0
+      ],
+      "counts_truth": [
+        613,
+        90,
+        113,
+        0
+      ],
+      "over": 10,
+      "under": 28
+    },
+    {
+      "scheme": "I 复合 (A0=1)",
+      "cuts": [
+        0.3057,
+        0.9722,
+        1.454
+      ],
+      "accuracy": 0.9607843137254902,
+      "balanced_recall": 0.8502332055102858,
+      "per_class_recall": [
+        0.992,
+        0.804,
+        0.686,
+        0.919
+      ],
+      "counts_model": [
+        661,
+        49,
+        31,
+        75
+      ],
+      "counts_truth": [
+        656,
+        51,
+        35,
+        74
+      ],
+      "over": 12,
+      "under": 20
+    },
+    {
+      "scheme": "I 复合 (A0=5)",
+      "cuts": [
+        0.0941,
+        0.3373,
+        0.5461
+      ],
+      "accuracy": 0.9632352941176471,
+      "balanced_recall": 0.8660831024536056,
+      "per_class_recall": [
+        0.991,
+        0.833,
+        0.711,
+        0.93
+      ],
+      "counts_model": [
+        662,
+        48,
+        33,
+        73
+      ],
+      "counts_truth": [
+        659,
+        48,
+        38,
+        71
+      ],
+      "over": 13,
+      "under": 17
+    }
+  ],
+  "recommended": "R (仅比例)",
+  "a0_sensitivity": {
+    "0.5": {
+      "accuracy_jenks": 0.9607843137254902,
+      "accuracy_quantile": 0.7549019607843137
+    },
+    "1.0": {
+      "accuracy_jenks": 0.9607843137254902,
+      "accuracy_quantile": 0.7549019607843137
+    },
+    "2.0": {
+      "accuracy_jenks": 0.9607843137254902,
+      "accuracy_quantile": 0.7549019607843137
+    },
+    "5.0": {
+      "accuracy_jenks": 0.9632352941176471,
+      "accuracy_quantile": 0.7549019607843137
+    },
+    "10.0": {
+      "accuracy_jenks": 0.9644607843137255,
+      "accuracy_quantile": 0.7549019607843137
+    },
+    "100.0": {
+      "accuracy_jenks": 0.9656862745098039,
+      "accuracy_quantile": 0.7549019607843137
+    }
+  },
+  "grade_instability": {
+    "n_ge5pct": 61,
+    "pct_ge5pct": 7.4754901960784315,
+    "n_ge30pct": 16
+  },
+  "tile_km2_range": [
+    4.654497490039565,
+    4.94142585002514
+  ]
+}
