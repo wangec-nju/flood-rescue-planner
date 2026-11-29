@@ -1,0 +1,31 @@
+﻿facility_id,name,type,township,address,reported_grade,longitude_source,latitude_source,coordinate_system,coordinate_source_url,coordinate_status,directory_source_urls,review_note,accessed_on
+HZ-MED-001,横州市人民医院,综合医院,横州镇,广西南宁市横州市横州镇教育路141号,三级乙等,109.276320,22.684334,GCJ-02,https://ditu.amap.com/place/B0303009E8,地图地址匹配，待统一坐标系,https://www.yuancaileida.com/directory/nanning/ | https://www.fjjn.gov.cn/zwgk/zdlyxxgk/ylws/zcygh/202205/P020220505616572446853.pdf,疾控名录另列槎江路125号为检测服务地址，未当作医院主址,2026-11-29
+HZ-MED-002,横州市第二人民医院,综合医院,峦城镇,广西南宁市横州市峦城镇锦德街174号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html | https://www.nhc.gov.cn/jws/c100073/202103/26edb4f415cb45d3827b9122e172bc54/files/1732857357781_63657.pdf | https://www.yfbzb.com/winbid/detail/20261119_649118224.html,与峦城镇中心卫生院同址，按一个点记录，后者保留为关联名称,2026-11-29
+HZ-MED-003,横州市中医医院,中医医院,横州镇,广西南宁市横州市横州镇杏林街1号,二级甲等,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.yuancaileida.com/hospitals/nanning-hengzhou-zhongyi-yy/,旧资料中的民生路21号不作新院区地址,2026-11-29
+HZ-MED-004,横州市妇幼保健院,妇幼保健院,横州镇,广西南宁市横州市横州镇柳明路165号,二级甲等,109.259509,22.687486,GCJ-02,https://www.amap.com/place/B0303056GJ,地图地址匹配，待统一坐标系,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html | https://www.amap.com/place/B0303056GJ,,2026-11-29
+HZ-MED-005,横州市精神病医院,精神专科医院,六景镇,广西南宁市横州市六景镇良圻农场龙潭路229号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,,2026-11-29
+HZ-MED-006,横州爱尔眼科医院,眼科医院,横州镇,广西南宁市横州市横州镇环城东路318、318-1号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/,,2026-11-29
+HZ-MED-007,横州晶亮眼科医院,眼科医院,横州镇,广西南宁市横州市横州镇横州大道108、110号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/,,2026-11-29
+HZ-MED-008,横州汇爱精神病医院,精神专科医院,横州镇,广西南宁市横州市横州镇横州大道610号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/,,2026-11-29
+HZ-MED-009,横州校椅惟康精神病医院,精神专科医院,校椅镇,广西南宁市横州市校椅镇校椅北街卫兵岭（原横县校椅镇花茶厂内）,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/,,2026-11-29
+HZ-MED-010,横州心宁精神病医院,精神专科医院,马岭镇,广西南宁市横州市马岭镇南新村原马岭南新茶厂,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/,,2026-11-29
+HZ-MED-011,横州康宁精神病医院,精神专科医院,校椅镇,广西南宁市横州市校椅镇校椅社区北街175号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/,,2026-11-29
+HZ-MED-012,横州市百合镇中心卫生院,乡镇卫生院,百合镇,广西南宁市横州市百合镇鳌山中路148号,一级甲等,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,历史名录写鳌山路148号,2026-11-29
+HZ-MED-013,横州市横州镇卫生院,乡镇卫生院,横州镇,广西南宁市横州市横州镇公园路014号,一级甲等,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,,2026-11-29
+HZ-MED-014,横州市莲塘镇卫生院,乡镇卫生院,莲塘镇,广西南宁市横州市莲塘镇莲塘街委会东胜街3号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,历史名录写东胜街63号，核对门牌后再定位,2026-11-29
+HZ-MED-015,横州市六景镇卫生院,乡镇卫生院,六景镇,广西南宁市横州市六景镇景兴街84号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,历史名录写景兴路84号,2026-11-29
+HZ-MED-016,横州市马岭镇卫生院,乡镇卫生院,马岭镇,广西南宁市横州市马岭镇马岭街城东区18号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,,2026-11-29
+HZ-MED-017,横州市马山镇卫生院,乡镇卫生院,马山镇,广西南宁市横州市马山镇马山街1号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,,2026-11-29
+HZ-MED-018,横州市那阳镇卫生院,乡镇卫生院,那阳镇,广西南宁市横州市那阳镇那市街29号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,历史名录写那阳新街61号，核对院址后再定位,2026-11-29
+HZ-MED-019,横州市南乡镇中心卫生院,乡镇卫生院,南乡镇,广西南宁市横州市南乡镇板路社区江北街142号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,,2026-11-29
+HZ-MED-020,横州市平朗镇卫生院,乡镇卫生院,平朗镇,广西南宁市横州市平朗镇平朗街76号、15号扩建,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,同一机构的两个门牌，尚未分设院区点,2026-11-29
+HZ-MED-021,横州市平马镇卫生院,乡镇卫生院,平马镇,广西南宁市横州市平马镇平马街006号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,,2026-11-29
+HZ-MED-022,横州市石塘镇卫生院,乡镇卫生院,石塘镇,广西南宁市横州市石塘镇城中路138号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,,2026-11-29
+HZ-MED-023,横州市陶圩镇中心卫生院,乡镇卫生院,陶圩镇,广西南宁市横州市陶圩镇陶圩村委福生路16号,一级甲等,109.131153,22.827714,GCJ-02,https://ditu.amap.com/place/B0FFIPSL6Q,地图地址匹配，待统一坐标系,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html | https://www.nhc.gov.cn/cms-search/downFiles/7f313c8dd2d54878a526e035cda7bf37.pdf,,2026-11-29
+HZ-MED-024,横州市校椅镇中心卫生院,乡镇卫生院,校椅镇,广西南宁市横州市校椅镇北街369号,一级甲等,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html | https://www.nhc.gov.cn/cms-search/downFiles/74efc8f11b744c9db6c60ad43506cf69.pdf,,2026-11-29
+HZ-MED-025,横州市新福镇卫生院,乡镇卫生院,新福镇,广西南宁市横州市新福镇沿江街119号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,,2026-11-29
+HZ-MED-026,横州市云表镇中心卫生院,乡镇卫生院,云表镇,广西南宁市横州市云表镇桥北国道路5号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/ | https://www.buyisou.com/jiuyezhengwu/20247.html,,2026-11-29
+HZ-MED-027,横州市镇龙乡卫生院,乡镇卫生院,镇龙乡,广西南宁市横州市镇龙乡真龙街56号,,109.244808,23.028630,GCJ-02,https://www.amap.com/place/B030306TZD,地图地址匹配，待统一坐标系,https://www.buyisou.com/jiuyezhengwu/20247.html | https://www.amap.com/place/B030306TZD,来源为历史名录和地图条目，2026年在营状态待核,2026-11-29
+HZ-MED-028,横州市六景镇卫生院良圻医疗点,卫生院医疗点,六景镇,广西南宁市横州市六景镇良圻街87号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/,,2026-11-29
+HZ-MED-029,横州市南乡镇中心卫生院南乡医疗点,卫生院医疗点,南乡镇,广西南宁市横州市南乡镇南乡社区复兴街258号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/,,2026-11-29
+HZ-MED-030,横州市石塘镇卫生院灵竹医疗点,卫生院医疗点,石塘镇,广西南宁市横州市石塘镇灵竹街57号,,,,,,待定位,https://www.yuancaileida.com/directory/nanning/,,2026-11-29
