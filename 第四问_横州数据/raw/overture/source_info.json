@@ -1,0 +1,23 @@
+{
+  "official_index": "https://stac.overturemaps.org/2026-11-18.0/collections.parquet",
+  "official_release": "https://docs.overturemaps.org/release-calendar/",
+  "release": "2026-11-18.0",
+  "files": [
+    "collections_2026-11-18.parquet",
+    "part-00375-2026-11-18.zstd.parquet"
+  ],
+  "status": "Downloaded the only indexed building partition overlapping Hengzhou; regional subsets extracted separately.",
+  "source_partition_url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-11-18.0/theme=buildings/type=building/part-00375-0c84b558-cb72-52b4-b675-f8d6257d25c1-c000.zstd.parquet",
+  "license_note": "Overture buildings theme ODbL; preserve per-feature sources including Zenodo CC-BY-4.0 and OpenStreetMap ODbL-1.0.",
+  "upstream_zenodo_record": "https://zenodo.org/records/8174931",
+  "file_checksums": {
+    "collections_2026-11-18.parquet": {
+      "bytes": 152222,
+      "sha256": "1291c9621e79c3fa65a029621ce2474fb235dbcc10aa18e7a7f323dff3f10b1c"
+    },
+    "part-00375-2026-11-18.zstd.parquet": {
+      "bytes": 480091191,
+      "sha256": "a82f839ee2e4605133e8a22a43df2f580da61fac43d89386fd079e2d5e1034e1"
+    }
+  }
+}

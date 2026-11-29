@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html data-theme="light">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="https://www.geofabrik.de/favicon.ico" />
+<meta name="description" content="Download OpenStreetMap data for Guangxi, one of the regions served on Geofabrik&#39;s free download server. OSM PBF and Shapefiles available.">
+<meta name="og:description" property="og:description" content="Download OpenStreetMap data for Guangxi, one of the regions served on Geofabrik&#39;s free download server. OSM PBF and Shapefiles available.">
+<meta property="og:image" content="https://www.geofabrik.de/img/geofabrik_logo_notext.svg">
+<meta property="og:site_name" content="Geofabrik Download Server">
+<meta property="og:title" content="Download OpenStreetMap for Guangxi | Geofabrik Download Server">
+<title>Download OpenStreetMap for Guangxi | Geofabrik Download Server</title>
+<link rel="stylesheet" href="/static/leaflet/leaflet.css" />
+<link rel="stylesheet" type="text/css" href="/static/style.css">
+<script type="importmap">
+{ "imports": { "leaflet": "/static/leaflet/leaflet.js" } }
+</script>
+</head>
+<body>
+<div id="donation">
+Do you find OpenStreetMap data useful? Consider giving something back in the OSMF's <a href="//supporting.openstreetmap.org">funding campaign!</a>
+</div>
+<div id="download-top">
+   <div id="download-top-right">
+      <img alt="header image" src="/static/img/geofabrik-downloads.png" height="20">
+   </div>
+</div>
+<div id="download-titlebar">
+<div class="download-main">
+<div class="leftColumn">
+
+<a href="/search.html" class="search">🔍</a>
+<h1 googl="true">Download OpenStreetMap data for this region:</h1>
+<h2>Guangxi</h2>
+<nav class="breadcrumb">
+   <ol>
+      <li><a href="/">World</a></li>
+      
+      <li><a href="/asia">Asia</a></li>
+      
+      <li><a href="/asia/china">China</a></li>
+      
+      <li><b>Guangxi</b></li>
+   </ol>
+</nav>
+
+
+
+<p class="isPublicInfo">
+   The OpenStreetMap data files provided on this server do <b>not</b> contain the user names, user IDs and changeset IDs of the OSM objects because these fields are assumed to contain personal information about the OpenStreetMap contributors and are therefore subject to data protection regulations in the European Union.
+   <br>
+   Extracts with full metadata are only available to OpenStreetMap contributors on the <a href="https://osm-internal.download.geofabrik.de/asia/china/guangxi.html">internal download server</a>.
+</p>
+
+
+
+
+
+<h3>Commonly Used Formats</h3>
+<ul>
+
+
+<li>
+
+   <a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-latest.osm.pbf">guangxi-latest.osm.pbf</a>,
+
+   suitable for Osmium, Osmosis, imposm, osm2pgsql, mkgmap, and others.
+
+This file was last modified <time title="Friday, 27.11.2026, 03:36:47 UTC", datetime="2026-11-27T03:36:47+00:00">12 hours ago</time> and contains all OSM data up to <time title="Thursday, 26.11.2026, 21:21:01 UTC", datetime="2026-11-26T21:21:01+00:00">18 hours ago</time>. File size: 53.8&nbsp;MB.
+
+</li>
+
+
+<li>
+
+   <a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-latest-free.shp.zip">guangxi-latest-free.shp.zip</a>,
+
+   yields a number of ESRI compatible shape files when unzipped.
+   <a href="/static/osm-data-in-gis-formats-free.pdf">(Format description PDF)</a>
+
+   This file was last modified on <time title="Friday, 27.11.2026, 04:22:44 UTC", datetime="2026-11-27T04:22:44+00:00">11 hours ago</time>. File size: 130&nbsp;MB.
+
+</li>
+
+
+<li>
+
+   <a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-latest-free.gpkg.zip">guangxi-latest-free.gpkg.zip</a>,
+
+   same as shape file but in more modern Geopackage format.
+
+   This file was last modified <time title="Friday, 27.11.2026, 04:23:01 UTC", datetime="2026-11-27T04:23:01+00:00">11 hours ago</time>. File size: 132&nbsp;MB.
+
+</li>
+
+</ul>
+
+<h3>Other Formats and Auxiliary Files</h3>
+<ul>
+
+
+<li>
+
+   <s>guangxi-internal.osh.pbf</s>
+
+
+   The history file contains personal data and is available on the <a href="https://osm-internal.download.geofabrik.de/asia/china/guangxi.html">internal server</a> only.
+   See notice above for further information.
+
+</li>
+
+
+<li>
+
+   <a href="https://download.geofabrik.de/asia/china/guangxi/guangxi.geojson">.geojson file</a>
+
+   that describes the extent of this region.
+</li>
+
+
+<li>
+
+   <s>experimental vector tiles package</s>
+
+   conforming to
+   <a href="https://shortbread-tiles.org/">Shortbread schema</a>
+   for use with MapLibre and other MVT capable software
+
+</li>
+
+
+<li>
+
+   <a href="https://download.geofabrik.de/asia/china/guangxi/updates">.osc.gz files</a>
+
+   that contain all changes in this region, suitable e.g. for Osmosis updates
+</li>
+
+
+
+<li><a href="https://taginfo.geofabrik.de/asia:china:guangxi">Taginfo statistics for this region</a></li>
+
+
+
+<li>
+   <a href="#" onclick="document.getElementById('details').style.display = document.getElementById('details').style.display === 'inline' ? 'none' : 'inline'">
+      raw directory index
+   </a>
+   allowing you to see and download older files
+</li>
+
+
+</ul>
+
+
+<div id="details" style="display: none;">
+   <table id="file_index">
+      <tbody>
+         <tr><th class="filename">Filename</th><th>Last modified</th><th>Filesize</th></tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-250101-free.shp.zip">guangxi-250101-free.shp.zip</a></td>
+            <td ><time title="Thursday, 02.01.2025, 02:05:33 UTC", datetime="2025-01-02T02:05:33+00:00">1 year ago</time></td>
+            <td>80.8&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-250101.osm.pbf">guangxi-250101.osm.pbf</a></td>
+            <td ><time title="Thursday, 02.01.2025, 01:29:29 UTC", datetime="2025-01-02T01:29:29+00:00">1 year ago</time></td>
+            <td>38.0&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-260101-free.shp.zip">guangxi-260101-free.shp.zip</a></td>
+            <td ><time title="Friday, 02.01.2026, 02:25:50 UTC", datetime="2026-01-02T02:25:50+00:00">10 months ago</time></td>
+            <td>94.4&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-260101.osm.pbf">guangxi-260101.osm.pbf</a></td>
+            <td ><time title="Thursday, 01.01.2026, 23:39:54 UTC", datetime="2026-01-01T23:39:54+00:00">10 months ago</time></td>
+            <td>43.8&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-260101.osm.pbf.md5">guangxi-260101.osm.pbf.md5</a></td>
+            <td ><time title="Thursday, 01.01.2026, 23:39:54 UTC", datetime="2026-01-01T23:39:54+00:00">10 months ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-260901-free.gpkg.zip">guangxi-260901-free.gpkg.zip</a></td>
+            <td ><time title="Saturday, 05.09.2026, 10:13:23 UTC", datetime="2026-09-05T10:13:23+00:00">2 months ago</time></td>
+            <td>124&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-260901-free.shp.zip">guangxi-260901-free.shp.zip</a></td>
+            <td ><time title="Saturday, 05.09.2026, 10:13:12 UTC", datetime="2026-09-05T10:13:12+00:00">2 months ago</time></td>
+            <td>123&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-260901.osm.pbf">guangxi-260901.osm.pbf</a></td>
+            <td ><time title="Wednesday, 02.09.2026, 05:33:07 UTC", datetime="2026-09-02T05:33:07+00:00">2 months ago</time></td>
+            <td>50.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-260901.osm.pbf.md5">guangxi-260901.osm.pbf.md5</a></td>
+            <td ><time title="Wednesday, 02.09.2026, 05:33:07 UTC", datetime="2026-09-02T05:33:07+00:00">2 months ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261001-free.gpkg.zip">guangxi-261001-free.gpkg.zip</a></td>
+            <td ><time title="Friday, 02.10.2026, 02:02:12 UTC", datetime="2026-10-02T02:02:12+00:00">1 month ago</time></td>
+            <td>127&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261001-free.shp.zip">guangxi-261001-free.shp.zip</a></td>
+            <td ><time title="Friday, 02.10.2026, 02:02:22 UTC", datetime="2026-10-02T02:02:22+00:00">1 month ago</time></td>
+            <td>125&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261001.osm.pbf">guangxi-261001.osm.pbf</a></td>
+            <td ><time title="Friday, 02.10.2026, 13:29:17 UTC", datetime="2026-10-02T13:29:17+00:00">1 month ago</time></td>
+            <td>51.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261001.osm.pbf.md5">guangxi-261001.osm.pbf.md5</a></td>
+            <td ><time title="Friday, 02.10.2026, 13:29:21 UTC", datetime="2026-10-02T13:29:21+00:00">1 month ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261101-free.gpkg.zip">guangxi-261101-free.gpkg.zip</a></td>
+            <td ><time title="Monday, 02.11.2026, 04:02:11 UTC", datetime="2026-11-02T04:02:11+00:00">3 weeks ago</time></td>
+            <td>129&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261101-free.shp.zip">guangxi-261101-free.shp.zip</a></td>
+            <td ><time title="Monday, 02.11.2026, 04:02:18 UTC", datetime="2026-11-02T04:02:18+00:00">3 weeks ago</time></td>
+            <td>128&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261101.osm.pbf">guangxi-261101.osm.pbf</a></td>
+            <td ><time title="Monday, 02.11.2026, 05:04:56 UTC", datetime="2026-11-02T05:04:56+00:00">3 weeks ago</time></td>
+            <td>52.8&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261101.osm.pbf.md5">guangxi-261101.osm.pbf.md5</a></td>
+            <td ><time title="Monday, 02.11.2026, 05:04:56 UTC", datetime="2026-11-02T05:04:56+00:00">3 weeks ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261120.osm.pbf">guangxi-261120.osm.pbf</a></td>
+            <td ><time title="Saturday, 21.11.2026, 01:06:30 UTC", datetime="2026-11-21T01:06:30+00:00">6 days ago</time></td>
+            <td>53.6&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261120.osm.pbf.md5">guangxi-261120.osm.pbf.md5</a></td>
+            <td ><time title="Saturday, 21.11.2026, 01:06:30 UTC", datetime="2026-11-21T01:06:30+00:00">6 days ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261121-free.gpkg.zip">guangxi-261121-free.gpkg.zip</a></td>
+            <td ><time title="Sunday, 22.11.2026, 04:32:23 UTC", datetime="2026-11-22T04:32:23+00:00">5 days ago</time></td>
+            <td>131&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261121-free.shp.zip">guangxi-261121-free.shp.zip</a></td>
+            <td ><time title="Sunday, 22.11.2026, 04:32:32 UTC", datetime="2026-11-22T04:32:32+00:00">5 days ago</time></td>
+            <td>130&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261121.osm.pbf">guangxi-261121.osm.pbf</a></td>
+            <td ><time title="Sunday, 22.11.2026, 07:56:23 UTC", datetime="2026-11-22T07:56:23+00:00">5 days ago</time></td>
+            <td>53.6&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261121.osm.pbf.md5">guangxi-261121.osm.pbf.md5</a></td>
+            <td ><time title="Sunday, 22.11.2026, 07:56:23 UTC", datetime="2026-11-22T07:56:23+00:00">5 days ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261122-free.gpkg.zip">guangxi-261122-free.gpkg.zip</a></td>
+            <td ><time title="Monday, 23.11.2026, 06:03:12 UTC", datetime="2026-11-23T06:03:12+00:00">4 days ago</time></td>
+            <td>131&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261122-free.shp.zip">guangxi-261122-free.shp.zip</a></td>
+            <td ><time title="Monday, 23.11.2026, 06:03:00 UTC", datetime="2026-11-23T06:03:00+00:00">4 days ago</time></td>
+            <td>130&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261122.osm.pbf">guangxi-261122.osm.pbf</a></td>
+            <td ><time title="Sunday, 22.11.2026, 23:39:06 UTC", datetime="2026-11-22T23:39:06+00:00">4 days ago</time></td>
+            <td>53.6&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261122.osm.pbf.md5">guangxi-261122.osm.pbf.md5</a></td>
+            <td ><time title="Sunday, 22.11.2026, 23:39:06 UTC", datetime="2026-11-22T23:39:06+00:00">4 days ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261123-free.gpkg.zip">guangxi-261123-free.gpkg.zip</a></td>
+            <td ><time title="Tuesday, 24.11.2026, 01:32:23 UTC", datetime="2026-11-24T01:32:23+00:00">3 days ago</time></td>
+            <td>131&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261123-free.shp.zip">guangxi-261123-free.shp.zip</a></td>
+            <td ><time title="Tuesday, 24.11.2026, 01:34:23 UTC", datetime="2026-11-24T01:34:23+00:00">3 days ago</time></td>
+            <td>130&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261123.osm.pbf">guangxi-261123.osm.pbf</a></td>
+            <td ><time title="Monday, 23.11.2026, 23:46:34 UTC", datetime="2026-11-23T23:46:34+00:00">3 days ago</time></td>
+            <td>53.6&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261123.osm.pbf.md5">guangxi-261123.osm.pbf.md5</a></td>
+            <td ><time title="Monday, 23.11.2026, 23:46:34 UTC", datetime="2026-11-23T23:46:34+00:00">3 days ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261124-free.gpkg.zip">guangxi-261124-free.gpkg.zip</a></td>
+            <td ><time title="Wednesday, 25.11.2026, 01:32:17 UTC", datetime="2026-11-25T01:32:17+00:00">2 days ago</time></td>
+            <td>132&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261124-free.shp.zip">guangxi-261124-free.shp.zip</a></td>
+            <td ><time title="Wednesday, 25.11.2026, 01:38:18 UTC", datetime="2026-11-25T01:38:18+00:00">2 days ago</time></td>
+            <td>130&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261124.osm.pbf">guangxi-261124.osm.pbf</a></td>
+            <td ><time title="Wednesday, 25.11.2026, 00:07:13 UTC", datetime="2026-11-25T00:07:13+00:00">2 days ago</time></td>
+            <td>53.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261124.osm.pbf.md5">guangxi-261124.osm.pbf.md5</a></td>
+            <td ><time title="Wednesday, 25.11.2026, 00:07:13 UTC", datetime="2026-11-25T00:07:13+00:00">2 days ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261125-free.gpkg.zip">guangxi-261125-free.gpkg.zip</a></td>
+            <td ><time title="Thursday, 26.11.2026, 16:46:47 UTC", datetime="2026-11-26T16:46:47+00:00">23 hours ago</time></td>
+            <td>132&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261125-free.shp.zip">guangxi-261125-free.shp.zip</a></td>
+            <td ><time title="Thursday, 26.11.2026, 16:46:29 UTC", datetime="2026-11-26T16:46:29+00:00">23 hours ago</time></td>
+            <td>130&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261125.osm.pbf">guangxi-261125.osm.pbf</a></td>
+            <td ><time title="Thursday, 26.11.2026, 13:22:05 UTC", datetime="2026-11-26T13:22:05+00:00">1 day ago</time></td>
+            <td>53.8&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261125.osm.pbf.md5">guangxi-261125.osm.pbf.md5</a></td>
+            <td ><time title="Thursday, 26.11.2026, 13:22:05 UTC", datetime="2026-11-26T13:22:05+00:00">1 day ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261126-free.gpkg.zip">guangxi-261126-free.gpkg.zip</a></td>
+            <td ><time title="Friday, 27.11.2026, 04:23:01 UTC", datetime="2026-11-27T04:23:01+00:00">11 hours ago</time></td>
+            <td>132&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261126-free.shp.zip">guangxi-261126-free.shp.zip</a></td>
+            <td ><time title="Friday, 27.11.2026, 04:22:44 UTC", datetime="2026-11-27T04:22:44+00:00">11 hours ago</time></td>
+            <td>130&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261126.osm.pbf">guangxi-261126.osm.pbf</a></td>
+            <td ><time title="Friday, 27.11.2026, 03:36:47 UTC", datetime="2026-11-27T03:36:47+00:00">12 hours ago</time></td>
+            <td>53.8&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-261126.osm.pbf.md5">guangxi-261126.osm.pbf.md5</a></td>
+            <td ><time title="Friday, 27.11.2026, 03:36:47 UTC", datetime="2026-11-27T03:36:47+00:00">12 hours ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi-latest.osm.pbf.md5">guangxi-latest.osm.pbf.md5</a></td>
+            <td ><time title="Friday, 27.11.2026, 15:15:25 UTC", datetime="2026-11-27T15:15:25+00:00">15 minutes ago</time></td>
+            <td>57.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi.geojson">guangxi.geojson</a></td>
+            <td ><time title="Friday, 27.11.2026, 03:36:57 UTC", datetime="2026-11-27T03:36:57+00:00">12 hours ago</time></td>
+            <td>13.2&nbsp;KB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi.kml">guangxi.kml</a></td>
+            <td ><time title="Friday, 27.11.2026, 03:36:57 UTC", datetime="2026-11-27T03:36:57+00:00">12 hours ago</time></td>
+            <td>13.5&nbsp;KB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/asia/china/guangxi/guangxi.poly">guangxi.poly</a></td>
+            <td ><time title="Friday, 27.11.2026, 03:36:44 UTC", datetime="2026-11-27T03:36:44+00:00">12 hours ago</time></td>
+            <td>17.7&nbsp;KB</td>
+         </tr>
+         
+      </tbody>
+   </table>
+</div>
+
+
+
+
+
+
+</div>
+<div id="download-right">
+   <div id="noscroll">
+      
+      <div id="map"></div>
+      <script type="module">
+         import map from '/static/map.js';
+         import { GeoJSON } from 'leaflet';
+         
+   const geojson = {"coordinates": [[[[105.4829, 23.13405], [105.534, 23.18897], [105.5429, 23.19946], [105.5287, 23.21879], [105.5213, 23.24608], [105.5601, 23.26122], [105.5584, 23.29118], [105.5841, 23.31924], [105.6627, 23.35707], [105.6222, 23.40434], [105.6641, 23.41663], [105.6912, 23.40623], [105.7324, 23.4349], [105.7561, 23.46955], [105.8076, 23.47773], [105.8045, 23.51363], [105.8251, 23.53314], [105.8825, 23.54101], [105.9346, 23.51111], [105.993, 23.49977], [106.0026, 23.46671], [106.0297, 23.49159], [106.061, 23.50355], [106.0812, 23.53692], [106.1156, 23.54857], [106.1193, 23.57846], [106.1118, 23.60363], [106.143, 23.68493], [106.1274, 23.79697], [106.1537, 23.82901], [106.1789, 23.82916], [106.1576, 23.88191], [106.1526, 23.89667], [106.1496, 23.90844], [106.1391, 23.92327], [106.1252, 23.95237], [106.075, 23.985], [106.0757, 24.0195], [106.0462, 24.05054], [106.0421, 24.08565], [106.0047, 24.10069], [105.9885, 24.1173], [105.9624, 24.1079], [105.9171, 24.10477], [105.905, 24.035], [105.86, 24.04], [105.8402, 24.02702], [105.775, 24.02], [105.77, 24.055], [105.7056, 24.05336], [105.655, 24.025], [105.625, 24.05], [105.615, 24.12545], [105.5299, 24.10916], [105.5154, 24.00758], [105.4008, 24.03392], [105.315, 24.1], [105.2923, 24.09975], [105.2971, 24.07092], [105.2813, 24.05273], [105.255, 24.055], [105.1996, 24.09035], [105.1687, 24.13673], [105.1728, 24.1762], [105.2133, 24.18747], [105.146, 24.28953], [105.181, 24.33459], [105.1412, 24.36399], [105.0973, 24.36461], [105.0932, 24.41089], [105.08, 24.415], [105.0513, 24.42902], [105.0224, 24.42715], [104.9881, 24.40339], [104.9318, 24.40214], [104.895, 24.415], [104.83, 24.43], [104.725, 24.43], [104.7279, 24.30142], [104.585, 24.375], [104.5, 24.53], [104.4915, 24.61175], [104.4419, 24.64452], [104.4547, 24.65139], [104.4681, 24.65185], [104.4759, 24.65747], [104.4848, 24.657], [104.4939, 24.66839], [104.5006, 24.70473], [104.5177, 24.73904], [104.5905, 24.73311], [104.6283, 24.67635], [104.7196, 24.65201], [104.7533, 24.66886], [104.8288, 24.6857], [104.8618, 24.7512], [105.0161, 24.79718], [105.0286, 24.89516], [105.1138, 24.94793], [105.1275, 24.97174], [105.1776, 25.00037], [105.2099, 25.00846], [105.2648, 24.9705], [105.2861, 24.93875], [105.3582, 24.95494], [105.4035, 24.94871], [105.4468, 24.92941], [105.4626, 24.88893], [105.4942, 24.85217], [105.5051, 24.82164], [105.602, 24.8179], [105.71, 24.79], [105.7302, 24.75774], [105.7565, 24.74153], [105.7668, 24.72305], [105.7838, 24.7137], [105.7889, 24.71046], [105.7934, 24.70781], [105.7995, 24.70536], [105.811, 24.70434], [105.8204, 24.70551], [105.868, 24.74028], [105.9453, 24.73155], [105.9669, 24.68695], [106.0153, 24.6595], [106.0435, 24.70068], [106.1159, 24.75244], [106.1674, 24.78549], [106.1877, 24.8609], [106.1381, 24.95711], [106.1496, 24.96552], [106.24, 24.995], [106.2965, 24.98263], [106.45, 25.04299], [106.51, 25.05792], [106.5279, 25.08187], [106.6299, 25.13347], [106.6354, 25.1689], [106.6975, 25.18817], [106.7233, 25.17201], [106.7607, 25.19221], [106.7895, 25.18009], [106.8482, 25.19655], [106.8747, 25.19438], [106.8929, 25.2419], [106.9038, 25.25556], [106.9279, 25.26891], [106.965, 25.265], [106.9866, 25.27978], [106.9553, 25.44048], [107.0024, 25.50155], [107.0522, 25.51611], [107.0515, 25.55328], [107.0576, 25.56939], [107.0882, 25.58363], [107.1399, 25.56869], [107.145, 25.57016], [107.1915, 25.61614], [107.22, 25.61398], [107.2393, 25.60283], [107.2387, 25.56629], [107.2705, 25.54105], [107.281, 25.52928], [107.3278, 25.50619], [107.3356, 25.46141], [107.3246, 25.44358], [107.3157, 25.41258], [107.3941, 25.41831], [107.4243, 25.39056], [107.4059, 25.35605], [107.4217, 25.32192], [107.4254, 25.30904], [107.4497, 25.30073], [107.4759, 25.30539], [107.4827, 25.29119], [107.4868, 25.27924], [107.4748, 25.25122], [107.4704, 25.23491], [107.4706, 25.2263], [107.4683, 25.22195], [107.4714, 25.21954], [107.4783, 25.21768], [107.6015, 25.27419], [107.6125, 25.31486], [107.6315, 25.32261], [107.6595, 25.32184], [107.6665, 25.31439], [107.6681, 25.31036], [107.6579, 25.29406], [107.7045, 25.21923], [107.7268, 25.24283], [107.7501, 25.25122], [107.7604, 25.23755], [107.7886, 25.18071], [107.7865, 25.13596], [107.85, 25.145], [107.96, 25.2], [107.9947, 25.20789], [108.0936, 25.2068], [108.106, 25.21985], [108.1252, 25.36078], [108.1525, 25.4535], [108.1807, 25.46652], [108.2042, 25.46063], [108.2213, 25.45087], [108.227, 25.43583], [108.2383, 25.43118], [108.244, 25.43893], [108.2306, 25.44963], [108.2298, 25.45614], [108.3245, 25.5553], [108.484, 25.46559], [108.4967, 25.45288], [108.56, 25.42], [108.575, 25.42], [108.5808, 25.46126], [108.6037, 25.49422], [108.6035, 25.49498], [108.6036, 25.49543], [108.604, 25.49586], [108.6122, 25.49806], [108.6184, 25.51456], [108.6301, 25.53098], [108.6668, 25.53903], [108.6472, 25.54988], [108.6541, 25.58859], [108.6774, 25.62698], [108.7, 25.64], [108.7646, 25.64772], [108.7839, 25.63565], [108.79, 25.605], [108.8007, 25.58363], [108.7866, 25.56598], [108.8038, 25.54771], [108.8261, 25.55917], [108.8773, 25.5666], [108.8968, 25.5539], [108.9349, 25.56381], [108.9645, 25.55297], [108.9943, 25.54306], [109.0122, 25.52509], [109.0458, 25.53563], [109.0671, 25.54926], [109.0345, 25.57496], [109.0221, 25.64896], [109.0585, 25.70032], [109.0007, 25.72731], [108.9704, 25.70078], [108.9554, 25.68988], [108.9438, 25.67735], [108.9278, 25.67595], [108.9054, 25.67797], [108.891, 25.68648], [108.8872, 25.70256], [108.8934, 25.71934], [108.9052, 25.72855], [108.9298, 25.7464], [108.9648, 25.75537], [108.9839, 25.78845], [109.0106, 25.79394], [109.0166, 25.79479], [109.0203, 25.79526], [109.0257, 25.79781], [109.0407, 25.79556], [109.0874, 25.81535], [109.1293, 25.81411], [109.1821, 25.81998], [109.2034, 25.79216], [109.2141, 25.76558], [109.2254, 25.743], [109.3129, 25.74517], [109.3291, 25.83945], [109.4001, 25.97286], [109.476, 26.03519], [109.525, 26.02], [109.6374, 26.0574], [109.6542, 26.02532], [109.7102, 26.02007], [109.7253, 26.00897], [109.728, 25.98027], [109.6995, 25.94693], [109.6937, 25.89135], [109.7668, 25.90123], [109.7768, 25.87498], [109.7967, 25.88023], [109.818, 25.91359], [109.7764, 25.99014], [109.7867, 26.02254], [109.8083, 26.05216], [109.8605, 26.03889], [109.898, 26.14804], [109.9567, 26.20535], [109.9941, 26.19981], [110.0397, 26.17454], [110.0868, 26.17732], [110.0998, 26.17208], [110.1074, 26.12893], [110.0727, 26.05], [110.1129, 26.04043], [110.152, 26.0247], [110.1822, 26.07436], [110.2032, 26.07313], [110.256, 26.02378], [110.2523, 25.96545], [110.2839, 25.97471], [110.3137, 25.98397], [110.3542, 26.09564], [110.5455, 26.29434], [110.6121, 26.34235], [110.714, 26.30973], [110.7442, 26.32388], [110.7515, 26.30419], [110.7528, 26.26386], [110.9221, 26.28233], [110.918, 26.32327], [110.9235, 26.37588], [110.9691, 26.39648], [111.01, 26.365], [111.04, 26.34], [111.0972, 26.32142], [111.2055, 26.31327], [111.2168, 26.27925], [111.2731, 26.28141], [111.2929, 26.25971], [111.291, 26.22553], [111.2729, 26.17331], [111.2572, 26.1569], [111.2688, 26.13232], [111.2663, 26.11036], [111.2629, 26.09864], [111.2489, 26.0833], [111.2682, 26.05555], [111.2352, 26.0466], [111.2029, 25.96268], [111.2307, 25.91791], [111.2603, 25.86942], [111.2877, 25.88641], [111.3334, 25.91235], [111.3746, 25.91235], [111.465, 25.89], [111.4934, 25.87065], [111.4862, 25.85428], [111.4405, 25.84254], [111.4398, 25.77207], [111.4199, 25.76589], [111.3842, 25.72847], [111.3234, 25.72878], [111.3097, 25.6505], [111.3447, 25.60624], [111.3269, 25.57156], [111.3313, 25.52571], [111.2922, 25.42839], [111.2136, 25.36264], [111.184, 25.36171], [111.1473, 25.30927], [111.1044, 25.28382], [111.1157, 25.22917], [111.103, 25.20059], [111.0048, 25.16455], [110.987, 25.10425], [110.9657, 25.07814], [110.955, 25.0545], [110.9585, 25.01157], [110.9911, 24.96801], [110.9997, 24.93283], [111.0598, 24.93999], [111.0852, 24.94902], [111.0872, 24.97921], [111.0938, 25.02837], [111.101, 25.04455], [111.1325, 25.05295], [111.1919, 25.0772], [111.2189, 25.11879], [111.2654, 25.1536], [111.2849, 25.14878], [111.2912, 25.12648], [111.318, 25.11793], [111.3197, 25.11001], [111.3419, 25.10666], [111.3512, 25.10511], [111.3642, 25.12096], [111.3809, 25.1327], [111.4011, 25.13106], [111.4007, 25.11172], [111.4122, 25.10775], [111.4238, 25.11016], [111.4264, 25.10837], [111.4243, 25.10037], [111.4241, 25.08055], [111.4221, 25.06445], [111.4153, 25.04509], [111.4645, 25.0405], [111.4721, 25.03242], [111.4628, 24.99882], [111.4354, 24.97268], [111.4587, 24.94902], [111.4704, 24.92474], [111.4601, 24.91446], [111.4632, 24.86432], [111.495, 24.795], [111.4645, 24.76398], [111.4649, 24.7353], [111.4419, 24.70816], [111.4316, 24.69413], [111.4896, 24.67822], [111.516, 24.6595], [111.5617, 24.65263], [111.5789, 24.69444], [111.6256, 24.72906], [111.6832, 24.79203], [111.7083, 24.78518], [111.805, 24.795], [111.8583, 24.79048], [111.9572, 24.78455], [112.0211, 24.75089], [112.0211, 24.73186], [111.9689, 24.71721], [111.9476, 24.69132], [111.9538, 24.64764], [111.9356, 24.63422], [111.955, 24.6], [112.0001, 24.55837], [112.02, 24.505], [112.0032, 24.46715], [112.0557, 24.39276], [112.0654, 24.35116], [112.0255, 24.28984], [111.9311, 24.22161], [111.8793, 24.22223], [111.8879, 24.16116], [111.8791, 24.12357], [111.9157, 24.04772], [111.9409, 23.98468], [111.909, 23.94327], [111.8566, 23.9381], [111.8549, 23.90577], [111.8206, 23.90734], [111.8237, 23.85617], [111.822, 23.83482], [111.8063, 23.80718], [111.7385, 23.81236], [111.708, 23.82775], [111.6829, 23.81236], [111.6575, 23.82775], [111.64, 23.7888], [111.629, 23.77246], [111.6314, 23.74135], [111.6561, 23.73067], [111.6661, 23.72218], [111.6626, 23.69986], [111.6214, 23.66339], [111.6111, 23.63572], [111.5559, 23.63509], [111.4913, 23.62219], [111.4889, 23.56367], [111.4656, 23.51048], [111.4233, 23.46608], [111.3986, 23.46797], [111.3894, 23.38165], [111.3633, 23.33816], [111.3773, 23.30947], [111.3588, 23.28614], [111.3845, 23.21705], [111.3935, 23.18266], [111.3948, 23.15772], [111.3784, 23.12142], [111.3876, 23.07815], [111.4271, 23.07057], [111.4323, 23.03456], [111.4075, 23.01149], [111.4014, 22.98495], [111.3722, 22.96503], [111.3722, 22.92867], [111.3636, 22.88946], [111.3351, 22.86922], [111.297, 22.82714], [111.2912, 22.80245], [111.2558, 22.78441], [111.2246, 22.75149], [111.172, 22.73439], [111.1188, 22.74104], [111.0752, 22.72679], [111.0865, 22.70177], [111.0865, 22.68752], [111.0553, 22.64855], [110.9967, 22.63105], [110.9854, 22.63469], [110.9814, 22.64166], [110.9761, 22.64277], [110.97, 22.64206], [110.9642, 22.63857], [110.9489, 22.6045], [110.907, 22.60577], [110.895, 22.57], [110.8273, 22.58675], [110.7916, 22.55695], [110.7697, 22.58517], [110.7616, 22.52413], [110.7449, 22.46212], [110.7111, 22.45482], [110.7109, 22.40198], [110.742, 22.3669], [110.7739, 22.3134], [110.7927, 22.28862], [110.7606, 22.27289], [110.7283, 22.28576], [110.7123, 22.28505], [110.6853, 22.25224], [110.6491, 22.21983], [110.6787, 22.19408], [110.6756, 22.17087], [110.6275, 22.14766], [110.5973, 22.15243], [110.5822, 22.18486], [110.5547, 22.19058], [110.5194, 22.14162], [110.4844, 22.14098], [110.4438, 22.18963], [110.4215, 22.20425], [110.3796, 22.16197], [110.3467, 22.182], [110.3278, 22.16483], [110.3662, 22.12572], [110.3649, 22.09137], [110.3511, 22.04332], [110.3656, 22.01277], [110.3604, 21.99272], [110.3875, 21.96311], [110.3927, 21.92744], [110.3934, 21.90323], [110.3865, 21.89017], [110.357, 21.8889], [110.3288, 21.8889], [110.2993, 21.90642], [110.2646, 21.88125], [110.2203, 21.87743], [110.1977, 21.89336], [110.1668, 21.89718], [110.1362, 21.88125], [110.0758, 21.8615], [110.0415, 21.85672], [109.9944, 21.87488], [109.958, 21.85098], [109.944, 21.81561], [109.9481, 21.73909], [109.9343, 21.72793], [109.911, 21.65424], [109.8674, 21.64466], [109.8241, 21.63413], [109.8, 21.62], [109.7778, 21.63509], [109.7685, 21.65807], [109.7496, 21.61722], [109.7572, 21.57636], [109.7761, 21.52303], [109.7905, 21.49364], [109.7878, 21.40993], [109.4915, 20.75019], [108.951, 20.74224], [108.8653, 20.80159], [108.7739, 21.29258], [108.1113, 21.17834], [108.0698, 21.47735], [108.033, 21.54411], [107.9963, 21.54427], [107.9676, 21.53389], [107.9522, 21.53501], [107.9439, 21.5473], [107.8514, 21.62743], [107.7031, 21.60062], [107.5424, 21.58083], [107.3735, 21.58466], [106.9952, 21.82708], [106.9828, 21.90929], [106.7131, 21.9561], [106.6841, 21.96167], [106.5358, 22.35389], [106.5399, 22.47449], [106.5907, 22.60894], [106.7816, 22.79264], [106.3174, 22.84327], [105.867, 22.90148], [105.5511, 23.05825], [105.4829, 23.13405]]]], "type": "MultiPolygon"};
+   const layer = new GeoJSON(geojson, {
+      style: { fillColor: '#ffcc66', color: '#ff9933', weight: 2, fillOpacity: 0.5 }
+   }).addTo(map);
+   map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+   const childrenGeo = {};
+   
+   
+
+   let activeLayer = null;
+   document.querySelectorAll('#subregions tr[data-child-id], #special_regions tr[data-child-id]').forEach(row => {
+      row.addEventListener('mouseover', () => {
+         const id = row.getAttribute('data-child-id');
+         if (!childrenGeo[id]) return;
+         if (activeLayer) map.removeLayer(activeLayer);
+         activeLayer = new GeoJSON(childrenGeo[id], {
+            style: { color: '#ff0000', weight: 0, fillOpacity: 0.6 }
+         }).addTo(map);
+      });
+      row.addEventListener('mouseout', () => {
+         if (activeLayer) { map.removeLayer(activeLayer); activeLayer = null; }
+      });
+   });
+
+      </script>
+      
+
+      <div class="customized_shapes">
+         <p>
+         <img alt="small flag of UK" src="/static/img/en.png">
+         Not what you were looking for?
+         Geofabrik is a consulting and software development firm based in Karlsruhe, Germany
+         specializing in OpenStreetMap services. We're happy to help you with data
+         preparation, processing, server setup and the like. <a href="http://www.geofabrik.de/data/shapefiles.html">Check out our web site</a>
+         and contact us if we can be of service.
+         </p>
+      </div>
+      <div class="customized_shapes">
+         <p>
+         <img alt="small flag of Germany" src="/static/img/de.png">
+         Nicht das Richtige dabei?
+         Die Geofabrik ist ein auf OpenStreetMap spezialisiertes Beratungs- und Softwareentwicklungsunternehmen in Karlsruhe.
+         Gern helfen wir Ihnen bei der Datenaufbereitung, Datenkonvertierung, Serverinstallation und &auml;hnlichen Aufgaben.
+         <a href="http://www.geofabrik.de/data/shapefiles.html">Besuchen Sie unsere Webseite</a> und sprechen Sie mit uns, wenn wir Ihnen
+         helfen k&ouml;nnen.
+         </p>
+      </div>
+   </div>
+</div>
+</div>
+</div>
+<div id="download-copyright">
+Data processed by
+<a href="http://www.geofabrik.de/">Geofabrik GmbH</a>
+and created by
+<a href="http://www.openstreetmap.org/">OpenStreetMap Contributors</a>
+|
+<a href="http://opendatacommons.org/licenses/odbl/">License: ODbL 1.0</a>
+|
+<a href="http://www.geofabrik.de/geofabrik/contact.html">Contact</a>
+|
+<a href="http://www.geofabrik.de/geofabrik/imprint.html">Legal Notice/Privacy Policy</a>
+</div>
+</body>
+</html>

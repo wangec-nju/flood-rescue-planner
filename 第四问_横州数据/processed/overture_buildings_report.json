@@ -1,0 +1,53 @@
+{
+  "source_url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-11-18.0/theme=buildings/type=building/part-00375-0c84b558-cb72-52b4-b675-f8d6257d25c1-c000.zstd.parquet",
+  "release": "2026-11-18.0",
+  "source_size": 480091191,
+  "source_sha256": "a82f839ee2e4605133e8a22a43df2f580da61fac43d89386fd079e2d5e1034e1",
+  "partition_total_buildings": 4912869,
+  "candidate_row_groups_by_bbox_stats": [
+    73,
+    75,
+    76,
+    77,
+    78,
+    79,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    97,
+    100,
+    101,
+    102,
+    103,
+    112,
+    113,
+    114,
+    115,
+    116,
+    118,
+    119
+  ],
+  "counts": {
+    "selected_row_groups": 26,
+    "bbox_features": 657162,
+    "county_features": 260731
+  },
+  "feature_source_datasets": {
+    "doi:10.5281/zenodo.8174931": 656120,
+    "OpenStreetMap": 1042
+  },
+  "bbox_output_sha256": "b3f04f4defa49dfcb1da03d89d200af2d3c216aa75a3dad7139265e8ab8554ca",
+  "county_output_sha256": "a03fbf7e890fbc38e200d101bbafa797ea5270f577958946b299fd5e1dd14dd1",
+  "warnings": [
+    "Post-event map release; not flood-day building inventory.",
+    "The historical 2015 county boundary is not proven current.",
+    "Source footprints may mix contributors/licenses; preserve sources and attribution.",
+    "Do not sum Overture and OSM counts, as they may duplicate the same buildings.",
+    "Incomplete coverage is possible even when polygons are present."
+  ]
+}

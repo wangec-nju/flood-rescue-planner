@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>
+   三级医疗机构_横州市人民政府网站
+  </title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="x-ua-Compatible" content="IE=Edge,chrome=1">
+  
+<meta name="Columnname" content="网站首页">
+  <meta name="ColumnDescription" content="网站首页">
+  <meta name="ColumnKeywords" content="首页,主页">
+  <meta name="ColumnType" content="首页">
+  <meta name="keywords" content="">
+  <meta name="description" content="">
+  <meta name="datapath" content="hengxian" />
+  <link rel="stylesheet" href="../../../css/subPage.css">
+  <link rel="stylesheet" href="../../../css/headFoot.css">
+  <link rel="stylesheet" href="../../../css/public.css">
+  <link rel="stylesheet" href="../../../css/style1.css">
+  
+  <link rel="stylesheet" href="../../../material/zwMap/base-min.css" />
+  <link rel="stylesheet" href="../../../material/zwMap/main1.css" />
+  <link rel="stylesheet" href="../../../material/zwMap/main.css" />
+  <!-- <link rel="stylesheet" href="../../../css/media.css"> -->
+
+  <script src="../../../material/zwMap/jquery.min.js"></script>
+
+    <script src="../../../material/zwMap/viewport.js"></script>
+   <script src="https://api.tianditu.gov.cn/api?v=4.0&tk=96ec37525f28121d15a385ac35eda2dc" type="text/javascript"></script>
+  <style>
+    body {
+    overflow-y: visible;
+    overflow-x: hidden;
+}
+
+  </style>
+  <script>
+        /* 百度坐标系(BD09)转WGS84坐标系（平衡精度与稳定性版） */
+        const CoordinateConverter = {
+            CONSTANTS: {
+                X_PI: 3.14159265358979324 * 3000.0 / 180.0,  // 保持原始投影常数 
+                A: 6378245.0,               // 恢复克拉索夫斯基椭球 
+                EE: 0.00669342162296594323, // 经典偏心率平方 
+                MAG_DEC: -5.89              // 2025实测地磁偏角（比新版保守）
+            },
+         
+            // 主转换函数（输入百度坐标，输出WGS84）
+            BD09II2WGS84: function(bdLon, bdLat) {
+                const marsPoint = this._bd09ToGcj02(bdLon +0.0002, bdLat +0.0001);
+                const wgsPoint = this._gcj02ToWgs84(marsPoint.lon,  marsPoint.lat); 
+                return this._applyMagneticCorrection(wgsPoint); // 新增磁偏补偿 
+            },
+         
+            // 百度→火星坐标系（保留经典算法）
+            _bd09ToGcj02: function(lon, lat) {
+                const x = lon - 0.0065;
+                const y = lat - 0.006;
+                const z = Math.sqrt(x*x  + y*y) - 0.00002 * Math.sin(y  * this.CONSTANTS.X_PI);
+                const theta = Math.atan2(y,  x) - 0.000003 * Math.cos(x  * this.CONSTANTS.X_PI);
+                return { lon: z * Math.cos(theta),  lat: z * Math.sin(theta)  };
+            },
+         
+            // 火星→WGS84（单次计算+磁偏补偿）
+            _gcj02ToWgs84: function(lon, lat) {
+                const d = this._calculateOffset(lat, lon);
+                return { 
+                    lon: Number((lon - d.lon).toFixed(7)), 
+                    lat: Number((lat - d.lat).toFixed(7)) 
+                };
+            },
+         
+            // 坐标偏移计算（平衡版）
+            _calculateOffset: function(lat, lon) {
+                const PI = Math.PI;
+                const a = this.CONSTANTS.A;
+                const ee = this.CONSTANTS.EE;
+         
+                // 限制计算范围（中国区域）
+                if(lon < 72.004 || lon > 137.8347 || lat < 0.8293 || lat > 55.8271){
+                    return { lat:0, lon:0 }; // 境外区域不补偿 
+                }
+         
+                // 基础偏移计算（旧版核心）
+                let dLat = this._transformLat(lon - 105.0, lat - 35.0);
+                let dLon = this._transformLon(lon - 105.0, lat - 35.0);
+         
+                // 弧度转换修正 
+                const radLat = lat / 180.0 * PI;
+                const magic = Math.sin(radLat); 
+                const sqrtMagic = Math.sqrt(1  - ee * magic * magic);
+         
+                return {
+                    lat: (dLat * 180) / ((a * (1 - ee)) / (sqrtMagic**3) * PI),
+                    lon: (dLon * 180) / (a / sqrtMagic * Math.cos(radLat)  * PI)
+                };
+            },
+         
+            // 新增地磁补偿（弱化版）
+            _applyMagneticCorrection: function(point) {
+                const decRad = this.CONSTANTS.MAG_DEC * Math.PI / 180;
+                return {
+                    lon: point.lon  - 0.000003 * Math.sin(decRad),  // 东向微调 
+                    lat: point.lat  + 0.000002 * Math.cos(decRad)   // 北向微调 
+                };
+            },
+         
+            // 纬度偏移函数（恢复经典参数）
+            _transformLat: function(x, y) {
+                let ret = -100.0 + 2.0*x + 3.0*y + 0.2*y*y;
+                ret += 0.1*x*y + 0.2*Math.sqrt(Math.abs(x)); 
+                ret += (20*Math.sin(6*x*Math.PI)  + 20*Math.sin(2*x*Math.PI))  * 2/3;
+                ret += (160*Math.sin(y*Math.PI/12)  + 320*Math.sin(y*Math.PI/30))  * 2/3;
+                return ret;
+            },
+         
+            // 经度偏移函数（恢复经典参数）
+            _transformLon: function(x, y) {
+                let ret = 300.0 + x + 2.0*y + 0.1*x*x;
+                ret += 0.1*x*y + 0.1*Math.sqrt(Math.abs(x)); 
+                ret += (20*Math.sin(6*x*Math.PI)  + 20*Math.sin(2*x*Math.PI))  * 2/3;
+                ret += (150*Math.sin(x*Math.PI/12)  + 300*Math.sin(x*Math.PI/30))  * 2/3;
+                return ret;
+            }
+        }
+  </script>
+</head>
+
+<body>
+<!-- 1450宽度 s -->
+  
+        <div class="header">
+    <span class="fn-right site-date fs16"></span>
+  </div>
+  <ul class="nav-list text-center bold fs22">
+    <li class="inline-block">
+      <a href="http://www.gxhx.gov.cn/" target="_self">网站首页</a>
+    </li>
+    <li class="inline-block">
+      <a href="http://www.gxhx.gov.cn/yw/" target="_blank">要闻动态</a>
+    </li>
+    <li class="inline-block">
+      <a href="http://www.gxhx.gov.cn/xxgk/" target="_blank">政府信息公开</a>
+    </li>
+    <li class="inline-block">
+      <a href="http://www.gxhx.gov.cn/fw/" target="_blank">公共服务</a>
+    </li>
+    <li class="inline-block">
+      <a href="http://www.gxhx.gov.cn/hd/" target="_blank">政民互动</a>
+    </li>
+    <li class="inline-block">
+      <a href="http://nnh.zwfw.gxzf.gov.cn/" target="_blank">网上办事</a>
+    </li>
+    <li class="inline-block">
+      <a href="http://www.gxhx.gov.cn/sj/" target="_blank">数据服务</a>
+    </li>
+    <li class="inline-block">
+      <a href="http://www.gxhx.gov.cn/gk/" target="_blank">走进横州市</a>
+    </li>
+  </ul>
+        <!-- 地图主体 s -->
+        <div class="main-map">
+            <div class="map-left fn-left fs14">
+                <input type="hidden" name="owner" value="三级医疗机构" />
+                <div class="map-position fs14">
+                    <a href="../../../" target="_self" title="首页" class="CurrChnlCls">首页</a>&nbsp;&gt;&nbsp;<a href="../../" target="_self" title="政务地图" class="CurrChnlCls">政务地图</a>&nbsp;&gt;&nbsp;<a href="../" target="_self" title="医疗卫生" class="CurrChnlCls">医疗卫生</a>&nbsp;&gt;&nbsp;<a href="./" target="_self" title="三级医疗机构" class="CurrChnlCls">三级医疗机构</a>
+
+                </div>
+                <div class="sub-list lh36 fs20">
+                    
+
+                    
+                </div>
+                <ul id="showBox" class="tri-list">
+                    
+                        <li data-coordinate="109.28306,22.690092">
+                            <span>
+                                1
+                            </span>
+                            <div class="cat-desc">
+                                <h4>
+                                    横州市人民医院
+                                </h4>
+                                <div class="place-desc">
+                                    <p>电话：
+                                        0771-7222239
+                                    </p>
+                                    <p>地址：
+                                        横州市横州镇教育路141号
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    
+
+                </ul>
+            </div>
+            <div class="map-right fn-right" id="container"></div>
+        </div>
+        <!-- 地图主体 e -->
+
+        <script>
+            var owner = $('input[name="owner"]').val();
+            //  console.log(owner);
+            $(".sub-list a").each(function() {
+                if ($(this).text() == owner) {
+                    $(this).addClass('active')
+                }
+            });
+
+            /**
+             * 格式化时间
+             * @date：时间
+             * @pattern：格式
+             * */
+            function padding(s, len) {
+                let l = len - (s + "").length;
+                for (var i = 0; i < l; i++) {
+                    s = "0" + s;
+                }
+                return s;
+            }
+
+            function formatDate(date, pattern) {
+                var d = new Array(
+                    "星期日",
+                    "星期一",
+                    "星期二",
+                    "星期三",
+                    "星期四",
+                    "星期五",
+                    "星期六"
+                );
+                pattern = pattern || "yyyy-MM-dd";
+                return pattern.replace(/([yMdhsmw])(\1*)/g, function($0) {
+                    switch ($0.charAt(0)) {
+                        case "y":
+                            return padding(date.getFullYear(), $0.length);
+                        case "M":
+                            return padding(date.getMonth() + 1, $0.length);
+                        case "d":
+                            return padding(date.getDate(), $0.length);
+                        case "w":
+                            return d[date.getDay()];
+                        case "h":
+                            return padding(date.getHours(), $0.length);
+                        case "m":
+                            return padding(date.getMinutes(), $0.length);
+                        case "s":
+                            return padding(date.getSeconds(), $0.length);
+                    }
+                });
+            }
+            // 格式化头部时间
+            var jt = formatDate(new Date(), "yyyy年MM月dd日丨w");
+            $(".site-date").html(jt);
+        </script>
+        
+        <script>
+            var map;
+            var zoom = 16;
+            var marker;
+            function onLoad(){
+                map = new T.Map("container");
+                var coord = CoordinateConverter.BD09II2WGS84(108.78832,22.60676);
+                //设置显示地图的中心点和级别
+                map.centerAndZoom(new T.LngLat(coord.lon,coord.lat), zoom);//邕宁区政务服务中心
+                // var lnglat = new T.LngLat(108.3238379667,22.805002459);
+                // //创建信息窗口对象
+                // var infoWin = new T.InfoWindow();
+                // infoWin.setLngLat(lnglat);
+                // //设置信息窗口要显示的内容
+                // infoWin.setContent("单位名称","联系电话","地址：");
+                // //向地图上添加信息窗口
+                // map.addOverLay(infoWin);
+                //$("#showBox li").eq(0).trigger("click");
+                me(0);
+            };
+            $(document).ready(function(){
+                onLoad();//初始化地图对象
+            })
+            
+        </script>
+        
+        <script>
+            //me(0);
+
+            //	点击列表显示标记点
+            $(".tri-list li").click(function() {
+                me($(this).index());
+            });
+
+            function me(idx) {
+                coordinate = $(".tri-list li").eq(idx).attr("data-coordinate");
+                var title = $(".tri-list li").eq(idx).find("h4").text();
+                var content = $(".tri-list li").eq(idx).find(".place-desc").html();
+                var lng = coordinate.split(",")[0];
+                var lat = coordinate.split(",")[1];
+                var coord = CoordinateConverter.BD09II2WGS84(parseFloat(lng), parseFloat(lat));
+                map.centerAndZoom(new T.LngLat(coord.lon, coord.lat), zoom);
+                let newMarker = map.getOverlays(); // 获取到了地图上的所有点
+                for (let i = 0; i < newMarker.length; i++) {
+                    map.removeOverLay(newMarker[i])
+                };
+                var lnglat = new T.LngLat(coord.lon, coord.lat);
+                //创建信息窗口对象
+                var infoWin = new T.InfoWindow();
+                infoWin.setLngLat(lnglat);
+                var htmlContent ="<h3 style='font-size:18px;font-weight:500;'>"+title+"</h3>"+ 
+                                "<div style='font-size:14px'>"+content+"</div>"
+                //设置信息窗口要显示的内容
+                infoWin.setContent(htmlContent);
+                //向地图上添加信息窗口
+                map.addOverLay(infoWin);
+                
+            }
+        </script>
+        <div class="clear"></div>
+       <!-- 底部 -->
+       <!-- 页脚 s -->
+        <div class="footer">
+            <div class="w1200">
+                <div class="footer-top">
+                    <!-- 友情链接 s-->
+                    <ul class="yqlj">
+                        <li><a href="http://www.gov.cn/" target="_blank">中国政府网</a></li>
+                        <li><a href="http://www.gxzf.gov.cn/" target="_blank">广西政府门户网站</a></li>
+                        <li><a href="https://www.nanning.gov.cn/" target="_blank">南宁市政府门户网站</a></li>
+                        <li><a href="http://www.gxhx.gov.cn/jw/" target="_blank">横州市纪检监察网</a></li>
+                    </ul>
+                    <!-- 友情链接 e-->
+   
+                </div>
+                <div class="clear"></div>
+                <div class="footer-bottom">
+                    <ul class="chunk">
+                        <li><span id="_ideConac"><a href="http://bszs.conac.cn/sitename?method=show&amp;id=09E9095F018A7F43E053022819ACFEAA" target="_blank"><img id="imgConac" vspace="0" hspace="0" border="0" src="http://dcs.conac.cn/image/red.png" data-bd-imgshare-binded="1" /></a></span></li>
+                        <li><script id="_jiucuo_" sitecode="4501270008" src="http://pucha.kaipuyun.cn/exposure/jiucuo.js"></script></li>
+                    </ul>
+                    <a href="http://www.gxhx.gov.cn/wzdt/index.html" target="_blank" class="wzdt"><img src="http://www.gxhx.gov.cn/images/wzdt.png" /><p>站点地图</p></a>
+                    <div class="footer-text">
+                        <div>
+                            <span>主办：横州市人民政府办公室</span>
+                            <span>承办：横州市发展和改革局</span>
+                            <a href="http://guangxi.12388.gov.cn/nanningshi/" target="_blank" class="link">横州市纪委举报平台入口</a>
+                            <a href="https://www.12377.cn/" target="_blank" class="link">中央网信办违法和不良信息举报中心</a>
+                        </div>
+                        <div>
+                            <span>网站联系电话（仅受理网站建设维护问题）：(0771)7232996</span>
+                            <span>网站举报邮件：nnhxxxb@163.com</span>
+                            <span>政府服务热线：（0771）12345</span>
+                        </div>
+                        <div>
+                            <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=45012702000017" target="_blank" class="gongan">桂公网安备 45012702000017号</a>
+                            <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">桂ICP备17012655号</a>
+                            <span>政府网站标识码：4501270008</span>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 页脚 e -->
+        
+        <script type="text/javascript"> 
+			var defaultEncoding = 0;
+			var translateDelay = 0;
+			var cookieDomain = "/";
+			var msgToTraditionalChinese = "繁";
+			var msgToSimplifiedChinese = "简";
+			var translateButtonId = "translateLink";
+			translateInitilization();
+		</script>
+        <!--跳转提示css s--> 
+		<script>var str='<link href="https://www.gxhx.gov.cn/js/skin/layer.css?'+Math.random()+'" rel="stylesheet" type="text/css" URLISABS="true" />';document.write(str);</script>
+         <!--跳转提示css e--> 
+        <!--跳转提示js s--> 
+          <script type="text/javascript" src="https://www.gxhx.gov.cn/js/layer.js"></script> 
+          <!---跳转提示js e--> 
+         <!--跳转提示 s--> 
+        
+        <script>
+        var cklink = 1;
+        /*function extLink(act){
+            if( act == false ){
+                cklink = 0;
+            }else{
+                cklink = 1;
+            }
+        }*/
+        $(document).on('click','a',function(){
+            if( cklink == 0 ) return;
+            if ( $(this).hasClass('ncolink') ) return;
+            var o = $(this);
+            var href = o.attr('href');
+            var host = getHost(href);
+            var ckhost = host.indexOf('www.gxhx.gov.cn');
+            var ckhost1 = host.indexOf('hengxian.nanning.gov.cn');
+
+            if( host != 'null' && ckhost < 0  && ckhost1 < 0  && typeof(href)!='undefined' && o.data('ask')!='1'){//&& ckhostOther <= 0
+                o.removeAttr('href');
+                var jx = true;
+                var w = '480px';
+                var h = '170px';
+                if(window.screen.width < 768) { w = '90%'; h = '170px';}
+                var cf = layer.confirm('<div class="ask" style="margin-top:30px; font-size:16px;">您访问的链接即将离开"横州市人民政府"门户网站 是否继续？</div>', {
+                    btn:[ '继续访问', '放弃' ],
+                    title: false,
+                    shade: 0.7,
+                    area: [w, h],
+                    cancel: function(index){ o.attr('href',href); }
+                }, function() {
+                    o.attr('href',href);
+                    o.attr('target','_blank');
+                    o.data('ask','1');
+                    layer.close(cf);
+                    o[0].click();
+                }, function() {
+                    o.attr('href',href);
+                });
+            }
+        });
+        var getHost = function(url) {
+            var host = "null";
+            if (typeof url == "undefined" || null == url) url = window.location.href;
+            var regex = /.*\:\/\/([^\/]*).*/;
+            var match = url.match(regex);
+            if (typeof match != "undefined" && null != match) host = match[1];
+            return host;
+        };
+        </script>
+          <!---跳转提示 e--> 
+<script id="_trs_ta_js" src="//ta.trs.cn/c/js/ta.js?mpid=6894" async="async" defer="defer"></script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?de085e16ad35b7e1991e49671a3cd89a";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+    <!-- 1450宽度 e -->
+</body>
+
+</html>
