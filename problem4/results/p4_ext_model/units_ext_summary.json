@@ -1,0 +1,9 @@
+{
+  "n_units": 3450,
+  "medical_count_total": 21.0,
+  "shelter_count_total": 2.0,
+  "units_with_facility": 22,
+  "island_units": 1059,
+  "island_population": 567965.7993940334,
+  "note": "水深层未添加：无水位/洪痕/水动力模型；加权 Voronoi 仍不可行（无乡镇驻地与官方面积）"
+}

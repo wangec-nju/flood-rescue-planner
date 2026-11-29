@@ -61,10 +61,7 @@ def main():
     nodes = np.asarray(g['nodes'], float)
     edges = g['edges']
     n = len(nodes)
-    cut = np.zeros(len(edges), bool)
-    for i, e in enumerate(edges):
-        r = np.clip(np.asarray(e[6]), 0, H - 1); c = np.clip(np.asarray(e[7]), 0, Wd - 1)
-        cut[i] = bool(r.size and flood[r, c].any())
+    cut = p4_cfg.cut_edges(flood, edges)
     keep = ~cut
     u = np.array([e[0] for e in edges])[keep]; v = np.array([e[1] for e in edges])[keep]
     L = np.array([e[2] for e in edges])[keep] / 1000.0

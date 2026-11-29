@@ -1,0 +1,73 @@
+{
+  "n_units": 1633,
+  "n_candidates": 12,
+  "n_scenarios": 3,
+  "objectives": {
+    "unmet": 0.5,
+    "risk": 0.2,
+    "time": 0.1,
+    "open": 0.02
+  },
+  "capacity": 20000.0,
+  "fleet": 20000.0,
+  "budget": 6,
+  "radius_km": 15.0,
+  "priority_k": 50,
+  "opened": [
+    "u50050",
+    "u34034",
+    "u46056",
+    "u28029",
+    "u33046",
+    "u47038"
+  ],
+  "coverage": [
+    {
+      "scenario": "optical_county",
+      "demand": 33936.50417172484,
+      "served": 18356.490621926354,
+      "coverage_pct": 54.090693988512186,
+      "mean_distance_km": 7.832923198532502
+    },
+    {
+      "scenario": "optical_receded_60pct",
+      "demand": 20361.902503034904,
+      "served": 11013.894373155812,
+      "coverage_pct": 54.090693988512186,
+      "mean_distance_km": 7.832987682954958
+    },
+    {
+      "scenario": "gfm_0716_county",
+      "demand": 18.824452434653043,
+      "served": 0.0,
+      "coverage_pct": 0.0,
+      "mean_distance_km": 0.0
+    }
+  ],
+  "expected_coverage_pct": 54.071948045926135,
+  "worst_pct": 54.090693988512186,
+  "degenerate_scenarios": [
+    "gfm_0716_county"
+  ],
+  "baseline_single_best_pct": 45.080845985067356,
+  "priority_satisfaction_pct": 100.0,
+  "priority_units": 23,
+  "priority_unreachable": 27,
+  "edges_cut": 399,
+  "solver": {
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "success": true,
+    "objective": -4894.871163379746
+  },
+  "assumptions": [
+    "capacity, fleet and budget are assumptions without stock/cost data",
+    "objective weights are scale choices, not measurements",
+    "road graph is after-event OSM without passability status"
+  ],
+  "added_vs_previous": [
+    "risk objective (demand-weighted distance)",
+    "service-time objective (mean distance)",
+    "explicit q_ij with fleet constraint",
+    "priority quota on the 50 most severe units"
+  ]
+}

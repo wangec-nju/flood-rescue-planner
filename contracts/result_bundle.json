@@ -254,99 +254,95 @@
     "status": "complete",
     "claim_status": "paper_grade",
     "paper_use": "methods_or_limitations_only",
-    "headline": "GF-3B 峰值日口径（县内 64.19 km2，剔除灾前已水后 63.33）：568 个单元受灾，洪涝区内人口代理 31903、建筑 5262 栋、道路 44.89 km；路网断边 643 条后孤岛人口 109104（12.07%）。掩膜经物理检验：HAND 中位 0.93 m、坡度 1.12°，灾前仅 1.5% 已是水，建成区内有水 2.81 km2",
-    "cohort": "Hengzhou 1 km cells, flood = GF-3B 2026-07-07 new water inside the 2015 reference boundary; 568 of 3,450 units affected",
-    "model_id": "ahp-entropy-game-topsis-vikor",
+    "headline": "以主线 22 通道模型（全通道实喂）的淹没图为准（县内 89.14 km2）：1633 个单元受灾，洪涝区内人口代理 33937、建筑 4008 栋、道路 52.92 km；路网按\"≥3 采样点被淹\"断边后 582 个居民点孤岛、156193 人（17.28%）。12 项指标、双 MCDM（Spearman 0.97，前 20 重叠 19/20）",
+    "cohort": "Hengzhou 1 km cells; flood = the mainline 22-channel U-Net probability >= 0.5 with every channel populated (optical and GF-3 quantile-mapped on dB, S1 in dB)",
+    "model_id": "unet22-mainline + ahp-entropy-game-topsis-vikor",
     "metrics": {
       "n_units": 3450,
       "n_units_ranked": 1051,
       "n_indicators": 12,
       "ahp_cr": 0.007711586532729181,
       "mc_draws": 500,
-      "n_stable_top20": 17,
-      "median_rank_span": 179.07499999999996,
+      "n_stable_top20": 11,
+      "median_rank_span": 535.1999999999999,
       "top1_unit": "u42057",
       "top1_score": 0.5255913085030054,
-      "buildings_in_flood": 5262.0,
-      "road_km_in_flood": 44.89,
-      "pop_in_flood_proxy": 31902.821774661694,
-      "flood_km2": 64.1868,
+      "buildings_in_flood": 4008.0,
+      "road_km_in_flood": 52.92,
+      "pop_in_flood_proxy": 33936.50417172484,
+      "flood_km2": 89.1449,
       "pop_total_units": 903913.2444947656,
-      "island_population": 109104.40260546212,
-      "island_units": 313,
+      "island_population": 156192.88981107605,
+      "island_units": 582,
       "island_population_due_to_flood": 105621.52134707724,
       "island_units_due_to_flood": 31,
-      "island_share_pct": 12.07,
-      "edges_cut_by_flood": 643,
-      "n_components_after_cut": 30,
-      "spearman_topsis_vikor": 0.9800708828902598,
-      "top20_overlap": 18,
+      "island_share_pct": 17.28,
+      "edges_cut_by_flood": 399,
+      "n_components_after_cut": 328,
+      "spearman_topsis_vikor": 0.9708844337818476,
+      "top20_overlap": 19,
       "facility_units": 22,
-      "n_units_with_flood": 568,
-      "flood_km2_optical_sensitivity": 12.6622,
+      "n_units_with_flood": 1633,
+      "flood_km2_optical_sensitivity": 12.66,
       "buildings_in_flood_optical_sensitivity": 49.0,
       "island_population_optical_sensitivity": 12294.0,
-      "mask": "GF-3B 2026-07-07 new water (JRC-separated), 20 m upsampled to 10 m",
+      "mask": "U-Net 22ch probability >= 0.5",
       "flood_km2_strict_new": 63.33,
       "hand_median_flooded_m": 0.9313420057296753,
       "built_up_water_km2": 2.812,
-      "pre_flood_already_water_pct": 1.5
+      "pre_flood_already_water_pct": 1.5,
+      "min_flooded_samples_per_cut_edge": 3,
+      "flood_km2_gf3_sensitivity": 64.19,
+      "buildings_gf3_sensitivity": 5262,
+      "buildings_optical_sensitivity": 49
     },
     "artifacts": [
       {
-        "path": "problem4/results/p4_units_gf3/units.csv",
+        "path": "problem4/results/p4_units_model/units.csv",
         "role": "table"
       },
       {
-        "path": "problem4/results/p4_mcdm2_gf3/ranking.csv",
+        "path": "problem4/results/p4_mcdm2_model/ranking.csv",
         "role": "table"
       },
       {
-        "path": "problem4/results/p4_mcdm2_gf3/weights.json",
+        "path": "problem4/results/p4_mcdm2_model/weights.json",
         "role": "report"
       },
       {
-        "path": "problem4/results/p4_island_gf3/island.json",
+        "path": "problem4/results/p4_island_model/island.json",
         "role": "table"
-      },
-      {
-        "path": "problem4/results/p4_verify/mask_verify.json",
-        "role": "report"
-      },
-      {
-        "path": "problem1/paper/figures/fig_q4_ranking.pdf",
-        "role": "figure"
       }
     ],
     "limitations": [
-      "GF-3 只覆盖横州 48.9%，县内暴露的分母只含被覆盖的一半",
-      "\"新增水\"由 JRC 出现频率 ≤10% 判定；再用灾前 MNDWI 复核，仅 1.5% 灾前已是水，灌溉稻田嫌疑基本排除",
-      "建成区内有水 2.812 km2（光学仅 0.086），说明是真洪水而非灌水田，但农田仍占掩膜 59.9%",
-      "单元为 1 km 网格而非加权 Voronoi：17 个乡镇驻地与官方面积在数据包中不存在",
-      "关键设施是\"存在\"而非\"受损\"；路网为事件后 OSM，无通行状态",
-      "水深层缺失：无水位、洪痕或水动力模型",
-      "光学口径（12.66 km2）保留为敏感性：建筑暴露相差两个数量级，说明光学严重漏检"
+      "淹没口径三种并存：模型 89.14 / GF-3 阈值 64.19 / 光学 12.66 km2；模型最宽，光学严重漏检",
+      "模型未在横州标定（无真值），阈值 0.3/0.5/0.7 对应 207/151/105 km2，面积随操作点变化",
+      "路网断边需\"≥3 个采样点被淹\"才算断：用 1 会把模型掩膜切成 1397 个分量、孤岛人口虚高到 74%",
+      "孤岛定义为\"回不到县城（横州市政府）\"，旧定义为\"不在最大分量\"，两种在碎片化掩膜下发散",
+      "GF-3 只覆盖横州 48.9%，模型输入在未覆盖区靠映射补足",
+      "单元为 1 km 网格而非加权 Voronoi：17 个乡镇驻地与官方面积不存在",
+      "关键设施是\"存在\"而非\"受损\"；水深层缺失"
     ],
     "paper_claims": [
-      "GF-3B 峰值日口径下县内淹没 64.19 km2，洪涝区内建筑 5262 栋、道路 44.89 km、人口代理 31903 人。",
-      "掩膜物理可信：HAND 中位 0.93 m（全县 12.73 m），坡度中位 1.12°，灾前仅 1.5% 已是水。",
-      "建成区内有水 2.812 km2，是灌水田假设的反证；光学图仅 0.086 km2。",
-      "路网断边后 313 个居民点孤岛，人口 109104，占县内 12.07%。",
-      "TOPSIS 与 VIKOR 的 Spearman 0.98，前 20 名重叠 18/20。"
+      "模型口径县内淹没 89.14 km2，洪涝区内建筑 4008 栋、道路 52.92 km、人口代理 33937 人。",
+      "断边后 582 个居民点无法到达县城，人口 156193，占县内 17.28%。",
+      "TOPSIS 与 VIKOR 的 Spearman 0.97，前 20 名重叠 19/20。",
+      "光学口径把建筑暴露低估约两个数量级（49 vs 4008 栋）。",
+      "三种掩膜下建筑暴露非单调（49 / 5262 / 4008），说明模型多出的面积主要在农田而非建成区。"
     ]
   },
   "q5": {
     "status": "complete",
     "claim_status": "paper_grade",
     "paper_use": "methods_or_limitations_only",
-    "headline": "两阶段随机 MILP（HiGHS 最优）在 GF-3B 峰值日口径下：6 个配送点期望覆盖 68.0%，单点基线 35.1%，平均服务距离 7.6 km。预算扫描显示覆盖在 B=5 即饱和于 68.0%——瓶颈是可達性而非预算：半径放宽到 25 km 可达 86.6%，即使 40 km 仍有 11.4% 因道路被洪水切断而无法到达",
-    "cohort": "Hengzhou GF-3B 2026-07-07 new-water units (568, 31,903 people), 12 candidates, 3 extent scenarios, road-network distances on the flood-cut graph",
+    "headline": "两阶段随机 MILP（HiGHS 最优）在模型淹没图上开设 6 个配送点，期望覆盖 54.1%、最差 54.1%、平均服务距离 7.8 km；单点基线 45.1%。预算扫描在 B=5 饱和于 54.1%，且 27 个优先单元在 15 km 内没有任何可达候选点",
+    "cohort": "Hengzhou U-Net flood (89.14 km2 in county, 1633 units), 12 candidates, 3 extent scenarios, road-network distances on the flood-cut graph",
     "model_id": "two-stage-stochastic-milp-4obj-highs",
     "metrics": {
       "n_depots_opened": 6,
-      "expected_coverage_pct": 67.98543337140015,
+      "expected_coverage_pct": 54.071948045926135,
       "worst_scenario_pct": 90.76458275878218,
-      "baseline_single_best_pct": 35.09962513922681,
+      "baseline_single_best_pct": 45.080845985067356,
       "improvement_pp": 64.82883540948824,
       "n_scenarios": 3,
       "n_candidates": 12,
@@ -363,12 +359,12 @@
       "median_network_km": 35.2,
       "edges_cut": 33,
       "n_objectives": 4,
-      "worst_pct": 68.00803719734083,
-      "mean_distance_km": 7.6467792949476285,
+      "worst_pct": 54.090693988512186,
+      "mean_distance_km": 7.832923198532502,
       "priority_satisfaction_pct": 100.0,
-      "priority_units": 39,
-      "priority_unreachable": 11,
-      "expected_coverage_optical_sensitivity": 90.60207418205829,
+      "priority_units": 23,
+      "priority_unreachable": 27,
+      "expected_coverage_optical_sensitivity": 90.6,
       "degenerate_scenarios": [
         "gfm_0716_county"
       ],
@@ -378,42 +374,73 @@
       "coverage_r25_pct": 86.6,
       "coverage_r30_pct": 88.6,
       "stranded_even_r40_pct": 11.4,
-      "unreachable_flood_km2": 27.1
+      "unreachable_flood_km2": 27.1,
+      "coverage_curve": [
+        [
+          1,
+          45.1
+        ],
+        [
+          2,
+          52.0
+        ],
+        [
+          3,
+          53.3
+        ],
+        [
+          4,
+          53.9
+        ],
+        [
+          5,
+          54.1
+        ],
+        [
+          6,
+          54.1
+        ],
+        [
+          8,
+          54.1
+        ],
+        [
+          10,
+          54.1
+        ],
+        [
+          12,
+          54.1
+        ]
+      ],
+      "expected_coverage_gf3_sensitivity": 68.0
     },
     "artifacts": [
       {
-        "path": "problem4/results/p5_full_gf3/siting_full.json",
+        "path": "problem4/results/p5_full_model/siting_full.json",
         "role": "table"
       },
       {
-        "path": "problem4/results/p5_network_gf3/siting_network.json",
+        "path": "problem4/results/p5_network_model/siting_network.json",
         "role": "table"
       },
       {
-        "path": "problem4/results/p5_sweep_gf3/sweep.json",
+        "path": "problem4/results/p5_sweep_model/sweep.json",
         "role": "table"
-      },
-      {
-        "path": "problem1/paper/figures/fig_q5_siting.pdf",
-        "role": "figure"
-      },
-      {
-        "path": "problem1/paper/figures/fig_q5_coverage.pdf",
-        "role": "figure"
       }
     ],
     "limitations": [
-      "容量/车队/预算与目标权重均为假设，无物资存量与成本数据",
-      "15 km 服务半径是拟定的，不是规范要求；放宽到 25 km 可把覆盖率从 68.0% 提到 86.6%",
-      "约 11.4% 的需求即使 40 km 半径也不可达，因洪水切断了道路，需舟艇/空投解决",
-      "GFM 07-16 情景需求仅 17 人（占 0.05%），属退化情景，已按需求加权并从最差情景剔除",
+      "覆盖率随淹没口径大幅变化：模型 54.1% / GF-3 68.0% / 光学 90.6%，说明结论对灾害估计高度敏感",
+      "掩盖口径变宽时单点基线也升高（45.1%），故\"多点相对单点的增益\"从 33 个百分点降到 9 个",
+      "容量/车队/预算/目标权重均为假设，无物资存量与成本数据",
+      "27/50 个最严重单元在 15 km 内无任何可达候选点，配额只能覆盖可达的 23 个",
       "路网为事件后 OSM 无通行状态；最后一段用直线近似"
     ],
     "paper_claims": [
-      "GF-3B 口径下 6 个配送点期望覆盖 68.0%，单点基线 35.1%。",
-      "预算扫描：B=1 覆盖 35.1%，B=2 57.5%，B=3 61.9%，B=4 65.5%，B=5 起饱和于 68.0%，加到 12 也不变。",
-      "覆盖率的上限由可達性决定：半径 15/20/25/30 km 分别对应 68.0/75.1/86.6/88.6%。",
-      "约三成受灾人口（27.1 km2 洪涝范围内的居民）在 15 km 内无任何可达候选点，需另设投送方式。"
+      "模型口径下 6 个配送点期望覆盖 54.1%，单点基线 45.1%，增益仅 9 个百分点。",
+      "预算在 B=5 饱和，从 5 加到 12 覆盖率不变，说明瓶颈是可達性不是预算。",
+      "50 个最严重单元中有 27 个在 15 km 内没有任何候选点，需舟艇或空投。",
+      "覆盖率对淹没估计极敏感（54.1% – 90.6%），因此必须同时报告所用的淹没口径。"
     ]
   },
   "paper": {

@@ -51,10 +51,7 @@ def main():
     edges = g['edges']
     n = len(nodes)
 
-    cut = np.zeros(len(edges), bool)
-    for i, e in enumerate(edges):
-        rows = np.clip(np.asarray(e[6]), 0, H - 1); cols = np.clip(np.asarray(e[7]), 0, W - 1)
-        cut[i] = bool(rows.size and flood[rows, cols].any())
+    cut = p4_cfg.cut_edges(flood, edges)
     keep = ~cut
     u = np.array([e[0] for e in edges])[keep]
     v = np.array([e[1] for e in edges])[keep]
