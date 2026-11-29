@@ -1,0 +1,82 @@
+{
+  "status": "complete",
+  "source": {
+    "dataset": "OpenStreetMap road network, delivered as a pickle in the upstream data pack",
+    "upstream_commit": "316f5c36bf80300108fcefc9bcec7ad6bd6691ad",
+    "upstream_path": "data/hengzhou/roadgraph.pkl",
+    "upstream_blob_sha1_prefix": "56e33fdb98c1",
+    "upstream_bytes": 5792383,
+    "stated_in": "data/hengzhou/README.md (\"OSM 路网 + 各路段用于取值的栅格采样点\")",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+    "licence": "ODbL 1.0",
+    "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "extraction_date": null,
+    "highway_classes_retained": null,
+    "note": "The delivery states OSM but not the extraction date or the tag filter, so the vintage of the network cannot be reproduced from this repository alone."
+  },
+  "numeric_extract": {
+    "path": "results/hengzhou-q234-v2/roadgraph/roadgraph_numeric.npz",
+    "sha256": "46c3a4e68bfe796e3915304de97d149592543cbf18dc21554e701f593e04f656",
+    "inspection_path": "results/hengzhou-q234-v2/roadgraph/inspection.json",
+    "inspection_sha256": "a742da710c75ea500615de7b1a70d1a490fdb4330a6b995f111b9fb226b5e3a7",
+    "nodes": 40030,
+    "edges": 40810,
+    "samples": 167373
+  },
+  "field_evidence": {
+    "field2_vs_planar_length_m": {
+      "max_abs_difference": 1.3006286741394106,
+      "median_ratio": 0.9998933755534742,
+      "reading": "field 2 is edge length in metres"
+    },
+    "field3_implied_speed_kmh": {
+      "p05": 14.99046415677964,
+      "median": 29.70861723137199,
+      "p95": 80.05300737114271,
+      "reading": "consistent with travel time in minutes at urban and rural speeds; unit is inferred, not documented upstream"
+    },
+    "field5": {
+      "true_edges": 585,
+      "fraction": 0.014334721881891693,
+      "median_length_true_m": 48.46648326421054,
+      "median_length_false_m": 34.92849839314596,
+      "reading": "boolean with no documented meaning; not used in any computation"
+    }
+  },
+  "geometry": {
+    "total_length_km": 2745.254019700506,
+    "extent_x": [
+      266894.0,
+      358871.0
+    ],
+    "extent_y": [
+      2480316.0,
+      2559007.0
+    ],
+    "degree_median": 2.0,
+    "degree_max": 5,
+    "isolated_nodes": 0,
+    "duplicate_undirected_edges": 0,
+    "components": 7,
+    "largest_component_nodes": 39782,
+    "nodes_outside_largest": 248,
+    "directedness_used": "undirected",
+    "directedness_note": "one-way restrictions are not present in the delivered fields, so routing treats every edge as two-way; this can understate travel time on one-way streets and must be declared."
+  },
+  "consumption": {
+    "used_by": "tools/q45_assessment.py (Q5 travel times, closure scenario)",
+    "closure_rule": "an edge is treated as impassable if any sampled pixel falls in candidate class 1 or 2"
+  },
+  "access_split": {
+    "scenario": "O13",
+    "demand_cells": 2329,
+    "baseline_unreachable_cells": 86,
+    "baseline_unreachable_people": 187.91414216828647,
+    "closed_edges": 134,
+    "closure_unreachable_cells": 441,
+    "closure_unreachable_people": 1021.0692645504839,
+    "incremental_cells_from_closure": 355,
+    "incremental_people_from_closure": 833.1551223821974,
+    "reading": "the baseline term is the delivered network being fragmented (7 components); only the incremental term is caused by the declared closure scenario."
+  }
+}
