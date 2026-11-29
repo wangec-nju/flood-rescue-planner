@@ -1,0 +1,426 @@
+{
+ "retrieved": "2026-11-29",
+ "source": "Crossref REST API",
+ "records": [
+  {
+   "q": "Q4",
+   "doi": "10.1029/2023ef003895",
+   "title": "An Empirical Social Vulnerability Map for Flood Risk Assessment at Global Scale (“GlobE‐SoVI”)",
+   "authors": [
+    "Lena Reimann",
+    "Elco Koks",
+    "Hans de Moel",
+    "Marijn J. Ton",
+    "Jeroen C. J. H. Aerts"
+   ],
+   "families": [
+    "Reimann",
+    "Koks",
+    "de Moel",
+    "Ton",
+    "Aerts"
+   ],
+   "year": 2024,
+   "venue": "Earth's Future",
+   "volume": "12",
+   "issue": "3",
+   "page": null,
+   "type": "journal-article",
+   "publisher": "American Geophysical Union (AGU)",
+   "key": "reimann2024"
+  },
+  {
+   "q": "Q4",
+   "doi": "10.2166/wcc.2022.029",
+   "title": "Flood vulnerability assessment at the local scale using remote sensing and GIS techniques: a case study in Da Nang City, Vietnam",
+   "authors": [
+    "Tran, Thi An",
+    "Saizen Izuru",
+    "Tsutsumida Narumasa",
+    "Venkatesh Raghavan",
+    "Le Ngoc Hanh",
+    "Nguyen Van An",
+    "Nguyen Vinh Long",
+    "Ngo Thi Thuy",
+    "Truong Phuoc Minh"
+   ],
+   "families": [
+    "Tran",
+    "Izuru",
+    "Narumasa",
+    "Raghavan",
+    "Hanh",
+    "Van An",
+    "Long",
+    "Thi Thuy",
+    "Minh"
+   ],
+   "year": 2022,
+   "venue": "Journal of Water and Climate Change",
+   "volume": "13",
+   "issue": "9",
+   "page": "3217-3238",
+   "type": "journal-article",
+   "publisher": "IWA Publishing",
+   "key": "tran2022"
+  },
+  {
+   "q": "Q4",
+   "doi": "10.1371/journal.pone.0271504",
+   "title": "How accurate are WorldPop-Global-Unconstrained gridded population data at the cell-level?: A simulation analysis in urban Namibia",
+   "authors": [
+    "Dana R. Thomson",
+    "Douglas R. Leasure",
+    "Tomas Bird",
+    "Nikos Tzavidis",
+    "Andrew J. Tatem"
+   ],
+   "families": [
+    "Thomson",
+    "Leasure",
+    "Bird",
+    "Tzavidis",
+    "Tatem"
+   ],
+   "year": 2022,
+   "venue": "PLOS ONE",
+   "volume": "17",
+   "issue": "7",
+   "page": "e0271504",
+   "type": "journal-article",
+   "publisher": "Public Library of Science (PLoS)",
+   "key": "thomson2022"
+  },
+  {
+   "q": "Q4",
+   "doi": "10.1080/19475705.2025.2481996",
+   "title": "Evaluating the impact of gridded population datasets variability on flood exposure estimates across South Asia",
+   "authors": [
+    "Jiahui Zhang",
+    "Yun Xing",
+    "Sanjit Kumar Mondal",
+    "Tianxue Liu",
+    "Qigen Lin"
+   ],
+   "families": [
+    "Zhang",
+    "Xing",
+    "Mondal",
+    "Liu",
+    "Lin"
+   ],
+   "year": 2025,
+   "venue": "Geomatics, Natural Hazards and Risk",
+   "volume": "16",
+   "issue": "1",
+   "page": null,
+   "type": "journal-article",
+   "publisher": "Informa UK Limited",
+   "key": "zhang2025"
+  },
+  {
+   "q": "Q4",
+   "doi": "10.1007/s11069-026-08511-0",
+   "title": "Global Flood Mapper v2: open-access flood mapping and exposure assessment with Sentinel-1 SAR",
+   "authors": [
+    "Aarnav Agrawal",
+    "Pratyush Tripathy"
+   ],
+   "families": [
+    "Agrawal",
+    "Tripathy"
+   ],
+   "year": 2026,
+   "venue": "Natural Hazards",
+   "volume": "122",
+   "issue": "24",
+   "page": null,
+   "type": "journal-article",
+   "publisher": "Springer Science and Business Media LLC",
+   "key": "agrawal2026"
+  },
+  {
+   "q": "Q4",
+   "doi": "10.1016/j.clet.2025.100892",
+   "title": "Multi-criteria decision-making method for emergency shelter site selection considering flood risk: A case study of Zhuhai, China",
+   "authors": [
+    "Bo Liu",
+    "Yingbing Li",
+    "Yan Zhang",
+    "Zhichao Wu",
+    "Yansong Pan",
+    "Meiquan Li"
+   ],
+   "families": [
+    "Liu",
+    "Li",
+    "Zhang",
+    "Wu",
+    "Pan",
+    "Li"
+   ],
+   "year": 2025,
+   "venue": "Cleaner Engineering and Technology",
+   "volume": "24",
+   "issue": null,
+   "page": "100892",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "key": "liu2025"
+  },
+  {
+   "q": "Q4",
+   "doi": "10.1016/j.ijdrr.2022.103435",
+   "title": "Assessment of shelter location-allocation for multi-hazard emergency evacuation",
+   "authors": [
+    "Somnath Bera",
+    "Kaushal Gnyawali",
+    "Kshitij Dahal",
+    "Raquel Melo",
+    "Miao Li-Juan",
+    "Balamurugan Guru",
+    "G V Ramana"
+   ],
+   "families": [
+    "Bera",
+    "Gnyawali",
+    "Dahal",
+    "Melo",
+    "Li-Juan",
+    "Guru",
+    "Ramana"
+   ],
+   "year": 2023,
+   "venue": "International Journal of Disaster Risk Reduction",
+   "volume": "84",
+   "issue": null,
+   "page": "103435",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "key": "bera2023"
+  },
+  {
+   "q": "Q4",
+   "doi": "10.1061/(asce)nh.1527-6996.0000280",
+   "title": "Assessment of a Regional Flood Disaster Indicator via an Entropy Weighting Method",
+   "authors": [
+    "Zhi-Mou Chen",
+    "Yi-Lung Yeh",
+    "Ting-Chien Chen"
+   ],
+   "families": [
+    "Chen",
+    "Yeh",
+    "Chen"
+   ],
+   "year": 2018,
+   "venue": "Natural Hazards Review",
+   "volume": "19",
+   "issue": "2",
+   "page": null,
+   "type": "journal-article",
+   "publisher": "American Society of Civil Engineers (ASCE)",
+   "key": "chen2018"
+  },
+  {
+   "q": "Q5",
+   "doi": "10.1016/j.jhydrol.2025.133026",
+   "title": "An overview of flood evacuation planning: Models, methods, and future directions",
+   "authors": [
+    "Chuannan Li",
+    "Changbo Jiang",
+    "Jie Chen",
+    "Man Yue Lam",
+    "Junqiang Xia",
+    "Reza Ahmadian"
+   ],
+   "families": [
+    "Li",
+    "Jiang",
+    "Chen",
+    "Lam",
+    "Xia",
+    "Ahmadian"
+   ],
+   "year": 2025,
+   "venue": "Journal of Hydrology",
+   "volume": "656",
+   "issue": null,
+   "page": "133026",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "key": "li2025"
+  },
+  {
+   "q": "Q5",
+   "doi": "10.1111/jfr3.12918",
+   "title": "Multiobjective programming model for a class of flood disaster emergency material allocation",
+   "authors": [
+    "Li Huang",
+    "Zhicheng Yu",
+    "Wei Wang",
+    "Yue Song",
+    "Yunqing Wang"
+   ],
+   "families": [
+    "Huang",
+    "Yu",
+    "Wang",
+    "Song",
+    "Wang"
+   ],
+   "year": 2023,
+   "venue": "Journal of Flood Risk Management",
+   "volume": "18",
+   "issue": "1",
+   "page": null,
+   "type": "journal-article",
+   "publisher": "Wiley",
+   "key": "huang2023"
+  },
+  {
+   "q": "Q5",
+   "doi": "10.1016/j.ejor.2025.01.032",
+   "title": "A branch-and-price algorithm for fast and equitable last-mile relief aid distribution",
+   "authors": [
+    "Mahdi Mostajabdaveh",
+    "F. Sibel Salman",
+    "Walter J. Gutjahr"
+   ],
+   "families": [
+    "Mostajabdaveh",
+    "Salman",
+    "Gutjahr"
+   ],
+   "year": 2025,
+   "venue": "European Journal of Operational Research",
+   "volume": "324",
+   "issue": "2",
+   "page": "522-537",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "key": "mostajabdaveh2025"
+  },
+  {
+   "q": "Q5",
+   "doi": "10.1016/j.trb.2017.12.002",
+   "title": "A chance-constrained two-stage stochastic programming model for humanitarian relief network design",
+   "authors": [
+    "Özgün Elçi",
+    "Nilay Noyan"
+   ],
+   "families": [
+    "Elçi",
+    "Noyan"
+   ],
+   "year": 2018,
+   "venue": "Transportation Research Part B: Methodological",
+   "volume": "108",
+   "issue": null,
+   "page": "55-83",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "key": "elci2018"
+  },
+  {
+   "q": "Q5",
+   "doi": "10.1016/j.tre.2015.01.008",
+   "title": "A humanitarian logistics model for disaster relief operation considering network failure and standard relief time: A case study on San Francisco district",
+   "authors": [
+    "Morteza Ahmadi",
+    "Abbas Seifi",
+    "Behnam Tootooni"
+   ],
+   "families": [
+    "Ahmadi",
+    "Seifi",
+    "Tootooni"
+   ],
+   "year": 2015,
+   "venue": "Transportation Research Part E: Logistics and Transportation Review",
+   "volume": "75",
+   "issue": null,
+   "page": "145-163",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "key": "ahmadi2015"
+  },
+  {
+   "q": "Q5",
+   "doi": "10.1016/j.tre.2026.104927",
+   "title": "Fairness, equity, and equality in humanitarian logistics: a systematic review analysis",
+   "authors": [
+    "Michel N.Y. Dik",
+    "Chris K.Y. Lo",
+    "Kee-hung Lai"
+   ],
+   "families": [
+    "Dik",
+    "Lo",
+    "Lai"
+   ],
+   "year": 2026,
+   "venue": "Transportation Research Part E: Logistics and Transportation Review",
+   "volume": "212",
+   "issue": null,
+   "page": "104927",
+   "type": "journal-article",
+   "publisher": "Elsevier BV",
+   "key": "dik2026"
+  },
+  {
+   "q": "Q5",
+   "doi": "10.3390/rs18173004",
+   "title": "Ambulance STARS: A Satellite-Driven Framework for Rapid Flood Impact Assessment and Time-Critical Ambulance Routing",
+   "authors": [
+    "Michał Lupa",
+    "Adrian Bobowski",
+    "Jakub Niedźwiedź",
+    "Szymon Skrzypczyk"
+   ],
+   "families": [
+    "Lupa",
+    "Bobowski",
+    "Niedźwiedź",
+    "Skrzypczyk"
+   ],
+   "year": 2026,
+   "venue": "Remote Sensing",
+   "volume": "18",
+   "issue": "17",
+   "page": "3004",
+   "type": "journal-article",
+   "publisher": "MDPI AG",
+   "key": "lupa2026"
+  },
+  {
+   "q": "Q5",
+   "doi": "10.1038/s41598-024-69977-1",
+   "title": "A satellite imagery-driven framework for rapid resource allocation in flood scenarios to enhance loss and damage fund effectiveness",
+   "authors": [
+    "Jeremy Eudaric",
+    "Heidi Kreibich",
+    "Andrés Camero",
+    "Kasra Rafiezadeh Shahi",
+    "Sandro Martinis",
+    "Xiao Xiang Zhu"
+   ],
+   "families": [
+    "Eudaric",
+    "Kreibich",
+    "Camero",
+    "Rafiezadeh Shahi",
+    "Martinis",
+    "Zhu"
+   ],
+   "year": 2024,
+   "venue": "Scientific Reports",
+   "volume": "14",
+   "issue": "1",
+   "page": null,
+   "type": "journal-article",
+   "publisher": "Springer Science and Business Media LLC",
+   "key": "eudaric2024"
+  }
+ ]
+}
