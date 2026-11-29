@@ -44,7 +44,7 @@
 
 五个LightGBM使用相同训练像元、100棵树、15叶、学习率0.05、叶节点最少100样本、种子20261128、4线程，不做模型超参搜索。SAR上下文为原DN及3×3、7×7窗口均值/标准差，共5维；融合上下文为5原始通道及各自局部统计，共25维。局部统计只在各瓦片内计算，边界reflect，不借用相邻测试数据。阈值基线的分数为`1-DN/255`，不是概率；树模型输出正类概率。
 
-19个候选阈值为0.05–0.95、步长0.05，验证集并列取较小值。另冻结一个按验证集面积MAE选择的工作点，供面积/重叠权衡评估。完整运行约127.2秒，版本和哈希见[运行记录](../results/attachment1-spatial/run.json)及[依赖版本](../requirements-attachment1.lock.txt)。
+19个候选阈值为0.05–0.95、步长0.05，验证集并列取较小值。另冻结一个按验证集面积MAE选择的工作点，供面积/重叠权衡评估。完整运行约127.2秒，版本和哈希见[运行记录](../results/attachment1-spatial/run.json)及[依赖版本](../archive/legacy-attachment1-search/dependencies/requirements-attachment1.lock.txt)。
 
 ## 3. 改善是否稳定
 

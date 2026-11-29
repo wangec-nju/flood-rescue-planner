@@ -334,7 +334,7 @@ LightGBM 需要 **13 倍树数**（1996 vs 150）才追平。
 
 > ⚠️ **本节（P21 / §5.8 / results/cv5）的集成数字无效。** 集成指标曾用"各模型直方图加权相加"计算，得到的不是逐像元混合后的分布。
 > 单模型折外数字（RF 0.710 / GBDT 0.747 / U-Net 0.751 ± 0.088）仍然有效。
-> 修法与参考实现见根目录 [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) ISSUE-1。
+> 修法与参考实现见归档的 [`KNOWN_ISSUES.md`](../archive/legacy-notes/KNOWN_ISSUES.md) ISSUE-1。
 
 
 为修正"校准表在 val 上拟合"的缺陷，重做**折外 + 嵌套**评估（5 折、816 瓦片、跨折共享边 0；

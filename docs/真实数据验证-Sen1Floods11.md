@@ -12,7 +12,7 @@
 
 ## 预先冻结的对照
 
-[实验协议](../benchmark_protocol.json)在测试前定义8组方法。SAR阈值从验证集选择，得分为负dB；预测水体条件为score≥阈值。LightGBM均120树、15叶、每训练切片最多7000个相同随机像元，采用同一超参数和验证概率阈值网格。
+[实验协议](../archive/legacy-attachment1-search/protocols/benchmark_protocol.json)在测试前定义8组方法。SAR阈值从验证集选择，得分为负dB；预测水体条件为score≥阈值。LightGBM均120树、15叶、每训练切片最多7000个相同随机像元，采用同一超参数和验证概率阈值网格。
 
 - threshold_vv/vh：原始单极化阈值。
 - lee_threshold_vv/vh：线性功率域Lee，窗口5、假定ENL=4，然后按验证集选择阈值。

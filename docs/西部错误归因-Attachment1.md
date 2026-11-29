@@ -129,4 +129,4 @@
 .venv/bin/python tools/analyze_attachment1_label_morphology.py
 ```
 
-脚本拒绝覆盖已有诊断记录。主实验与模型仍以[原实测报告](真实数据验证-Attachment1.md)、[冻结协议](../attachment1_protocol.json)和[独立复核收据](../results/attachment1-spatial/verification.json)为准，本轮事后诊断不会替换其成绩。
+脚本拒绝覆盖已有诊断记录。主实验与模型仍以[原实测报告](真实数据验证-Attachment1.md)、[冻结协议](../archive/legacy-attachment1-search/protocols/attachment1_protocol.json)和[独立复核收据](../results/attachment1-spatial/verification.json)为准，本轮事后诊断不会替换其成绩。

@@ -17,4 +17,23 @@ Superseded by the 22-channel U-Net. Original location:
 
 - `problem1/results/gbdt45_cv`
 
+## Legacy Attachment 1 search
+
+The root-level protocols, evaluators, dependency locks and splits for the earlier
+Attachment 1 / Sen1Floods11 experiments are frozen under:
+
+- `archive/legacy-attachment1-search/protocols/`
+- `archive/legacy-attachment1-search/dependencies/`
+
+These files must not be used to select current thresholds, features, model
+structure or reported metrics.
+
+## Legacy notes and scripts
+
+Superseded handover notes and one-off tooling are frozen under:
+
+- `archive/legacy-notes/` — old idea notes, team brief, handover, known issues and
+  the previous repository README.
+- `archive/legacy-scripts/` — one-off data upload helper.
+
 The active mainline model is documented in the repository-root `AGENTS.md`.
