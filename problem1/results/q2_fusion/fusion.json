@@ -1,0 +1,47 @@
+[
+  {
+    "config": "fusion",
+    "channels": 5,
+    "features": 45,
+    "train_rows": 193800,
+    "threshold": 0.8500000000000002,
+    "val_f1": 0.9253495157968432,
+    "test_iou": 0.7781422606103301,
+    "test_f1": 0.8752306020140822,
+    "test_precision": 0.940383844241411,
+    "test_recall": 0.8185204993384538,
+    "test_soft_rel": -0.015180563940741607,
+    "test_hard_rel": -0.1296058083325615,
+    "test_true_km2": 70.06269549721858
+  },
+  {
+    "config": "optical",
+    "channels": 4,
+    "features": 36,
+    "train_rows": 193800,
+    "threshold": 0.5500000000000002,
+    "val_f1": 0.7475349995580435,
+    "test_iou": 0.31800602873980677,
+    "test_f1": 0.48255625817412057,
+    "test_precision": 0.5059480053153892,
+    "test_recall": 0.46123189339656684,
+    "test_soft_rel": 0.5340674908314317,
+    "test_hard_rel": -0.08872376419683636,
+    "test_true_km2": 70.06269549721858
+  },
+  {
+    "config": "sar",
+    "channels": 1,
+    "features": 9,
+    "train_rows": 193800,
+    "threshold": 0.45000000000000007,
+    "val_f1": 0.6657820368239575,
+    "test_iou": 0.45596285990777635,
+    "test_f1": 0.6263385865991911,
+    "test_precision": 0.497918775872752,
+    "test_recall": 0.8440233173531282,
+    "test_soft_rel": 0.5466553819481299,
+    "test_hard_rel": 0.6944886441862734,
+    "test_true_km2": 70.06269549721858
+  }
+]

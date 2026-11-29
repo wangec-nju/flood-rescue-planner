@@ -1,0 +1,84 @@
+{
+  "protocol": "45 features (5 raw + 4 windows x 5 channels x mean/std), no regional experts, 255 leaves, 1600 rounds, five-fold OOF, threshold on the four training folds by pooled pixel F1",
+  "params": {
+    "objective": "binary",
+    "num_leaves": 255,
+    "learning_rate": 0.05,
+    "n_estimators": 1600,
+    "min_child_samples": 40,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "n_jobs": 24,
+    "verbose": -1,
+    "random_state": 0
+  },
+  "per_fold": [
+    {
+      "fold": 0,
+      "n_train_tiles": 648,
+      "n_test_tiles": 168,
+      "n_train_pixels": 194400,
+      "threshold": 0.8799999999999997,
+      "test_iou": 0.8860233759059613,
+      "test_f1": 0.9395677563968212,
+      "precision": 0.9466905973975891,
+      "recall": 0.932551298598218,
+      "sec": 214.6
+    },
+    {
+      "fold": 1,
+      "n_train_tiles": 654,
+      "n_test_tiles": 162,
+      "n_train_pixels": 196200,
+      "threshold": 0.35999999999999993,
+      "test_iou": 0.7476821869480518,
+      "test_f1": 0.8556271758467902,
+      "precision": 0.8729515788892599,
+      "recall": 0.8389770242653714,
+      "sec": 221.0
+    },
+    {
+      "fold": 2,
+      "n_train_tiles": 655,
+      "n_test_tiles": 161,
+      "n_train_pixels": 196500,
+      "threshold": 0.31999999999999995,
+      "test_iou": 0.8302036447845709,
+      "test_f1": 0.9072254305146379,
+      "precision": 0.9261814615985507,
+      "recall": 0.8890297779306499,
+      "sec": 216.5
+    },
+    {
+      "fold": 3,
+      "n_train_tiles": 654,
+      "n_test_tiles": 162,
+      "n_train_pixels": 196200,
+      "threshold": 0.2,
+      "test_iou": 0.6882294905822016,
+      "test_f1": 0.8153269379802852,
+      "precision": 0.8621914115081272,
+      "recall": 0.7732944641461802,
+      "sec": 208.7
+    },
+    {
+      "fold": 4,
+      "n_train_tiles": 653,
+      "n_test_tiles": 163,
+      "n_train_pixels": 195900,
+      "threshold": 0.47999999999999987,
+      "test_iou": 0.8677406325937402,
+      "test_f1": 0.9291875086410737,
+      "precision": 0.9527997602883602,
+      "recall": 0.906717271678243,
+      "sec": 217.9
+    }
+  ],
+  "iou_mean": 0.8039758661629051,
+  "iou_sd": 0.08374341383663708,
+  "iou_min": 0.6882294905822016,
+  "iou_max": 0.8860233759059613,
+  "f1_mean": 0.8893869618759217,
+  "f1_sd": 0.05254763771351487
+}
