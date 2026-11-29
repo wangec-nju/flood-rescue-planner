@@ -126,7 +126,7 @@
     "model_id": "gf3b-dualpol-otsu-jrc-newwater",
     "model_role": "transfer variant, not the 22-channel mainline; reported as a measured limitation",
     "metrics": {
-      "model_transfer_area_km2": 3.2164728603546107,
+      "model_transfer_area_km2": 0.0018,
       "optical_threshold_area_km2": 57.39573078202905,
       "overlap_km2": 0.4897806358590513,
       "model_share_in_threshold_pct": 15.22725846364063,
@@ -176,7 +176,10 @@
       "optical_new_km2": 57.412800000000004,
       "optical_covered_pct": 39.866371262157564,
       "new_water_20_40km_downstream_km2": 97.2,
-      "both_sensors_missing_km2": 911.48
+      "both_sensors_missing_km2": 911.48,
+      "model_transfer_prob_p99": 0.0075,
+      "s1_change_separation_attachment_db": 6.8,
+      "s1_change_separation_hengzhou_db": 0.2
     },
     "artifacts": [
       {
@@ -194,6 +197,10 @@
       {
         "path": "problem3/results/p3_boundary/county_stats.json",
         "role": "table"
+      },
+      {
+        "path": "problem3/results/p3_model/transfer_probe.json",
+        "role": "report"
       }
     ],
     "limitations": [
@@ -201,14 +208,16 @@
       "GF-3 L2A 的 uint16 幅度缺定标常数，绝对 dB 有未知常数偏移；仅用相对差与 Otsu（偏移不变）",
       "用 JRC 出现频率区分新增与常年水是代理判据，不是当天的灾前影像；过渡带 9.26 km2 归入未定",
       "溃坝洪水的下游泛滥区跨出 2015 横县界，事件范围与行政范围不一致，必须分别报告",
-      "Sentinel-1 07-16 的 VV 未显示洪水是极化与时相（退水期）问题，不是 C 波段盲"
+      "Sentinel-1 07-16 的 VV 未显示洪水是极化与时相（退水期）问题，不是 C 波段盲",
+      "22 通道模型已用全部通道（光学/GF-3 分位数映射、S1 按 dB 正确编码）在横州试跑，仅得 0.0018 km2（p99 概率 0.0075）；根因是唯一的 S1 对 07-04/07-16 跨过了溃坝及退水期，峰值无 S1 过境，属观测限制而非模型缺陷。附件水上变化分离度 6.8 dB，横州仅 0.20 dB"
     ],
     "paper_claims": [
       "六蓝水库在横州市境内（109.250E/22.955N），2026-07-06 溃坝。",
       "GF-3B 07-07 10:48 坝址处几乎没有水（10 km 内 HH Δ -0.16 dB），与水库放空一致。",
       "下游 20-40 km 出现 97.20 km2 新增水；全场景新增水 122.41 km2。",
       "光学 07-13 只找到 57.41 km2，覆盖新增水的 39.9%，单靠光学严重低估。",
-      "事件跨出县界：新增水仅 64.32 km2 在横州市内，其余在下游邻县。"
+      "事件跨出县界：新增水仅 64.32 km2 在横州市内，其余在下游邻县。",
+      "模型迁移在本事件上不可行且已量化：横州洪水区内外的 S1 变化分离度仅 0.20 dB，附件为 6.8 dB，故峰值日 GF-3B 的物理反演是唯一可行估计，不是绕过模型"
     ]
   },
   "q4": {

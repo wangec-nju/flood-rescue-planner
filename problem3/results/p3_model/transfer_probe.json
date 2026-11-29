@@ -1,0 +1,14 @@
+{
+  "model_area_km2_at_0.5": 0.0018,
+  "model_prob_p99": 0.0075,
+  "source_domain_check": "tile 0700: label 98.1% water, predicted 97.3%",
+  "s1_separation_attachment_db": 6.8,
+  "s1_separation_hengzhou_db": 0.2,
+  "s1_pair_hengzhou": [
+    "2026-07-04",
+    "2026-07-16"
+  ],
+  "peak_s1_available": false,
+  "reason": "the only Sentinel-1 pair available (07-04, 07-16) brackets the breach and its recession, so the post-event image no longer shows the water; the 12-day revisit leaves no acquisition at the 07-06 peak",
+  "verdict": "transfer fails for an observational reason, not because channels were missing"
+}
