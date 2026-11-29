@@ -11,6 +11,8 @@ import rasterio
 from rasterio.transform import from_origin
 from rasterio.windows import Window
 
+from hengzhou_data_paths import legacy_raster_dir, legacy_raster_path
+
 COMMIT = '316f5c36bf80300108fcefc9bcec7ad6bd6691ad'
 DATES = ('2026-05-22', '2026-06-03', '2026-06-15', '2026-06-27',
          '2026-07-04', '2026-07-16', '2026-07-28', '2026-08-09')
@@ -181,13 +183,13 @@ def analyze(data_dir, output_dir, audit_manifest=None):
         not np.isclose(grid['x1'] - grid['x0'], grid['W'] * 10, rtol=0, atol=1e-8) or
         not np.isclose(grid['y1'] - grid['y0'], grid['H'] * 10, rtol=0, atol=1e-8)):
         raise ValueError('grid.json must describe a positive 10m grid')
-    optical_paths = {d: sorted(data_dir.glob(f's2_{d}_*.tif')) for d in OPT_DATES}
+    optical_paths = {d: sorted(legacy_raster_dir(data_dir, 's2_').glob(f's2_{d}_*.tif')) for d in OPT_DATES}
     for d, expected in zip(OPT_DATES, (2, 6, 6)):
         if len(optical_paths[d]) != expected:
             raise ValueError(f'{d}: expected {expected} optical tiles, found {len(optical_paths[d])}')
-    static_paths = {name: data_dir / f'static_{name}.tif' for name in ('wc', 'occ')
-                    if (data_dir / f'static_{name}.tif').is_file()}
-    input_paths = [data_dir / 'grid.json'] + [data_dir / f's1_{d}_{p}.tif'
+    static_paths = {name: legacy_raster_path(data_dir, f'static_{name}.tif') for name in ('wc', 'occ')
+                    if (legacy_raster_path(data_dir, f'static_{name}.tif')).is_file()}
+    input_paths = [data_dir / 'grid.json'] + [legacy_raster_path(data_dir, f's1_{d}_{p}.tif')
                   for d in DATES for p in ('vv', 'vh')]
     input_paths += [p for paths in optical_paths.values() for p in paths] + list(static_paths.values())
     initial_provenance = provenance_snapshot(input_paths, grid, audit_manifest)
@@ -198,7 +200,7 @@ def analyze(data_dir, output_dir, audit_manifest=None):
     cross, opt_change, strata = {}, {}, {}
     with ExitStack() as stack:
         stack.enter_context(rasterio.Env(GDAL_CACHEMAX=64 * 1024 * 1024))
-        sar = {d: [stack.enter_context(rasterio.open(data_dir / f's1_{d}_{p}.tif'))
+        sar = {d: [stack.enter_context(rasterio.open(legacy_raster_path(data_dir, f's1_{d}_{p}.tif')))
                    for p in ('vv', 'vh')] for d in DATES}
         optical = {d: [stack.enter_context(rasterio.open(p)) for p in optical_paths[d]]
                    for d in OPT_DATES}

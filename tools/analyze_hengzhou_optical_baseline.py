@@ -16,6 +16,8 @@ import rasterio
 from rasterio.transform import from_origin
 from rasterio.windows import Window
 
+from hengzhou_data_paths import legacy_raster_path
+
 COMMIT = '316f5c36bf80300108fcefc9bcec7ad6bd6691ad'
 DATES = ('2026-07-13', '2026-07-25')
 BANDS = ('B02', 'B03', 'B04', 'B08', 'B11', 'B12')
@@ -138,7 +140,7 @@ def provenance(data_dir, release_dir, candidate_dir, candidate_receipt, audit_ma
     require(isinstance(rows, list), 'Missing audit rasters')
     matching = [r for r in rows if r.get('file') == 's2_pre_doy.tif']
     require(len(matching) == 1, 'DOY must appear exactly once in audit manifest')
-    doy_sha = digest(data_dir / 's2_pre_doy.tif')
+    doy_sha = digest(legacy_raster_path(data_dir, 's2_pre_doy.tif'))
     require(matching[0].get('sha256') == doy_sha, 'DOY differs from audited hash')
     grid_sha = digest(data_dir / 'grid.json')
     require(json.loads((data_dir / 'grid.json').read_bytes()) == grid, 'Actual grid changed')
@@ -217,7 +219,7 @@ def analyze(data_dir, release_dir, candidate_dir, candidate_receipt, audit_manif
     with ExitStack() as stack:
         stack.enter_context(rasterio.Env(GDAL_CACHEMAX=64 * 1024 * 1024))
         base = stack.enter_context(rasterio.open(release_dir / 'files' / 's2_pre_mosaic.tif'))
-        doy = stack.enter_context(rasterio.open(data_dir / 's2_pre_doy.tif'))
+        doy = stack.enter_context(rasterio.open(legacy_raster_path(data_dir, 's2_pre_doy.tif')))
         later = {d: stack.enter_context(rasterio.open(candidate_dir / f's2_{d}_candidate.tif')) for d in DATES}
         terrain = {k: stack.enter_context(rasterio.open(release_dir / 'files' / f'static_{k}.tif'))
                    for k in ('dem', 'slope', 'hand')} if include_terrain else {}
