@@ -8,6 +8,37 @@
 
 ---
 
+## 0. 横州数据的存放方式（2026-11 更新）
+
+横州 47 个数据文件、2.38 GB 已按 GitHub 的单文件 100 MB 限制拆成两处：
+
+| 位置 | 内容 | 获取方式 |
+|---|---|---|
+| **仓库内** `data/hengzhou/` | **43 个文件 / 1.06 GB** —— S1 八期 16 个、S2 灾中灾后 14 个、S2 日序、Landsat 8 个、`static_occ`/`static_wc`、`roadgraph.pkl`、`grid.json` | `git clone` 即得 |
+| **Release `hengzhou-v1`** | **4 个超大文件 / 1.31 GB** | 见下 |
+
+Release 附件（下载后放进 `data/hengzhou/`，文件名不要改）：
+
+| 文件 | 体积 | 内容 |
+|---|---|---|
+| `s2_pre_mosaic.tif` | 866 MB | S2 灾前晴空合成，6 波段含 B11/B12 |
+| `static_slope.tif` | 195 MB | 坡度 |
+| `static_hand.tif` | 192 MB | HAND |
+| `static_dem.tif` | 157 MB | 高程 |
+
+```bash
+BASE=https://github.com/wangec-nju/flood-rescue-planner/releases/download/hengzhou-v1
+cd data/hengzhou
+for f in s2_pre_mosaic.tif static_slope.tif static_hand.tif static_dem.tif; do
+  curl -L -O "$BASE/$f"
+done
+```
+
+数据格式、编码规则、读取示例与使用前的四条注意事项见
+[`data/hengzhou/README.md`](data/hengzhou/README.md)。
+
+---
+
 ## 1 目录位置
 
 | 内容 | 位置（相对工作区根目录） | 体积 | 是否入库 |
