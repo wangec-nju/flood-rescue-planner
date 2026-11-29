@@ -1,0 +1,45 @@
+{
+  "scene": "GF-3B 2026-07-07 10:48 FSII L2A HH+HV",
+  "otsu_db": {
+    "hh": 38.19789123535156,
+    "hv": 47.16269302368164
+  },
+  "note": "absolute dB carries an unknown calibration offset; Otsu is used because it is offset-invariant, and only differences are interpreted",
+  "water_km2": 168.1036,
+  "inside_county_km2": 90.4876,
+  "outside_county_km2": 77.616,
+  "valid_pct": 45.4952089018479,
+  "n_components": 1461,
+  "largest_km2": 23.2104,
+  "median_component_km2": 0.020800000000000003,
+  "sensitivity": [
+    {
+      "delta_db": 0.0,
+      "area_km2": 168.1,
+      "inside_km2": 90.49
+    },
+    {
+      "delta_db": 1.0,
+      "area_km2": 193.66,
+      "inside_km2": 102.94
+    },
+    {
+      "delta_db": 2.0,
+      "area_km2": 233.77,
+      "inside_km2": 123.03
+    },
+    {
+      "delta_db": 3.0,
+      "area_km2": 307.23,
+      "inside_km2": 162.68
+    }
+  ],
+  "vs_optical": {
+    "sar_km2": 168.1036,
+    "optical_km2": 57.412800000000004,
+    "intersection_km2": 24.0048,
+    "sar_share_in_optical_pct": 14.279765573134663,
+    "optical_covered_by_sar_pct": 41.810885377476794
+  },
+  "headline": "GF-3B 双极化 Otsu 得 168.10 km2 水体，其中县界内 90.49 km2；与光学图交集 24.00 km2"
+}

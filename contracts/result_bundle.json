@@ -116,9 +116,9 @@
   "q3": {
     "status": "partial",
     "claim_status": "paper_grade",
-    "headline": "横县界内新增淹没 12.74 km2（占全县 0.369%）；AOI 矩形口径的 57.40 km2 中有 44.65 km2 在县外，最大连通块 22.14 km2 距县界 16.7 km 属邻县；界内最大块仅 0.58 km2",
-    "cohort": "Hengzhou 2026-07-13, county-clipped by the 2015 Hengxian reference boundary; no target ground truth",
-    "model_id": "24ch-dropout-transfer-variant",
+    "headline": "六蓝水库 2026-07-06 溃坝；GF-3B 于 07-07 10:48（溃坝次日）成像，水体处 HH 暗 -5.87 dB、HV 暗 -10.09 dB，SAR 看得见这场洪水。双极化 Otsu 得全 AOI 总水体 168.10 km2（县界内 90.49 km2，但 GF-3 仅覆盖全县 48.9%）；与光学在共同像元上水体比例几乎相同（4.96% vs 4.89%）却只重合 45.32 km2",
+    "cohort": "Hengzhou 2026-07-06 Liulan reservoir breach; GF-3B HH+HV 2026-07-07 10:48 at 5 m and Sentinel-2 2026-07-13; no target ground truth",
+    "model_id": "gf3b-dualpol-otsu",
     "model_role": "transfer variant, not the 22-channel mainline; reported as a measured limitation",
     "metrics": {
       "model_transfer_area_km2": 3.2164728603546107,
@@ -144,29 +144,51 @@
       "dist_to_water_median_m": 94.0,
       "county_area_km2": 3454.45,
       "gfm_0716_inside_km2": 2.49,
-      "gfm_overlap_km2": 0.82
+      "gfm_overlap_km2": 0.82,
+      "sar_water_total_km2": 168.1036,
+      "sar_water_in_county_km2": 90.4876,
+      "gf3_county_coverage_pct": 48.9,
+      "otsu_hh_db": 38.19789123535156,
+      "otsu_hv_db": 47.16269302368164,
+      "hh_delta_in_minus_ring_db": -5.868247985839844,
+      "hv_delta_in_minus_ring_db": -10.088504791259766,
+      "common_area_km2": 1833.64,
+      "sar_share_common_pct": 4.96,
+      "optical_share_common_pct": 4.89,
+      "intersection_km2": 24.0048,
+      "union_km2": 329.72,
+      "optical_cloud_blocked_km2": 2587.86,
+      "sar_not_imaged_km2": 1087.26,
+      "both_unavailable_km2": 911.48
     },
     "artifacts": [
       {
-        "path": "problem3/results/p3_transfer/results.json",
+        "path": "problem3/results/p3_gf3/gf3.json",
+        "role": "report"
+      },
+      {
+        "path": "problem3/results/p3_gf3_map/gf3_map.json",
         "role": "table"
       },
       {
-        "path": "problem3/REPORT.md",
-        "role": "report"
+        "path": "problem3/results/p3_boundary/county_stats.json",
+        "role": "table"
       }
     ],
     "limitations": [
-      "边界为 2015 年横县参考界，非现行横州市（450181）；CGCS2000 度值未做基准转换，可能有百米级偏移",
-      "AOI 矩形为县界外接框，未裁剪前报的 57.40 km2 混入邻县水体，已按县界重述",
-      "界内 84.5% 位于 HAND<2m、距常年水体中位仅 94 m，机制偏河流/渠系连通而非远端暴雨积水",
-      "2026-07-05 至 07-08 云量 100%，峰值未被任何光学传感器观测"
+      "GF-3 只覆盖横州 48.9%（1689.92/3454.62 km2），县内水体面积的分母受限",
+      "GF-3 L2A 的 uint16 幅度缺定标常数，绝对 dB 有未知常数偏移；仅用相对差与 Otsu（偏移不变）",
+      "Otsu 给出的是总水体而非新增淹没，含常年河塘；阈值每抬 1 dB 面积增约 25 km2",
+      "两者都不可用的面积 911.48 km2（占 AOI 14.2%），任何单幅图都不完整",
+      "2015 横县参考界非现行横州市边界",
+      "Sentinel-1 在 07-16 的 VV 未显示洪水，原因是极化与时相（退水期），不是 C 波段本身盲"
     ],
     "paper_claims": [
-      "横县界内新增淹没 12.74 km2，占全县 0.369%。",
-      "AOI 矩形口径 57.40 km2 中 44.65 km2（77.8%）在县外，最大块 22.14 km2 距县界 16.7 km。",
-      "界内洪涝 84.5% 位于 HAND<2m，距常年水体中位 94 m，农田占 44.8%。",
-      "GFM 2026-07-16 县内仅 2.49 km2，与本文界内重叠 0.82 km2（本文面积的 6.4%）。"
+      "事件成因是六蓝水库 2026-07-06 溃坝，不是暴雨内涝。",
+      "GF-3B 07-07 成像下水体 HH 比环带暗 -5.87 dB、HV 暗 -10.09 dB，C 波段 SAR 可观测该洪水。",
+      "共同像元上 SAR 与光学的水体比例几乎一致（4.96%% vs 4.89%%），但空间仅重合 45.32 km2，互为补充。",
+      "光学被云遮 2587.86 km2、GF-3 未成像 1087.26 km2、两者皆缺 911.48 km2，单幅图不完整。",
+      "双极化 Otsu 得全 AOI 总水体 168.10 km2，县内 90.49 km2（覆盖县界 48.9%）。"
     ]
   },
   "q4": {

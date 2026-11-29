@@ -1,0 +1,84 @@
+{
+  "scene": {
+    "satellite": "GF3B",
+    "mode": "FSII",
+    "level": "L2A",
+    "imaging_time": "2026-07-07T10:48:19",
+    "pixel_m": 5,
+    "polarisations": [
+      "HH",
+      "HV"
+    ],
+    "cause_from_filename": "六蓝水库决堤 (Liulan reservoir breach), 2026-07-06",
+    "reprojected_to": "EPSG:32649 20.0 m 3700x4338"
+  },
+  "band_stats": {
+    "hh_median_db": 39.80760955810547,
+    "hv_median_db": 51.57288360595703,
+    "hh_valid_pct": 45.4952089018479
+  },
+  "tests": [
+    {
+      "region": "all AOI flood",
+      "band": "HH",
+      "n_in": 113837,
+      "n_ring": 962926,
+      "in_median_db": 33.970550537109375,
+      "ring_median_db": 39.83879852294922,
+      "delta_db": -5.868247985839844,
+      "pct_below_minus3db": 65.7888032889131
+    },
+    {
+      "region": "all AOI flood",
+      "band": "HV",
+      "n_in": 113837,
+      "n_ring": 962926,
+      "in_median_db": 40.82271957397461,
+      "ring_median_db": 50.911224365234375,
+      "delta_db": -10.088504791259766,
+      "pct_below_minus3db": 71.42581058882436
+    },
+    {
+      "region": "flood inside county",
+      "band": "HH",
+      "n_in": 13076,
+      "n_ring": 962926,
+      "in_median_db": 37.234901428222656,
+      "ring_median_db": 39.83879852294922,
+      "delta_db": -2.6038970947265625,
+      "pct_below_minus3db": 47.873967574181705
+    },
+    {
+      "region": "flood inside county",
+      "band": "HV",
+      "n_in": 13076,
+      "n_ring": 962926,
+      "in_median_db": 47.823081970214844,
+      "ring_median_db": 50.911224365234375,
+      "delta_db": -3.0881423950195312,
+      "pct_below_minus3db": 50.51238910981952
+    },
+    {
+      "region": "largest body",
+      "band": "HH",
+      "n_in": 54918,
+      "n_ring": 44900,
+      "in_median_db": 32.12133026123047,
+      "ring_median_db": 35.37171936035156,
+      "delta_db": -3.2503890991210938,
+      "pct_below_minus3db": 52.60024035835246
+    },
+    {
+      "region": "largest body",
+      "band": "HV",
+      "n_in": 54918,
+      "n_ring": 44900,
+      "in_median_db": 37.819725036621094,
+      "ring_median_db": 44.37156677246094,
+      "delta_db": -6.551841735839844,
+      "pct_below_minus3db": 65.73254670599803
+    }
+  ],
+  "verdict": "SAR sees the flood",
+  "note": "dB = 20*log10(uint16 amplitude); DN=0 treated as no data. The scene sits on a custom transverse Mercator, so it was warped onto the common AOI grid before comparison."
+}
