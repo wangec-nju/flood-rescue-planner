@@ -1,0 +1,16 @@
+{
+  "threshold": 0.5,
+  "area_km2": 3370.5778396389596,
+  "prob_percentiles": {
+    "50": 0.642772912979126,
+    "90": 0.997305691242218,
+    "95": 0.9987106323242188,
+    "99": 0.9995263814926147
+  },
+  "inside_county_km2": 1717.8353830509648,
+  "vs_sar_new_km2": 85.12963428458272,
+  "vs_optical_km2": 25.670685074689278,
+  "channels": "all 22 live: optical quantile-mapped, S1 re-encoded, GF-3 quantile-mapped",
+  "weights": "unet22-v1 five folds averaged",
+  "note": "all 22 channels are real for Hengzhou now; nothing is zeroed"
+}
