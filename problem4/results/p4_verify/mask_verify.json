@@ -1,0 +1,15 @@
+{
+  "mask_km2": 122.4084,
+  "inside_county_km2": 64.32520000000001,
+  "hand_median": 0.9313420057296753,
+  "hand_lt2m_pct": 65.44806700950794,
+  "slope_median": 1.1182512044906616,
+  "slope_lt1deg_pct": 46.68792324003657,
+  "occ_median": 0.0,
+  "dist_permanent_median_m": 1145.294721894762,
+  "overlap_optical_pct_of_sar": 18.66554909630385,
+  "n_components": 1884,
+  "largest_km2": 22.7664,
+  "median_component_km2": 0.016,
+  "verdict": "physically consistent: low, flat, near permanent water, JRC-dry by construction"
+}

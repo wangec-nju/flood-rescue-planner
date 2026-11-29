@@ -10,5 +10,5 @@
   "road_km_in_flood": 44.89,
   "intensity_max": 0.17663929559428973,
   "caveat": "1 km cells, not the notes weighted Voronoi: township seats and official areas are absent from the data pack",
-  "elapsed_s": 9.4
+  "elapsed_s": 11.0
 }

@@ -1,0 +1,132 @@
+{
+  "curve": [
+    {
+      "budget": 1,
+      "opened": 1,
+      "expected_coverage_pct": 35.08795907959729,
+      "coverage": [
+        35.09962513922681,
+        35.09962513922681,
+        0.0
+      ],
+      "opened_ids": null,
+      "success": true
+    },
+    {
+      "budget": 2,
+      "opened": 2,
+      "expected_coverage_pct": 57.51600133641442,
+      "coverage": [
+        57.53512428111803,
+        57.535124281118044,
+        0.0
+      ],
+      "opened_ids": null,
+      "success": true
+    },
+    {
+      "budget": 3,
+      "opened": 3,
+      "expected_coverage_pct": 61.92031704078289,
+      "coverage": [
+        61.940904334254064,
+        61.94090433425407,
+        0.0
+      ],
+      "opened_ids": null,
+      "success": true
+    },
+    {
+      "budget": 4,
+      "opened": 4,
+      "expected_coverage_pct": 65.49286210494552,
+      "coverage": [
+        65.51463719972634,
+        65.51463719972634,
+        0.0
+      ],
+      "opened_ids": null,
+      "success": true
+    },
+    {
+      "budget": 5,
+      "opened": 5,
+      "expected_coverage_pct": 67.97635398592975,
+      "coverage": [
+        67.99895479315246,
+        67.99895479315248,
+        0.0
+      ],
+      "opened_ids": null,
+      "success": true
+    },
+    {
+      "budget": 6,
+      "opened": 6,
+      "expected_coverage_pct": 67.98543337140015,
+      "coverage": [
+        68.00803719734083,
+        68.00803719734084,
+        0.0
+      ],
+      "opened_ids": null,
+      "success": true
+    },
+    {
+      "budget": 8,
+      "opened": 8,
+      "expected_coverage_pct": 67.9856970099442,
+      "coverage": [
+        68.00830092353955,
+        68.00830092353955,
+        0.0
+      ],
+      "opened_ids": null,
+      "success": true
+    },
+    {
+      "budget": 10,
+      "opened": 9,
+      "expected_coverage_pct": 67.9856970099442,
+      "coverage": [
+        68.00830092353955,
+        68.00830092353955,
+        0.0
+      ],
+      "opened_ids": null,
+      "success": true
+    },
+    {
+      "budget": 12,
+      "opened": 9,
+      "expected_coverage_pct": 67.9856970099442,
+      "coverage": [
+        68.00830092353955,
+        68.00830092353955,
+        0.0
+      ],
+      "opened_ids": null,
+      "success": true
+    }
+  ],
+  "budget_for_80pct": null,
+  "budget_for_90pct": null,
+  "capacity": 20000.0,
+  "fleet": 20000.0,
+  "radius_km": 15.0,
+  "objectives": {
+    "unmet": 0.5,
+    "risk": 0.2,
+    "time": 0.1,
+    "open": 0.02
+  },
+  "n_units": 568,
+  "n_candidates": 12,
+  "cohort": "GF-3B 2026-07-07 new water, road-network distances, demand-weighted expectation",
+  "note": "coverage is demand-weighted across scenarios; the GFM 07-16 scenario carries ~0.05% of demand and is effectively degenerate",
+  "assumptions": [
+    "capacity/fleet/budget assumptions, no stock or cost data",
+    "road graph is after-event OSM without passability status",
+    "last leg is straight line from the nearest reachable node"
+  ]
+}

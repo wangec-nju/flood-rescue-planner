@@ -74,6 +74,9 @@ def main():
     hand = C.read_static('hand').astype(np.float32)
     flood_hand = np.where(flood & county, hand, 0.0)
     hand_block = bsum(flood_hand)
+    # HAND is in metres per pixel, so the mean over the flooded part needs the pixel COUNT,
+    # not the flooded area in km2; dividing by km2 inflates the value by 10,000
+    floodpx_block = bsum(flood & county)
     wc = C.read_static('wc').astype(np.int16)
     crop_block = bsum((wc == 40) & county) * RES * RES / 1e6
     wet_block = bsum((wc == 90) & county) * RES * RES / 1e6
@@ -188,8 +191,8 @@ def main():
         'flood_km2': flood_county_block[idx],
         'flood_share': share,
         'intensity': intensity,
-        'hand_mean_flood': np.where(flood_county_block[idx] > 0,
-                                    hand_block[idx] / np.maximum(flood_county_block[idx], 1e-9), np.nan),
+        'hand_mean_flood': np.where(floodpx_block[idx] > 0,
+                                    hand_block[idx] / np.maximum(floodpx_block[idx], 1.0), np.nan),
         'cropland_km2': crop_block[idx],
         'wetland_km2': wet_block[idx],
         'pop': pop_block[idx],

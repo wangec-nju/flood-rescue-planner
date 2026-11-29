@@ -224,7 +224,7 @@
     "status": "complete",
     "claim_status": "paper_grade",
     "paper_use": "methods_or_limitations_only",
-    "headline": "以 GF-3B 峰值日新增水为准（县内 64.19 km2）：568 个单元受灾，洪涝区内人口代理 31903、建筑 5262 栋、道路 44.89 km；路网断边后孤岛人口 109104 人（12.07%）。12 项指标、双 MCDM（Spearman 0.98，前 20 重叠 18/20）",
+    "headline": "GF-3B 峰值日口径（县内 64.19 km2，剔除灾前已水后 63.33）：568 个单元受灾，洪涝区内人口代理 31903、建筑 5262 栋、道路 44.89 km；路网断边 643 条后孤岛人口 109104（12.07%）。掩膜经物理检验：HAND 中位 0.93 m、坡度 1.12°，灾前仅 1.5% 已是水，建成区内有水 2.81 km2",
     "cohort": "Hengzhou 1 km cells, flood = GF-3B 2026-07-07 new water inside the 2015 reference boundary; 568 of 3,450 units affected",
     "model_id": "ahp-entropy-game-topsis-vikor",
     "metrics": {
@@ -247,7 +247,7 @@
       "island_population_due_to_flood": 105621.52134707724,
       "island_units_due_to_flood": 31,
       "island_share_pct": 12.07,
-      "edges_cut_by_flood": 33,
+      "edges_cut_by_flood": 643,
       "n_components_after_cut": 30,
       "spearman_topsis_vikor": 0.9800708828902598,
       "top20_overlap": 18,
@@ -256,7 +256,11 @@
       "flood_km2_optical_sensitivity": 12.6622,
       "buildings_in_flood_optical_sensitivity": 49.0,
       "island_population_optical_sensitivity": 12294.0,
-      "mask": "GF-3B 2026-07-07 new water (JRC-separated), 20 m upsampled to 10 m"
+      "mask": "GF-3B 2026-07-07 new water (JRC-separated), 20 m upsampled to 10 m",
+      "flood_km2_strict_new": 63.33,
+      "hand_median_flooded_m": 0.9313420057296753,
+      "built_up_water_km2": 2.812,
+      "pre_flood_already_water_pct": 1.5
     },
     "artifacts": [
       {
@@ -274,29 +278,35 @@
       {
         "path": "problem4/results/p4_island_gf3/island.json",
         "role": "table"
+      },
+      {
+        "path": "problem4/results/p4_verify/mask_verify.json",
+        "role": "report"
       }
     ],
     "limitations": [
       "GF-3 只覆盖横州 48.9%，县内暴露的分母只含被覆盖的一半",
-      "\"新增水\"由 JRC 1984-2021 出现频率 ≤10% 判定，是代理判据而非当天的灾前影像",
+      "\"新增水\"由 JRC 出现频率 ≤10% 判定；再用灾前 MNDWI 复核，仅 1.5% 灾前已是水，灌溉稻田嫌疑基本排除",
+      "建成区内有水 2.812 km2（光学仅 0.086），说明是真洪水而非灌水田，但农田仍占掩膜 59.9%",
       "单元为 1 km 网格而非加权 Voronoi：17 个乡镇驻地与官方面积在数据包中不存在",
       "关键设施是\"存在\"而非\"受损\"；路网为事件后 OSM，无通行状态",
       "水深层缺失：无水位、洪痕或水动力模型",
-      "光学口径（12.66 km2）作为敏感性一并保留：淹没小 5 倍、建筑少 107 倍，说明光学严重漏检"
+      "光学口径（12.66 km2）保留为敏感性：建筑暴露相差两个数量级，说明光学严重漏检"
     ],
     "paper_claims": [
-      "GF-3B 峰值日口径下，县内淹没 64.19 km2，洪涝区内建筑 5262 栋、道路 44.89 km、人口代理 31903 人。",
-      "路网断边后 313 个居民点成为孤岛，人口 109104 人，占县内 12.07%。",
-      "TOPSIS 与 VIKOR 的 Spearman 秩相关 0.98，前 20 名重叠 18/20。",
-      "光学口径会把建筑暴露低估约两个数量级（49 栋 vs 5262 栋），故以 SAR 口径为准。"
+      "GF-3B 峰值日口径下县内淹没 64.19 km2，洪涝区内建筑 5262 栋、道路 44.89 km、人口代理 31903 人。",
+      "掩膜物理可信：HAND 中位 0.93 m（全县 12.73 m），坡度中位 1.12°，灾前仅 1.5% 已是水。",
+      "建成区内有水 2.812 km2，是灌水田假设的反证；光学图仅 0.086 km2。",
+      "路网断边后 313 个居民点孤岛，人口 109104，占县内 12.07%。",
+      "TOPSIS 与 VIKOR 的 Spearman 0.98，前 20 名重叠 18/20。"
     ]
   },
   "q5": {
     "status": "complete",
     "claim_status": "paper_grade",
     "paper_use": "methods_or_limitations_only",
-    "headline": "两阶段随机 MILP（HiGHS 最优）在 GF-3B 峰值日口径下开设 6 个配送点，期望覆盖 68.0%、最差情景 68.0%、平均服务距离 7.6 km；单点基线 35.1%，提升 32.9 个百分点。洪水大 5 倍后 6 个点已不够",
-    "cohort": "Hengzhou GF-3B 2026-07-07 new-water units, 12 candidates, 3 extent scenarios, road-network distances on the flood-cut graph",
+    "headline": "两阶段随机 MILP（HiGHS 最优）在 GF-3B 峰值日口径下：6 个配送点期望覆盖 68.0%，单点基线 35.1%，平均服务距离 7.6 km。预算扫描显示覆盖在 B=5 即饱和于 68.0%——瓶颈是可達性而非预算：半径放宽到 25 km 可达 86.6%，即使 40 km 仍有 11.4% 因道路被洪水切断而无法到达",
+    "cohort": "Hengzhou GF-3B 2026-07-07 new-water units (568, 31,903 people), 12 candidates, 3 extent scenarios, road-network distances on the flood-cut graph",
     "model_id": "two-stage-stochastic-milp-4obj-highs",
     "metrics": {
       "n_depots_opened": 6,
@@ -327,7 +337,14 @@
       "expected_coverage_optical_sensitivity": 90.60207418205829,
       "degenerate_scenarios": [
         "gfm_0716_county"
-      ]
+      ],
+      "budget_at_saturation": 5,
+      "coverage_ceiling_r15_pct": 68.0,
+      "coverage_r20_pct": 75.1,
+      "coverage_r25_pct": 86.6,
+      "coverage_r30_pct": 88.6,
+      "stranded_even_r40_pct": 11.4,
+      "unreachable_flood_km2": 27.1
     },
     "artifacts": [
       {
@@ -337,20 +354,24 @@
       {
         "path": "problem4/results/p5_network_gf3/siting_network.json",
         "role": "table"
+      },
+      {
+        "path": "problem4/results/p5_sweep_gf3/sweep.json",
+        "role": "table"
       }
     ],
     "limitations": [
       "容量/车队/预算与目标权重均为假设，无物资存量与成本数据",
-      "GFM 07-16 情景的需求仅 17 人（占 0.05%），属退化情景，已按需求加权并从最差情景中剔除",
-      "路网为事件后 OSM 无通行状态；最后一段用直线近似",
-      "需求为洪涝区人口×淹没比例，非实测受灾人数",
-      "6 点预算下仍有约三成需求超出 15 km 路网可达范围，缺额是可达性而非运力"
+      "15 km 服务半径是拟定的，不是规范要求；放宽到 25 km 可把覆盖率从 68.0% 提到 86.6%",
+      "约 11.4% 的需求即使 40 km 半径也不可达，因洪水切断了道路，需舟艇/空投解决",
+      "GFM 07-16 情景需求仅 17 人（占 0.05%），属退化情景，已按需求加权并从最差情景剔除",
+      "路网为事件后 OSM 无通行状态；最后一段用直线近似"
     ],
     "paper_claims": [
       "GF-3B 口径下 6 个配送点期望覆盖 68.0%，单点基线 35.1%。",
-      "平均服务距离 7.6 km；约三成需求超出 15 km 路网可达范围。",
-      "光学口径下同一模型可覆盖 90.6%，说明覆盖率的差别来自洪水量级而非算法。",
-      "GFM 07-16 只看到 31,903 人中的 17 人，不能作为本事件的淹没情景。"
+      "预算扫描：B=1 覆盖 35.1%，B=2 57.5%，B=3 61.9%，B=4 65.5%，B=5 起饱和于 68.0%，加到 12 也不变。",
+      "覆盖率的上限由可達性决定：半径 15/20/25/30 km 分别对应 68.0/75.1/86.6/88.6%。",
+      "约三成受灾人口（27.1 km2 洪涝范围内的居民）在 15 km 内无任何可达候选点，需另设投送方式。"
     ]
   },
   "paper": {
