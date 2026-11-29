@@ -526,13 +526,25 @@ $-13.4$~dB, the same $\sim$6~dB VV--VH offset), and the ten geographic priors ar
 quantities on both sides. GF-3 does not exist for Hengzhou and the optical channels cannot be
 transferred, because the attachment stores per-band stretched display values and that stretch is
 not invertible; feeding Hengzhou reflectance into channels trained on display values would be
-meaningless. Both are therefore zeroed, which is precisely the condition the model is trained
-under using random modality dropout.
+meaningless. Both are therefore zeroed, which is precisely the condition a model must tolerate for
+this domain.
+
+\paragraph{Which model was transferred.} The mainline model of Table~2 was trained on all channels
+and was never asked to work without two of them, so it cannot be transferred as it stands. A
+separate variant was trained for this purpose: the same U-Net, the same five folds and the same
+816 tiles, with two differences --- two extra input channels holding the S1 post-minus-pre
+difference, and random modality dropout during training (optical $p=0.3$, GF-3 $p=0.5$, S1 $p=0.1$,
+priors never dropped). \textbf{This variant is not the mainline model.} Its in-domain number is
+deliberately lower than the mainline's 0.8166, because dropout spends capacity on absent-modality
+robustness; the two are never averaged and never quoted as one figure. The table below belongs to
+this variant alone.
 
 \begin{table}[htbp]
 \centering
-\caption{In-domain cost of the transfer condition, measured by zeroing optical and GF-3 at
-evaluation time.}
+\caption{In-domain cost of the transfer condition for the dropout variant (24 channels), measured
+by zeroing optical and GF-3 at evaluation time. Cohort: the same five folds and 816 tiles as
+Table~2, but a separately trained model; these figures must not be compared with the mainline IoU
+of 0.8166.}
 \begin{tabular}{lccc}
 \toprule
 Fold & full input & transfer condition & relative loss \\
@@ -667,8 +679,9 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence, vol.~2, pp.~165-
 
 \appendix
 \section{Reproducibility}
-All code and result artefacts are in the accompanying repository under \texttt{problem1/},
-\texttt{problem2/} and \texttt{problem3/}:
+All code and result artefacts are in the accompanying repository under \texttt{problem1/} and
+\texttt{problem3/}; Problem 2 reuses the Problem 1 code base, so its scripts carry a \texttt{q2\_}
+prefix rather than a separate directory.
 
 \begin{itemize}
 \item Preprocessing: \path{pipeline_v2.py}, \path{radiometry.py}.

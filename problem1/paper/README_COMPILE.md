@@ -1,0 +1,48 @@
+# Compiling the paper
+
+The class file loads `ctex` and `ifxetex`, and uses `newtxtext`/`newtxmath`. It must therefore be
+compiled with **XeLaTeX**, not pdfLaTeX.
+
+## Overleaf (easiest)
+
+1. Upload the whole `paper/` directory: `main.tex`, `apmcmthesis.cls`, `apmcmthesis.cfg`,
+   `qc_geometry.png`, `qc_splits.png`.
+2. Menu → Compiler → **XeLaTeX**.
+3. Recompile. The table of contents needs two passes, which Overleaf does automatically.
+
+## Local
+
+```bash
+xelatex main.tex
+xelatex main.tex      # second pass fills the TOC and cross-references
+```
+
+Required packages beyond a standard TeX Live install: none. The class itself loads `booktabs`,
+`amsmath`, `multirow`, `graphicx`, `ctex`, `newtxtext`, `newtxmath`, `caption`, `enumitem`,
+`fancyhdr` and `appendix`; `url` is loaded by `main.tex` because the reproducibility appendix uses
+`\path{}`.
+
+## What to expect
+
+The draft is 688 lines with 12 sections, 10 tables and 2 figures. All figures referenced exist in
+this directory. There is no Chinese text in the body, so the paper renders as English even though
+the class is CJK-capable.
+
+## Before submitting
+
+- Replace `\baominghao{apmcm263XXXXX}` with the real registration number.
+- The `main.pdf` currently in this directory is the **old** data-preparation draft and does not
+  correspond to `main.tex`; recompile before submitting.
+
+## If compilation fails
+
+The most likely causes, in order:
+
+1. **Wrong compiler.** `ctex` under pdfLaTeX aborts almost immediately. Switch to XeLaTeX.
+2. **Missing figure.** Both figures are in this directory; if you copied only `main.tex` elsewhere,
+   copy the PNGs too.
+3. **`\path{}` undefined.** That means `\usepackage{url}` was dropped from the preamble.
+
+The file was checked statically before commit: environments balanced (33 `\begin` / 33 `\end`),
+braces balanced (219 / 219), all ten tables have consistent column counts, and there are no
+non-ASCII characters. It has not been compiled here because this machine has no TeX installation.
