@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "unit_tests": 15,
+  "records": [
+    {
+      "command": [
+        "/home/ojuis/flood-rescue-planner/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_attachment1_landcover*.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.042s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/home/ojuis/flood-rescue-planner/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_attachment1_worldcover.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.084s\n\nOK\n"
+    }
+  ],
+  "additional_inline_overlap_checks": {
+    "hole_orientation": "passed",
+    "quarter_pixel_not_whole_pixel": "passed",
+    "quarter_fraction": 0.25000000003690975
+  },
+  "source_sha256": {
+    "tools/fetch_attachment1_worldcover.py": "43181c24e851b89962682b8d3afb0a52056cba726a4f86376fb7d1157a63300e",
+    "tools/analyze_attachment1_landcover_area.py": "fae05279e1cfb8599bb53e8b0b30a90edb636046053252fe2b1cd903a5566d0a",
+    "tools/verify_attachment1_landcover_area.py": "8f9ec454847ad231dc0447e7d708b6225eddeff18e6c64213a5630303d6be312",
+    "tools/report_attachment1_landcover_area.py": "c075a0e9b42e2bdda3d349d69ca98073abced1035397471c7bbb5213371e0891",
+    "tools/audit_attachment1_area_overlap.py": "8091c2d6752310b82c379ea4833a393d8a63eafbb48a0c4d16a54ad07ff01583",
+    "tests/test_attachment1_worldcover.py": "5b655d652bcae7cf0689e4925c1e0c16a273271469910966105b2951c2569ee4",
+    "tests/test_attachment1_landcover_area.py": "5035acb4d9ef24e3217c2a65450ee74230443d6b7b5d365a35fafe40defa23a8",
+    "tests/test_attachment1_landcover_reporting.py": "b77c969bb5b9b9e3e1c86021de131923aa5a85ab2b8a766b39f7d42e22809f59"
+  }
+}

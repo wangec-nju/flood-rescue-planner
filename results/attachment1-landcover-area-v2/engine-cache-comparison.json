@@ -1,0 +1,7 @@
+{
+  "tile_id": 1019,
+  "engine_load_seconds": 5.008323181999003,
+  "cached_engine_predict_seconds": 27.593857108999146,
+  "score_bitwise_equal_including_nan": true,
+  "binary_equal": true
+}

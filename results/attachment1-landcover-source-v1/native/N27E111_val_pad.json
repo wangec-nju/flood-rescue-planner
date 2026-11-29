@@ -1,0 +1,59 @@
+{
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E111_Map.tif",
+  "http": {
+    "ETag": "\"7e15b312a8bf4e16a57ca36666673a58-17\"",
+    "Last-Modified": "Wed, 26 Oct 2022 12:51:27 GMT",
+    "Content-Length": "136650271",
+    "x-amz-version-id": null,
+    "Accept-Ranges": "bytes",
+    "http_status": 200
+  },
+  "native_window": [
+    28949,
+    8679,
+    2073,
+    6425
+  ],
+  "full_source_transform": [
+    8.333333333333333e-05,
+    0.0,
+    111.0,
+    0.0,
+    -8.333333333333333e-05,
+    30.0
+  ],
+  "full_source_shape": [
+    36000,
+    36000
+  ],
+  "crs": "EPSG:4326",
+  "transform": [
+    8.333333333333333e-05,
+    0.0,
+    113.41241666666667,
+    0.0,
+    -8.333333333333333e-05,
+    29.27675
+  ],
+  "shape": [
+    6425,
+    2073
+  ],
+  "split_sha256": "1ead1746b8804bf65e8751318a050373ab6ec2130ebc28f52fe4e17c639a10ec",
+  "classes_counts": {
+    "0": 0,
+    "10": 10903031,
+    "20": 0,
+    "30": 337367,
+    "40": 1289667,
+    "50": 205475,
+    "60": 57594,
+    "70": 0,
+    "80": 525891,
+    "90": 0,
+    "95": 0,
+    "100": 0
+  },
+  "path": "results/attachment1-landcover-source-v1/native/N27E111_val_pad.tif",
+  "sha256": "9b6a61a59198d6c5350af7735448b440b4a2448daddcb3c77616b53035749490"
+}

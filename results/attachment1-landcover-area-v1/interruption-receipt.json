@@ -1,0 +1,29 @@
+{
+  "status": "interrupted_for_authorized_parallel_resume",
+  "original_script_sha256": "31868b97085fbaba462e638788377a03958f0388e222d1e215bc8b109ba03fa1",
+  "completed_files": {
+    "results/attachment1-landcover-area-v1/predictions/1019.npz": "1207fb335fe6eed9e9c73a4278048a448e731607c7553b6d637f3d59bdf469db",
+    "results/attachment1-landcover-area-v1/predictions/1020.npz": "1f5997784e402c9c605bb3cd0f28706ed4fa700e1f982f2ce893d5c7c2854a9a",
+    "results/attachment1-landcover-area-v1/predictions/1021.npz": "4299d9f77c638f820c1252df1c88ad48bf0ba45fbec1558b627b649cb2144be9",
+    "results/attachment1-landcover-area-v1/predictions/1022.npz": "cdc2043885e32e98780c2e3fd7c141093b098aafd8d34ddaca73c173440dbfe0",
+    "results/attachment1-landcover-area-v1/predictions/1023.npz": "934a9215e1d02ef5a5c2c6a66b7fa910e5abab5fb6390d9598bb3178021fe687",
+    "results/attachment1-landcover-area-v1/predictions/1024.npz": "743211e70c52238e751a5ab136a0be4a0e4686f9499308f0ff10d65908b8e10f",
+    "results/attachment1-landcover-area-v1/predictions/1025.npz": "10a86d5e69b3e3606d2d227993c9cffd8c5eb267ce7fcc00c95ac7581b01422a",
+    "results/attachment1-landcover-area-v1/predictions/1073.npz": "3ecaf8ddaf4af10357ef771f1115d7be1cb628a1f47d0c1a52c169deb388f280",
+    "results/attachment1-landcover-area-v1/predictions/1074.npz": "f3908cc745731c82f1b23e79435a93783210c42a1682b5fe0c878515a239e5ce",
+    "results/attachment1-landcover-area-v1/predictions/1075.npz": "b7c1445016f38618304a65a9eb2639a6bd229a63d4e7dee56bf576a596ddb63c",
+    "results/attachment1-landcover-area-v1/predictions/1076.npz": "508a8c4e4e306f0c92198eda1683d852b061060e08c8494394c45e7263d368db",
+    "results/attachment1-landcover-area-v1/predictions/1077.npz": "fdaf39ee52947f10bf7b6d1927684964277f51c3f9057f642025e72187b564ad",
+    "results/attachment1-landcover-area-v1/predictions/1079.npz": "29debb6a7bcec80c37acf722012493607a40d8935a9755b5b517123780bee879",
+    "results/attachment1-landcover-area-v1/predictions/1080.npz": "e738ec6ce6cd852704ff845d2c11e0a417ed3df6504432a5bdd18eae470bfc21",
+    "results/attachment1-landcover-area-v1/predictions/1128.npz": "b8592eeb8eb0bdf624b59f165ed9dd077ace4c2c2c8e985366e77cb7310a7129",
+    "results/attachment1-landcover-area-v1/predictions/1129.npz": "6d5c5934408f2e8b983e0a4d8e473b415c929ade8982fd00cfd02ef041f95d2b",
+    "results/attachment1-landcover-area-v1/predictions/1130.npz": "9a6afc9ece6bec2a9d6eb40f466ca9dbf9e3a502cdf4732ac121a8b5ecee616f",
+    "results/attachment1-landcover-area-v1/predictions/1132.npz": "778df86d5ff804ad4dfb6a398b2273583f19c58ac7e07a0ed8e02e9524a44e36",
+    "results/attachment1-landcover-area-v1/predictions/1133.npz": "dd31a80d46a51c6f4ecd6f71a58d1849e2432d1bc2857deca82aba9a188b4cdf",
+    "results/attachment1-landcover-area-v1/predictions/1134.npz": "e2daad7cdced3814b13469617a5382b887f8262f4c4c78056b07f13ee674366d"
+  },
+  "model_manifest_sha256": "2b3e449fea3ffc4de404e18d496c6856610187f3664ae3b9c71b2fae3d104fbf",
+  "model_checksum_sha256": "195eb90149cb907458b65c7ff071d0ed506e1893f44b3aa0a10997a2091e1ea6",
+  "parent_manifest_sha256": "ebf928991101245fce992b7d619476bc43385a07d6dc8bbe482d1801d8f4ef9c"
+}
