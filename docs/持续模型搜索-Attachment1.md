@@ -104,7 +104,7 @@
 
 ## 追加监督量与覆盖实验
 
-迭代预算达到平台仍不能证明已有训练标签被充分使用。原方案每瓦片只用了512个监督点。因此另行声明[监督量后续协议](../search_supervision_followup.json)，保留原协议和原结果，明确这是在已见开发集上的后续自适应研究。
+迭代预算达到平台仍不能证明已有训练标签被充分使用。原方案每瓦片只用了512个监督点。因此另行声明[监督量后续协议](../archive/legacy-attachment1-search/protocols/search_supervision_followup.json)，保留原协议和原结果，明确这是在已见开发集上的后续自适应研究。
 
 | 每瓦片点预算 | 总监督点 |
 |---:|---:|
@@ -127,7 +127,7 @@
 
 网络通过合成任务拟合、损失恒等式、稀疏/稠密等价和恢复优化器检查。固定16幅训练patch的400步小子集诊断，三架构BCE均显著下降。首个完整64轮U-Net已结束：训练BCE从8轮约0.189降到64轮约0.111；这只是拟合证据，尚不是泛化提升结论。
 
-- [冻结协议](../search_protocol.json)
+- [冻结协议](../archive/legacy-attachment1-search/protocols/search_protocol.json)
 - [数据与折统计](../results/attachment1-search/data-summary.json)
 - [研究账本](../results/attachment1-search/research-ledger.jsonl)
 - [树队列进度](../results/attachment1-search/tree-bank-slot0.json)
