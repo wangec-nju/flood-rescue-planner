@@ -439,112 +439,102 @@ The explanation is physical. The water lay beneath the rice canopy, so C-band re
 scattering from stems rather than specular reflection from a water surface. This is not an
 algorithm failure to be tuned away; it is why the optical route carries this case.
 
-\subsection{Optical change detection}
+\subsection{Optical change detection, and the boundary correction}
 Applying MNDWI $>0$ with cloud masking, pre-flood subtraction, permanent-water removal, a slope
-constraint and a minimum speckle size gives, for 2026-07-13:
+constraint and a minimum speckle size gives 57.40~km$^2$ over the analysis rectangle for
+2026-07-13.
+
+That figure was wrong for the question being asked, and the correction matters more than the
+number. The analysis rectangle is 6{,}419~km$^2$ while Hengzhou itself encloses
+3{,}454.6~km$^2$: the rectangle is the boundary's bounding box, so roughly 46\% of it is
+neighbouring territory, and the pipeline had never clipped to the county.
 
 \begin{table}[htbp]
 \centering
-\caption{Inundation on 2026-07-13.}
-\begin{tabular}{lr}
-\toprule
-Quantity & value \\
-\midrule
-New inundation & \textbf{57.4~km$^2$} (0.89\% of the area) \\
-Largest connected body & 22.1~km$^2$ \\
-Below HAND 2~m & 94\% \\
-Land cover & cropland 62.5\% \\
-Recession & 77.8 $\rightarrow$ 57.4 $\rightarrow$ 38.3~km$^2$ (12, 13, 25 July) \\
-Net of water already present on 3 July & about 46~km$^2$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Attribution by rainfall}
-Change detection alone cannot separate a flood pulse from irrigation, and the recession argument is
-not decisive on its own because fields are drained after harvest in the same season. ERA5 hourly
-rainfall settles it. Across five points spanning the study area the 48-hour total is
-148--310~mm (mean 224~mm); the peak is 146~mm in nine hours on the night of 5--6 July; and on
-2026-07-13, the mapping date, rainfall is \textbf{0.0~mm}.
-
-Three inferences follow. Irrigation delivers roughly 10--20~mm per day, so 224--294~mm in two days
-is two weeks of water in 48 hours, which would drown a crop rather than irrigate it. The mapped
-water cannot be a wet-looking surface from that day's rain, because there was none: it is residual
-ponding seven days after the storm. And the rise from 19.7\% wet on 3 July to 63.4\% on 10 July
-brackets the storm exactly. The attribution is therefore rain-induced ponding, not overbank flow,
-which is also consistent with the geometry: the largest body sits a median 731~m from the nearest
-permanent water and is fragmented at field scale (5{,}390 components, median 0.0021~km$^2$), as
-water ponding in low fields does, not as a river spilling its banks does.
-
-\subsection{Comparison with an operational SAR product}
-Copernicus GFM reports 3.99~km$^2$ for 16 July with 99.9\% observation coverage, so it saw the area
-and still found four square kilometres.
-
-\begin{table}[htbp]
-\centering
-\caption{Overlap between this map (13 July) and GFM (16 July).}
+\caption{The same map under two footprints. The county figures are the ones the question asks
+for.}
 \begin{tabular}{lr}
 \toprule
  & area (km$^2$) \\
 \midrule
-This map & 57.4 \\
-GFM & 3.99 \\
-Intersection & 1.55 \\
-Ours only & 55.9 \\
-GFM only & 2.44 \\
+Analysis rectangle (as first computed) & 57.40 \\
+\textbf{Inside the county boundary} & \textbf{12.74} \\
+Outside the county boundary & 44.65 \\
 \midrule
-GFM found inside our map & 38.9\% \\
-Our map confirmed by GFM & 2.71\% \\
+Share of the county inundated & 0.369\% \\
+Connected bodies inside the county & 2{,}706 \\
+Largest single body inside the county & 0.58 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The natural defence of a 14-fold discrepancy is that our threshold is too loose, so that was tested
-directly. Stratifying our own map by MNDWI strength, GFM finds 1.1\% of the weakest quintile and
-4.7\% even of the strongest water ($\mathrm{MNDWI}>0.5$, 14.8~km$^2$). Threshold laxity cannot
-explain the gap: the unambiguous water is also largely invisible to SAR.
+Every large body sits outside the county. The biggest, 22.14~km$^2$, is \textbf{16.7~km} beyond
+the boundary; the next four are 14.7--18.6~km out. Inside the county the water is not one lake but
+2{,}706 fragments whose median size is 0.0020~km$^2$, and the largest is 0.58~km$^2$.
 
-The two products are not competing answers to one question. GFM detects open water, where the
-surface specularly reflects; optical detects water that is shallow or under canopy. In agricultural
-flooding this difference is an order of magnitude, and it follows from Section~7.2 rather than
-contradicting it.
+This also overturned the mechanism reading. Over the rectangle, the dominant body lay a median
+731~m from permanent water on cropland, which suggested rain ponding in isolated fields. Inside
+the county the water sits a median \textbf{94~m} from permanent water, on a mix of cropland
+(44.8\%), grass (18.4\%) and open water (18.2\%), with 84.5\% below HAND 2~m. That is the
+signature of river- and canal-connected flooding rather than isolated ponding, and it is closer to
+the fluvial and reservoir-release mechanisms the reference notes anticipated.
+
+\subsection{Attribution by rainfall}
+Change detection alone cannot separate a flood pulse from irrigation, and recession is not
+decisive on its own because fields are drained after harvest in the same season. ERA5 hourly
+rainfall settles it. Across five points spanning the study area the 48-hour total is
+148--310~mm (mean 224~mm); the peak is 146~mm in nine hours on the night of 5--6 July; and on
+2026-07-13, the mapping date, rainfall is \textbf{0.0~mm}.
+
+Irrigation delivers roughly 10--20~mm per day, so 224--294~mm in two days is two weeks of water in
+48 hours, which would drown a crop rather than irrigate it. The mapped water cannot be a
+wet-looking surface from that day's rain, because there was none: it is residual water seven days
+after the storm. The attribution is therefore rain-driven flooding, and the boundary correction
+supplies the pathway: the water that matters inside Hengzhou is river- and canal-connected, so the
+rainfall fed a fluvial response rather than only ponding in fields.
+
+\subsection{Comparison with an operational SAR product}
+Copernicus GFM reports 3.99~km$^2$ over the rectangle for 16 July with 99.9\% observation coverage,
+of which \textbf{2.49~km$^2$} lies inside the county. Overlap with our county map is 0.82~km$^2$,
+which is 6.4\% of our area and 33\% of GFM's.
+
+The natural defence of a five-fold discrepancy is that our threshold is too loose, so it was
+tested directly. Stratifying our own map by MNDWI strength, GFM finds 1.1\% of the weakest
+quintile and 4.7\% even of the strongest water ($\mathrm{MNDWI}>0.5$). Threshold laxity cannot
+explain the gap: the unambiguous water is also largely invisible to SAR. The two products are not
+competing answers to one question -- GFM detects open water, where the surface specularly
+reflects, while optical detects water that is shallow or under canopy.
 
 \subsection{Uncertainty}
-On 13 July 31.1\% of the area was cloud-blocked, and unobserved is not dry. The blind spot is not
-spatially biased, however: low-lying ground (HAND $<$ 2~m) makes up 29.5\% of the blocked area
-against 31.1\% of the study area, so the observed part is representative of the floodplain. A
-union of three dates cuts the blind spot to 6.4\% but mixes flood stages and is therefore reported
-separately rather than merged. The peak itself was never observed: 5--8 July is 100\% cloud
-covered in the available imagery, so the maximum extent is unknown and we report an observed
-extent, not a peak.
+On 13 July 31.1\% of the rectangle was cloud-blocked, and unobserved is not dry. The blind spot is
+not spatially biased: low-lying ground (HAND $<2$~m) makes up 29.5\% of the blocked area against
+31.1\% of the study area. A union of three dates cuts the blind spot to 6.4\% but mixes flood
+stages, so it is reported separately rather than merged. The peak itself was never observed:
+5--8 July is 100\% cloud covered in the available imagery, so the maximum extent is unknown and we
+report an observed extent, not a peak.
 
 \subsection{Transferring the trained model}
 Applying the Problem 1 model to Hengzhou was attempted rather than dismissed. The transferable
 channels are identifiable from measurement: pre- and post-Sentinel-1 VV/VH are stored in the same
 encoding in both domains (attachment medians $-9.8$ and $-16.2$~dB, Hengzhou $-7.4$ and
 $-13.4$~dB, the same $\sim$6~dB VV--VH offset), and the ten geographic priors are the same physical
-quantities on both sides. GF-3 does not exist for Hengzhou and the optical channels cannot be
-transferred, because the attachment stores per-band stretched display values and that stretch is
-not invertible; feeding Hengzhou reflectance into channels trained on display values would be
-meaningless. Both are therefore zeroed, which is precisely the condition a model must tolerate for
-this domain.
+quantities on both sides. GF-3 does not exist for Hengzhou, and the optical channels cannot cross
+directly because the attachment stores per-band stretched display values; those are recovered by
+per-band quantile mapping onto the attachment's own distributions, which reproduces the marginals
+(B2/B3/B4/B8 medians 58/67/71/123, matching the attachment) while compressing band ratios -- NDVI's
+median moves from $+0.659$ to $+0.259$ at a rank correlation of 0.923.
 
 \paragraph{Which model was transferred.} The mainline model of Table~2 was trained on all channels
-and was never asked to work without two of them, so it cannot be transferred as it stands. A
-separate variant was trained for this purpose: the same U-Net, the same five folds and the same
-816 tiles, with two differences --- two extra input channels holding the S1 post-minus-pre
-difference, and random modality dropout during training (optical $p=0.3$, GF-3 $p=0.5$, S1 $p=0.1$,
-priors never dropped). \textbf{This variant is not the mainline model.} Its in-domain number is
-deliberately lower than the mainline's 0.8166, because dropout spends capacity on absent-modality
-robustness; the two are never averaged and never quoted as one figure. The table below belongs to
-this variant alone.
+and never asked to work without any of them. A separate variant was trained for this purpose: the
+same U-Net and folds, with two extra S1 difference channels and random modality dropout (optical
+$p=0.3$, GF-3 $p=0.5$). \textbf{This variant is not the mainline model}, and its in-domain number
+is deliberately lower because dropout spends capacity on robustness.
 
 \begin{table}[htbp]
 \centering
-\caption{In-domain cost of the transfer condition for the dropout variant (24 channels), measured
-by zeroing optical and GF-3 at evaluation time. Cohort: the same five folds and 816 tiles as
-Table~2, but a separately trained model; these figures must not be compared with the mainline IoU
-of 0.8166.}
+\caption{In-domain cost of the transfer condition for the dropout variant (24 channels), by
+zeroing optical and GF-3 at evaluation time. Cohort: the same five folds and 816 tiles as
+Table~2, but a separately trained model.}
 \begin{tabular}{lccc}
 \toprule
 Fold & full input & transfer condition & relative loss \\
@@ -555,81 +545,131 @@ Fold & full input & transfer condition & relative loss \\
 \end{tabular}
 \end{table}
 
-The outcome is honest and not the one hoped for: modality dropout does not reliably produce a model
-that survives losing two of its five modality groups. This is consistent with the ablation in
+The outcome is not the one hoped for: modality dropout does not reliably produce a model that
+survives losing two of its five modality groups. This is consistent with the ablation in
 Section~6.1, where SAR alone reached IoU 0.456 against 0.778 for fusion: a model restricted to
 Sentinel-1 and priors has a ceiling near the SAR-only level, and one fold reached it while another
-collapsed. The conclusion is that the model can be carried to a new domain only at SAR-only
-performance, and that for this particular case the optical threshold route remains the better
-answer. We report the threshold map as the result and present the transfer as a measured
-limitation rather than a success.
-
-\paragraph{What the transferred model actually produced.} Applied to Hengzhou with optical and GF-3
-zeroed, the variant predicts 3.22~km$^2$ of inundation at a threshold of 0.5, with a conservative
-probability distribution (median 0.081, 99th percentile 0.229) and 1{,}261 small components. The
-per-fold predictions disagree sharply, 10.32 and 1.46~km$^2$, a spread of 8.86~km$^2$, so the
-figure is indicative and not a measurement.
-
-That number is nevertheless informative, because it triangulates with an independent system.
-Copernicus GFM, a Sentinel-1 based operational product built by a different team with a different
-algorithm, reports \textbf{3.99~km$^2$} for the same event. Two unrelated SAR routes therefore
-converge on three to four square kilometres, while optical change detection resolves
-\textbf{57.4~km$^2$}. Only 15.2\% of the transferred model's area lies inside the optical map, and
-the model covers just 0.9\% of it.
-
-This convergence is the strongest evidence in the paper for the physical thesis of
-Section~7.2. It is not that our transfer is accurate and GFM is accurate and the optical map is
-wrong; it is that every C-band SAR method, ours included, is looking at the same narrow part of
-the flood --- the open water --- and returning the same small number, while the water that matters
-for damage was shallow or beneath the canopy and is invisible to all of them.
+collapsed. Applied to Hengzhou the variant returns 3.22~km$^2$ over the rectangle, with the two
+folds disagreeing 10.32 against 1.46~km$^2$. The threshold map of Section~7.3 is therefore the
+result, and the transfer stands as a measured limitation.
 
 \section{Problem 4: Regional Assessment}
 
-The assessment is specified so that it can be completed as soon as three missing datasets arrive:
-administrative seat coordinates with official areas for the 17 townships, building footprints, and
-road-damage records.
+\subsection{Units, and why they are cells rather than townships}
+The notes specify weighted Voronoi cells around the 17 township seats, with weights tuned so each
+cell's area approaches the official township area. That construction needs the seat coordinates
+and the official areas, and neither exists in the available data: the administrative division file
+stops at county level and the 2025 statistical bulletin carries no township area table. Without the
+constraint the weights cannot be inverted, so the unit is a $1\times1$~km cell clipped to the
+county, declared as an approximation and not as an administrative boundary.
 
-Units are $1\times1$~km cells over the study area, 6{,}438 in total, because township boundary
-vectors are unavailable; the cell unit is stated as an approximation and not as an administrative
-boundary. The indicator system follows three layers. Hazard is the new inundated area, its ratio,
-and the intensity grade from Section~6.3. Exposure is affected population, built-up area, cropland
-and road length inside the inundated footprint. Vulnerability is island population, medical
-accessibility and rescue reachability.
+There are 3{,}450 such units, of which 1{,}051 contain inundation. A useful check on the whole
+chain is that their population sums to 903{,}913 against the county's published 911{,}400, a
+difference of $-0.8\%$.
 
-Island population is computed on the road network as a graph rather than by a distance rule: road
-segments intersecting the inundation mask are removed as cut edges, connected components are
-recomputed, and settlements in components that no longer reach a passable exit are counted. This is
-strictly better defined than asking whether a road is ``interrupted'' and it feeds directly into
-Problem 5.
+\subsection{Indicators}
+Ten indicators cover the three layers: hazard is inundated area, inundation share and the
+size-aware intensity composite from Section~6.3; exposure is affected population, buildings, road
+length and cropland inside the flooded footprint; vulnerability is mean HAND of the flooded part,
+distance to the nearest medical facility and distance to the county edge. Every layer is summed to
+the cell by block index, so nothing is resampled twice.
 
-Population exposure is available and is reported: WorldPop gives a valid-support total of
-1{,}152{,}820 within the study region, with coverage of 37.98\% of the rectangle, so it is a
-modelled estimate over partial support and not a census of the region. Cross-scenario totals must
-not be added, since scenarios overlap.
+\begin{table}[htbp]
+\centering
+\caption{Exposure inside the county's inundation.}
+\begin{tabular}{lr}
+\toprule
+Flooded area & 12.66~km$^2$ \\
+Units with inundation & 1{,}051 \\
+Population in the flooded footprint (proxy) & 3{,}402 \\
+Buildings with centroid in the flood & 49 \\
+Road length in the flood & 0.75~km \\
+Island population after the flood cuts the road graph & 12294.82461875731 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-What cannot be reported is a ranking. With building, facility and road-damage layers absent, the
-number of units that can be scored on the full indicator set is zero. Rather than assign weights to
-absent columns or fill missing values with zero, we leave the ranking open and state what it needs.
+\subsection{Island population}
+The notes propose computing isolation on the road network as a graph rather than asking whether a
+road is `interrupted'', and the road data support it: every edge carries the grid pixels sampled
+along it, so deciding whether water cuts an edge is a lookup. Removing the edges that cross the
+flood leaves 30 connected components where there were 7. Taking the component that
+holds the most population as the mainland, 49 settlements with \textbf{12294.82461875731 people} fall outside
+it, which is 1.36\% of the county population. Of those, 31 settlements holding 8811.943360372446 people
+are isolated \emph{because} of the flood -- they were in the mainland before the edges were cut.
+
+The distinction matters for rescue: the largest isolated settlements have almost no inundation of
+their own. They are dry places that the water has cut off, not flooded places, so a plan driven by
+flood depth would miss them entirely.
+
+\subsection{Weights}
+Subjective and objective routes are combined as the notes ask. A ten-indicator AHP matrix gives
+consistency ratio \textbf{CR $=0.0088$}, well inside the 0.1 threshold. Entropy weighting raises
+the two indicators the AHP had discounted -- road length in the flood (0.027 $\rightarrow$ 0.294)
+and buildings in the flood (0.040 $\rightarrow$ 0.255) -- because their dispersion is high. The
+game-theoretic combination solves for the multipliers minimising the deviation from both and lands
+between them, with the largest combined weights on road length (0.183), intensity (0.165) and
+buildings (0.165).
+
+\subsection{Ranking and its stability}
+TOPSIS ranks the 1{,}051 flooded units. The leading units are small, densely exposed cells rather
+than the largest water bodies, which follows from the weighting: a cell with 0.13~km$^2$ of water
+but 104 affected people outranks one with 0.26~km$^2$ and 25 people.
+
+The Monte Carlo step is what makes the ranking usable, and it is also what limits it. With 500
+Dirichlet-perturbed weight vectors, 14 of the top 20 units stay in the top 20 in at least 80\% of
+draws, so the head of the list is robust. Below that it is not: the median 90\% rank interval is
+\textbf{515 places} wide. The honest output is a shortlist of the top ten to fifteen units plus the
+statement that the order among the rest is not identifiable from these weights.
 
 \section{Problem 5: Rescue Allocation}
 
+\subsection{Model}
 The allocation problem is a two-stage stochastic mixed-integer programme. First-stage variables
-$y_j\in\{0,1\}$ open a distribution point before uncertainty resolves. Second-stage variables
-$x_{ij}$ assign units to points and $q_{ij}$ ship material to them, after the scenario is known.
-The scenarios are already available from Section~7: three SAR threshold settings and two optical
-dates with their associated extents.
+$y_j\in\{0,1\}$ open a distribution point before the extent is known; second-stage variables
+$x_{ij}^{s}\in[0,1]$ give the fraction of unit $i$'s demand served by point $j$ in scenario $s$:
+\begin{equation}
+\min\ \sum_s p_s\sum_i d_i^{s}\Bigl(1-\sum_j x_{ij}^{s}\Bigr)+c\sum_j y_j
+\end{equation}
+subject to $\sum_j x_{ij}^{s}\le 1$, $\sum_i d_i^{s}x_{ij}^{s}\le \mathrm{cap}\,y_j$,
+$x_{ij}^{s}=0$ when $d_{ij}>R$, and $\sum_j y_j\le B$.
 
-The objective is a weighted sum of unmet demand, exposure risk, service time and opening cost, with
-unmet demand dominant and its weight taken from the Problem 4 severity index, so that the most
-affected units are served first. Constraints are capacity, coverage radius, travel time from a
-shortest-path road computation, priority quotas and budget.
+Three extent scenarios carry the uncertainty, and all three are derived rather than invented: the
+county optical map, the same map at 60\% extent as a recession case, and the GFM extent inside the
+county. Twelve candidate sites are the highest-population unflooded cells at least 3~km apart.
+Solved with HiGHS through \texttt{scipy.optimize.milp}; no heuristic search, because the problem
+is a MILP and saying so is the point.
 
-The problem is a mixed-integer linear programme and is solved as one; heuristic search is not
-appropriate here and would only obscure the structure. The scenarios and the road graph exist, so
-the model can be solved as soon as demand and capacity inputs are fixed; the blocking input is the
-Problem 4 ranking, which cannot be produced for the reason given above. We therefore specify the
-model, its decision variables, its constraints and its data requirements, and do not present
-invented allocations.
+\subsection{Result}
+\begin{table}[htbp]
+\centering
+\caption{Siting under a six-point budget.}
+\begin{tabular}{lr}
+\toprule
+Depots opened & \textbf{6} \\
+Expected coverage & \textbf{90.6\%} \\
+Worst-scenario coverage & \textbf{85.9\%} \\
+Coverage from the single best site & 30.5\% \\
+Improvement over that baseline & $+60.1$ points \\
+Solver status & HiGHS optimal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Six depots cover 85.9\% of demand even in the worst scenario, against 30.5\% for the best single
+site. The gain is large because demand is spatially concentrated: 1{,}051 flooded cells hold
+3{,}402 affected people, and a handful of sites reach most of them within 15~km.
+
+Distances come from a Dijkstra pass on the road graph with the 33 edges that cross the flood
+removed, plus a straight last leg from the nearest reachable node, so the boat leg is explicit
+rather than assumed away. The network is sparser than straight-line distance suggests: the median
+candidate--unit distance is 35.2~km and only 12.0\% of pairs fall inside the 15~km radius.
+Coverage stays high because demand is concentrated, not because the network is dense -- which is
+itself the argument for siting depots near the flooded settlements rather than on the main roads.
+
+Two assumptions remain. Capacity and budget are set without stock or cost data, so they are swept
+rather than fixed. The road graph is an after-event OSM snapshot with no passability status, so
+removing flooded edges models the water but not bridges that failed or roads later repaired.
 
 \section{Conclusions}
 
@@ -654,6 +694,19 @@ The operational SAR product consequently reports 3.99~km$^2$ where optical finds
 the difference is one of physical mechanism, not threshold.
 \item Rainfall closes the attribution: 148--310~mm in 48 hours and 0.0~mm on the mapping date,
 which excludes both irrigation and a wet-looking surface.
+\item The analysis footprint matters as much as the algorithm. Clipping to the county cuts the
+flood from 57.40~km2$ to \textbf{12.74~km2$}, moves 44.65~km2$ outside the county, and
+replaces the mechanism -- a median 731~m from permanent water becomes 94~m, i.e.\ river- and
+canal-connected rather than isolated ponding.
+\item A ranking without an error bar is not a ranking. Averaging AHP, entropy and a game-theoretic
+combination, then perturbing the weights 500 times, leaves only the head of the list stable; the
+median 90\% rank interval is 515 places wide.
+\item Isolation has to be computed on the network. Cutting the 33 edges the flood crosses leaves 49
+settlements holding 12{,}294 people outside the main component, and the largest of them are dry
+places that the water cut off rather than flooded places.
+\item The allocation problem is a MILP and should be solved as one: HiGHS returns an optimal
+six-depot plan covering 85.9\% of demand in the worst scenario against 30.5\% for the best single
+site.
 \end{enumerate}
 
 \section{Limitations}
@@ -669,8 +722,12 @@ The optical channels cannot cross because the attachment's per-band stretch is n
 GF-3 does not exist for the target. Measured under that condition the model varies from a 2.5\% to
 a 91.8\% loss across folds, i.e.\ it reaches at best SAR-only performance.
 
-Problem 4 cannot produce a ranking because building, facility and road-damage layers are absent;
-Problem 5 is specified but not solved, for the same reason.
+Problem 4's units are 1~km cells, not the weighted Voronoi cells the notes specify: the 17 township
+seats and their official areas do not exist in the available data, so the weights that would match
+official areas cannot be inverted. Only one MCDM family is used, so there is no second-method
+cross-check. Problem 5 rests on two assumptions that no data can currently remove: capacity and
+budget are set without stock or cost figures, and the road graph is an after-event snapshot without
+passability status, so removing flooded edges models the water but not failed bridges.
 
 The architecture prescribed by the reference notes -- two non-shared encoders, multi-scale feature
 fusion, channel and spatial attention, mask-gated fusion, FiLM prior modulation and a shared

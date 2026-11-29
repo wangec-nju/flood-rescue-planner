@@ -1,0 +1,87 @@
+{
+  "n_units": 1051,
+  "n_candidates": 12,
+  "n_scenarios": 3,
+  "scenarios": [
+    "optical_county",
+    "optical_receded_60pct",
+    "gfm_0716_county"
+  ],
+  "detour_factor": 1.3,
+  "radius_km": 15.0,
+  "capacity_per_depot": 20000.0,
+  "budget": 6,
+  "opening_cost": 0.02,
+  "opened": [
+    "u29011",
+    "u28029",
+    "u44061",
+    "u27042",
+    "u47038",
+    "u27048"
+  ],
+  "opened_detail": [
+    {
+      "unit_id": "u29011",
+      "served_base": 593.9123980022173
+    },
+    {
+      "unit_id": "u28029",
+      "served_base": 649.2714556677794
+    },
+    {
+      "unit_id": "u44061",
+      "served_base": 834.7119367685666
+    },
+    {
+      "unit_id": "u27042",
+      "served_base": 55.73037990561053
+    },
+    {
+      "unit_id": "u47038",
+      "served_base": 544.8333955673337
+    },
+    {
+      "unit_id": "u27048",
+      "served_base": 409.42782963056777
+    }
+  ],
+  "coverage": [
+    {
+      "scenario": "optical_county",
+      "demand": 3402.084052706448,
+      "served": 3087.8873955420754,
+      "coverage_pct": 90.7645827587822,
+      "capacity_violations": 0
+    },
+    {
+      "scenario": "optical_receded_60pct",
+      "demand": 2041.2504316238685,
+      "served": 1852.7324373252447,
+      "coverage_pct": 90.76458275878218,
+      "capacity_violations": 0
+    },
+    {
+      "scenario": "gfm_0716_county",
+      "demand": 8.565198786635712,
+      "served": 8.565198786636756,
+      "coverage_pct": 100.0000000000122,
+      "capacity_violations": 0
+    }
+  ],
+  "expected_coverage_pct": 93.84305517252551,
+  "worst_scenario_pct": 90.76458275878218,
+  "baseline_single_best_pct": 29.014219763037275,
+  "baseline_budget_capacity_pct": 100.0,
+  "improvement_vs_single_pp": 64.82883540948824,
+  "solver": {
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective": -1649.6083438846522,
+    "success": true
+  },
+  "assumptions": [
+    "Euclidean distance x 1.3, not a road shortest path",
+    "capacity and budget are assumptions without stock/cost data",
+    "demand is population in the flood times the inundated share"
+  ]
+}

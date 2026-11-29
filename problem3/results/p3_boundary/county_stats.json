@@ -1,0 +1,122 @@
+{
+  "boundary": {
+    "source": "hengxian_2015_boundary_REFERENCE.geojson",
+    "rasterised_km2": 3454.45,
+    "declared_km2": 3452.81,
+    "difference_pct": 0.05,
+    "caveat": "2015 historical reference only; current Hengzhou (450181) not obtained; CGCS2000 degrees copied without datum transform, sub-100 m offset possible"
+  },
+  "flood_all_aoi_km2": 57.4,
+  "flood_inside_km2": 12.74,
+  "flood_outside_km2": 44.65,
+  "inside_share_pct": 22.2,
+  "inside_share_of_county_pct": 0.369,
+  "largest_bodies_all_aoi": [
+    {
+      "rank": 1,
+      "area_km2": 22.142324573201606,
+      "lon": 109.50834449473909,
+      "lat": 23.05049461304844,
+      "dist_to_boundary_km": 16.685491587367302,
+      "inside_boundary_pct": 0.0
+    },
+    {
+      "rank": 2,
+      "area_km2": 3.0604789998166853,
+      "lon": 109.49002024455143,
+      "lat": 23.072918090802435,
+      "dist_to_boundary_km": 14.68926347249195,
+      "inside_boundary_pct": 0.0
+    },
+    {
+      "rank": 3,
+      "area_km2": 1.6313355029409071,
+      "lon": 109.50817137737445,
+      "lat": 23.066567788024546,
+      "dist_to_boundary_km": 16.547197674763467,
+      "inside_boundary_pct": 0.0
+    },
+    {
+      "rank": 4,
+      "area_km2": 1.31324807895813,
+      "lon": 109.55807329902954,
+      "lat": 23.044846100859132,
+      "dist_to_boundary_km": 18.594140414267038,
+      "inside_boundary_pct": 0.0
+    },
+    {
+      "rank": 5,
+      "area_km2": 1.1441547642913976,
+      "lon": 109.50771305088804,
+      "lat": 23.077019241740263,
+      "dist_to_boundary_km": 16.518161958871328,
+      "inside_boundary_pct": 0.0
+    },
+    {
+      "rank": 6,
+      "area_km2": 0.5805770460999697,
+      "lon": 109.16118551382779,
+      "lat": 22.694000844570994,
+      "dist_to_boundary_km": 0.0,
+      "inside_boundary_pct": 100.0
+    },
+    {
+      "rank": 7,
+      "area_km2": 0.3305869297978815,
+      "lon": 109.53618102432672,
+      "lat": 23.075829661208953,
+      "dist_to_boundary_km": 19.42643392044368,
+      "inside_boundary_pct": 0.0
+    },
+    {
+      "rank": 8,
+      "area_km2": 0.30758783909808946,
+      "lon": 109.57490752262552,
+      "lat": 23.06740043085739,
+      "dist_to_boundary_km": 21.606199268081745,
+      "inside_boundary_pct": 0.0
+    }
+  ],
+  "inside_components": 2706,
+  "inside_largest_km2": 0.58,
+  "inside_median_km2": 0.002,
+  "hand_bins_pct": {
+    "<2m": 84.5335990709645,
+    "2-5m": 8.650858416245567,
+    "5-10m": 4.802109161671009,
+    ">=10m": 2.013433351118923
+  },
+  "landcover_pct": {
+    "农田": 44.8,
+    "树": 18.4,
+    "水体": 18.2,
+    "草": 14.1,
+    "裸地": 3.8,
+    "建成区": 0.7
+  },
+  "dist_to_water_median_m": 94.0,
+  "gfm_comparison": {
+    "2026-07-04": {
+      "gfm_all_aoi_km2": 0.73,
+      "gfm_inside_county_km2": 0.47,
+      "overlap_km2": 0.01,
+      "ours_on_20m_grid_km2": 12.76,
+      "ours_confirmed_pct": 0.04
+    },
+    "2026-07-16": {
+      "gfm_all_aoi_km2": 3.99,
+      "gfm_inside_county_km2": 2.49,
+      "overlap_km2": 0.82,
+      "ours_on_20m_grid_km2": 12.76,
+      "ours_confirmed_pct": 6.4
+    },
+    "2026-07-28": {
+      "gfm_all_aoi_km2": 1.33,
+      "gfm_inside_county_km2": 0.81,
+      "overlap_km2": 0.13,
+      "ours_on_20m_grid_km2": 12.76,
+      "ours_confirmed_pct": 1.02
+    }
+  },
+  "headline": "横县界内新增淹没 12.74 km2（占全县 0.369%），AOI 矩形口径的 57.40 km2 中 44.65 km2 在县外；界内最大连通块仅 0.58 km2"
+}

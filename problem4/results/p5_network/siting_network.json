@@ -1,0 +1,55 @@
+{
+  "n_units": 1051,
+  "n_candidates": 12,
+  "n_scenarios": 3,
+  "distance": "road network (Dijkstra on cut graph) + straight last mile",
+  "radius_km": 15.0,
+  "capacity": 20000.0,
+  "budget": 6,
+  "edges_cut_by_flood": 33,
+  "unreachable_node_pct": 1.21,
+  "reachable_pairs_pct": 12.0,
+  "median_network_km": 35.2,
+  "opened": [
+    "u46056",
+    "u29011",
+    "u28029",
+    "u46066",
+    "u47038",
+    "u27048"
+  ],
+  "coverage": [
+    {
+      "scenario": "optical_county",
+      "demand": 3402.084052706448,
+      "served": 2922.496052563461,
+      "coverage_pct": 85.90311136606216
+    },
+    {
+      "scenario": "optical_receded_60pct",
+      "demand": 2041.2504316238685,
+      "served": 1753.4976315380768,
+      "coverage_pct": 85.90311136606218
+    },
+    {
+      "scenario": "gfm_0716_county",
+      "demand": 8.565198786635712,
+      "served": 8.565198786636756,
+      "coverage_pct": 100.0000000000122
+    }
+  ],
+  "expected_coverage_pct": 90.6020742440455,
+  "worst_pct": 85.90311136606216,
+  "baseline_single_best_pct": 30.492241412758446,
+  "improvement_pp": 60.10983283128705,
+  "solver": {
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "success": true,
+    "objective": -1561.3996276293913
+  },
+  "caveats": [
+    "road graph is OSM after the event, no passability status",
+    "flooded edges removed; last mile modelled as straight line",
+    "capacity and budget remain assumptions"
+  ]
+}

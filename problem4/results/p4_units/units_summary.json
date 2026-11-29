@@ -1,0 +1,14 @@
+{
+  "n_units": 3450,
+  "n_units_with_flood": 1051,
+  "flood_km2": 12.6622,
+  "pop_total": 903913.2444947656,
+  "pop_in_flood_proxy": 3402.0840527064474,
+  "buildings_total": 259970.0,
+  "buildings_in_flood": 49.0,
+  "road_km_total": 2326.49,
+  "road_km_in_flood": 0.75,
+  "intensity_max": 0.013726276655427779,
+  "caveat": "1 km cells, not the notes weighted Voronoi: township seats and official areas are absent from the data pack",
+  "elapsed_s": 13.1
+}

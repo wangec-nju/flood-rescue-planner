@@ -1,0 +1,112 @@
+{
+  "n_nodes": 40030,
+  "n_edges": 40810,
+  "n_edges_cut_by_flood": 33,
+  "pct_edges_cut": 0.081,
+  "n_components_after_cut": 30,
+  "n_components_before_cut": 7,
+  "main_component_population": 891618.4198760083,
+  "island_units": 49,
+  "island_population": 12294.82461875731,
+  "island_units_due_to_flood": 31,
+  "island_population_due_to_flood": 8811.943360372446,
+  "island_share_of_county_pop_pct": 1.36,
+  "top_isolated": [
+    {
+      "unit_id": "u38055",
+      "cx": 327790.0,
+      "cy": 2522270.0,
+      "pop": 1680.340054988861,
+      "flood_share": 0.0,
+      "dist_medical_km": 2.7435348176529657,
+      "component_cut": 8
+    },
+    {
+      "unit_id": "u29009",
+      "cx": 281790.0,
+      "cy": 2531270.0,
+      "pop": 1167.4304286241531,
+      "flood_share": 0.0057,
+      "dist_medical_km": 1.04937705740613,
+      "component_cut": 4
+    },
+    {
+      "unit_id": "u39055",
+      "cx": 327790.0,
+      "cy": 2521270.0,
+      "pop": 1142.2083805305883,
+      "flood_share": 0.0,
+      "dist_medical_km": 3.538490355667842,
+      "component_cut": 8
+    },
+    {
+      "unit_id": "u40055",
+      "cx": 327790.0,
+      "cy": 2520270.0,
+      "pop": 1046.5168664753437,
+      "flood_share": 0.0047,
+      "dist_medical_km": 4.41756094452975,
+      "component_cut": 8
+    },
+    {
+      "unit_id": "u40056",
+      "cx": 328790.0,
+      "cy": 2520270.0,
+      "pop": 775.5393734872341,
+      "flood_share": 0.0058,
+      "dist_medical_km": 4.092962104281173,
+      "component_cut": 8
+    },
+    {
+      "unit_id": "u39054",
+      "cx": 326790.0,
+      "cy": 2521270.0,
+      "pop": 761.3588479757309,
+      "flood_share": 0.0,
+      "dist_medical_km": 4.157333268900528,
+      "component_cut": 8
+    },
+    {
+      "unit_id": "u30008",
+      "cx": 280790.0,
+      "cy": 2530270.0,
+      "pop": 663.6075017843395,
+      "flood_share": 0.0062,
+      "dist_medical_km": 2.4463326076001435,
+      "component_cut": 7
+    },
+    {
+      "unit_id": "u40054",
+      "cx": 326790.0,
+      "cy": 2520270.0,
+      "pop": 656.4400137662888,
+      "flood_share": 0.0127,
+      "dist_medical_km": 4.927205152029638,
+      "component_cut": 8
+    },
+    {
+      "unit_id": "u34014",
+      "cx": 286790.0,
+      "cy": 2526270.0,
+      "pop": 449.96935603022575,
+      "flood_share": 0.1459,
+      "dist_medical_km": 3.611598574064349,
+      "component_cut": 11
+    },
+    {
+      "unit_id": "u19030",
+      "cx": 302790.0,
+      "cy": 2541270.0,
+      "pop": 392.8644618093968,
+      "flood_share": 0.0780872440544321,
+      "dist_medical_km": 8.731980672887676,
+      "component_cut": 14
+    }
+  ],
+  "definition": "mainland = component holding the most population; everything else is isolated",
+  "caveats": [
+    "road graph is OSM after the event, no passability status",
+    "removing flooded edges models water only, not failed bridges",
+    "settlements mapped to the nearest graph node, ignoring building-level access"
+  ]
+}
