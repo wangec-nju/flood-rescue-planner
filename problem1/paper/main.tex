@@ -564,6 +564,25 @@ performance, and that for this particular case the optical threshold route remai
 answer. We report the threshold map as the result and present the transfer as a measured
 limitation rather than a success.
 
+\paragraph{What the transferred model actually produced.} Applied to Hengzhou with optical and GF-3
+zeroed, the variant predicts 3.22~km$^2$ of inundation at a threshold of 0.5, with a conservative
+probability distribution (median 0.081, 99th percentile 0.229) and 1{,}261 small components. The
+per-fold predictions disagree sharply, 10.32 and 1.46~km$^2$, a spread of 8.86~km$^2$, so the
+figure is indicative and not a measurement.
+
+That number is nevertheless informative, because it triangulates with an independent system.
+Copernicus GFM, a Sentinel-1 based operational product built by a different team with a different
+algorithm, reports \textbf{3.99~km$^2$} for the same event. Two unrelated SAR routes therefore
+converge on three to four square kilometres, while optical change detection resolves
+\textbf{57.4~km$^2$}. Only 15.2\% of the transferred model's area lies inside the optical map, and
+the model covers just 0.9\% of it.
+
+This convergence is the strongest evidence in the paper for the physical thesis of
+Section~7.2. It is not that our transfer is accurate and GFM is accurate and the optical map is
+wrong; it is that every C-band SAR method, ours included, is looking at the same narrow part of
+the flood --- the open water --- and returning the same small number, while the water that matters
+for damage was shallow or beneath the canopy and is invisible to all of them.
+
 \section{Problem 4: Regional Assessment}
 
 The assessment is specified so that it can be completed as soon as three missing datasets arrive:

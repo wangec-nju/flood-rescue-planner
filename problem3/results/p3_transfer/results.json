@@ -1,0 +1,43 @@
+{
+  "threshold": 0.5,
+  "area_km2": 3.2164728603546107,
+  "aoi_km2": 6419.3724,
+  "pct_of_aoi": 0.050105721555499895,
+  "n_components": 1261,
+  "prob_percentiles": {
+    "50": 0.08117761462926865,
+    "90": 0.12396067380905151,
+    "95": 0.14459025859832764,
+    "99": 0.2287864238023758
+  },
+  "dates": {
+    "pre": "2026-07-04",
+    "post": "2026-07-16"
+  },
+  "live_channels": [
+    "S1pre VV/VH",
+    "S1post VV/VH",
+    "diff VV/VH",
+    "occ",
+    "slope",
+    "hand",
+    "rel_elev",
+    "wc one-hot x6"
+  ],
+  "zeroed_channels": [
+    "optical B2/B3/B4/B8/NDVI/NDWI",
+    "GF-3 raw/Lee"
+  ],
+  "per_model_area_km2": [
+    10.31559215908937,
+    1.459542295018112
+  ],
+  "per_model_spread_km2": 8.856049864071258,
+  "note": "zeroing is the training condition (modality dropout), not an assumption; per-model areas are reported because the folds disagree sharply",
+  "vs_threshold": {
+    "threshold_km2": 57.39573078202905,
+    "intersection_km2": 0.4897806358590513,
+    "model_share_in_threshold_pct": 15.22725846364063,
+    "threshold_covered_pct": 0.8533398376250043
+  }
+}
