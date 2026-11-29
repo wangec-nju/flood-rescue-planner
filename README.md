@@ -13,6 +13,8 @@
 ## 当前工作
 
 - **Q1 土地覆盖误差**：`docs/土地覆盖误检漏检与面积估计-Q1.md`。
+- **Q4/Q5 多情景重构**：`docs/Q4-Q5-重构版-多情景.md`。七个候选情景互相矛盾（O13 与 C2 排序 Spearman 0.547），改为集合分级与样本平均随机分配；因主线 22 通道 U-Net 尚无横州产物，输出标注 `provisional_dry_run`。
+- **数据资产盘点**：`docs/数据资产清单.md`，按类型与用途列出全仓文件、体积与重复。
 - **横州数据与 Q2–Q4**：`docs/横州Q2-Q4实测与复现.md`、`docs/横州数据接入与运行.md`。
 - **Q3 光学主路径**：`problem3/README.md`、`problem3/REPORT.md`。
 - **数据来源与限制**：`DATA_EXTERNAL.md`、`problem1/results/q2_unet22/README.md`。
