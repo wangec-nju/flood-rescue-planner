@@ -15,49 +15,51 @@
   "priority_k": 50,
   "opened": [
     "u50050",
-    "u34034",
+    "u35035",
     "u46056",
     "u28029",
-    "u33046",
-    "u47038"
+    "u47038",
+    "u55071"
   ],
   "coverage": [
     {
       "scenario": "optical_county",
-      "demand": 33936.50417172484,
-      "served": 18356.490621926354,
-      "coverage_pct": 54.090693988512186,
-      "mean_distance_km": 7.832923198532502
+      "demand": 33797.90707891366,
+      "served": 18118.66372904533,
+      "coverage_pct": 53.608833490016515,
+      "mean_distance_km": 8.20290993999822
     },
     {
       "scenario": "optical_receded_60pct",
-      "demand": 20361.902503034904,
-      "served": 11013.894373155812,
-      "coverage_pct": 54.090693988512186,
-      "mean_distance_km": 7.832987682954958
+      "demand": 20278.74424734819,
+      "served": 10871.198237427197,
+      "coverage_pct": 53.608833490016536,
+      "mean_distance_km": 8.20290993999822
     },
     {
       "scenario": "gfm_0716_county",
-      "demand": 18.824452434653043,
+      "demand": 32.03501101167202,
       "served": 0.0,
       "coverage_pct": 0.0,
       "mean_distance_km": 0.0
     }
   ],
-  "expected_coverage_pct": 54.071948045926135,
-  "worst_pct": 54.090693988512186,
+  "expected_coverage_pct": 53.57709441654372,
+  "worst_pct": 53.608833490016515,
   "degenerate_scenarios": [
     "gfm_0716_county"
   ],
-  "baseline_single_best_pct": 45.080845985067356,
+  "baseline_single_best_pct": 43.16125915424491,
   "priority_satisfaction_pct": 100.0,
-  "priority_units": 23,
-  "priority_unreachable": 27,
+  "priority_units": 17,
+  "priority_unreachable": 31,
+  "priority_pool": 50,
+  "priority_zero_demand": 2,
   "edges_cut": 399,
   "solver": {
     "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "success": true,
-    "objective": -4894.871163379746
+    "objective": -4831.450702873821
   },
   "assumptions": [
     "capacity, fleet and budget are assumptions without stock/cost data",

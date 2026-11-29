@@ -1,0 +1,65 @@
+{
+  "levels": [
+    "一般",
+    "较强",
+    "强",
+    "特强"
+  ],
+  "sigma": 0.071,
+  "n_mc": 4000,
+  "perturbation": "area multiplied by exp(sigma*N(0,1)); tile area held fixed",
+  "selection_rule": "balanced recall within 0.01 of the best, then highest accuracy; ranking on balanced recall alone is decided by noise",
+  "primary": "I 复合 (A0=5)",
+  "schemes": {
+    "R (仅比例)": {
+      "cuts": [
+        0.1093,
+        0.3427,
+        0.7099
+      ],
+      "balanced_recall": 0.8681,
+      "accuracy": 0.9326,
+      "n_ge5pct": 61,
+      "pct_ge5pct": 7.48,
+      "n_ge30pct": 16,
+      "n_tiles": 816
+    },
+    "I 复合 (A0=1)": {
+      "cuts": [
+        0.3057,
+        0.9722,
+        1.454
+      ],
+      "balanced_recall": 0.8502,
+      "accuracy": 0.9608,
+      "n_ge5pct": 98,
+      "pct_ge5pct": 12.01,
+      "n_ge30pct": 26,
+      "n_tiles": 816
+    },
+    "I 复合 (A0=5)": {
+      "cuts": [
+        0.0941,
+        0.3373,
+        0.5461
+      ],
+      "balanced_recall": 0.8661,
+      "accuracy": 0.9632,
+      "n_ge5pct": 100,
+      "pct_ge5pct": 12.25,
+      "n_ge30pct": 25,
+      "n_tiles": 816
+    }
+  },
+  "notes_formula_warning_confirmed": {
+    "A0_km2": 100.0,
+    "Z_max_observed": 0.49074800275531183,
+    "top_grade_reachable": false
+  },
+  "old_headline_defect": {
+    "quoted_pct": 7.48,
+    "quoted_for": "R (仅比例)",
+    "primary_pct": 12.25,
+    "why": "the text introduced the composite but quoted the proportion-only instability"
+  }
+}

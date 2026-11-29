@@ -92,6 +92,9 @@ def main():
     print('\n  最大孤立居民点（县城可达口径）：')
     print(top.to_string(index=False, float_format=lambda x: f'{x:.2f}'))
 
+    # p4_ext reads a column called 'isolated'; keep the name stable and point it at the primary
+    # definition, otherwise the downstream merge silently loses the island population
+    st['isolated'] = st['iso_hub']
     st.to_csv(OUT / 'settled_units.csv', index=False, encoding='utf-8')
     summ = {'variant': p4_cfg.VARIANT,
             'n_edges': len(edges), 'n_edges_cut_by_flood': int(cut.sum()),

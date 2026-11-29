@@ -26,11 +26,12 @@ following day and historical surface-water occurrence identify
 \textbf{\Result{q3.new_water_km2}~km$^2$} of candidate new water across the observed scene,
 including \Result{q3.new_water_in_county_km2}~km$^2$ within the Hengzhou reference boundary.
 The acquisition covers \Result{q3.gf3_county_coverage_pct}\% of that boundary. Later optical
-imagery provides a separate comparison. The target area has no independent pixel-level
-reference for estimating recognition accuracy.
+imagery provides a separate comparison. The transferred 22-channel model maps
+\Result{q3.model_area_km2_thr05}~km$^2$ across the analysis grid at threshold 0.5.
+The target area has no independent pixel-level reference for estimating accuracy.
 
-A grid-based assessment combines flood hazard, exposure and access indicators. Under the
-near-peak flood scenario, a two-stage model places supply points on a simulated flood-cut
+A grid-based assessment combines flood hazard, exposure and access indicators using the
+U-Net candidate mask. A two-stage model places supply points on a simulated flood-cut
 road network. The resulting plan covers \textbf{\Result{q5.expected_coverage_pct}\%} of
 modelled demand on the scenario-weighted measure. This is a planning estimate under assumed
 road closures and resources.
@@ -182,7 +183,9 @@ area exchanged between the predicted and reference locations.
  Q=|FP-FN|,\qquad D=2\min(FP,FN),\qquad Q+D=FP+FN.
 \end{equation}
 The five-fold baseline has IoU \Result{q1.iou_mean} and F1 \Result{q1.f1_mean}.
-At the pooled evaluation operating point the area bias is \Result{q1.area_bias_pct}\%.
+For the pooled quantity and allocation diagnostic, the reference label area is
+\Result{q1.truth_area_km2}~km$^2$ and the predicted target area is
+\Result{q1.predicted_area_km2}~km$^2$, giving a bias of \Result{q1.area_bias_pct}\%.
 The quantity and allocation errors are \Result{q1.quantity_error_km2} and
 \Result{q1.allocation_error_km2}~km$^2$, respectively. The allocation share of
 \Result{q1.allocation_share} shows how substantial spatial error can persist despite a
@@ -356,25 +359,30 @@ screen can still confuse historical seasonal water with event-induced inundation
 The additional pre-event optical exclusion in Question~4 tests how much the area
 estimate moves under a separate screen.
 
-\subsection{Frozen model diagnostic}
-The published attachment weights were tested with aligned optical, radar and static inputs.
-The water-versus-background separation in Sentinel-1 change for this pair is
-\Result{q3.s1_change_separation_hengzhou_db}~dB in Hengzhou compared with
-\Result{q3.s1_change_separation_attachment_db}~dB on the attachment. The attachment
-pair also spans different seasons. The weak Hengzhou contrast motivates checking the
-observation dates and channel preparation together. The repository records conflicting
-outputs from the target-area transfer trials, so the frozen U-Net is treated as a transfer
-diagnostic. The regional analysis uses the dated GF-3B candidate mask.
+\subsection{Frozen model transfer and comparison}
+We apply the five published fold weights to the aligned optical, radar and static inputs
+and average their probability maps. Sentinel-1 is kept in dB at its actual acquisition
+dates. The 7 July GF-3B channel is matched to the attachment's feature distribution,
+with missing values filled at its median. The retained run uses 16 July Sentinel-1
+in the post-event Sentinel-1 slots.
+
+At the attachment operating threshold of 0.5, the model maps
+\Result{q3.model_area_km2_thr05}~km$^2$ across the grid and
+\Result{q3.model_area_county_km2_thr05}~km$^2$ inside the reference city boundary.
+Its intersection with the GF-3B threshold map is \Result{q3.model_overlap_sar_km2}~km$^2$,
+or \Result{q3.model_covers_sar_new_pct}\% of that threshold map. This is a directional
+agreement measure between two maps that share the 7 July radar scene. The regional
+assessment and allocation use the model map as their planning scenario.
 
 \section{Problem 4: Regional Assessment}
 
 \subsection{Assessment units and indicators}
 The assessment uses \Result{q4.n_units} one-kilometre grid cells within the 2015 Hengzhou
-reference boundary. There are \Result{q4.n_units_with_flood} cells intersecting the
-analysis mask. The grid aggregation yields \Result{q4.flood_km2}~km$^2$ of candidate
-inundation. Applying an additional pre-event optical water exclusion gives
-\Result{q4.flood_km2_strict_new}~km$^2$ in the sensitivity check. Historic occurrence
-and the optical exclusion provide complementary screens.
+reference boundary. Cells are retained when more than half their area is inside the
+boundary. Of these, \Result{q4.n_units_with_flood} intersect the U-Net candidate mask.
+The retained cells sum to \Result{q4.flood_km2}~km$^2$ of candidate inundation.
+The citywide raster total in Question~3 also includes the boundary fragments omitted
+by this grid rule.
 
 The \Result{q4.n_indicators} hazard, exposure and vulnerability indicators include
 inundation area, proportion and intensity, population, buildings, cropland, roads and
@@ -386,21 +394,25 @@ people, \Result{q4.buildings_in_flood} building footprints and
 exposure to the mapped extent. Facility presence is recorded separately from impact.
 
 \subsection{Road-network isolation}
-We snap populated cells to a road graph and remove sampled edges intersecting the hazard
-mask. Under this closure rule \Result{q4.edges_cut_by_flood} edges are removed.
-The population outside the largest resulting component is approximately
+We snap populated cells to a road graph and remove an edge when at least three of its
+sampled pixels fall in the scenario mask. Under this closure rule
+\Result{q4.edges_cut_by_flood} edges are removed. The population unable to reach the
+municipal government node on the resulting graph is approximately
 \Result{q4.island_population}, or \Result{q4.island_share_pct}\% of the reference
 population. Comparison with the intact graph attributes approximately
 \Result{q4.island_population_due_to_flood} of that proxy population to the simulated
 closures. These estimates depend on graph connectivity, snapping and the assumed closure
-rule. The median height above nearest drainage within the mapped area is
-\Result{q4.hand_median_flooded_m}~m, a physical plausibility check on the mask.
+rule.
 
 \subsection{Scoring and sensitivity}
 We combine AHP judgement weights with entropy weights using a game-theoretic combination.
 The AHP consistency ratio is \Result{q4.ahp_cr}. TOPSIS and VIKOR are applied to the same
 indicator matrix. Their rank correlation is \Result{q4.spearman_topsis_vikor} and
-\Result{q4.top20_overlap} of the top 20 grid cells are shared. Across
+\Result{q4.top20_overlap} of the top 20 grid cells are shared. The first cell by VIKOR's
+compromise index $Q$ is \texttt{\Result{q4.vikor_q_first}}. The global minima of group
+loss $S$ and individual regret $R$ occur at \texttt{\Result{q4.vikor_s_opt}} and
+\texttt{\Result{q4.vikor_r_opt}}, respectively. The VIKOR acceptable-stability criterion
+therefore fails, and we retain the leading cells for joint review. Across
 \Result{q4.mc_draws} weight draws, the median width of the central rank interval is
 \Result{q4.median_rank_span} places. Across all runs, \Result{q4.n_stable_top20}
 cells enter the TOPSIS top 20 in at least 80\% of draws. This assessment supplies a
@@ -409,7 +421,7 @@ grid-level scenario for planning.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_q4_ranking.pdf}
-\caption{Scenario-based grid rankings for the 7 July GF-3B candidate extent.
+\caption{Scenario-based grid rankings for the 22-channel U-Net candidate extent.
 Panel (a) shows the point ranks and the 5th--95th percentile rank intervals from
 weight perturbations for the leading TOPSIS cells. The dotted line marks rank 20.
 Panel (b) compares TOPSIS and VIKOR across the assessed cells.}
@@ -463,8 +475,8 @@ assumed point capacity, fleet, budget and closure rule.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.9\linewidth]{figures/fig_q5_siting.pdf}
-\caption{Selected depot cells and the modelled spatial distribution of demand in the
-7 July GF-3B scenario. Symbol size increases with the population-based demand proxy.
+\caption{Selected depot cells and the modelled spatial distribution of demand under the
+U-Net candidate extent. Symbol size increases with the population-based demand proxy.
 The base layer is the reference grid, including areas outside the satellite footprint.
 Coordinates use UTM zone 49N. Depot symbols identify grid centres.}
 \label{fig_q5_siting}
@@ -478,24 +490,29 @@ Coordinates use UTM zone 49N. Depot symbols identify grid centres.}
 \toprule
 Radius (km) & Coverage ceiling (\%) \\
 \midrule
-15 & \Result{q5.coverage_ceiling_r15_pct} \\
-20 & \Result{q5.coverage_r20_pct} \\
-25 & \Result{q5.coverage_r25_pct} \\
-30 & \Result{q5.coverage_r30_pct} \\
+15 & \Result{q5.radius_ceiling_model.15} \\
+20 & \Result{q5.radius_ceiling_model.20} \\
+25 & \Result{q5.radius_ceiling_model.25} \\
+30 & \Result{q5.radius_ceiling_model.30} \\
+40 & \Result{q5.radius_ceiling_model.40} \\
+60 & \Result{q5.radius_ceiling_model.60} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-At the baseline radius, the budget sweep reaches its coverage ceiling at
-\Result{q5.budget_at_saturation} points. Approximately
-\Result{q5.stranded_even_r40_pct}\% of demand remains unreachable even at 40~km
-on the simulated graph. The reachability result identifies where road-based allocation
-needs a separate access plan.
+At the baseline radius, the budget sweep reaches approximately the modelled coverage
+ceiling at \Result{q5.budget_at_saturation} points. Among the
+\Result{q5.priority_pool} highest-ranked cells, \Result{q5.priority_reachable} have
+positive demand and a reachable candidate, \Result{q5.priority_unreachable_with_demand}
+have positive demand and no reachable candidate, and \Result{q5.priority_zero_demand}
+carry zero modelled demand. For the fixed candidate pool, extending the radius to
+25~km raises the ceiling to \Result{q5.radius_ceiling_model.25}\%. Even at 40~km it
+reaches only \Result{q5.radius_ceiling_model.40}\%.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_q5_coverage.pdf}
-\caption{Budget and reachability sensitivity for the 7 July GF-3B scenario.
+\caption{Budget and reachability sensitivity under the U-Net candidate extent.
 Panel (a) shows the optimised demand-weighted coverage across the tested opening budgets.
 Panel (b) gives the fraction of baseline demand reachable from some candidate within
 each radius. This ceiling is evaluated separately from the depot budget.}
@@ -519,8 +536,9 @@ The area perturbation analysis identifies grades sensitive to recognition uncert
 The early post-breach GF-3B observation in Hengzhou indicates
 \Result{q3.new_water_km2}~km$^2$ of candidate new water across the scene, of which
 \Result{q3.new_water_in_county_km2}~km$^2$ lies within the reference boundary.
-The optical comparison and the inconclusive model transfer show why dates and
-observed footprints must accompany area estimates.
+The model transfer gives a second candidate estimate of
+\Result{q3.model_area_km2_thr05}~km$^2$ at threshold 0.5. Differences in location and
+coverage limit what the comparison can establish without reference labels.
 
 \section{Limitations}
 
@@ -535,7 +553,9 @@ inference about the true event maximum and the accuracy of the flood areas.
 
 Q4 estimates grid-level exposure and simulated isolation. Water depth and validated
 township boundaries are absent from the evaluation, and facility locations indicate
-presence. The road snapshot does not record event-time passability. Q5 costs, fleet and
+presence. The population raster's grid assignment remains an additional source of
+uncertainty for both exposure and demand. The road snapshot does not record event-time
+passability. Q5 costs, fleet and
 capacity are planning assumptions, so changes in verified access or available resources
 require a new optimisation.
 
@@ -580,7 +600,9 @@ Run \path{problem1/paper/plot_results.py} to regenerate the ranking and siting f
 \item Error decomposition: \path{q1_qd_decompose.py}, \path{q1q2_on_unet22.py}.
 \item Fusion ablation: \path{q2_fusion.py}.
 \item Grading: \path{q2_grading.py}, \path{q2_grading2d.py}.
-\item Hengzhou: \path{problem3/p3_gf3_map.py} and \path{problem3/p3_model_apply.py}.
+\item GF-3B candidate map: \path{problem3/p3_gf3_map.py}.
+\item Model transfer: run \path{problem3/p3_s1post_test.py} with
+\texttt{S1POST\_MODE=real}.
 \item Regional scoring: \path{problem4/p4_units.py} and \path{problem4/p4_mcdm2.py}.
 \item Allocation: \path{problem4/p5_full.py} and \path{problem4/p5_sweep.py}.
 \end{itemize}

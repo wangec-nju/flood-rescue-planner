@@ -1,4 +1,4 @@
-"""Render the paper's figures from the bundled GF-3B assessment and siting outputs."""
+"""Render the paper's figures from the bundled U-Net assessment and siting outputs."""
 
 import json
 from pathlib import Path
@@ -58,8 +58,8 @@ def plot_siting(units, siting):
                facecolors="none", edgecolors="#186679", linewidths=0.7, label="Demand proxy")
     ax.scatter(*coordinates(opened), s=115, marker="*", color="#b04520",
                edgecolors="white", linewidths=0.6, zorder=4, label="Selected depot cell")
-    offsets = {"u50049": (4, 0), "u50069": (7, 4), "u34046": (4, 7),
-               "u44061": (3, -11), "u27042": (-28, 6), "u51064": (-27, -14)}
+    offsets = {"u50050": (4, -8), "u34034": (-27, 6), "u46056": (4, 6),
+               "u28029": (-28, 5), "u33046": (4, 4), "u47038": (-30, -10)}
     for unit_id, cell in opened.iterrows():
         ax.annotate(unit_id, (cell["cx"] / 1000, cell["cy"] / 1000),
                     xytext=offsets.get(unit_id, (4, 4)), textcoords="offset points",
@@ -79,9 +79,8 @@ def plot_coverage(sweep, metrics):
     budget.axvline(metrics["budget_at_saturation"], color="#a54328", linestyle=":")
     budget.set(xlabel="Maximum depot count", ylabel="Coverage (%)", ylim=(25, 100),
                title="(a) Budget sweep at 15 km")
-    radius.plot([15, 20, 25, 30], [metrics["coverage_ceiling_r15_pct"],
-                metrics["coverage_r20_pct"], metrics["coverage_r25_pct"],
-                metrics["coverage_r30_pct"]], "o-", color="#236b72")
+    ceiling = sorted((int(km), value) for km, value in metrics["radius_ceiling_model"].items())
+    radius.plot(*zip(*ceiling), "o-", color="#236b72")
     radius.set(xlabel="Network service radius (km)", title="(b) Reachability ceiling")
     for ax in (budget, radius):
         ax.grid(axis="y", color="#dce5e7")
@@ -93,10 +92,10 @@ def plot_coverage(sweep, metrics):
 def main():
     FIGURES.mkdir(exist_ok=True)
     plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
-    ranking = pd.read_csv(RESULTS / "p4_mcdm2_gf3" / "ranking.csv")
-    units = pd.read_csv(RESULTS / "p4_units_gf3" / "units.csv")
-    siting = read_json(RESULTS / "p5_full_gf3" / "siting_full.json")
-    sweep = read_json(RESULTS / "p5_sweep_gf3" / "sweep.json")
+    ranking = pd.read_csv(RESULTS / "p4_mcdm2_model" / "ranking.csv")
+    units = pd.read_csv(RESULTS / "p4_units_model" / "units.csv")
+    siting = read_json(RESULTS / "p5_full_model" / "siting_full.json")
+    sweep = read_json(RESULTS / "p5_sweep_model" / "sweep.json")
     bundle = read_json(ROOT / "contracts" / "result_bundle.json")
     plot_rank_stability(ranking)
     plot_siting(units, siting)

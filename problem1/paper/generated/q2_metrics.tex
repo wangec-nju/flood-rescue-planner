@@ -18,13 +18,26 @@ paired\_delta\_vs\_8ch & 0.0652 \\
 paired\_p\_vs\_8ch & 0.079 \\
 paired\_delta\_vs\_gbdt45 & 0.0126 \\
 paired\_p\_vs\_gbdt45 & 0.411 \\
-severity\_balanced\_recall & 0.866 \\
-grade\_change\_prob\_5pct & 0.075 \\
+severity\_balanced\_recall & 0.8661 \\
+grade\_change\_prob\_5pct & 12.25 \\
 allocation\_error\_km2 & 99.49 \\
 allocation\_share & 0.738 \\
 allocation\_reduction\_pct & 44.2 \\
 iou\_8ch & 0.7514 \\
 iou\_22ch & 0.8178 \\
 weights\_release & unet22-v1 \\
+severity\_rule & I 复合 (A0=5) \\
+severity\_cuts & 0.0941; 0.3373; 0.5461 \\
+severity\_accuracy & 0.9632 \\
+grade\_change\_n\_ge5pct & 100 \\
+grade\_change\_n\_ge30pct & 25 \\
+grade\_n\_tiles & 816 \\
+severity\_alternative\_rule & R (仅比例) \\
+severity\_alternative\_cuts & 0.1093; 0.3427; 0.7099 \\
+severity\_alternative\_balanced\_recall & 0.8681 \\
+severity\_alternative\_accuracy & 0.9326 \\
+severity\_alternative\_change\_prob\_5pct & 7.48 \\
+grade\_perturbation\_sigma & 0.071 \\
+grade\_monte\_carlo\_draws & 4000 \\
 \hline
 \end{tabular}

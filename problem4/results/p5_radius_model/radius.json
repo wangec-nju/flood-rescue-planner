@@ -2,42 +2,42 @@
   "variant": "model",
   "n_units": 1633,
   "n_candidates": 12,
-  "demand_total": 33936.50417172484,
+  "demand_total": 33797.90707891366,
   "edges_cut": 399,
   "curve": [
     {
       "radius_km": 10,
-      "reachable_pct": 46.72,
-      "unreachable_units": 1241
+      "reachable_pct": 47.26,
+      "unreachable_units": 1248
     },
     {
       "radius_km": 15,
-      "reachable_pct": 54.09,
-      "unreachable_units": 1029
+      "reachable_pct": 53.65,
+      "unreachable_units": 1027
     },
     {
       "radius_km": 20,
-      "reachable_pct": 55.93,
-      "unreachable_units": 911
+      "reachable_pct": 55.39,
+      "unreachable_units": 851
     },
     {
       "radius_km": 25,
-      "reachable_pct": 56.91,
-      "unreachable_units": 852
+      "reachable_pct": 60.93,
+      "unreachable_units": 681
     },
     {
       "radius_km": 30,
-      "reachable_pct": 61.5,
-      "unreachable_units": 779
+      "reachable_pct": 66.09,
+      "unreachable_units": 581
     },
     {
       "radius_km": 40,
-      "reachable_pct": 70.23,
-      "unreachable_units": 677
+      "reachable_pct": 73.59,
+      "unreachable_units": 533
     },
     {
       "radius_km": 60,
-      "reachable_pct": 79.63,
+      "reachable_pct": 78.66,
       "unreachable_units": 486
     }
   ],

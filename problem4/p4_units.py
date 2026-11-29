@@ -129,17 +129,20 @@ def main():
     pop_src = DATA / 'hengzhou_worldpop_2026_bbox5km.tif'
     pop_block = np.zeros(nb)
     pop_total = pop_flood = 0.0
-    with tifffile.TiffFile(pop_src) as tf:
-        arr = tf.pages[0].asarray().astype(np.float64)
+    # Use the GeoTIFF's own affine. It is 3 arc-second (0.0008333 deg, ~92 m) with origin
+    # 108.7433/23.1875; an earlier version invented a linspace over the bbox instead, which put the
+    # west edge about 390 m off and the south edge about 320 m off -- enough to move ~43% of the
+    # population weight into a different 1 km cell.
+    import rasterio
+    with rasterio.open(pop_src) as s:
+        aff = s.transform                      # 'tr' is already the pyproj Transformer
+        arr = s.read(1).astype(np.float64)
     arr[arr == -99999] = np.nan
     arr[arr < 0] = np.nan
     pr, pc = arr.shape
-    xs = GRID['x0'] + 272290 * 0  # placeholder to keep linters quiet
-    # bbox raster is EPSG:4326 with no CRS tag; rebuild lon/lat from its own extent assumption:
-    # width 1111, height 902 covering the AOI bbox expanded by 5 km at ~100 m
-    lon = np.linspace(108.79 - 0.05, 109.62 + 0.05, pc)
-    lat = np.linspace(23.14 + 0.05, 22.49 - 0.05, pr)
-    LO, LA = np.meshgrid(lon, lat)
+    ri, ci = np.mgrid[0:pr, 0:pc]
+    LO = aff.c + (ci + 0.5) * aff.a        # cell centre, per the file's own affine
+    LA = aff.f + (ri + 0.5) * aff.e
     UX, UY = tr.transform(LO, LA)
     pcol = np.floor((UX - GRID['x0']) / RES).astype(np.int64)
     prow = np.floor((GRID['y1'] - UY) / RES).astype(np.int64)

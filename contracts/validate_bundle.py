@@ -19,6 +19,7 @@ ROLES = {"figure", "table", "raster", "model", "report"}
 PAPER_METRICS = {
     "q1": {
         "iou_mean": ".4f", "f1_mean": ".4f", "area_bias_pct": "+.1f",
+        "truth_area_km2": ".2f", "predicted_area_km2": ".2f",
         "quantity_error_km2": ".2f", "allocation_error_km2": ".2f",
         "allocation_share": ".1%", "cropland_allocation_share": ".1%",
         "water_allocation_share": ".1%", "wetland_allocation_share": ".1%",
@@ -38,25 +39,29 @@ PAPER_METRICS = {
         "permanent_water_km2": ".2f", "transitional_km2": ".2f",
         "optical_new_km2": ".2f", "optical_covered_pct": ".1f",
         "new_water_20_40km_downstream_km2": ".2f",
-        "s1_change_separation_hengzhou_db": ".2f", "s1_change_separation_attachment_db": ".1f",
+        "model_area_km2_thr05": ".2f", "model_area_county_km2_thr05": ".2f",
+        "model_overlap_sar_km2": ".2f", "model_covers_sar_new_pct": ".1f",
     },
     "q4": {
         "n_units": ",.0f", "n_units_with_flood": ",.0f", "n_indicators": ".0f",
-        "flood_km2": ".2f", "flood_km2_strict_new": ".2f",
+        "flood_km2": ".2f",
         "pop_in_flood_proxy": ",.0f", "buildings_in_flood": ",.0f",
         "road_km_in_flood": ".2f", "edges_cut_by_flood": ",.0f",
         "island_population": ",.0f", "island_share_pct": ".2f",
-        "island_population_due_to_flood": ",.0f", "hand_median_flooded_m": ".2f",
+        "island_population_due_to_flood": ",.0f",
         "ahp_cr": ".4f", "mc_draws": ".0f", "spearman_topsis_vikor": ".3f",
         "top20_overlap": ".0f", "n_stable_top20": ".0f", "median_rank_span": ".0f",
+        "vikor_q_first": "s", "vikor_s_opt": "s", "vikor_r_opt": "s",
     },
     "q5": {
         "n_candidates": ".0f", "n_depots_opened": ".0f", "radius_km": ".0f",
         "expected_coverage_pct": ".1f", "baseline_single_best_pct": ".1f",
         "mean_distance_km": ".1f", "budget_at_saturation": ".0f",
-        "coverage_ceiling_r15_pct": ".1f", "coverage_r20_pct": ".1f",
-        "coverage_r25_pct": ".1f", "coverage_r30_pct": ".1f",
-        "stranded_even_r40_pct": ".1f",
+        "radius_ceiling_model.15": ".2f", "radius_ceiling_model.20": ".2f",
+        "radius_ceiling_model.25": ".2f", "radius_ceiling_model.30": ".2f",
+        "radius_ceiling_model.40": ".2f", "radius_ceiling_model.60": ".2f",
+        "priority_pool": ".0f", "priority_reachable": ".0f",
+        "priority_unreachable_with_demand": ".0f", "priority_zero_demand": ".0f",
     },
 }
 TOP_LEVEL = (
@@ -195,7 +200,10 @@ def emit_tex(bundle: dict[str, Any], out_dir: Path) -> None:
     for name, fields in PAPER_METRICS.items():
         metrics = bundle[name]["metrics"]
         for key, spec in fields.items():
-            value = metrics.get(key)
+            field, separator, subkey = key.partition(".")
+            value = metrics.get(field)
+            if separator:
+                value = value.get(subkey) if isinstance(value, dict) else None
             rendered = tex_escape(format(value, spec) if value is not None else None)
             commands.append(
                 rf"\expandafter\def\csname PaperResult@{name}.{key}\endcsname{{{rendered}}}"

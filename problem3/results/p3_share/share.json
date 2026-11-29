@@ -1,0 +1,20 @@
+{
+  "common_domain_km2": 4409.5958,
+  "pre_water_km2": 171.0267,
+  "post_water_km2": 204.0745,
+  "net_increment_km2": 33.047799999999995,
+  "new_only_km2": 86.9561,
+  "lost_only_km2": 53.908300000000004,
+  "net_increment_county_km2": 12.06110000000001,
+  "county_km2": 3454.5914000000002,
+  "aoi_km2": 6419.3724,
+  "shares": {
+    "GF-3 新增水 / 全县": 1.862,
+    "GF-3 新增水 / 分析矩形": 1.907,
+    "光学新增淹没 / 全县": 0.369,
+    "净增量 / 全县（同域）": 0.349
+  },
+  "swath_coverage_pct_of_county": 48.9,
+  "warning": "48.9% is GF-3B swath coverage of the county, not an inundation share; the two were conflated in an earlier draft",
+  "definition": "net increment = water area after minus water area before, on pixels observed by both dates; it differs from the candidate new area, which comes from a single-date threshold plus a permanent-water screen"
+}

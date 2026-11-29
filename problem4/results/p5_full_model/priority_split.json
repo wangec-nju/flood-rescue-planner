@@ -1,0 +1,6 @@
+{
+  "pool": 50,
+  "zero_demand": 3,
+  "reachable_with_demand": 26,
+  "unreachable_with_demand": 21
+}

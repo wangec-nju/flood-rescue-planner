@@ -175,10 +175,13 @@ def main():
     lb.append(-np.inf); ub.append(float(BUDGET)); r += 1
     # priority quota: the K most severe units must be fully served
     pri_all = np.argsort(fl.severity_rank.to_numpy())[:K_PRIORITY]
-    # a quota can only be met if at least one candidate is inside the radius; units with no
-    # reachable candidate are counted and reported instead of making the model infeasible
-    pri = np.array([i for i in pri_all if dem[0, i] > 0 and (dist[:, i] <= RADIUS_KM).any()])
-    pri_unreachable = int(len(pri_all) - len(pri))
+    # Three groups, not two: a unit can fail the quota because no candidate is within reach, or
+    # because this scenario gives it no demand at all. Lumping them made "unreachable" overstate
+    # the coverage gap -- a zero-demand unit is not unreachable, it is simply not affected.
+    with_dem = np.array([i for i in pri_all if dem[0, i] > 0])
+    pri = np.array([i for i in with_dem if (dist[:, i] <= RADIUS_KM).any()])
+    pri_zero_demand = int(len(pri_all) - len(with_dem))
+    pri_unreachable = int(len(with_dem) - len(pri))
     # Aggregate quota rather than a per-unit equality: with only BUDGET depots open, forcing every
     # priority unit to be served can be infeasible, so the quota is a coverage floor instead.
     PRI_FRAC = 0.80
@@ -245,6 +248,7 @@ def main():
                'baseline_single_best_pct': single,
                'priority_satisfaction_pct': 100 * pri_cov,
                'priority_units': int(len(pri)), 'priority_unreachable': pri_unreachable,
+               'priority_pool': int(len(pri_all)), 'priority_zero_demand': pri_zero_demand,
                'edges_cut': int(cut.sum()),
                'solver': {'message': res.message, 'success': bool(res.success),
                           'objective': float(res.fun)},
