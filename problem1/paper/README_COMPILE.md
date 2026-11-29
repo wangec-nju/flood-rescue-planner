@@ -3,10 +3,46 @@
 The class file loads `ctex` and `ifxetex`, and uses `newtxtext`/`newtxmath`. It must therefore be
 compiled with **XeLaTeX**, not pdfLaTeX.
 
+## When a data run finishes
+
+The paper reads from one result bundle, not from separate result folders. The handoff order is:
+
+1. Update your `q1`–`q5` object in `contracts/result_bundle.json`.
+2. Set `claim_status`:
+   - `paper_grade`: may enter the main results and conclusions;
+   - `provisional_dry_run`: methods/dry-run demonstration only;
+   - `diagnostic_only`: limitation or failure analysis only;
+   - `blocked`: state what data is missing, do not write a result.
+3. Put every figure, table, raster or report path in `artifacts`.
+4. Validate and regenerate the paper tables from the repository root:
+
+```bash
+python contracts/validate_bundle.py contracts/result_bundle.json --check-paths
+python contracts/validate_bundle.py contracts/result_bundle.json --emit-tex problem1/paper/generated
+```
+
+5. In `main.tex`, either replace the matching hand-written table with:
+
+```latex
+\input{generated/q2_metrics.tex}
+```
+
+   or copy the values from the generated table into the existing table. Do not keep two different
+   versions of the same table.
+6. Recompile with XeLaTeX twice.
+
+If a number is missing, keep it `null` in the bundle and explain the missing data in
+`limitations`. Do not fill it with 0 or invent a value to make the table complete. If the paper
+already contains a number that is not in the bundle, add it to the bundle or remove it before
+submission.
+
+Do not edit `generated/*.tex` by hand. They are views of `contracts/result_bundle.json`; change the
+bundle and regenerate.
+
 ## Overleaf (easiest)
 
 1. Upload the whole `paper/` directory: `main.tex`, `apmcmthesis.cls`, `apmcmthesis.cfg`,
-   `qc_geometry.png`, `qc_splits.png`.
+   `qc_geometry.png`, `qc_splits.png`, and `generated/` if `main.tex` uses `\input`.
 2. Menu → Compiler → **XeLaTeX**.
 3. Recompile. The table of contents needs two passes, which Overleaf does automatically.
 
